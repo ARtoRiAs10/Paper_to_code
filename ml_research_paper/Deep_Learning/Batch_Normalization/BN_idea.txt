@@ -1,0 +1,30 @@
+Internal Covariate Shift:
+
+During training, the distribution of inputs to each layer changes due to the updates of the previous layers. This phenomenon is called Internal Covariate Shift.
+
+It slows down training because each layer has to continuously adapt to the new distribution.
+
+Batch Normalization (BN):
+
+BN normalizes the input of each layer by standardizing the activations (mean = 0, variance = 1) for each mini-batch.
+
+This reduces internal covariate shift and allows for higher learning rates, faster convergence, and better generalization.
+
+Benefits:
+
+Faster Training: Enables higher learning rates.
+
+Regularization Effect: Reduces the need for dropout.
+
+Stability: Makes training more stable, especially in deep networks.
+
+Inference:
+
+During inference, the mean and variance are fixed using the running averages computed during training.
+
+
+From Scratch: The NumPy implementation demonstrates the core logic of Batch Normalization.
+
+Frameworks: PyTorch and TensorFlow provide highly optimized implementations that are easy to use.
+
+Training vs Inference: During training, batch statistics are used, while during inference, running averages are used.

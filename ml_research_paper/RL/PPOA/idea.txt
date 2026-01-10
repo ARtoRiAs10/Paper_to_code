@@ -1,0 +1,33 @@
+This implementation includes:
+
+Separate actor and critic networks
+
+Generalized Advantage Estimation (GAE)
+
+Clipped surrogate objective
+
+Multiple epochs of minibatch updates
+
+Entropy regularization
+
+Key features:
+
+Uses Tanh activations in the neural networks
+
+Implements the clipped surrogate loss for policy updates
+
+Includes entropy regularization for exploration
+
+Uses Adam optimizers with separate learning rates for actor and critic
+
+Implements proper advantage normalization
+
+Handles episode termination correctly in advantage calculation
+
+To use this code:
+
+Install required dependencies: pip install torch gym numpy
+
+Run the script with a compatible Python environment
+
+The agent will train on the CartPole-v1 environment by default

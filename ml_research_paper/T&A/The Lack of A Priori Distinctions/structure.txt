@@ -1,0 +1,37 @@
+nfl_theorem_experiment/
+│
+├── data/
+│   ├── dataset1.csv
+│   └── dataset2.csv
+│
+├── algorithms/
+│   ├── decision_tree.py
+│   └── knn.py
+│
+├── main.py
+└── README.md
+
+Step 1: Generate Synthetic Datasets
+
+Step 2: Implement Algorithms
+
+Step 3: Main Experiment
+
+Step 4: Run the Experiment
+
+
+On Dataset 1 (linearly separable), the decision tree performs perfectly, while KNN performs slightly worse.
+
+On Dataset 2 (non-linearly separable), the decision tree fails, while KNN performs well.
+
+This demonstrates the No Free Lunch theorem: no algorithm is universally better. The choice of algorithm depends on the problem.
+
+You can extend this experiment by:
+
+Adding more datasets with different characteristics.
+
+Implementing additional algorithms (e.g., SVM, neural networks).
+
+Using cross-validation to evaluate performance more robustly.
+
+python main.py

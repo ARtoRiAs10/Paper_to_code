@@ -1,0 +1,8 @@
+bert/
+├── config.py
+├── embeddings.py
+├── attention.py
+├── encoder.py
+├── model.py
+├── pretrain.py
+└── example_usage.py

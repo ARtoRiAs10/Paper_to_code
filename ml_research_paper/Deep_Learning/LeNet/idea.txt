@@ -1,0 +1,37 @@
+Convolutional Neural Networks (CNNs):
+
+LeNet-5 was one of the first successful applications of CNNs.
+
+CNNs use convolutional layers to extract spatial hierarchies of features, making them highly effective for image recognition tasks.
+
+Architecture of LeNet-5:
+
+The network consists of:
+
+Convolutional layers with small receptive fields.
+
+Subsampling (pooling) layers to reduce spatial dimensions.
+
+Fully connected layers for classification.
+
+It uses tanh activation functions (ReLU was not yet popular).
+
+Gradient-Based Learning:
+
+The network is trained using backpropagation with gradient descent.
+
+The paper emphasizes the importance of learning feature hierarchies directly from raw data, rather than using hand-engineered features.
+
+Applications:
+
+LeNet-5 was primarily used for handwritten digit recognition (e.g., MNIST dataset).
+
+It laid the foundation for modern deep learning architectures used in computer vision.
+
+
+
+LeNet-5 was a groundbreaking architecture that demonstrated the power of CNNs for image recognition.
+
+The modern PyTorch implementation is more practical and scalable for real-world tasks.
+
+The NumPy implementation is a good exercise for understanding the underlying mechanics of CNNs.

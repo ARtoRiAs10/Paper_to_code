@@ -1,0 +1,11 @@
+RegressionStump: A simple decision tree with depth=1 that finds the optimal split to minimize MSE
+
+GradientBoostingRegressor: Main boosting algorithm that:
+
+    Starts with initial prediction (mean of target)
+
+    Iteratively fits stumps to residuals
+
+    Updates predictions with learning rate-scaled corrections
+
+    Combines weak learners through additive expansion

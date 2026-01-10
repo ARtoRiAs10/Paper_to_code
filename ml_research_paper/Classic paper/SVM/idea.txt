@@ -1,0 +1,21 @@
+Optimal Hyperplane: SVMs aim to find the hyperplane that maximizes the margin between two classes, ensuring better generalization to unseen data.
+
+Kernel Trick: The paper introduced the use of kernel functions to map data into higher-dimensional spaces, enabling SVMs to handle non-linear decision boundaries.
+
+Support Vectors: Only a subset of training points (support vectors) are critical in defining the hyperplane, making SVMs computationally efficient.
+
+Regularization: SVMs incorporate a regularization parameter (C) to control the trade-off between maximizing the margin and minimizing classification errors.
+
+Theoretical Foundations: The paper provided strong theoretical guarantees for generalization and robustness.
+
+
+
+Core Idea: SVMs find the optimal hyperplane that maximizes the margin between classes, ensuring robust classification.
+
+Kernel Trick: By using kernel functions, SVMs can handle non-linear data by mapping it to higher-dimensional spaces.
+
+Support Vectors: Only a small subset of training points (support vectors) are used to define the decision boundary, making SVMs memory-efficient.
+
+Theoretical Guarantees: The paper provided strong theoretical foundations for generalization and robustness, making SVMs a reliable choice for many applications.
+
+Impact: SVMs became a cornerstone of machine learning, influencing subsequent research and applications in areas like image classification, bioinformatics, and natural language processing

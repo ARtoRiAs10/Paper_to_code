@@ -1,0 +1,74 @@
+Self-Attention Mechanism:
+
+Self-attention computes relationships between all words in a sequence, capturing dependencies regardless of their distance.
+
+It uses three learned vectors: Query (Q), Key (K), and Value (V).
+
+The attention score is computed as:
+
+Attention
+(
+Q
+,
+K
+,
+V
+)
+=
+softmax
+(
+Q
+K
+T
+d
+k
+)
+V
+Attention(Q,K,V)=softmax( 
+d 
+k
+​
+ 
+​
+ 
+QK 
+T
+ 
+​
+ )V
+where 
+d
+k
+d 
+k
+​
+  is the dimension of the key vectors.
+
+
+Multi-Head Attention:
+
+Instead of computing a single attention function, the Transformer uses multiple attention heads to capture different aspects of the input sequence.
+
+The outputs of the heads are concatenated and linearly transformed.
+
+Positional Encoding:
+
+Since the Transformer does not use recurrence or convolution, it relies on positional encodings to inject information about the position of tokens in the sequence.
+
+Positional encodings are added to the input embeddings.
+
+Encoder-Decoder Architecture:
+
+The Transformer consists of an encoder and a decoder.
+
+The encoder maps an input sequence to a continuous representation.
+
+The decoder generates an output sequence one token at a time, using the encoder's output and previously generated tokens.
+
+Layer Normalization and Residual Connections:
+
+Each sub-layer (e.g., attention, feed-forward) has a residual connection followed by layer normalization.
+
+Feed-Forward Networks:
+
+Each layer contains a position-wise fully connected feed-forward network.
