@@ -1,0 +1,6 @@
+word2vec/
+│
+├── preprocess.py     # Text preprocessing and data generation
+├── model.py          # Word2Vec model definition
+├── train.py          # Training loop
+└── main.py           # End-to-end pipeline

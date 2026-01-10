@@ -1,0 +1,21 @@
+Bias-Variance Tradeoff:
+
+Bias refers to the error due to overly simplistic assumptions in the learning algorithm. High bias can cause an algorithm to miss relevant relations between features and target outputs (underfitting).
+
+Variance refers to the error due to the model's sensitivity to small fluctuations in the training set. High variance can cause overfitting, where the model captures noise instead of the underlying pattern.
+
+Model Complexity:
+
+As model complexity increases, bias decreases and variance increases. The goal is to find a balance where both bias and variance are minimized to achieve optimal generalization.
+
+Regularization:
+
+Techniques like weight decay (L2 regularization) can help control variance by penalizing large weights, thus simplifying the model.
+
+Ensemble Methods:
+
+Combining multiple models (e.g., bagging, boosting) can help reduce variance without increasing bias.
+
+Cross-Validation:
+
+Using cross-validation helps in assessing the model's performance on unseen data, providing a better estimate of generalization error.

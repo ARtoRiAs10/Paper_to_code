@@ -1,0 +1,14 @@
+Deep Architecture: AlexNet was one of the first deep convolutional neural networks (CNNs) with 8 layers (5 convolutional and 3 fully connected). It demonstrated the power of depth in neural networks.
+
+ReLU Activation: AlexNet popularized the use of Rectified Linear Units (ReLU) as activation functions, which helped mitigate the vanishing gradient problem and sped up training.
+
+Dropout: To prevent overfitting, AlexNet introduced dropout regularization, where random neurons are "dropped out" during training.
+
+Data Augmentation: AlexNet used data augmentation techniques like cropping, flipping, and color jittering to increase the diversity of the training data.
+
+Local Response Normalization (LRN): This technique was used to normalize the activations of neurons, enhancing generalization.
+
+GPU Utilization: AlexNet was trained on GPUs, which significantly reduced training time and made deep learning more practical.
+
+Winning ILSVRC 2012: AlexNet achieved a top-5 error rate of 15.3% in the ImageNet Large Scale Visual Recognition Challenge (ILSVRC), significantly outperforming traditional methods.
+

@@ -1,0 +1,9 @@
+Bidirectional Context: Uses Transformer encoders to process text in both directions simultaneously.
+
+Masked Language Modeling (MLM): Randomly masks 15% of tokens and predicts them during pre-training.
+
+Next Sentence Prediction (NSP): Predicts if two sentences are consecutive (for understanding relationships).
+
+Transformer Architecture: Stacked self-attention layers instead of RNNs/CNNs.
+
+Transfer Learning: Pre-trained on general corpus, then fine-tuned for specific tasks.

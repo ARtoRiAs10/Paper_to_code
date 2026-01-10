@@ -1,0 +1,18 @@
+Latent Dirichlet Allocation (LDA) is a generative probabilistic model used for topic modeling in Natural Language Processing (NLP). It assumes that documents are mixtures of topics, and topics are mixtures of words. LDA is widely used for discovering latent topics in a collection of documents.
+
+Key Concepts:
+Documents: A collection of text data (e.g., articles, tweets, etc.).
+
+Topics: A distribution over words that represent a theme or subject.
+
+Words: The basic units of data, typically represented as a bag-of-words.
+
+Dirichlet Prior: LDA uses Dirichlet distributions as priors for the document-topic and topic-word distributions.
+
+Generative Process:
+
+For each document, choose a distribution over topics.
+
+For each word in the document, choose a topic from the document's topic distribution.
+
+Choose a word from the topic's word distribution.

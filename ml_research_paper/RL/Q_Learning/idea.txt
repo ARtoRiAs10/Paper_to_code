@@ -1,0 +1,32 @@
+Model-Free Reinforcement Learning: Q-Learning is a model-free algorithm, meaning it does not require a model of the environment. It learns directly from interactions with the environment.
+
+Q-Value: The core idea is to learn a Q-value function 
+Q
+(
+s
+,
+a
+)
+Q(s,a), which represents the expected cumulative reward of taking action 
+a
+a in state 
+s
+s and following the optimal policy thereafter.
+
+Bellman Equation: Q-Learning updates the Q-values using the Bellman equation:
+
+
+
+Exploration vs Exploitation: Q-Learning uses an exploration strategy (like ε-greedy) to balance exploration (trying new actions) and exploitation (choosing the best-known action).
+
+Off-Policy: Q-Learning is an off-policy algorithm, meaning it learns the optimal policy independently of the agent's actions.
+
+Convergence: Under certain conditions (e.g., sufficient exploration and decaying learning rate), Q-Learning converges to the optimal Q-values.
+
+Deep Q-Learning (DQN): Extends Q-Learning to high-dimensional state spaces using neural networks to approximate the Q-value function.
+
+Double Q-Learning: Addresses overestimation bias in Q-Learning by using two Q-value functions.
+
+Prioritized Experience Replay: Improves learning efficiency by replaying important transitions more frequently.
+
+Multi-Agent Q-Learning: Extends Q-Learning to multi-agent environments where multiple agents learn simultaneously.

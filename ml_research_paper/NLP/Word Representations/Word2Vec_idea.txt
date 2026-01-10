@@ -1,0 +1,18 @@
+Efficient Architectures:
+
+Skip-Gram: Predicts context words given a center word.
+
+CBOW (Continuous Bag-of-Words): Predicts a center word from its context.
+
+Optimization Techniques:
+
+Negative Sampling: Approximates the softmax by training on positive (context) and sampled negative pairs.
+
+Hierarchical Softmax: Uses a binary tree structure for faster probability computation.
+
+Subsampling Frequent Words: Reduces the influence of high-frequency words (e.g., "the") by probabilistically removing them during training.
+
+Embedding Properties:
+
+Embeds words in a continuous vector space where geometric relationships (e.g., cosine similarity) capture semantic/grammatical patterns (e.g., king - man + woman ≈ queen).
+

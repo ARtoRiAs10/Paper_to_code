@@ -1,0 +1,14 @@
+Weak Classifier: A model that performs slightly better than random guessing.
+
+Weighted Training Data: Each training example is assigned a weight, which is updated in each iteration based on the performance of the weak classifier.
+
+Ensemble of Weak Classifiers: The final classifier is a weighted sum of the weak classifiers.
+
+
+AdaBoost is a powerful ensemble method that combines weak classifiers to form a strong classifier.
+
+The algorithm works by iteratively adjusting the weights of training examples and combining the weak classifiers.
+
+The provided Python implementation from scratch demonstrates the core concepts of AdaBoost.
+
+Scikit-learn and XGBoost offer optimized implementations of AdaBoost and related boosting algorithms.

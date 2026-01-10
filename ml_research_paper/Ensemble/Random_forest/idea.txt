@@ -1,0 +1,18 @@
+Important Points from "Random Forests" (2001)
+Ensemble Learning: Combines multiple decision trees to reduce variance and prevent overfitting.
+
+Bagging (Bootstrap Aggregating): Each tree is trained on a random subset of data (with replacement).
+
+Random Feature Selection: At each split, a random subset of features is considered, decorrelating trees.
+
+Out-of-Bag (OOB) Error: Estimates generalization error using data not sampled in the bootstrap.
+
+Feature Importance: Measured by permuting features and observing OOB error change.
+
+Robustness: Handles noise, outliers, and missing data better than single trees.
+
+Decision Tree: Builds nodes by splitting on features to maximize information gain (Gini impurity).
+
+Random Forest: Aggregates predictions from multiple trees trained on bootstrapped data with random feature subsets.
+
+OOB Score: Estimates accuracy using data not included in bootstrap samples, providing a validation metric without cross-validation.

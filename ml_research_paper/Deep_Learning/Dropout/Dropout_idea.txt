@@ -1,0 +1,94 @@
+Dropout as Regularization:
+
+Dropout is a regularization technique to prevent overfitting in neural networks.
+
+During training, randomly selected neurons are "dropped out" (set to zero) with a probability 
+p
+p, which helps in preventing co-adaptation of neurons.
+
+Training and Inference:
+
+During training, dropout is applied to neurons in each layer with a probability 
+p
+p.
+
+During inference (testing), no dropout is applied, and the weights are scaled by 
+p
+p to account for the dropped neurons during training.
+
+Effect on Generalization:
+
+Dropout forces the network to learn robust features that are useful in conjunction with many different random subsets of the other neurons.
+
+This leads to better generalization and reduces overfitting.
+
+Mathematical Interpretation:
+
+Dropout can be seen as training an ensemble of 
+2
+n
+2 
+n
+  thinned networks (where 
+n
+n is the number of neurons) and averaging their predictions at test time.
+
+Hyperparameter 
+p
+p:
+
+The dropout rate 
+p
+p is a hyperparameter that controls the probability of dropping a neuron. Common values are 
+p
+=
+0.5
+p=0.5 for hidden layers and 
+p
+=
+0.2
+p=0.2 for input layers.
+
+
+Dropout Class:
+
+The Dropout class initializes with a dropout rate 
+p
+p.
+
+The forward method applies dropout during training by multiplying the input 
+X
+X with a binary mask. The mask is generated using a binomial distribution with probability 
+1
+−
+p
+1−p.
+
+During inference, the forward method simply returns the input 
+X
+X without any modification.
+
+Scaling During Training:
+
+The mask is scaled by 
+1
+1
+−
+p
+1−p
+1
+​
+  during training to ensure that the expected value of the output remains the same as the input.
+
+Backward Pass:
+
+The backward method propagates the gradient through the dropout layer by multiplying it with the mask used during the forward pass.
+
+
+Dropout is a simple yet effective regularization technique to prevent overfitting in neural networks.
+
+The implementation involves randomly dropping neurons during training and scaling the weights during inference.
+
+The modular implementation provided can be integrated into any neural network framework.
+
+Popular deep learning libraries like PyTorch and TensorFlow/Keras provide built-in dropout layers for ease of use.
