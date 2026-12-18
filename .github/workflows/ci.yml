@@ -1,0 +1,181 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  PIP_CACHE_DIR: ${{ runner.temp }}/pip-cache
+
+jobs:
+  lint:
+    name: Lint & Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            pyproject.toml
+
+      - name: Install dev dependencies
+        run: |
+          pip install -r requirements-dev.txt
+          pip install ruff black mypy
+
+      - name: Run ruff
+        run: ruff check .
+
+      - name: Run black check
+        run: black --check .
+
+      - name: Run mypy
+        run: mypy paper_implementations scripts tests --config-file pyproject.toml || true
+
+  test-unit:
+    name: Unit Tests (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+          pip install -r requirements-torch.txt
+
+      - name: Run unit tests
+        run: pytest tests/unit -q --tb=short -x
+
+  smoke-tests:
+    name: Smoke Tests (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+          pip install -r requirements-torch.txt
+
+      - name: Run smoke tests
+        run: python scripts/smoke_test_all.py --tier cpu
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+
+  # Heavy GPU tests run on schedule or manual trigger
+  benchmark-gpu:
+    name: GPU Benchmarks
+    runs-on: [self-hosted, gpu, a100]  # Requires self-hosted runner with A100
+    timeout-minutes: 120
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            pyproject.toml
+
+      - name: Install all dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+          pip install -r requirements-torch.txt
+          pip install -r requirements-llm.txt
+          pip install -r requirements-gnn.txt
+          pip install -r requirements-rl.txt
+          pip install -r requirements-generative.txt
+          pip install -r requirements-benchmark.txt
+
+      - name: Run benchmarks
+        run: python scripts/run_benchmarks.py --all --write-md docs/BENCHMARKS.md
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: benchmarks/results/
+          retention-days: 30
+
+  # Nightly comprehensive test
+  nightly:
+    name: Nightly Full Test
+    runs-on: [self-hosted, gpu, a100]
+    timeout-minutes: 180
+    if: github.event_name == 'schedule'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            pyproject.toml
+
+      - name: Install all dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+          pip install -r requirements-torch.txt
+          pip install -r requirements-llm.txt
+          pip install -r requirements-gnn.txt
+          pip install -r requirements-rl.txt
+          pip install -r requirements-generative.txt
+          pip install -r requirements-benchmark.txt
+
+      - name: Run full test suite
+        run: |
+          pytest tests/ -v --tb=short -x
+          python scripts/smoke_test_all.py --tier cpu
+          python scripts/verify_reproducibility.py
+        env:
+          PYTHONPATH: ${{ github.workspace }}

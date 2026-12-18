@@ -1,0 +1,18 @@
+paper:
+  title: "The Lack of A Priori Distinctions Between Learning Algorithms"
+  authors: ["David H. Wolpert"]
+  year: 1996
+  venue: "Neural Computation"
+  arxiv: ""
+  doi: "10.1162/neco.1996.8.7.1341"
+  pivotal_shift: "Proved the No Free Lunch theorems: no single ML algorithm is universally best across all problems"
+  keywords: [no-free-lunch, optimization, meta-learning, algorithm-selection, theoretical-ml]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

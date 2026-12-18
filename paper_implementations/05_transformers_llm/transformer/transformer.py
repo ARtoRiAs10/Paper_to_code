@@ -2,7 +2,7 @@ import torch.nn as nn
 from encoder import Encoder
 from decoder import Decoder
 from embeddings import Embeddings
-from masks import create_padding_mask, create_look_ahead_mask
+from mask import create_padding_mask, create_look_ahead_mask
 
 class Transformer(nn.Module):
     def __init__(self, src_vocab_size, tgt_vocab_size, d_model=512, num_layers=6, 

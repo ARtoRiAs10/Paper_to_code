@@ -1,0 +1,18 @@
+paper:
+  title: "Proximal Policy Optimization Algorithms"
+  authors: ["John Schulman", "Filip Wolski", "Prafulla Dhariwal", "Alec Radford", "Oleg Klimov"]
+  year: 2017
+  venue: "arXiv"
+  arxiv: "1707.06347"
+  doi: ""
+  pivotal_shift: "Clipped surrogate objective for stable, sample-efficient policy optimization; became default RL algorithm"
+  keywords: [ppo, proximal-policy-optimization, policy-gradient, clipped-objective, actor-critic]
+
+implementation:
+  framework: "pytorch"
+  status: "partial"
+  verified: false
+  smoke_minutes: 2
+  paper_reproduction: false
+
+license: "MIT"

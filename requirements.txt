@@ -1,0 +1,12 @@
+# Core dependencies - classic ML, utilities
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+pandas>=2.0
+pydantic>=2.5
+python-dotenv>=1.0
+pyyaml>=6.0
+tqdm>=4.66
+requests>=2.31
+einops>=0.7

@@ -1,0 +1,18 @@
+paper:
+  title: "ImageNet Classification with Deep Convolutional Neural Networks"
+  authors: ["Alex Krizhevsky", "Ilya Sutskever", "Geoffrey E. Hinton"]
+  year: 2012
+  venue: "NeurIPS"
+  arxiv: "1404.5997"
+  doi: ""
+  pivotal_shift: "Won ImageNet 2012 by large margin; sparked the deep learning revolution"
+  keywords: [alexnet, imagenet, cnn, deep-learning, relu, dropout, gpu]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

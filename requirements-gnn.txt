@@ -1,0 +1,8 @@
+# Graph Neural Networks
+torch-geometric>=2.5
+torch-scatter>=2.1; sys_platform != 'win32'
+torch-sparse>=0.6; sys_platform != 'win32'
+torch-cluster>=1.6; sys_platform != 'win32'
+torch-spline-conv>=1.2; sys_platform != 'win32'
+networkx>=3.2
+ogb>=1.3

@@ -1,0 +1,5 @@
+# Generative / Diffusion
+diffusers>=0.28
+kornia>=0.7
+lpips>=0.1
+clean-fid>=0.1

@@ -1,0 +1,18 @@
+paper:
+  title: "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+  authors: ["Nitish Srivastava", "Geoffrey Hinton", "Alex Krizhevsky", "Ilya Sutskever", "Ruslan Salakhutdinov"]
+  year: 2014
+  venue: "Journal of Machine Learning Research"
+  arxiv: "1207.0580"
+  doi: ""
+  pivotal_shift: "Simple regularization by randomly dropping units during training; enabled much deeper networks"
+  keywords: [dropout, regularization, overfitting, deep-learning]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

@@ -1,0 +1,18 @@
+paper:
+  title: "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain"
+  authors: ["Frank Rosenblatt"]
+  year: 1958
+  venue: "Psychological Review"
+  arxiv: ""
+  doi: "10.1037/h0042519"
+  pivotal_shift: "First trainable single-layer neural network model; foundation of neural networks"
+  keywords: [perceptron, single-layer, linear-classifier, online-learning]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

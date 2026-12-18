@@ -1,0 +1,18 @@
+paper:
+  title: "Efficient Estimation of Word Representations in Vector Space"
+  authors: ["Tomas Mikolov", "Kai Chen", "Greg Corrado", "Jeffrey Dean"]
+  year: 2013
+  venue: "ICLR Workshop"
+  arxiv: "1301.3781"
+  doi: ""
+  pivotal_shift: "Made learning distributed word representations scalable via skip-gram and CBOW with negative sampling"
+  keywords: [word2vec, word-embeddings, skip-gram, cbow, negative-sampling, nlp]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

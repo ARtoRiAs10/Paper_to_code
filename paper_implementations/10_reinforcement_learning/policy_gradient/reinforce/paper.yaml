@@ -1,0 +1,18 @@
+paper:
+  title: "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning"
+  authors: ["Ronald J. Williams"]
+  year: 1992
+  venue: "Machine Learning"
+  arxiv: ""
+  doi: "10.1007/BF00992696"
+  pivotal_shift: "Established the REINFORCE algorithm; foundation for all policy gradient methods"
+  keywords: [reinforce, policy-gradient, monte-carlo, likelihood-ratio, reinforcement-learning]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

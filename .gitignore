@@ -1,0 +1,70 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data / checkpoints / weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+checkpoints/
+weights/
+data/
+datasets/
+*.npz
+*.npy
+*.h5
+*.hdf5
+
+# Logs / wandb / tensorboard
+*.log
+wandb/
+runs/
+lightning_logs/
+tensorboard/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment
+.env
+.env.local
+*.env
+
+# Benchmarks (only committed JSON in benchmarks/results)
+benchmarks/results/**/local/
+
+# Temporary
+tmp/
+temp/
+*.tmp

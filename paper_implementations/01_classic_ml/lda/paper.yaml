@@ -1,0 +1,18 @@
+paper:
+  title: "Latent Dirichlet Allocation"
+  authors: ["David M. Blei", "Andrew Y. Ng", "Michael I. Jordan"]
+  year: 2003
+  venue: "Journal of Machine Learning Research"
+  arxiv: ""
+  doi: "10.1162/jmlr.2003.3.4-5.993"
+  pivotal_shift: "Generative probabilistic model for topic discovery in document collections"
+  keywords: [lda, topic-modeling, generative-model, variational-inference, nlp]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

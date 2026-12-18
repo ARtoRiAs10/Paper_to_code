@@ -1,0 +1,5 @@
+# Benchmarking / Profiling
+fvcore>=0.1.5
+thop>=0.1.1
+torchinfo>=1.8
+pynvml>=11.5

@@ -1,0 +1,18 @@
+paper:
+  title: "Human-level control through deep reinforcement learning"
+  authors: ["Volodymyr Mnih", "Koray Kavukcuoglu", "David Silver", "Andrei A. Rusu", "Joel Veness", "Marc G. Bellemare", "Alex Graves", "Martin Riedmiller", "Andreas K. Fidjeland", "Georg Ostrovski", "Stig Petersen", "Charles Beattie", "Amir Sadik", "Ioannis Antonoglou", "Helen King", "Dharshan Kumaran", "Daan Wierstra", "Shane Legg", "Demis Hassabis"]
+  year: 2015
+  venue: "Nature"
+  arxiv: "1312.5602"
+  doi: "10.1038/nature14236"
+  pivotal_shift: "First deep RL to achieve human-level performance on Atari games; combined DQN with experience replay and target networks"
+  keywords: [dqn, deep-reinforcement-learning, atari, experience-replay, target-network, q-learning]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 2
+  paper_reproduction: false
+
+license: "MIT"

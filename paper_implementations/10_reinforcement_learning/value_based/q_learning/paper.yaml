@@ -1,0 +1,18 @@
+paper:
+  title: "Q-Learning"
+  authors: ["Christopher J. C. H. Watkins", "Peter Dayan"]
+  year: 1992
+  venue: "Machine Learning"
+  arxiv: ""
+  doi: "10.1007/BF00992698"
+  pivotal_shift: "Model-free off-policy temporal difference control algorithm"
+  keywords: [q-learning, reinforcement-learning, temporal-difference, off-policy]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

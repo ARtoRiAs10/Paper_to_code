@@ -1,0 +1,18 @@
+paper:
+  title: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+  authors: ["Sergey Ioffe", "Christian Szegedy"]
+  year: 2015
+  venue: "ICML"
+  arxiv: "1502.03167"
+  doi: ""
+  pivotal_shift: "Normalizes layer inputs per mini-batch; dramatically accelerates and stabilizes deep network training"
+  keywords: [batch-normalization, internal-covariate-shift, deep-learning, optimization]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

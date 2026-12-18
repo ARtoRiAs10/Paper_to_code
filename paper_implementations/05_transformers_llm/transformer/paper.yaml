@@ -1,0 +1,18 @@
+paper:
+  title: "Attention Is All You Need"
+  authors: ["Ashish Vaswani", "Noam Shazeer", "Niki Parmar", "Jakob Uszkoreit", "Llion Jones", "Aidan N. Gomez", "Lukasz Kaiser", "Illia Polosukhin"]
+  year: 2017
+  venue: "NeurIPS"
+  arxiv: "1706.03762"
+  doi: ""
+  pivotal_shift: "Replaced recurrence with self-attention; enabled parallelization and became foundation for modern LLMs"
+  keywords: [transformer, attention, self-attention, sequence-modeling, nlp, mt]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

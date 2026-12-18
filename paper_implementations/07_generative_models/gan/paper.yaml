@@ -1,0 +1,18 @@
+paper:
+  title: "Generative Adversarial Nets"
+  authors: ["Ian J. Goodfellow", "Jean Pouget-Abadie", "Mehdi Mirza", "Bing Xu", "David Warde-Farley", "Sherjil Ozair", "Aaron Courville", "Yoshua Bengio"]
+  year: 2014
+  venue: "NeurIPS"
+  arxiv: "1406.2661"
+  doi: ""
+  pivotal_shift: "Introduced adversarial training framework for generative modeling"
+  keywords: [gan, generative-adversarial-networks, generative-modeling, minimax-game]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 2
+  paper_reproduction: false
+
+license: "MIT"

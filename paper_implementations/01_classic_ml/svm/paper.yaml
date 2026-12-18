@@ -1,0 +1,18 @@
+paper:
+  title: "Support-Vector Networks"
+  authors: ["Corinna Cortes", "Vladimir Vapnik"]
+  year: 1995
+  venue: "Machine Learning"
+  arxiv: ""
+  doi: "10.1007/BF00994018"
+  pivotal_shift: "Introduced Support Vector Machines with kernel trick for non-linear classification"
+  keywords: [svm, kernel-methods, margin-classification, convex-optimization]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

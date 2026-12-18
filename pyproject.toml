@@ -1,0 +1,203 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper_to_code"
+version = "0.1.0"
+description = "Runnable implementations of classic and pivotal ML/DL papers"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "ARtoRiAs10", email = "ARtoRiAs10@users.noreply.github.com"}]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "pydantic>=2.5",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "requests>=2.31",
+    "einops>=0.7",
+]
+
+[project.optional-dependencies]
+# Classic ML (NumPy/sklearn/xgboost)
+classic = [
+    "xgboost>=2.0",
+    "lightgbm>=4.0",
+    "catboost>=1.2",
+]
+
+# PyTorch ecosystem
+torch = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "torchaudio>=2.2",
+    "timm>=0.9",
+]
+
+# LLM / Transformers
+llm = [
+    "transformers>=4.40",
+    "accelerate>=0.30",
+    "peft>=0.10",
+    "datasets>=2.19",
+    "tokenizers>=0.19",
+    "bitsandbytes>=0.43; sys_platform != 'win32'",
+]
+
+# Graph Neural Networks
+gnn = [
+    "torch-geometric>=2.5",
+    "torch-scatter>=2.1; sys_platform != 'win32'",
+    "torch-sparse>=0.6; sys_platform != 'win32'",
+    "torch-cluster>=1.6; sys_platform != 'win32'",
+    "torch-spline-conv>=1.2; sys_platform != 'win32'",
+    "networkx>=3.2",
+    "ogb>=1.3",
+]
+
+# Reinforcement Learning
+rl = [
+    "gymnasium>=0.29",
+    "stable-baselines3>=2.0",
+    "pettingzoo>=1.24",
+    "ale-py>=0.8",
+    "shimmy>=2.1",
+]
+
+# Generative / Diffusion
+generative = [
+    "diffusers>=0.28",
+    "kornia>=0.7",
+    "lpips>=0.1",
+    "clean-fid>=0.1",
+]
+
+# Benchmarking / Profiling
+benchmark = [
+    "fvcore>=0.1.5",
+    "thop>=0.1.1",
+    "torchinfo>=1.8",
+    "pynvml>=11.5",
+]
+
+# Development
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "pytest-xdist>=3.5",
+    "ruff>=0.5",
+    "black>=24.0",
+    "mypy>=1.9",
+    "pre-commit>=3.6",
+    "types-requests>=2.31",
+]
+
+# Documentation
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.25",
+]
+
+# All-in-one (for local dev)
+all = [
+    "paper_to_code[classic,torch,llm,gnn,rl,generative,benchmark,dev,docs]",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["paper_implementations*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "W", "C90", "UP", "B", "SIM", "T20", "ARG", "PTH", "ERA", "PL"]
+ignore = ["S101", "B008", "PTH118", "PTH123"]
+per-file-ignores = {
+    "tests/*" = ["S101", "B008"],
+    "scripts/*" = ["S101", "B008", "PTH118", "PTH123"],
+}
+fixable = ["F", "I", "W", "C90", "UP", "B", "SIM", "T20", "ARG"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+check_untyped_defs = true
+strict_optional = true
+files = ["paper_implementations", "scripts", "tests"]
+exclude = ["paper_implementations/_template", "benchmarks"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+include = "\.pyi?$"
+exclude = """
+/(
+    \.git
+  | \.venv
+  | build
+  | dist
+  | benchmarks/results
+)/
+"""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = "-q --strict-markers --strict-config -ra"
+markers = [
+    "smoke: quick CPU test (<30s)",
+    "unit: single-model unit test",
+    "integration: multi-component test",
+    "benchmark: GPU benchmark (manual)",
+    "slow: takes >60s",
+]
+
+[tool.coverage.run]
+source = ["paper_implementations"]
+omit = ["*/_template/*", "*/tests/*", "*/scripts/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.pydantic]
+# For config validation
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+
+[tool.pre-commit]
+# Configuration for pre-commit hooks

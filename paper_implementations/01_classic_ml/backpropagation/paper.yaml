@@ -1,0 +1,18 @@
+paper:
+  title: "Learning representations by back-propagating errors"
+  authors: ["David E. Rumelhart", "Geoffrey E. Hinton", "Ronald J. Williams"]
+  year: 1986
+  venue: "Nature"
+  arxiv: ""
+  doi: "10.1038/323533a0"
+  pivotal_shift: "Made training of multi-layer neural networks practical via backpropagation"
+  keywords: [backpropagation, neural-networks, gradient-descent, multilayer-perceptron]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

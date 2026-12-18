@@ -1,0 +1,18 @@
+paper:
+  title: "Greedy Function Approximation: A Gradient Boosting Machine"
+  authors: ["Jerome H. Friedman"]
+  year: 2001
+  venue: "Annals of Statistics"
+  arxiv: ""
+  doi: "10.1214/aos/1013203451"
+  pivotal_shift: "Framed boosting as gradient descent in function space, enabling general loss functions"
+  keywords: [gradient-boosting, ensemble, functional-gradient-descent, gbm]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

@@ -1,0 +1,18 @@
+paper:
+  title: "Random Forests"
+  authors: ["Leo Breiman"]
+  year: 2001
+  venue: "Machine Learning"
+  arxiv: ""
+  doi: "10.1023/A:1010933404324"
+  pivotal_shift: "Ensemble of decorrelated decision trees via bagging and random feature selection"
+  keywords: [random-forest, ensemble, bagging, decision-trees, feature-subsampling]
+
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"
