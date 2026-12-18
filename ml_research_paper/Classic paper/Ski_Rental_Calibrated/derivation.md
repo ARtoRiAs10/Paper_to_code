@@ -71,7 +71,56 @@ Since cycle $c$ incurs download cost $M_i$ if and only if $X_{i,c} \le W_{i,c}$ 
 
 ## Competitive Ratio Analysis
 
-*Add competitive ratio bounds here*
+### Cost Model
+
+For a true ski season length $L = W_{i,c}$:
+- Optimal offline cost: $\mathrm{OPT}(L) = \min(L, M_i)$
+- Algorithm cost: $\mathbb{E}[\mathrm{ALG}(L)] = \mathbb{E}[\min(X, L)] + M_i \cdot \Pr(X < L)$
+
+### Competitive Ratio Function
+
+For $L \in [\theta_{\min} M_i, \theta_{\max} M_i]$:
+\[
+\mathrm{CR}(L) = \frac{\mathbb{E}[\mathrm{ALG}(L)]}{\mathrm{OPT}(L)}
+= \frac{\int_{\theta_{\min} M_i}^{L} x p_{\mathrm{cal}}(x)\,dx + L(1-F_{\mathrm{cal}}(L)) + M_i F_{\mathrm{cal}}(L)}{\min(L, M_i)}.
+\]
+
+Using integration by parts, the numerator simplifies to:
+\[
+\mathbb{E}[\mathrm{ALG}(L)] = M_i F_{\mathrm{cal}}(L) + L(1 - F_{\mathrm{cal}}(L)) - M_i \int_{\theta_{\min}}^{L/M_i} \frac{e^t - e^{\theta_{\min}}}{e^{\theta_{\max}} - e^{\theta_{\min}}}\,dt.
+\]
+
+### Bounds
+
+**Theorem.** The calibrated algorithm achieves competitive ratio:
+\[
+\mathrm{CR}(L) \le \max\left\{ \frac{\theta_{\max}}{1 - e^{-(\theta_{\max} - \theta_{\min})}},\  \frac{e^{\theta_{\max}} - e^{\theta_{\min}} + \theta_{\min}(e^{\theta_{\max}} - 1)}{e^{\theta_{\max}} - e^{\theta_{\min}}} \right\}.
+\]
+
+**Special Cases:**
+- When $\theta_{\min}=0, \theta_{\max}=1$: recovers $e/(e-1) \approx 1.58$ (Karlin et al.)
+- When $\theta_{\min}=\theta_{\max}=\theta$: deterministic threshold, ratio $= 1+\theta$ for $L=\theta M_i$
+- As $\theta_{\min} \to 0, \theta_{\max} \to \infty$: approaches deterministic ratio 2
+
+### Worst-Case Competitive Ratio
+
+The worst case occurs at one of the critical points:
+- $L = \theta_{\min} M_i$ (lower bound)
+- $L = \theta_{\max} M_i$ (upper bound)  
+- $L = M_i$ (buy cost)
+
+Evaluating at these points gives the worst-case ratio.
+
+### Calibration Trade-off
+
+Tighter calibration interval $[\theta_{\min}, \theta_{\max}]$:
+- Reduces worst-case ratio when prediction is accurate
+- Increases worst-case ratio when prediction is wrong
+- Optimal interval depends on prediction confidence
+
+---
+
+*Add formal proofs and additional bounds here*
 
 ---
 

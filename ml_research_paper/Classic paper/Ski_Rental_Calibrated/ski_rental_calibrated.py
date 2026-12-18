@@ -104,7 +104,7 @@ class CalibratedSkiRental:
         num = (math.exp(self.theta_max) * (self.theta_max - 1) - 
                math.exp(self.theta_min) * (self.theta_min - 1))
         den = math.exp(self.theta_max) - math.exp(self.theta_min)
-        return self.M_i * (self.theta_min + num / den)
+        return self.M_i * num / den
     
     def second_moment(self) -> float:
         """E[X^2] under calibrated distribution."""
@@ -137,27 +137,26 @@ class CalibratedSkiRental:
         """
         Competitive ratio for a given true ski season length.
         
-        Cost of algorithm: E[min(X, true_length)] + M_i * P(X < true_length)
+        Cost of algorithm: E[min(X, true_length) + M_i * 1_{X < true_length}]
         Cost of optimal: min(true_length, M_i)
         """
-        # Expected cost of calibrated algorithm
-        # E[cost] = E[X * 1_{X < L}] + L * P(X >= L) + M_i * P(X < L)
-        # where L = true_length
         L = true_length
+        p_buy = self.cdf(L)
         
         if L <= self.lower_bound:
-            # Always buy before season ends
-            expected_cost = self.expectation()
+            # Always buy: X <= lower_bound <= L
+            # Cost = X + M_i
+            expected_cost = self.expectation() + self.M_i
         elif L >= self.upper_bound:
-            # Always rent
+            # Always rent: X >= upper_bound >= L
+            # Cost = L
             expected_cost = L
         else:
-            # Mixed case
-            # P(X < L) = F(L)
-            p_buy = self.cdf(L)
-            # E[X | X < L] = ∫_{lower}^{L} x p(x) dx / F(L)
-            # Using integration by parts
-            expected_cost = self._expected_cost_given_buy(L) * p_buy + L * (1 - p_buy)
+            # Mixed case: sometimes buy, sometimes rent
+            # Cost = E[X + M_i | X < L] * P(X < L) + L * P(X >= L)
+            #      = (E[X | X < L] + M_i) * p_buy + L * (1 - p_buy)
+            e_x_given_buy = self._expected_cost_given_buy(L)
+            expected_cost = (e_x_given_buy + self.M_i) * p_buy + L * (1 - p_buy)
         
         optimal_cost = min(L, self.M_i)
         return expected_cost / optimal_cost if optimal_cost > 0 else float('inf')
