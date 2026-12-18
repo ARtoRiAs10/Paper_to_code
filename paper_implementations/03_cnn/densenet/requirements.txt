@@ -1,0 +1,4 @@
+# Paper-specific dependencies (if any)
+# Add extras here, e.g.:
+# torch-geometric>=2.5  # for GNNs
+# gymnasium>=0.29       # for RL
