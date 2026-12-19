@@ -135,6 +135,8 @@
 | Mixtral of Experts | ✅ Complete | `paper_implementations/05_transformers_llm/mixtral/` | paper.yaml, mixtral.py, test_mixtral.py, README.md |
 | Mamba | ✅ Complete | `paper_implementations/05_transformers_llm/mamba/` | paper.yaml, mamba.py, test_mamba.py, README.md |
 | DeepSeekMath (GRPO) | ✅ Complete | `paper_implementations/05_transformers_llm/deepseekmath/` | paper.yaml, deepseekmath.py, test_deepseekmath.py, README.md |
+
+**Sprint completion pass:** see [`docs/SPRINT_STATUS.md`](docs/SPRINT_STATUS.md) for the full sprint by-sprint audit and remaining backlog. 26 new papers were added across sprints 2–8 (AdamW, LayerNorm/RMSNorm, Xavier/He init, Seq2Seq+Bahdanau, GPT-mini, BERT completion, DPO, RAG, CoT+Self-Consistency, ReAct, Reflexion, Tree-of-Thoughts, VAE, DDPM, CLIP, ViT, GCN, GAT, GraphSAGE, FGSM, PGD, Double DQN, Dueling DQN, Double Descent, Scaling Laws, PatchTST).
 | ... | | | |
 
 ---

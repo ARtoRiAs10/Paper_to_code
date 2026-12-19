@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Laws for Neural Language Models · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/init_schemes.html">Understanding the Difficulty of Training Deep Feedforward Neural Networks (Xavier) / Delving Deep into Rectifiers (He)</a>
+<a class="side-link" href="../02_deep_learning_foundations/adamw.html">Adam: A Method for Stochastic Optimization (and AdamW: Decoupled Weight Decay Regularization)</a>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/layernorm_rmsnorm.html">Layer Normalization / Root Mean Square Layer Normalization</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">RNN / Sequence Models</div>
+<a class="side-link" href="../04_rnn_sequence/seq2seq_bahdanau.html">Sequence to Sequence Learning with Neural Networks / Neural Machine Translation by Jointly Learning to Align and Translate</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/gpt_mini.html">Improving Language Understanding by Generative Pre-Training / Language Models are Unsupervised Multitask Learners</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/rag.html">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>
+<a class="side-link" href="../05_transformers_llm/dpo.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Vision Transformers</div>
+<a class="side-link" href="../06_vision_transformers/vit.html">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/vae.html">Auto-Encoding Variational Bayes</a>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<a class="side-link" href="../07_generative_models/ddpm.html">Denoising Diffusion Probabilistic Models</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<a class="side-link" href="../08_self_supervised/clip.html">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
+<div class="side-field">Graph Neural Networks</div>
+<a class="side-link" href="../09_graph_neural_networks/gat.html">Graph Attention Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gcn.html">Semi-Supervised Classification with Graph Convolutional Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/graphsage.html">Inductive Representation Learning on Large Graphs (GraphSAGE)</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/double_dqn.html">Deep Reinforcement Learning with Double Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dueling_dqn.html">Dueling Network Architectures for Deep Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<a class="side-link" href="../10_reinforcement_learning/cot_self_consistency.html">Chain-of-Thought Prompting / Self-Consistency Improves Chain of Thought Reasoning</a>
+<a class="side-link" href="../10_reinforcement_learning/react.html">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+<a class="side-link" href="../10_reinforcement_learning/reflexion.html">Reflexion: Language Agents with Verbal Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/tree_of_thoughts.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a>
+<div class="side-field">Adversarial Robustness</div>
+<a class="side-link" href="../11_adversarial_robustness/fgsm.html">Explaining and Harnessing Adversarial Examples (FGSM)</a>
+<a class="side-link" href="../11_adversarial_robustness/pgd.html">Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Time Series</div>
+<a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
+<a class="side-link active" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Theory &amp; Analysis / scaling_laws</div>
+<header class="paper-header">
+  <h1>Scaling Laws for Neural Language Models</h1>
+  <div class="authors">Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child et al.</div>
+  <div class="paper-meta">
+    <b>2020</b> · arXiv preprint · <a href="https://arxiv.org/abs/2001.08361" target="_blank">arXiv:2001.08361</a>
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">scaling-laws</span><span class="chip">compute-optimal</span><span class="chip">power-law</span><span class="chip">chinchilla</span><span class="chip">llm-training</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Loss decreases as a power law in model size, data and compute; compute-optimal allocation (Chinchilla) guides LLM training budgets</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Power-law scaling</div><div class="math">$$L(N)=a N^{-\alpha}+\epsilon$$</div></div><div class="eq"><div class="eq-title">Compute constraint</div><div class="math">$$C\approx 6ND\;\Rightarrow\;N^*\propto C^{\frac{\alpha_D}{\alpha_N+\alpha_D}},\;D^*\propto C^{\frac{\alpha_N}{\alpha_N+\alpha_D}}$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/17_theory_analysis/scaling_laws/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Scaling laws: power-law fit and compute-optimal allocation (Kaplan 2020; Hoffmann 2022).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">6</span>def power_law_loss(params, a: float, alpha: float, eps: float = 0.0):
+<span class="ln">7</span>    &quot;&quot;&quot;L(N) = a * N^(-alpha) + eps.&quot;&quot;&quot;
+<span class="ln">8</span>    params = np.asarray(params, dtype=float)
+<span class="ln">9</span>    return a * np.power(params, -alpha) + eps</div><div class="annot-expl"><h3>power_law_loss<span class="annot-kind">function</span></h3><p>L(N) = a * N^(-alpha) + eps.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">12</span>def fit_power_law(params, losses):
+<span class="ln">13</span>    &quot;&quot;&quot;Fit log(L - eps) = log(a) - alpha * log(N) with eps=0 (linear regression).&quot;&quot;&quot;
+<span class="ln">14</span>    params = np.asarray(params, dtype=float)
+<span class="ln">15</span>    losses = np.asarray(losses, dtype=float)
+<span class="ln">16</span>    lx = np.log(params)
+<span class="ln">17</span>    ly = np.log(losses)
+<span class="ln">18</span>    alpha_neg, log_a = np.polyfit(lx, ly, 1)
+<span class="ln">19</span>    return {&quot;a&quot;: float(np.exp(log_a)), &quot;alpha&quot;: float(-alpha_neg)}</div><div class="annot-expl"><h3>fit_power_law<span class="annot-kind">function</span></h3><p>Fit log(L - eps) = log(a) - alpha * log(N) with eps=0 (linear regression).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">22</span>def compute_optimal_allocation(compute_budget: float, a_n: float, alpha_n: float,
+<span class="ln">23</span>                               a_d: float, alpha_d: float) -&gt; dict:
+<span class="ln">24</span>    &quot;&quot;&quot;Minimise L(N,D)=a_n N^-alpha_n + a_d D^-alpha_d subject to C = 6 N D.
+<span class="ln">25</span>
+<span class="ln">26</span>    Solution: N* ∝ C^{alpha_d/(alpha_n+alpha_d)},
+<span class="ln">27</span>              D* ∝ C^{alpha_n/(alpha_n+alpha_d)}.
+<span class="ln">28</span>    Returns the full allocation dict with loss estimate.
+<span class="ln">29</span>    &quot;&quot;&quot;
+<span class="ln">30</span>    denom = alpha_n + alpha_d
+<span class="ln">31</span>    # Lagrange solution to N^alpha... derive with N = C/(6D)
+<span class="ln">32</span>    # d/dN: -a_n alpha_n N^{-alpha_n-1} - a_d alpha_d D^{-alpha_d-1} dD/dN = 0
+<span class="ln">33</span>    # with D = C/(6N) =&gt; dD/dN = -D/N
+<span class="ln">34</span>    # =&gt; a_n alpha_n N^{-alpha_n-1} = a_d alpha_d D^{-alpha_d-1} * D/N
+<span class="ln">35</span>    # =&gt; a_n alpha_n N^{-alpha_n} = a_d alpha_d D^{-alpha_d}
+<span class="ln">36</span>    # =&gt; (D/N)^... solve numerically in log-space for clarity:
+<span class="ln">37</span>    # N* = (a_n alpha_n / (a_d alpha_d))^{1/(alpha_n+alpha_d)} * D^{...}
+<span class="ln">38</span>    # Use closed-form with C=6ND:
+<span class="ln">39</span>    k = alpha_n / denom
+<span class="ln">40</span>    ratio = (a_d * alpha_d / (a_n * alpha_n)) ** (1.0 / denom)
+<span class="ln">41</span>    N = (compute_budget / 6.0) ** (alpha_d / denom) * (ratio ** (alpha_d / denom)) * 1.0
+<span class="ln">42</span>    # simpler: derive exact closed form:
+<span class="ln">43</span>    # N* = [ (a_n alpha_n)/(a_d alpha_d) ]^{1/(alpha_n+alpha_d)} * D^{(alpha_d+1)/(alpha_n+alpha_d)}
+<span class="ln">44</span>    # Let&#x27;s solve directly in log space for robustness:
+<span class="ln">45</span>    from math import log, exp
+<span class="ln">46</span>    # from a_n alpha_n N^{-alpha_n} = a_d alpha_d D^{-alpha_d}, D=C/(6N):
+<span class="ln">47</span>    # a_n alpha_n N^{-alpha_n} = a_d alpha_d (C/6)^{-alpha_d} N^{alpha_d}
+<span class="ln">48</span>    # N^{alpha_n+alpha_d} = (a_n alpha_n)/(a_d alpha_d) * (C/6)^{alpha_d}
+<span class="ln">49</span>    N_opt = exp(
+<span class="ln">50</span>        (log(a_n * alpha_n) - log(a_d * alpha_d) + alpha_d * log(compute_budget / 6.0))
+<span class="ln">51</span>        / denom
+<span class="ln">52</span>    )
+<span class="ln">53</span>    D_opt = compute_budget / (6.0 * N_opt)
+<span class="ln">54</span>    loss = float(power_law_loss(N_opt, a_n, alpha_n) + power_law_loss(D_opt, a_d, alpha_d))
+<span class="ln">55</span>    return {&quot;N_opt&quot;: float(N_opt), &quot;D_opt&quot;: float(D_opt),
+<span class="ln">56</span>            &quot;tokens_per_param&quot;: float(D_opt / N_opt), &quot;loss&quot;: loss,
+<span class="ln">57</span>            &quot;compute&quot;: float(compute_budget)}</div><div class="annot-expl"><h3>compute_optimal_allocation<span class="annot-kind">function</span></h3><p>Minimise L(N,D)=a_n N^-alpha_n + a_d D^-alpha_d subject to C = 6 N D.</p>
+
+<p>Solution: N* ∝ C^{alpha_d/(alpha_n+alpha_d)},</p>
+<p>          D* ∝ C^{alpha_n/(alpha_n+alpha_d)}.</p>
+<p>Returns the full allocation dict with loss estimate.</p><ul class="comment-list"><li>Lagrange solution to N^alpha... derive with N = C/(6D)</li><li>d/dN: -a_n alpha_n N^{-alpha_n-1} - a_d alpha_d D^{-alpha_d-1} dD/dN = 0</li><li>with D = C/(6N) =&gt; dD/dN = -D/N</li><li>=&gt; a_n alpha_n N^{-alpha_n-1} = a_d alpha_d D^{-alpha_d-1} * D/N</li><li>=&gt; a_n alpha_n N^{-alpha_n} = a_d alpha_d D^{-alpha_d}</li><li>=&gt; (D/N)^... solve numerically in log-space for clarity:</li><li>N* = (a_n alpha_n / (a_d alpha_d))^{1/(alpha_n+alpha_d)} * D^{...}</li><li>Use closed-form with C=6ND:</li><li>simpler: derive exact closed form:</li><li>N* = [ (a_n alpha_n)/(a_d alpha_d) ]^{1/(alpha_n+alpha_d)} * D^{(alpha_d+1)/(alpha_n+alpha_d)}</li></ul></div></div></div></section>
+<section class="section"><h2>README</h2><div class="readme"><h2>Scaling Laws</h2>
+
+<p>Kaplan et al. 2020 (arXiv:2001.08361) and Hoffmann et al. 2022 (Chinchilla,</p>
+<p>arXiv:2203.15556).</p>
+
+<ul><li><code>model.py</code>: <code>power_law_loss</code>, <code>fit_power_law</code> (log-linear regression),</li>
+</ul><p>  <code>compute_optimal_allocation</code> (minimise <code>a_n N^-αn + a_d D^-αd</code> s.t. <code>C = 6ND</code>)</p>
+<ul><li><code>test_model.py</code>: monotonicity, exponent recovery, allocation constraint,</li>
+</ul><p>  scaling behaviour, tokens-per-parameter range</p>
+<ul><li>Run: <code>cd paper_implementations/17_theory_analysis/scaling_laws &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>17_theory_analysis/scaling_laws</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

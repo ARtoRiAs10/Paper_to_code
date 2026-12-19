@@ -1,0 +1,16 @@
+paper:
+  title: "Sequence to Sequence Learning with Neural Networks / Neural Machine Translation by Jointly Learning to Align and Translate"
+  authors: ["Ilya Sutskever", "Oriol Vinyals", "Quoc V. Le", "Dzmitry Bahdanau", "Kyunghyun Cho", "Yoshua Bengio"]
+  year: 2014
+  venue: "NeurIPS 2014 / ICLR 2015"
+  arxiv: "1409.3215"
+  doi: ""
+  pivotal_shift: "Encoder-decoder sequence transduction with attention — the direct precursor to the Transformer"
+  keywords: [seq2seq, encoder-decoder, bahdanau-attention, rnn, machine-translation]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

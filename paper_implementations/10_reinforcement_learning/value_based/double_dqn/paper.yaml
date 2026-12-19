@@ -1,0 +1,16 @@
+paper:
+  title: "Deep Reinforcement Learning with Double Q-Learning"
+  authors: ["Hado van Hasselt", "Arthur Guez", "David Silver"]
+  year: 2015
+  venue: "AAAI 2016"
+  arxiv: "1509.06461"
+  doi: ""
+  pivotal_shift: "Decouples action selection (online net) from evaluation (target net) to reduce Q-value overestimation"
+  keywords: [double-dqn, dqn, reinforcement-learning, overestimation-bias, value-based]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

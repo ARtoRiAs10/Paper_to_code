@@ -1,0 +1,16 @@
+paper:
+  title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)"
+  authors: ["Alexey Dosovitskiy", "Lucas Beyer", "Alexander Kolesnikov", "Dirk Weissenborn", "Xiaohua Zhai", "Thomas Unterthiner", "Mostafa Dehghani", "Matthias Minderer", "Georg Heigold", "Sylvain Gelly", "Jakob Uszkoreit", "Neil Houlsby"]
+  year: 2020
+  venue: "ICLR 2021"
+  arxiv: "2010.11929"
+  doi: ""
+  pivotal_shift: "Splits an image into patches and processes them with a pure transformer — launched the Vision Transformer era"
+  keywords: [vit, vision-transformer, patches, self-attention, image-classification]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

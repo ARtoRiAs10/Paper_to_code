@@ -1,0 +1,16 @@
+paper:
+  title: "Learning Transferable Visual Models From Natural Language Supervision (CLIP)"
+  authors: ["Alec Radford", "Jong Wook Kim", "Chris Hallacy", "Aditya Ramesh", "Gabriel Goh", "Sandhini Agarwal", "Girish Sastry", "Amanda Askell", "Pamela Mishkin", "Jack Clark", "Gretchen Krueger", "Ilya Sutskever"]
+  year: 2021
+  venue: "ICML 2021"
+  arxiv: "2103.00020"
+  doi: ""
+  pivotal_shift: "Contrastive image-text pretraining learns transferable visual representations with zero-shot classification"
+  keywords: [clip, contrastive-learning, vision-language, zero-shot, multimodal]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denoising Diffusion Probabilistic Models · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/init_schemes.html">Understanding the Difficulty of Training Deep Feedforward Neural Networks (Xavier) / Delving Deep into Rectifiers (He)</a>
+<a class="side-link" href="../02_deep_learning_foundations/adamw.html">Adam: A Method for Stochastic Optimization (and AdamW: Decoupled Weight Decay Regularization)</a>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/layernorm_rmsnorm.html">Layer Normalization / Root Mean Square Layer Normalization</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">RNN / Sequence Models</div>
+<a class="side-link" href="../04_rnn_sequence/seq2seq_bahdanau.html">Sequence to Sequence Learning with Neural Networks / Neural Machine Translation by Jointly Learning to Align and Translate</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/gpt_mini.html">Improving Language Understanding by Generative Pre-Training / Language Models are Unsupervised Multitask Learners</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/rag.html">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>
+<a class="side-link" href="../05_transformers_llm/dpo.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Vision Transformers</div>
+<a class="side-link" href="../06_vision_transformers/vit.html">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/vae.html">Auto-Encoding Variational Bayes</a>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<a class="side-link active" href="../07_generative_models/ddpm.html">Denoising Diffusion Probabilistic Models</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<a class="side-link" href="../08_self_supervised/clip.html">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
+<div class="side-field">Graph Neural Networks</div>
+<a class="side-link" href="../09_graph_neural_networks/gat.html">Graph Attention Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gcn.html">Semi-Supervised Classification with Graph Convolutional Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/graphsage.html">Inductive Representation Learning on Large Graphs (GraphSAGE)</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/double_dqn.html">Deep Reinforcement Learning with Double Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dueling_dqn.html">Dueling Network Architectures for Deep Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<a class="side-link" href="../10_reinforcement_learning/cot_self_consistency.html">Chain-of-Thought Prompting / Self-Consistency Improves Chain of Thought Reasoning</a>
+<a class="side-link" href="../10_reinforcement_learning/react.html">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+<a class="side-link" href="../10_reinforcement_learning/reflexion.html">Reflexion: Language Agents with Verbal Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/tree_of_thoughts.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a>
+<div class="side-field">Adversarial Robustness</div>
+<a class="side-link" href="../11_adversarial_robustness/fgsm.html">Explaining and Harnessing Adversarial Examples (FGSM)</a>
+<a class="side-link" href="../11_adversarial_robustness/pgd.html">Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Time Series</div>
+<a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
+<a class="side-link" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Generative Models / ddpm</div>
+<header class="paper-header">
+  <h1>Denoising Diffusion Probabilistic Models</h1>
+  <div class="authors">Jonathan Ho, Ajay Jain, Pieter Abbeel</div>
+  <div class="paper-meta">
+    <b>2020</b> · NeurIPS 2020 · <a href="https://arxiv.org/abs/2006.11239" target="_blank">arXiv:2006.11239</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">ddpm</span><span class="chip">diffusion</span><span class="chip">denoising</span><span class="chip">generative-model</span><span class="chip">score-matching</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Diffusion models with a variational bound on a fixed Markov chain — the foundation of modern image/video generation</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Forward diffusion</div><div class="math">$$q(x_t\mid x_0)=\mathcal{N}\!\left(\sqrt{\bar{\alpha}_t}x_0,\,(1-\bar{\alpha}_t)I\right)$$</div></div><div class="eq"><div class="eq-title">Training objective</div><div class="math">$$\mathcal{L}=\mathbb{E}_{t,x_0,\epsilon}\big[\|\epsilon-\epsilon_\theta(x_t,t)\|^2\big]$$</div></div><div class="eq"><div class="eq-title">Reverse mean</div><div class="math">$$\mu_\theta(x_t,t)=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}\epsilon_\theta(x_t,t)\right)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/07_generative_models/ddpm/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>DDPM: Denoising Diffusion Probabilistic Models (Ho et al. 2020).</p>
+
+<p>Minimal MLP denoiser over flattened images with the exact DDPM forward</p>
+<p>process q(x_t | x_0), noise-prediction objective, and ancestral sampling.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">18</span>def linear_beta_schedule(timesteps: int, beta_start: float = 1e-4, beta_end: float = 0.02):
+<span class="ln">19</span>    return torch.linspace(beta_start, beta_end, timesteps)</div><div class="annot-expl"><h3>linear_beta_schedule<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">22</span>def timestep_embedding(t: torch.Tensor, dim: int):
+<span class="ln">23</span>    half = dim // 2
+<span class="ln">24</span>    freqs = torch.exp(-math.log(10000.0) * torch.arange(half, device=t.device).float() / max(half - 1, 1))
+<span class="ln">25</span>    args = t.float().unsqueeze(-1) * freqs.unsqueeze(0)
+<span class="ln">26</span>    return torch.cat([torch.sin(args), torch.cos(args)], dim=-1)</div><div class="annot-expl"><h3>timestep_embedding<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">29</span>class MLPDenoiser(nn.Module):
+<span class="ln">30</span>    def __init__(self, input_dim: int = 64, hidden_dim: int = 64, time_dim: int = 16):
+<span class="ln">31</span>        super().__init__()
+<span class="ln">32</span>        self.time_dim = time_dim
+<span class="ln">33</span>        self.net = nn.Sequential(
+<span class="ln">34</span>            nn.Linear(input_dim + time_dim, hidden_dim), nn.SiLU(),
+<span class="ln">35</span>            nn.Linear(hidden_dim, hidden_dim), nn.SiLU(),
+<span class="ln">36</span>            nn.Linear(hidden_dim, input_dim),
+<span class="ln">37</span>        )
+<span class="ln">38</span>
+<span class="ln">39</span>    def forward(self, x, t):
+<span class="ln">40</span>        t_emb = timestep_embedding(t, self.time_dim)
+<span class="ln">41</span>        h = torch.cat([x, t_emb], dim=-1)
+<span class="ln">42</span>        return self.net(h)</div><div class="annot-expl"><h3>MLPDenoiser<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">30</span>    def __init__(self, input_dim: int = 64, hidden_dim: int = 64, time_dim: int = 16):
+<span class="ln">31</span>        super().__init__()
+<span class="ln">32</span>        self.time_dim = time_dim
+<span class="ln">33</span>        self.net = nn.Sequential(
+<span class="ln">34</span>            nn.Linear(input_dim + time_dim, hidden_dim), nn.SiLU(),
+<span class="ln">35</span>            nn.Linear(hidden_dim, hidden_dim), nn.SiLU(),
+<span class="ln">36</span>            nn.Linear(hidden_dim, input_dim),
+<span class="ln">37</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">39</span>    def forward(self, x, t):
+<span class="ln">40</span>        t_emb = timestep_embedding(t, self.time_dim)
+<span class="ln">41</span>        h = torch.cat([x, t_emb], dim=-1)
+<span class="ln">42</span>        return self.net(h)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">45</span>class DDPM(nn.Module):
+<span class="ln">46</span>    def __init__(self, input_dim: int = 64, hidden_dim: int = 64, timesteps: int = 20,
+<span class="ln">47</span>                 image_size: int = 8):
+<span class="ln">48</span>        super().__init__()
+<span class="ln">49</span>        self.input_dim = input_dim
+<span class="ln">50</span>        self.timesteps = timesteps
+<span class="ln">51</span>        self.image_size = image_size
+<span class="ln">52</span>        self.denoiser = MLPDenoiser(input_dim, hidden_dim)
+<span class="ln">53</span>        betas = linear_beta_schedule(timesteps)
+<span class="ln">54</span>        alphas = 1.0 - betas
+<span class="ln">55</span>        self.register_buffer(&quot;betas&quot;, betas)
+<span class="ln">56</span>        self.register_buffer(&quot;alphas&quot;, alphas)
+<span class="ln">57</span>        self.register_buffer(&quot;alphas_cumprod&quot;, torch.cumprod(alphas, dim=0))
+<span class="ln">58</span>        self.register_buffer(&quot;sqrt_alphas_cumprod&quot;, torch.sqrt(self.alphas_cumprod))
+<span class="ln">59</span>        self.register_buffer(&quot;sqrt_one_minus_alphas_cumprod&quot;, torch.sqrt(1 - self.alphas_cumprod))
+<span class="ln">60</span>
+<span class="ln">61</span>    def q_sample(self, x0, t, noise):
+<span class="ln">62</span>        &quot;&quot;&quot;Closed form x_t = sqrt(a_bar_t) x0 + sqrt(1-a_bar_t) eps.&quot;&quot;&quot;
+<span class="ln">63</span>        s1 = self.sqrt_alphas_cumprod[t].view(-1, 1)
+<span class="ln">64</span>        s2 = self.sqrt_one_minus_alphas_cumprod[t].view(-1, 1)
+<span class="ln">65</span>        return s1 * x0 + s2 * noise
+<span class="ln">66</span>
+<span class="ln">67</span>    def forward(self, x0):
+<span class="ln">68</span>        &quot;&quot;&quot;Training loss: predict the noise added at a random timestep.&quot;&quot;&quot;
+<span class="ln">69</span>        x0 = x0.reshape(x0.size(0), -1)
+<span class="ln">70</span>        B = x0.size(0)
+<span class="ln">71</span>        t = torch.randint(0, self.timesteps, (B,), device=x0.device)
+<span class="ln">72</span>        noise = torch.randn_like(x0)
+<span class="ln">73</span>        x_t = self.q_sample(x0, t, noise)
+<span class="ln">74</span>        pred = self.denoiser(x_t, t)
+<span class="ln">75</span>        return F.mse_loss(pred, noise)
+<span class="ln">76</span>
+<span class="ln">77</span>    @torch.no_grad()
+<span class="ln">78</span>    def p_sample(self, x_t, t_index: int):
+<span class="ln">79</span>        t = torch.full((x_t.size(0),), t_index, dtype=torch.long, device=x_t.device)
+<span class="ln">80</span>        eps = self.denoiser(x_t, t)
+<span class="ln">81</span>        alpha = self.alphas[t_index]
+<span class="ln">82</span>        alpha_bar = self.alphas_cumprod[t_index]
+<span class="ln">83</span>        beta = self.betas[t_index]
+<span class="ln">84</span>        mean = (x_t - (beta / torch.sqrt(1 - alpha_bar)) * eps) / torch.sqrt(alpha)
+<span class="ln">85</span>        if t_index == 0:
+<span class="ln">86</span>            return mean
+<span class="ln">87</span>        return mean + torch.sqrt(beta) * torch.randn_like(x_t)
+<span class="ln">88</span>
+<span class="ln">89</span>    @torch.no_grad()
+<span class="ln">90</span>    def sample(self, n: int, device=None):
+<span class="ln">91</span>        device = device or self.betas.device
+<span class="ln">92</span>        x = torch.randn(n, self.input_dim, device=device)
+<span class="ln">93</span>        for t in reversed(range(self.timesteps)):
+<span class="ln">94</span>            x = self.p_sample(x, t)
+<span class="ln">95</span>        return x.reshape(n, 1, self.image_size, self.image_size)</div><div class="annot-expl"><h3>DDPM<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">46</span>    def __init__(self, input_dim: int = 64, hidden_dim: int = 64, timesteps: int = 20,
+<span class="ln">47</span>                 image_size: int = 8):
+<span class="ln">48</span>        super().__init__()
+<span class="ln">49</span>        self.input_dim = input_dim
+<span class="ln">50</span>        self.timesteps = timesteps
+<span class="ln">51</span>        self.image_size = image_size
+<span class="ln">52</span>        self.denoiser = MLPDenoiser(input_dim, hidden_dim)
+<span class="ln">53</span>        betas = linear_beta_schedule(timesteps)
+<span class="ln">54</span>        alphas = 1.0 - betas
+<span class="ln">55</span>        self.register_buffer(&quot;betas&quot;, betas)
+<span class="ln">56</span>        self.register_buffer(&quot;alphas&quot;, alphas)
+<span class="ln">57</span>        self.register_buffer(&quot;alphas_cumprod&quot;, torch.cumprod(alphas, dim=0))
+<span class="ln">58</span>        self.register_buffer(&quot;sqrt_alphas_cumprod&quot;, torch.sqrt(self.alphas_cumprod))
+<span class="ln">59</span>        self.register_buffer(&quot;sqrt_one_minus_alphas_cumprod&quot;, torch.sqrt(1 - self.alphas_cumprod))</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">61</span>    def q_sample(self, x0, t, noise):
+<span class="ln">62</span>        &quot;&quot;&quot;Closed form x_t = sqrt(a_bar_t) x0 + sqrt(1-a_bar_t) eps.&quot;&quot;&quot;
+<span class="ln">63</span>        s1 = self.sqrt_alphas_cumprod[t].view(-1, 1)
+<span class="ln">64</span>        s2 = self.sqrt_one_minus_alphas_cumprod[t].view(-1, 1)
+<span class="ln">65</span>        return s1 * x0 + s2 * noise</div><div class="annot-expl"><h3>q_sample<span class="annot-kind">method</span></h3><p>Closed form x_t = sqrt(a_bar_t) x0 + sqrt(1-a_bar_t) eps.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">67</span>    def forward(self, x0):
+<span class="ln">68</span>        &quot;&quot;&quot;Training loss: predict the noise added at a random timestep.&quot;&quot;&quot;
+<span class="ln">69</span>        x0 = x0.reshape(x0.size(0), -1)
+<span class="ln">70</span>        B = x0.size(0)
+<span class="ln">71</span>        t = torch.randint(0, self.timesteps, (B,), device=x0.device)
+<span class="ln">72</span>        noise = torch.randn_like(x0)
+<span class="ln">73</span>        x_t = self.q_sample(x0, t, noise)
+<span class="ln">74</span>        pred = self.denoiser(x_t, t)
+<span class="ln">75</span>        return F.mse_loss(pred, noise)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Training loss: predict the noise added at a random timestep.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">78</span>    def p_sample(self, x_t, t_index: int):
+<span class="ln">79</span>        t = torch.full((x_t.size(0),), t_index, dtype=torch.long, device=x_t.device)
+<span class="ln">80</span>        eps = self.denoiser(x_t, t)
+<span class="ln">81</span>        alpha = self.alphas[t_index]
+<span class="ln">82</span>        alpha_bar = self.alphas_cumprod[t_index]
+<span class="ln">83</span>        beta = self.betas[t_index]
+<span class="ln">84</span>        mean = (x_t - (beta / torch.sqrt(1 - alpha_bar)) * eps) / torch.sqrt(alpha)
+<span class="ln">85</span>        if t_index == 0:
+<span class="ln">86</span>            return mean
+<span class="ln">87</span>        return mean + torch.sqrt(beta) * torch.randn_like(x_t)</div><div class="annot-expl"><h3>p_sample<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">90</span>    def sample(self, n: int, device=None):
+<span class="ln">91</span>        device = device or self.betas.device
+<span class="ln">92</span>        x = torch.randn(n, self.input_dim, device=device)
+<span class="ln">93</span>        for t in reversed(range(self.timesteps)):
+<span class="ln">94</span>            x = self.p_sample(x, t)
+<span class="ln">95</span>        return x.reshape(n, 1, self.image_size, self.image_size)</div><div class="annot-expl"><h3>sample<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">98</span>def build_model(config: Config = None) -&gt; DDPM:
+<span class="ln">99</span>    if config is None:
+<span class="ln">100</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">101</span>    size = config.model_kwargs.get(&quot;image_size&quot;, 8)
+<span class="ln">102</span>    return DDPM(input_dim=size * size,
+<span class="ln">103</span>                hidden_dim=config.model_kwargs.get(&quot;hidden_dim&quot;, 64),
+<span class="ln">104</span>                timesteps=config.model_kwargs.get(&quot;timesteps&quot;, 20),
+<span class="ln">105</span>                image_size=size)</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>13,504</td>
+      <td>13,504</td>
+      <td>0.22 ms</td>
+      <td>0.20 ms</td>
+      <td>36479 samples/s</td>
+      <td>x(8, 1, 8, 8)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>DDPM — Denoising Diffusion Probabilistic Models</h2>
+
+<p>Ho, Jain &amp; Abbeel 2020, arXiv:2006.11239.</p>
+
+<ul><li><code>model.py</code>: linear beta schedule, <code>MLPDenoiser</code>, <code>DDPM</code> with closed-form</li>
+</ul><p>  <code>q_sample</code>, noise-prediction loss, ancestral <code>p_sample</code> / <code>sample</code></p>
+<ul><li><code>test_model.py</code>: schedule, timestep embedding, q_sample formula, loss</li>
+</ul><p>  decrease, sampling shape, gradients</p>
+<ul><li>Run: <code>cd paper_implementations/07_generative_models/ddpm &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>07_generative_models/ddpm</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

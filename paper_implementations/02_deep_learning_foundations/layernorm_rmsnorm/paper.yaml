@@ -1,0 +1,16 @@
+paper:
+  title: "Layer Normalization / Root Mean Square Layer Normalization"
+  authors: ["Jimmy Lei Ba", "Jamie Ryan Kiros", "Geoffrey E. Hinton", "Biao Zhang", "Rico Sennrich"]
+  year: 2016
+  venue: "arXiv / NeurIPS 2019"
+  arxiv: "1607.06450"
+  doi: ""
+  pivotal_shift: "Per-token normalization (LayerNorm) and its bias/mean-free variant RMSNorm — the standard normalization in transformers and LLMs"
+  keywords: [layernorm, rmsnorm, normalization, transformer]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

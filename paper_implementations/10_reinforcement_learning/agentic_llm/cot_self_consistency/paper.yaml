@@ -1,0 +1,16 @@
+paper:
+  title: "Chain-of-Thought Prompting / Self-Consistency Improves Chain of Thought Reasoning"
+  authors: ["Jason Wei", "Xuezhi Wang", "Dale Schuurmans", "Maarten Bosma", "Brian Ichter", "Fei Xia", "Ed H. Chi", "Quoc V. Le", "Denny Zhou"]
+  year: 2022
+  venue: "NeurIPS 2022 / ICLR 2023"
+  arxiv: "2201.11903"
+  doi: ""
+  pivotal_shift: "Eliciting step-by-step reasoning and sampling multiple chains with majority voting — the first widely adopted LLM reasoning technique"
+  keywords: [chain-of-thought, self-consistency, reasoning, prompting, majority-vote]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "Auto-Encoding Variational Bayes"
+  authors: ["Diederik P. Kingma", "Max Welling"]
+  year: 2013
+  venue: "ICLR 2014"
+  arxiv: "1312.6114"
+  doi: ""
+  pivotal_shift: "Amortised variational inference with the reparameterisation trick — the gateway to modern latent generative models and diffusion"
+  keywords: [vae, variational-autoencoder, reparameterization, elbo, latent-variable]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "Dueling Network Architectures for Deep Reinforcement Learning"
+  authors: ["Ziyu Wang", "Tom Schaul", "Matteo Hessel", "Hado van Hasselt", "Marc Lanctot", "Nando de Freitas"]
+  year: 2015
+  venue: "ICML 2016"
+  arxiv: "1511.06581"
+  doi: ""
+  pivotal_shift: "Splits Q into state value V(s) and action advantage A(s,a): Q = V + A - mean(A), improving policy evaluation"
+  keywords: [dueling-dqn, advantage, value-function, reinforcement-learning]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

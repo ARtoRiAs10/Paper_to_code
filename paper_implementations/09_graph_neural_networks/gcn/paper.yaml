@@ -1,0 +1,16 @@
+paper:
+  title: "Semi-Supervised Classification with Graph Convolutional Networks"
+  authors: ["Thomas N. Kipf", "Max Welling"]
+  year: 2017
+  venue: "ICLR 2017"
+  arxiv: "1609.02907"
+  doi: ""
+  pivotal_shift: "First-order spectral graph convolution with renormalised adjacency — the seminal GNN architecture"
+  keywords: [gcn, graph-convolution, semi-supervised, node-classification, gnn]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

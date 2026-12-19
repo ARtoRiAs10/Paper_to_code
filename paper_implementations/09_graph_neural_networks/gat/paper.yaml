@@ -1,0 +1,16 @@
+paper:
+  title: "Graph Attention Networks"
+  authors: ["Petar Veličković", "Guillem Cucurull", "Arantxa Casanova", "Adriana Romero", "Pietro Liò", "Yoshua Bengio"]
+  year: 2017
+  venue: "ICLR 2018"
+  arxiv: "1710.10903"
+  doi: ""
+  pivotal_shift: "Attention weights over graph neighbours — replaced fixed spectral filters with learned anisotropic aggregation"
+  keywords: [gat, graph-attention, attention, gnn]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

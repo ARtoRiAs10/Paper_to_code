@@ -1,0 +1,16 @@
+paper:
+  title: "Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)"
+  authors: ["Aleksander Madry", "Aleksandar Makelov", "Ludwig Schmidt", "Dimitris Tsipras", "Adrian Vladu"]
+  year: 2017
+  venue: "ICLR 2018"
+  arxiv: "1706.06083"
+  doi: ""
+  pivotal_shift: "Iterative projected gradient descent attack and min-max adversarial training — the standard robustness baseline"
+  keywords: [pgd, adversarial-training, robust-optimization, adversarial-attack]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

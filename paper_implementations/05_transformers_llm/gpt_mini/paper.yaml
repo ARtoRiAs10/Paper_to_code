@@ -1,0 +1,16 @@
+paper:
+  title: "Improving Language Understanding by Generative Pre-Training / Language Models are Unsupervised Multitask Learners"
+  authors: ["Alec Radford", "Karthik Narasimhan", "Tim Salimans", "Ilya Sutskever"]
+  year: 2018
+  venue: "arXiv preprint"
+  arxiv: "1810.04805"
+  doi: ""
+  pivotal_shift: "Decoder-only autoregressive GPT architecture — the blueprint for modern LLMs"
+  keywords: [gpt, autoregressive, decoder-only, language-model, pretraining]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

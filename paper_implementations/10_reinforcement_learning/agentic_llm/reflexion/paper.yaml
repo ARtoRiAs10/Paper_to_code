@@ -1,0 +1,16 @@
+paper:
+  title: "Reflexion: Language Agents with Verbal Reinforcement Learning"
+  authors: ["Noah Shinn", "Federico Cassano", "Edward Berman", "Ashwin Gopinath", "Karthik Narasimhan", "Shunyu Yao"]
+  year: 2023
+  venue: "NeurIPS 2023"
+  arxiv: "2303.11366"
+  doi: ""
+  pivotal_shift: "Agents improve over trials by storing verbal self-reflections in memory instead of updating weights"
+  keywords: [reflexion, self-reflection, verbal-reinforcement, agent-memory]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

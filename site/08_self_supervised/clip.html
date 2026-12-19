@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Transferable Visual Models From Natural Language Supervision (CLIP) · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/init_schemes.html">Understanding the Difficulty of Training Deep Feedforward Neural Networks (Xavier) / Delving Deep into Rectifiers (He)</a>
+<a class="side-link" href="../02_deep_learning_foundations/adamw.html">Adam: A Method for Stochastic Optimization (and AdamW: Decoupled Weight Decay Regularization)</a>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/layernorm_rmsnorm.html">Layer Normalization / Root Mean Square Layer Normalization</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">RNN / Sequence Models</div>
+<a class="side-link" href="../04_rnn_sequence/seq2seq_bahdanau.html">Sequence to Sequence Learning with Neural Networks / Neural Machine Translation by Jointly Learning to Align and Translate</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/gpt_mini.html">Improving Language Understanding by Generative Pre-Training / Language Models are Unsupervised Multitask Learners</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/rag.html">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>
+<a class="side-link" href="../05_transformers_llm/dpo.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Vision Transformers</div>
+<a class="side-link" href="../06_vision_transformers/vit.html">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/vae.html">Auto-Encoding Variational Bayes</a>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<a class="side-link" href="../07_generative_models/ddpm.html">Denoising Diffusion Probabilistic Models</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<a class="side-link active" href="../08_self_supervised/clip.html">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
+<div class="side-field">Graph Neural Networks</div>
+<a class="side-link" href="../09_graph_neural_networks/gat.html">Graph Attention Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gcn.html">Semi-Supervised Classification with Graph Convolutional Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/graphsage.html">Inductive Representation Learning on Large Graphs (GraphSAGE)</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/double_dqn.html">Deep Reinforcement Learning with Double Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dueling_dqn.html">Dueling Network Architectures for Deep Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<a class="side-link" href="../10_reinforcement_learning/cot_self_consistency.html">Chain-of-Thought Prompting / Self-Consistency Improves Chain of Thought Reasoning</a>
+<a class="side-link" href="../10_reinforcement_learning/react.html">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+<a class="side-link" href="../10_reinforcement_learning/reflexion.html">Reflexion: Language Agents with Verbal Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/tree_of_thoughts.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a>
+<div class="side-field">Adversarial Robustness</div>
+<a class="side-link" href="../11_adversarial_robustness/fgsm.html">Explaining and Harnessing Adversarial Examples (FGSM)</a>
+<a class="side-link" href="../11_adversarial_robustness/pgd.html">Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Time Series</div>
+<a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
+<a class="side-link" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Self-Supervised Learning / clip</div>
+<header class="paper-header">
+  <h1>Learning Transferable Visual Models From Natural Language Supervision (CLIP)</h1>
+  <div class="authors">Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal et al.</div>
+  <div class="paper-meta">
+    <b>2021</b> · ICML 2021 · <a href="https://arxiv.org/abs/2103.00020" target="_blank">arXiv:2103.00020</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">clip</span><span class="chip">contrastive-learning</span><span class="chip">vision-language</span><span class="chip">zero-shot</span><span class="chip">multimodal</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Contrastive image-text pretraining learns transferable visual representations with zero-shot classification</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Symmetric contrastive loss</div><div class="math">$$\mathcal{L}=\frac{1}{2}\left(\mathrm{CE}(\tau I\hat{T}^\top,\text{diag})+\mathrm{CE}(\tau T\hat{I}^\top,\text{diag})\right)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/08_self_supervised/clip/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>CLIP: contrastive image-text pretraining (Radford et al. 2021).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">13</span>class ImageEncoder(nn.Module):
+<span class="ln">14</span>    def __init__(self, image_dim: int = 3 * 16 * 16, embed_dim: int = 32, hidden: int = 64):
+<span class="ln">15</span>        super().__init__()
+<span class="ln">16</span>        self.net = nn.Sequential(
+<span class="ln">17</span>            nn.Linear(image_dim, hidden), nn.ReLU(),
+<span class="ln">18</span>            nn.Linear(hidden, embed_dim),
+<span class="ln">19</span>        )
+<span class="ln">20</span>
+<span class="ln">21</span>    def forward(self, images):
+<span class="ln">22</span>        return self.net(images.reshape(images.size(0), -1))</div><div class="annot-expl"><h3>ImageEncoder<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>    def __init__(self, image_dim: int = 3 * 16 * 16, embed_dim: int = 32, hidden: int = 64):
+<span class="ln">15</span>        super().__init__()
+<span class="ln">16</span>        self.net = nn.Sequential(
+<span class="ln">17</span>            nn.Linear(image_dim, hidden), nn.ReLU(),
+<span class="ln">18</span>            nn.Linear(hidden, embed_dim),
+<span class="ln">19</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">21</span>    def forward(self, images):
+<span class="ln">22</span>        return self.net(images.reshape(images.size(0), -1))</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">25</span>class TextEncoder(nn.Module):
+<span class="ln">26</span>    def __init__(self, vocab_size: int = 64, embed_dim: int = 32, dim: int = 32):
+<span class="ln">27</span>        super().__init__()
+<span class="ln">28</span>        self.emb = nn.Embedding(vocab_size, dim)
+<span class="ln">29</span>        self.proj = nn.Linear(dim, embed_dim)
+<span class="ln">30</span>
+<span class="ln">31</span>    def forward(self, tokens):
+<span class="ln">32</span>        h = self.emb(tokens).mean(dim=1)
+<span class="ln">33</span>        return self.proj(h)</div><div class="annot-expl"><h3>TextEncoder<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">26</span>    def __init__(self, vocab_size: int = 64, embed_dim: int = 32, dim: int = 32):
+<span class="ln">27</span>        super().__init__()
+<span class="ln">28</span>        self.emb = nn.Embedding(vocab_size, dim)
+<span class="ln">29</span>        self.proj = nn.Linear(dim, embed_dim)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">31</span>    def forward(self, tokens):
+<span class="ln">32</span>        h = self.emb(tokens).mean(dim=1)
+<span class="ln">33</span>        return self.proj(h)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">36</span>class CLIP(nn.Module):
+<span class="ln">37</span>    def __init__(self, image_dim: int = 3 * 16 * 16, vocab_size: int = 64,
+<span class="ln">38</span>                 embed_dim: int = 32, image_hidden: int = 64, text_dim: int = 32):
+<span class="ln">39</span>        super().__init__()
+<span class="ln">40</span>        self.image_encoder = ImageEncoder(image_dim, embed_dim, image_hidden)
+<span class="ln">41</span>        self.text_encoder = TextEncoder(vocab_size, embed_dim, text_dim)
+<span class="ln">42</span>        self.logit_scale = nn.Parameter(torch.tensor(2.6592))  # log(1/0.07)
+<span class="ln">43</span>
+<span class="ln">44</span>    def encode_image(self, images):
+<span class="ln">45</span>        return F.normalize(self.image_encoder(images), dim=-1)
+<span class="ln">46</span>
+<span class="ln">47</span>    def encode_text(self, tokens):
+<span class="ln">48</span>        return F.normalize(self.text_encoder(tokens), dim=-1)
+<span class="ln">49</span>
+<span class="ln">50</span>    def forward(self, images, tokens):
+<span class="ln">51</span>        img = self.encode_image(images)
+<span class="ln">52</span>        txt = self.encode_text(tokens)
+<span class="ln">53</span>        scale = self.logit_scale.exp().clamp(max=100.0)
+<span class="ln">54</span>        logits_per_image = scale * img @ txt.t()
+<span class="ln">55</span>        logits_per_text = logits_per_image.t()
+<span class="ln">56</span>        return logits_per_image, logits_per_text
+<span class="ln">57</span>
+<span class="ln">58</span>    def contrastive_loss(self, images, tokens):
+<span class="ln">59</span>        logits_per_image, logits_per_text = self(images, tokens)
+<span class="ln">60</span>        B = images.size(0)
+<span class="ln">61</span>        labels = torch.arange(B, device=images.device)
+<span class="ln">62</span>        loss = (F.cross_entropy(logits_per_image, labels) +
+<span class="ln">63</span>                F.cross_entropy(logits_per_text, labels)) / 2.0
+<span class="ln">64</span>        return loss, logits_per_image
+<span class="ln">65</span>
+<span class="ln">66</span>    def zero_shot_classify(self, images, class_tokens):
+<span class="ln">67</span>        &quot;&quot;&quot;class_tokens: (C, T) -&gt; predicted class indices (B,).&quot;&quot;&quot;
+<span class="ln">68</span>        logits_per_image, _ = self(images, class_tokens)
+<span class="ln">69</span>        return logits_per_image.argmax(dim=-1)</div><div class="annot-expl"><h3>CLIP<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">37</span>    def __init__(self, image_dim: int = 3 * 16 * 16, vocab_size: int = 64,
+<span class="ln">38</span>                 embed_dim: int = 32, image_hidden: int = 64, text_dim: int = 32):
+<span class="ln">39</span>        super().__init__()
+<span class="ln">40</span>        self.image_encoder = ImageEncoder(image_dim, embed_dim, image_hidden)
+<span class="ln">41</span>        self.text_encoder = TextEncoder(vocab_size, embed_dim, text_dim)
+<span class="ln">42</span>        self.logit_scale = nn.Parameter(torch.tensor(2.6592))  # log(1/0.07)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">44</span>    def encode_image(self, images):
+<span class="ln">45</span>        return F.normalize(self.image_encoder(images), dim=-1)</div><div class="annot-expl"><h3>encode_image<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">47</span>    def encode_text(self, tokens):
+<span class="ln">48</span>        return F.normalize(self.text_encoder(tokens), dim=-1)</div><div class="annot-expl"><h3>encode_text<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">50</span>    def forward(self, images, tokens):
+<span class="ln">51</span>        img = self.encode_image(images)
+<span class="ln">52</span>        txt = self.encode_text(tokens)
+<span class="ln">53</span>        scale = self.logit_scale.exp().clamp(max=100.0)
+<span class="ln">54</span>        logits_per_image = scale * img @ txt.t()
+<span class="ln">55</span>        logits_per_text = logits_per_image.t()
+<span class="ln">56</span>        return logits_per_image, logits_per_text</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">58</span>    def contrastive_loss(self, images, tokens):
+<span class="ln">59</span>        logits_per_image, logits_per_text = self(images, tokens)
+<span class="ln">60</span>        B = images.size(0)
+<span class="ln">61</span>        labels = torch.arange(B, device=images.device)
+<span class="ln">62</span>        loss = (F.cross_entropy(logits_per_image, labels) +
+<span class="ln">63</span>                F.cross_entropy(logits_per_text, labels)) / 2.0
+<span class="ln">64</span>        return loss, logits_per_image</div><div class="annot-expl"><h3>contrastive_loss<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">66</span>    def zero_shot_classify(self, images, class_tokens):
+<span class="ln">67</span>        &quot;&quot;&quot;class_tokens: (C, T) -&gt; predicted class indices (B,).&quot;&quot;&quot;
+<span class="ln">68</span>        logits_per_image, _ = self(images, class_tokens)
+<span class="ln">69</span>        return logits_per_image.argmax(dim=-1)</div><div class="annot-expl"><h3>zero_shot_classify<span class="annot-kind">method</span></h3><p>class_tokens: (C, T) -&gt; predicted class indices (B,).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">72</span>def build_model(config: Config = None) -&gt; CLIP:
+<span class="ln">73</span>    if config is None:
+<span class="ln">74</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">75</span>    return CLIP(image_dim=config.model_kwargs.get(&quot;image_dim&quot;, 3 * 16 * 16),
+<span class="ln">76</span>                vocab_size=config.model_kwargs.get(&quot;vocab_size&quot;, 64),
+<span class="ln">77</span>                embed_dim=config.model_kwargs.get(&quot;embed_dim&quot;, 32))</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>54,401</td>
+      <td>54,401</td>
+      <td>0.19 ms</td>
+      <td>0.18 ms</td>
+      <td>10389 samples/s</td>
+      <td>images,tokens(8)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>CLIP — Contrastive Language–Image Pretraining</h2>
+
+<p>Radford et al. 2021, arXiv:2103.00020.</p>
+
+<ul><li><code>model.py</code>: <code>ImageEncoder</code>, <code>TextEncoder</code>, <code>CLIP</code> with symmetric contrastive</li>
+</ul><p>  loss, learnable logit temperature, and <code>zero_shot_classify</code></p>
+<ul><li><code>test_model.py</code>: normalised embeddings, logits symmetry, gradients, overfit,</li>
+</ul><p>  zero-shot classification</p>
+<ul><li>Run: <code>cd paper_implementations/08_self_supervised/clip &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>08_self_supervised/clip</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

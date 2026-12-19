@@ -1,0 +1,16 @@
+paper:
+  title: "Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)"
+  authors: ["Mikhail Belkin", "Daniel Hsu", "Siyuan Ma", "Soumik Mandal"]
+  year: 2019
+  venue: "PNAS 2019"
+  arxiv: "1812.11118"
+  doi: ""
+  pivotal_shift: "Test error follows a double-descent curve — it rises to a peak at the interpolation threshold and then falls again in the overparameterised regime"
+  keywords: [double-descent, bias-variance, overparameterization, generalization]
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

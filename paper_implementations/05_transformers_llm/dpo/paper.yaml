@@ -1,0 +1,16 @@
+paper:
+  title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+  authors: ["Rafael Rafailov", "Archit Sharma", "Eric Mitchell", "Stefano Ermon", "Christopher D. Manning", "Chelsea Finn"]
+  year: 2023
+  venue: "NeurIPS 2023"
+  arxiv: "2305.18290"
+  doi: ""
+  pivotal_shift: "Closed-form preference optimisation removes the reward model and RL loop from alignment; simple, stable alternative to RLHF"
+  keywords: [dpo, alignment, preference-optimization, rlhf, language-model]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

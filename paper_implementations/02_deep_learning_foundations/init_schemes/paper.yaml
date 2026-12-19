@@ -1,0 +1,16 @@
+paper:
+  title: "Understanding the Difficulty of Training Deep Feedforward Neural Networks (Xavier) / Delving Deep into Rectifiers (He)"
+  authors: ["Xavier Glorot", "Yoshua Bengio", "Kaiming He", "Xiangyu Zhang", "Shaoqing Ren", "Jian Sun"]
+  year: 2010
+  venue: "AISTATS 2010 / ICCV 2015"
+  arxiv: "1502.01852"
+  doi: ""
+  pivotal_shift: "Variance-preserving weight initialization (Xavier for tanh/sigmoid, He/Kaiming for ReLU) made deep networks trainable"
+  keywords: [initialization, xavier, glorot, he, kaiming, deep-networks]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

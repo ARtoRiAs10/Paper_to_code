@@ -1,0 +1,16 @@
+paper:
+  title: "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)"
+  authors: ["Yuqi Nie", "Nam Nguyen", "Phanwadee Sinthong", "Jayant Kalagnanam"]
+  year: 2022
+  venue: "ICLR 2023"
+  arxiv: "2211.14730"
+  doi: ""
+  pivotal_shift: "Patch-based channel-independent transformer for time-series forecasting — state-of-the-art long-horizon forecasting"
+  keywords: [patchtst, time-series, forecasting, patch-embedding, transformer]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

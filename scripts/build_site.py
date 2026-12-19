@@ -175,6 +175,94 @@ EQUATIONS: Dict[str, List[Tuple[str, str]]] = {
         ("PPO clipped objective", r"L^{CLIP}(\theta)=\mathbb{E}_t\big[\min(r_t(\theta)\hat{A}_t,\;\mathrm{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat{A}_t)\big]"),
         ("Probability ratio", r"r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{old}}(a_t\mid s_t)}"),
     ],
+    "02_deep_learning_foundations/adamw": [
+        ("Adam update", r"\theta_t=\theta_{t-1}-\eta\frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}"),
+        ("AdamW decoupled weight decay", r"\theta_t=\theta_{t-1}-\eta\frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}-\eta\lambda\theta_{t-1}"),
+    ],
+    "02_deep_learning_foundations/layernorm_rmsnorm": [
+        ("LayerNorm", r"\mathrm{LN}(x)=\gamma\odot\frac{x-\mu}{\sqrt{\sigma^2+\epsilon}}+\beta"),
+        ("RMSNorm", r"\mathrm{RMSNorm}(x)=\gamma\odot\frac{x}{\sqrt{\frac{1}{d}\sum_i x_i^2+\epsilon}}"),
+    ],
+    "02_deep_learning_foundations/init_schemes": [
+        ("Xavier (Glorot) init", r"\mathrm{Var}(W)=\frac{2}{n_{in}+n_{out}}"),
+        ("He (Kaiming) init", r"\mathrm{Var}(W)=\frac{2}{n_{in}}\quad(\text{ReLU})"),
+    ],
+    "04_rnn_sequence/seq2seq_bahdanau": [
+        ("Bahdanau attention score", r"e_{tj}=v^\top\tanh(W_1 s_{t-1}+W_2 h_j)"),
+        ("Attention weights & context", r"\alpha_{tj}=\frac{\exp(e_{tj})}{\sum_k\exp(e_{tk})},\quad c_t=\sum_j\alpha_{tj} h_j"),
+    ],
+    "05_transformers_llm/gpt_mini": [
+        ("Autoregressive likelihood", r"\mathcal{L}(\theta)=\sum_t \log p_\theta(x_t\mid x_{<t})"),
+        ("Causal attention mask", r"M_{ij}=0\text{ if }j\le i,\; -\infty\text{ otherwise}"),
+    ],
+    "05_transformers_llm/dpo": [
+        ("DPO objective", r"\mathcal{L}_{DPO}=-\log\sigma\!\left(\beta\left[\log\frac{\pi_\theta(y_w)}{\pi_{ref}(y_w)}-\log\frac{\pi_\theta(y_l)}{\pi_{ref}(y_l)}\right]\right)"),
+    ],
+    "05_transformers_llm/rag": [
+        ("Retrieval score", r"s(q,d)=\frac{q^\top d}{\|q\|\,\|d\|}\quad\text{(TF-IDF cosine)}"),
+        ("RAG marginalisation", r"p(y\mid x)=\sum_{z\in\mathrm{top}\text{-}k} p_\eta(z\mid x)\,p_\theta(y\mid x,z)"),
+    ],
+    "10_reinforcement_learning/agentic_llm/cot_self_consistency": [
+        ("Self-consistency vote", r"\hat{a}=\arg\max_{a}\sum_{i=1}^{k}\mathbb{1}[\text{answer}_i=a]"),
+    ],
+    "10_reinforcement_learning/agentic_llm/react": [
+        ("ReAct step", r"\text{Thought}_t \rightarrow \text{Action}_t \rightarrow \text{Observation}_t"),
+    ],
+    "10_reinforcement_learning/agentic_llm/reflexion": [
+        ("Reflexion memory", r"a_{t+1}=\pi_\theta(q,\,[r_0,\dots,r_{t-1}]),\quad r_t=\mathrm{reflect}(a_t,\text{feedback}_t)"),
+    ],
+    "10_reinforcement_learning/agentic_llm/tree_of_thoughts": [
+        ("ToT beam search", r"B_t=\mathrm{TopK}_{s\in\mathcal{C}(B_{t-1})}\,V(s)"),
+    ],
+    "07_generative_models/vae": [
+        ("ELBO", r"\log p(x)\ge \mathbb{E}_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]-D_{KL}(q_\phi(z\mid x)\|p(z))"),
+        ("Reparameterisation", r"z=\mu_\phi(x)+\sigma_\phi(x)\odot\epsilon,\quad\epsilon\sim\mathcal{N}(0,I)"),
+    ],
+    "07_generative_models/ddpm": [
+        ("Forward diffusion", r"q(x_t\mid x_0)=\mathcal{N}\!\left(\sqrt{\bar{\alpha}_t}x_0,\,(1-\bar{\alpha}_t)I\right)"),
+        ("Training objective", r"\mathcal{L}=\mathbb{E}_{t,x_0,\epsilon}\big[\|\epsilon-\epsilon_\theta(x_t,t)\|^2\big]"),
+        ("Reverse mean", r"\mu_\theta(x_t,t)=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}\epsilon_\theta(x_t,t)\right)"),
+    ],
+    "08_self_supervised/clip": [
+        ("Symmetric contrastive loss", r"\mathcal{L}=\frac{1}{2}\left(\mathrm{CE}(\tau I\hat{T}^\top,\text{diag})+\mathrm{CE}(\tau T\hat{I}^\top,\text{diag})\right)"),
+    ],
+    "06_vision_transformers/vit": [
+        ("Patch embedding", r"x_p = E\,\mathrm{unfold}(x)+E_{pos},\quad x_{\text{cls}}\in\mathbb{R}^{1\times D}"),
+        ("Classification head", r"y=\mathrm{MLP}(\mathrm{LN}(x_{\text{cls}}^{(L)}))"),
+    ],
+    "09_graph_neural_networks/gcn": [
+        ("GCN propagation", r"H^{(l+1)}=\sigma\!\left(\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}H^{(l)}W^{(l)}\right),\quad\tilde{A}=A+I"),
+    ],
+    "09_graph_neural_networks/gat": [
+        ("GAT attention", r"\alpha_{ij}=\frac{\exp(\mathrm{LeakyReLU}(a^\top[Wh_i\|Wh_j]))}{\sum_{k\in\mathcal{N}(i)}\exp(\mathrm{LeakyReLU}(a^\top[Wh_i\|Wh_k]))}"),
+    ],
+    "09_graph_neural_networks/graphsage": [
+        ("GraphSAGE update", r"h_i'=\sigma\!\left(W_1 h_i+W_2\cdot\mathrm{mean}_{j\in\mathcal{N}(i)} h_j\right)"),
+    ],
+    "11_adversarial_robustness/fgsm": [
+        ("FGSM perturbation", r"x_{adv}=x+\epsilon\,\mathrm{sign}(\nabla_x\mathcal{L}(f(x),y))"),
+    ],
+    "11_adversarial_robustness/pgd": [
+        ("PGD update", r"x^{t+1}=\Pi_{\|x-x_0\|_\infty\le\epsilon}\!\left(x^t+\alpha\,\mathrm{sign}(\nabla_x\mathcal{L}(f(x^t),y))\right)"),
+        ("Robust training", r"\min_\theta\mathbb{E}_{(x,y)}\left[\max_{\|\delta\|_\infty\le\epsilon}\mathcal{L}(f_\theta(x+\delta),y)\right]"),
+    ],
+    "10_reinforcement_learning/value_based/double_dqn": [
+        ("Double DQN target", r"y=r+\gamma(1-d)\,Q_{\theta^-}\!\left(s',\arg\max_{a'}Q_\theta(s',a')\right)"),
+    ],
+    "10_reinforcement_learning/value_based/dueling_dqn": [
+        ("Dueling decomposition", r"Q(s,a)=V(s)+A(s,a)-\frac{1}{|\mathcal{A}|}\sum_{a'}A(s,a')"),
+    ],
+    "17_theory_analysis/double_descent": [
+        ("Double-descent curve", r"\text{test error peaks at }p\approx n\text{ (interpolation) and falls for }p>n"),
+    ],
+    "17_theory_analysis/scaling_laws": [
+        ("Power-law scaling", r"L(N)=a N^{-\alpha}+\epsilon"),
+        ("Compute constraint", r"C\approx 6ND\;\Rightarrow\;N^*\propto C^{\frac{\alpha_D}{\alpha_N+\alpha_D}},\;D^*\propto C^{\frac{\alpha_N}{\alpha_N+\alpha_D}}"),
+    ],
+    "15_time_series/patchtst": [
+        ("Patch tokenisation", r"\text{patches}=\mathrm{unfold}(x,\text{patch\_len},\text{stride}),\quad tokens=W_p\,\text{patches}+W_{pos}"),
+        ("Forecast head", r"\hat{y}=\mathrm{Linear}(\mathrm{Flatten}(\mathrm{Encoder}(tokens)))"),
+    ],
 }
 
 

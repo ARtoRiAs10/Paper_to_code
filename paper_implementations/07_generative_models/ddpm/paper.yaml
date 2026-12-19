@@ -1,0 +1,16 @@
+paper:
+  title: "Denoising Diffusion Probabilistic Models"
+  authors: ["Jonathan Ho", "Ajay Jain", "Pieter Abbeel"]
+  year: 2020
+  venue: "NeurIPS 2020"
+  arxiv: "2006.11239"
+  doi: ""
+  pivotal_shift: "Diffusion models with a variational bound on a fixed Markov chain — the foundation of modern image/video generation"
+  keywords: [ddpm, diffusion, denoising, generative-model, score-matching]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "Adam: A Method for Stochastic Optimization (and AdamW: Decoupled Weight Decay Regularization)"
+  authors: ["Diederik P. Kingma", "Jimmy Ba", "Ilya Loshchilov", "Frank Hutter"]
+  year: 2014
+  venue: "ICLR 2015 / ICLR 2019"
+  arxiv: "1412.6980"
+  doi: ""
+  pivotal_shift: "Adaptive per-parameter momentum optimizer; AdamW decouples weight decay from gradient updates — the default optimizer for deep learning and LLM training"
+  keywords: [optimizer, adam, adamw, adaptive-learning-rate, weight-decay]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "Explaining and Harnessing Adversarial Examples (FGSM)"
+  authors: ["Ian J. Goodfellow", "Jonathon Shlens", "Christian Szegedy"]
+  year: 2014
+  venue: "ICLR 2015"
+  arxiv: "1412.6572"
+  doi: ""
+  pivotal_shift: "Fast gradient sign method shows adversarial examples arise from linearity and enables cheap adversarial training"
+  keywords: [fgsm, adversarial-examples, robustness, adversarial-training]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

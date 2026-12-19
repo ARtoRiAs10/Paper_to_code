@@ -230,6 +230,108 @@ def _factory_deepseekmath(paper_dir: Path):
     return model, lambda m: m(x), "tokens(2,6)"
 
 
+
+def _factory_vae(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_vae_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_vae")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.rand(cfg.batch_size, 1, 28, 28)
+    return model, lambda m: m(x)[0], f"x{tuple(x.shape)}"
+
+
+def _factory_ddpm(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_ddpm_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_ddpm")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.rand(cfg.batch_size, 1, 8, 8)
+    return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+
+def _factory_clip(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_clip_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_clip")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    images = torch.randn(cfg.batch_size, 3, 16, 16)
+    tokens = torch.randint(0, 64, (cfg.batch_size, 5))
+    return model, lambda m: m(images, tokens)[0], f"images,tokens({cfg.batch_size})"
+
+
+def _factory_gpt_mini(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_gptmini_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_gptmini")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.randint(0, cfg.model_kwargs.get("vocab_size", 64), (4, 16))
+    return model, lambda m: m(x)[0], f"tokens{tuple(x.shape)}"
+
+
+def _factory_dpo(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_dpo_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_dpo")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.randint(0, 16, (cfg.batch_size, 6))
+    return model, lambda m: m(x), f"tokens{tuple(x.shape)}"
+
+
+def _factory_seq2seq(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_seq2seq_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_seq2seq")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    src = torch.randint(1, 20, (cfg.batch_size, 6))
+    tgt = torch.randint(1, 20, (cfg.batch_size, 5))
+    return model, lambda m: m(src, tgt)[0], f"src,tgt({cfg.batch_size})"
+
+
+def _factory_adamw(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_adamw_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_adamw")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.randn(cfg.batch_size, 32)
+    return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+
+def _factory_init_schemes(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_init_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_init")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.randn(cfg.batch_size, 32)
+    return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+
+def _factory_layernorm(paper_dir: Path):
+    if str(paper_dir) not in sys.path:
+        sys.path.insert(0, str(paper_dir))
+    cfg_mod = _import_file(paper_dir / "config.py", "bench_ln_cfg")
+    mod = _import_file(paper_dir / "model.py", "bench_ln")
+    cfg = cfg_mod.get_config("smoke")
+    model = mod.build_model(cfg)
+    x = torch.randint(0, 16, (cfg.batch_size, 8))
+    return model, lambda m: m(x), f"ids{tuple(x.shape)}"
+
+
 # Generic template factory (config.py + model.py + build_model)
 def _factory_template(paper_dir: Path, field_name: str):
     # Ensure intra-paper imports resolve for model.py (from config import ...)
@@ -258,6 +360,34 @@ def _factory_template(paper_dir: Path, field_name: str):
         x = torch.randn(cfg.batch_size, 10, input_size)
         return model, lambda m: m(x)[0] if isinstance(m(x), tuple) else m(x), f"x{tuple(x.shape)}"
 
+    if field_name == "06_vision_transformers":
+        x = torch.randn(cfg.batch_size, 3, 32, 32)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+    if field_name == "09_graph_neural_networks":
+        n_nodes = 8
+        in_dim = cfg.model_kwargs.get("in_dim", 4) if hasattr(cfg, "model_kwargs") else 4
+        x = torch.randn(n_nodes, in_dim)
+        adj = torch.eye(n_nodes)
+        def _fwd(m, x=x, adj=adj):
+            out = m(x, adj)
+            return out[0] if isinstance(out, tuple) else out
+        return model, _fwd, f"graph({n_nodes},{in_dim})"
+
+    if field_name == "10_reinforcement_learning":
+        obs_dim = cfg.model_kwargs.get("obs_dim", 4) if hasattr(cfg, "model_kwargs") else 4
+        x = torch.randn(cfg.batch_size, obs_dim)
+        return model, lambda m: m(x), f"obs{tuple(x.shape)}"
+
+    if field_name == "11_adversarial_robustness":
+        x = torch.randn(cfg.batch_size, 3, 16, 16)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+    if field_name == "15_time_series":
+        seq_len = cfg.model_kwargs.get("seq_len", 32) if hasattr(cfg, "model_kwargs") else 32
+        x = torch.randn(cfg.batch_size, seq_len, 1)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
     if paper_dir.name == "transformer":
         src = torch.randint(0, cfg.src_vocab_size, (cfg.batch_size, cfg.max_seq_len))
         tgt = torch.randint(0, cfg.tgt_vocab_size, (cfg.batch_size, cfg.max_seq_len))
@@ -284,6 +414,15 @@ FACTORY_REGISTRY: Dict[str, Callable[[Path], Tuple[torch.nn.Module, Callable, st
     "12_efficient_compression/mixture_of_depths": _factory_mod,
     "12_efficient_compression/bitnet": _factory_bitnet,
     "12_efficient_compression/dora": _factory_dora,
+    "07_generative_models/vae": _factory_vae,
+    "07_generative_models/ddpm": _factory_ddpm,
+    "08_self_supervised/clip": _factory_clip,
+    "05_transformers_llm/gpt_mini": _factory_gpt_mini,
+    "05_transformers_llm/dpo": _factory_dpo,
+    "04_rnn_sequence/seq2seq_bahdanau": _factory_seq2seq,
+    "02_deep_learning_foundations/adamw": _factory_adamw,
+    "02_deep_learning_foundations/init_schemes": _factory_init_schemes,
+    "02_deep_learning_foundations/layernorm_rmsnorm": _factory_layernorm,
 }
 
 
@@ -367,7 +506,7 @@ def bench_model(paper_dir: Path, runs: int = 20, warmup: int = 5, device: str = 
             "device": device,
         })
     except Exception as e:
-        result["status"] = "skipped" if "no torch model entry point" in str(e) else "error"
+        result["status"] = "skipped" if ("no torch model entry point" in str(e) or "no build_model" in str(e)) else "error"
         result["error"] = f"{type(e).__name__}: {e}"
     return result
 

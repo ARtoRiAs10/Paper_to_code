@@ -1,0 +1,16 @@
+paper:
+  title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  authors: ["Patrick Lewis", "Ethan Perez", "Aleksandra Piktus", "Fabio Petroni", "Vladimir Karpukhin", "Naman Goyal", "Heinrich Küttler", "Mike Lewis", "Wen-tau Yih", "Tim Rocktäschel", "Sebastian Riedel", "Douwe Kiela"]
+  year: 2020
+  venue: "NeurIPS 2020"
+  arxiv: "2005.11401"
+  doi: ""
+  pivotal_shift: "Combines a parametric reader with a non-parametric retriever — the foundation of modern RAG systems"
+  keywords: [rag, retrieval-augmented-generation, dense-passage-retrieval, question-answering]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

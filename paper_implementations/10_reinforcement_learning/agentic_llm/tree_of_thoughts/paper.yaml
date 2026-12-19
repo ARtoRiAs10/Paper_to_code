@@ -1,0 +1,16 @@
+paper:
+  title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models"
+  authors: ["Shunyu Yao", "Dian Yu", "Jeffrey Zhao", "Izhak Shafran", "Thomas L. Griffiths", "Yuan Cao", "Karthik Narasimhan"]
+  year: 2023
+  venue: "NeurIPS 2023"
+  arxiv: "2305.10601"
+  doi: ""
+  pivotal_shift: "Frames LLM reasoning as search over a tree of thoughts with self-evaluation and backtracking"
+  keywords: [tree-of-thoughts, search, reasoning, beam-search]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

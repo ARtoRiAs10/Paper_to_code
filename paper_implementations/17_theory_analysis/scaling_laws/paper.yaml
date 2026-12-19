@@ -1,0 +1,16 @@
+paper:
+  title: "Scaling Laws for Neural Language Models"
+  authors: ["Jared Kaplan", "Sam McCandlish", "Tom Henighan", "Tom B. Brown", "Benjamin Chess", "Rewon Child", "Scott Gray", "Alec Radford", "Jeffrey Wu", "Dario Amodei"]
+  year: 2020
+  venue: "arXiv preprint"
+  arxiv: "2001.08361"
+  doi: ""
+  pivotal_shift: "Loss decreases as a power law in model size, data and compute; compute-optimal allocation (Chinchilla) guides LLM training budgets"
+  keywords: [scaling-laws, compute-optimal, power-law, chinchilla, llm-training]
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "Inductive Representation Learning on Large Graphs (GraphSAGE)"
+  authors: ["Will Hamilton", "Zhitao Ying", "Jure Leskovec"]
+  year: 2017
+  venue: "NeurIPS 2017"
+  arxiv: "1706.02216"
+  doi: ""
+  pivotal_shift: "Inductive graph learning via learned neighbour aggregation (mean/LSTM/pool) — works on unseen nodes and graphs"
+  keywords: [graphsage, inductive-learning, neighbourhood-aggregation, gnn]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"
