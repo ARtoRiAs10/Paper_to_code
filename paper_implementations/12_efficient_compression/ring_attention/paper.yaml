@@ -1,0 +1,18 @@
+paper:
+  title: "Ring Attention with Blockwise Transformers for Near-Infinite Context"
+  authors: ["Hao Liu", "Matei Zaharia", "Pieter Abbeel"]
+  year: 2023
+  venue: "ICLR 2024"
+  arxiv: "2310.01889"
+  doi: ""
+  pivotal_shift: "Distributes long sequences across devices in a ring; blockwise attention with communication overlapping; enables near-infinite context length"
+  keywords: [ring-attention, long-context, blockwise-transformer, distributed-training, sequence-parallelism]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

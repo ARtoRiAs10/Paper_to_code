@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamba: Linear-Time Sequence Modeling with Selective State Spaces · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link active" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Transformers &amp; LLMs / mamba</div>
+<header class="paper-header">
+  <h1>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</h1>
+  <div class="authors">Albert Gu, Tri Dao</div>
+  <div class="paper-meta">
+    <b>2023</b> · arXiv preprint · <a href="https://arxiv.org/abs/2312.00752" target="_blank">arXiv:2312.00752</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">ssm</span><span class="chip">state-space-model</span><span class="chip">selective-ssm</span><span class="chip">linear-attention</span><span class="chip">long-context</span><span class="chip">efficient-inference</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Linear-time sequence modeling via selective state spaces; matches Transformer quality with O(L) scaling; hardware-aware parallel scan implementation</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Continuous SSM</div><div class="math">$$h'(t)=A\,h(t)+B\,u(t),\quad y(t)=C\,h(t)+D\,u(t)$$</div></div><div class="eq"><div class="eq-title">Discretization</div><div class="math">$$\bar{A}=\exp(\Delta A),\quad \bar{B}=\Delta B$$</div></div><div class="eq"><div class="eq-title">Selective (S6) parameters</div><div class="math">$$\Delta=\mathrm{softplus}(W_\Delta x),\quad B,B_{in}=W_B x,\quad C=C_{in}=W_C x$$</div></div><div class="eq"><div class="eq-title">Recurrence</div><div class="math">$$h_t=\bar{A}_t h_{t-1}+\bar{B}_t u_t,\quad y_t=C_t h_t + D u_t$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/05_transformers_llm/mamba/mamba.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</p>
+<p>Implementation based on: https://arxiv.org/abs/2312.00752</p>
+
+<p>Key innovations:</p>
+<ul><li>Selective State Spaces (S6): input-dependent SSM parameters (B, C, Δ)</li>
+<li>Hardware-aware parallel scan (associative scan) for O(L) training</li>
+<li>Linear-time inference with recurrent mode (no KV cache needed)</li>
+<li>Matches Transformer quality on language modeling</li>
+<li>Efficient long-context handling (no quadratic attention)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">23</span>class MambaConfig:
+<span class="ln">24</span>    &quot;&quot;&quot;Configuration for Mamba models.&quot;&quot;&quot;
+<span class="ln">25</span>    # Model dimensions
+<span class="ln">26</span>    d_model: int = 2560          # Model dimension (Mamba: 2560 for 7B equivalent)
+<span class="ln">27</span>    n_layers: int = 48           # Number of Mamba blocks
+<span class="ln">28</span>    vocab_size: int = 50277      # Vocabulary size (GPT-NeoX tokenizer)
+<span class="ln">29</span>    
+<span class="ln">30</span>    # SSM parameters
+<span class="ln">31</span>    d_state: int = 16            # SSM state dimension (N)
+<span class="ln">32</span>    d_conv: int = 4              # Local convolution width
+<span class="ln">33</span>    expand: int = 2              # Expansion factor (E=2 → d_inner = 2*d_model)
+<span class="ln">34</span>    dt_rank: str = &quot;auto&quot;        # Rank of Δ projection (&quot;auto&quot; = ceil(d_model/16))
+<span class="ln">35</span>    dt_min: float = 0.001        # Minimum Δ value
+<span class="ln">36</span>    dt_max: float = 0.1          # Maximum Δ value
+<span class="ln">37</span>    dt_init: str = &quot;random&quot;      # Δ initialization (&quot;random&quot; or &quot;constant&quot;)
+<span class="ln">38</span>    dt_scale: float = 1.0        # Δ scaling factor
+<span class="ln">39</span>    dt_init_floor: float = 1e-4  # Δ initialization floor
+<span class="ln">40</span>    
+<span class="ln">41</span>    # Convolution
+<span class="ln">42</span>    conv_bias: bool = True       # Bias in local convolution
+<span class="ln">43</span>    
+<span class="ln">44</span>    # Normalization
+<span class="ln">45</span>    rms_norm_eps: float = 1e-5   # RMSNorm epsilon
+<span class="ln">46</span>    use_rms_norm: bool = True    # Use RMSNorm (True) or LayerNorm (False)
+<span class="ln">47</span>    
+<span class="ln">48</span>    # Projections
+<span class="ln">49</span>    bias: bool = False           # Bias in linear projections
+<span class="ln">50</span>    proj_bias: bool = False      # Bias in output projection
+<span class="ln">51</span>    
+<span class="ln">52</span>    # Residual
+<span class="ln">53</span>    residual_in_fp32: bool = True  # Keep residual in FP32
+<span class="ln">54</span>    
+<span class="ln">55</span>    # Dropout
+<span class="ln">56</span>    dropout: float = 0.0
+<span class="ln">57</span>    
+<span class="ln">58</span>    # Computed properties
+<span class="ln">59</span>    @property
+<span class="ln">60</span>    def d_inner(self) -&gt; int:
+<span class="ln">61</span>        return self.expand * self.d_model
+<span class="ln">62</span>    
+<span class="ln">63</span>    @property
+<span class="ln">64</span>    def dt_rank_val(self) -&gt; int:
+<span class="ln">65</span>        if self.dt_rank == &quot;auto&quot;:
+<span class="ln">66</span>            return math.ceil(self.d_model / 16)
+<span class="ln">67</span>        return self.dt_rank</div><div class="annot-expl"><h3>MambaConfig<span class="annot-kind">class</span></h3><p>Configuration for Mamba models.</p><ul class="comment-list"><li>Model dimensions</li><li>SSM parameters</li><li>Convolution</li><li>Normalization</li><li>Projections</li><li>Residual</li><li>Dropout</li><li>Computed properties</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">60</span>    def d_inner(self) -&gt; int:
+<span class="ln">61</span>        return self.expand * self.d_model</div><div class="annot-expl"><h3>d_inner<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">64</span>    def dt_rank_val(self) -&gt; int:
+<span class="ln">65</span>        if self.dt_rank == &quot;auto&quot;:
+<span class="ln">66</span>            return math.ceil(self.d_model / 16)
+<span class="ln">67</span>        return self.dt_rank</div><div class="annot-expl"><h3>dt_rank_val<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">94</span>def selective_scan(
+<span class="ln">95</span>    u: Tensor,          # (B, L, D)
+<span class="ln">96</span>    delta: Tensor,      # (B, L, D)
+<span class="ln">97</span>    A: Tensor,          # (D, N) or (B, L, D, N) - should be negative
+<span class="ln">98</span>    B: Tensor,          # (B, L, N) or (B, L, D, N)
+<span class="ln">99</span>    C: Tensor,          # (B, L, N) or (B, L, D, N)
+<span class="ln">100</span>    D: Tensor,          # (D,) or (D, N)
+<span class="ln">101</span>    z: Optional[Tensor] = None,  # (B, L, D) for gating
+<span class="ln">102</span>    delta_bias: Optional[Tensor] = None,  # (D,)
+<span class="ln">103</span>    delta_softplus: bool = True,
+<span class="ln">104</span>    return_last_state: bool = False,
+<span class="ln">105</span>) -&gt; Tuple[Tensor, Optional[Tensor]]:
+<span class="ln">106</span>    &quot;&quot;&quot;
+<span class="ln">107</span>    Selective Scan Algorithm (Parallel/Associative Scan).
+<span class="ln">108</span>    
+<span class="ln">109</span>    Computes: y_t = C_t * h_t + D * u_t
+<span class="ln">110</span>    where h_t = A_bar * h_{t-1} + B_bar * u_t
+<span class="ln">111</span>    with A_bar = exp(delta * A), B_bar = delta * B (A is negative)
+<span class="ln">112</span>    
+<span class="ln">113</span>    This is the core O(L) algorithm that replaces quadratic attention.
+<span class="ln">114</span>    &quot;&quot;&quot;
+<span class="ln">115</span>    batch, seqlen, d_inner = u.shape
+<span class="ln">116</span>    d_state = A.shape[-1]
+<span class="ln">117</span>    
+<span class="ln">118</span>    # Handle delta bias and softplus
+<span class="ln">119</span>    if delta_bias is not None:
+<span class="ln">120</span>        delta = delta + delta_bias.unsqueeze(0).unsqueeze(0)
+<span class="ln">121</span>    if delta_softplus:
+<span class="ln">122</span>        delta = F.softplus(delta)
+<span class="ln">123</span>    
+<span class="ln">124</span>    # Discretize A and B
+<span class="ln">125</span>    # A: (D, N) -&gt; (B, L, D, N) or keep as (D, N) and broadcast
+<span class="ln">126</span>    # For sequential scan, we compute step by step
+<span class="ln">127</span>    if A.dim() == 2:
+<span class="ln">128</span>        A = A.unsqueeze(0).unsqueeze(0)  # (1, 1, D, N)
+<span class="ln">129</span>    
+<span class="ln">130</span>    # Expand B, C to (B, L, D, N) if needed
+<span class="ln">131</span>    if B.dim() == 3:
+<span class="ln">132</span>        B = B.unsqueeze(2).expand(-1, -1, d_inner, -1)  # (B, L, D, N)
+<span class="ln">133</span>    if C.dim() == 3:
+<span class="ln">134</span>        C = C.unsqueeze(2).expand(-1, -1, d_inner, -1)  # (B, L, D, N)
+<span class="ln">135</span>    
+<span class="ln">136</span>    # Discretization: A is negative, so delta * A is negative, exp(delta * A) in (0, 1]
+<span class="ln">137</span>    dA = torch.exp(delta.unsqueeze(-1) * A)  # (B, L, D, N) - CORRECT: delta * A (A is negative)
+<span class="ln">138</span>    dB = delta.unsqueeze(-1) * B              # (B, L, D, N)
+<span class="ln">139</span>    
+<span class="ln">140</span>    # Initialize state
+<span class="ln">141</span>    h = torch.zeros(batch, d_inner, d_state, device=u.device, dtype=u.dtype)
+<span class="ln">142</span>    
+<span class="ln">143</span>    # Output
+<span class="ln">144</span>    ys = []
+<span class="ln">145</span>    
+<span class="ln">146</span>    for i in range(seqlen):
+<span class="ln">147</span>        # h_t = dA_t * h_{t-1} + dB_t * u_t
+<span class="ln">148</span>        h = dA[:, i] * h + dB[:, i] * u[:, i].unsqueeze(-1)
+<span class="ln">149</span>        
+<span class="ln">150</span>        # y_t = C_t * h_t + D * u_t
+<span class="ln">151</span>        y = (C[:, i] * h).sum(dim=-1) + D * u[:, i]
+<span class="ln">152</span>        ys.append(y)
+<span class="ln">153</span>    
+<span class="ln">154</span>    y = torch.stack(ys, dim=1)  # (B, L, D)
+<span class="ln">155</span>    
+<span class="ln">156</span>    # Gating (if z provided)
+<span class="ln">157</span>    if z is not None:
+<span class="ln">158</span>        y = y * F.silu(z)
+<span class="ln">159</span>    
+<span class="ln">160</span>    last_state = h if return_last_state else None
+<span class="ln">161</span>    return y, last_state</div><div class="annot-expl"><h3>selective_scan<span class="annot-kind">function</span></h3><p>Selective Scan Algorithm (Parallel/Associative Scan).</p>
+
+<p>Computes: y_t = C_t * h_t + D * u_t</p>
+<p>where h_t = A_bar * h_{t-1} + B_bar * u_t</p>
+<p>with A_bar = exp(delta * A), B_bar = delta * B (A is negative)</p>
+
+<p>This is the core O(L) algorithm that replaces quadratic attention.</p><ul class="comment-list"><li>Handle delta bias and softplus</li><li>Discretize A and B</li><li>A: (D, N) -&gt; (B, L, D, N) or keep as (D, N) and broadcast</li><li>For sequential scan, we compute step by step</li><li>Expand B, C to (B, L, D, N) if needed</li><li>Discretization: A is negative, so delta * A is negative, exp(delta * A) in (0, 1]</li><li>Initialize state</li><li>Output</li><li>h_t = dA_t * h_{t-1} + dB_t * u_t</li><li>y_t = C_t * h_t + D * u_t</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">172</span>class RMSNorm(nn.Module):
+<span class="ln">173</span>    def __init__(self, d: int, eps: float = 1e-5):
+<span class="ln">174</span>        super().__init__()
+<span class="ln">175</span>        self.eps = eps
+<span class="ln">176</span>        self.weight = nn.Parameter(torch.ones(d))
+<span class="ln">177</span>    
+<span class="ln">178</span>    def forward(self, x: Tensor) -&gt; Tensor:
+<span class="ln">179</span>        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight</div><div class="annot-expl"><h3>RMSNorm<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">173</span>    def __init__(self, d: int, eps: float = 1e-5):
+<span class="ln">174</span>        super().__init__()
+<span class="ln">175</span>        self.eps = eps
+<span class="ln">176</span>        self.weight = nn.Parameter(torch.ones(d))</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">178</span>    def forward(self, x: Tensor) -&gt; Tensor:
+<span class="ln">179</span>        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">182</span>class MambaMixer(nn.Module):
+<span class="ln">183</span>    &quot;&quot;&quot;
+<span class="ln">184</span>    Mamba Mixer Block (Selective SSM + Conv1D + Gating).
+<span class="ln">185</span>    
+<span class="ln">186</span>    Architecture:
+<span class="ln">187</span>    x → RMSNorm → in_proj → [x, z] split
+<span class="ln">188</span>    x → Conv1D → SiLU → SSM (selective scan) → out
+<span class="ln">189</span>    z → SiLU (gate)
+<span class="ln">190</span>    out = out * SiLU(z) → out_proj
+<span class="ln">191</span>    &quot;&quot;&quot;
+<span class="ln">192</span>    
+<span class="ln">193</span>    def __init__(self, config: MambaConfig, layer_idx: int = None):
+<span class="ln">194</span>        super().__init__()
+<span class="ln">195</span>        self.config = config
+<span class="ln">196</span>        self.layer_idx = layer_idx
+<span class="ln">197</span>        self.d_inner = config.d_inner
+<span class="ln">198</span>        self.d_state = config.d_state
+<span class="ln">199</span>        self.dt_rank = config.dt_rank_val
+<span class="ln">200</span>        self.d_conv = config.d_conv
+<span class="ln">201</span>        
+<span class="ln">202</span>        # Input projection: d_model -&gt; 2*d_inner + 2*dt_rank + 2*d_state
+<span class="ln">203</span>        # Split into: x (d_inner), z (d_inner), dt (dt_rank), B (d_state), C (d_state)
+<span class="ln">204</span>        self.in_proj = nn.Linear(config.d_model, 2 * config.d_inner + 2 * config.dt_rank_val + 2 * config.d_state, bias=config.bias)
+<span class="ln">205</span>        
+<span class="ln">206</span>        # Local convolution (depthwise)
+<span class="ln">207</span>        self.conv1d = nn.Conv1d(
+<span class="ln">208</span>            in_channels=config.d_inner,
+<span class="ln">209</span>            out_channels=config.d_inner,
+<span class="ln">210</span>            kernel_size=config.d_conv,
+<span class="ln">211</span>            groups=config.d_inner,
+<span class="ln">212</span>            padding=config.d_conv - 1,
+<span class="ln">213</span>            bias=config.conv_bias
+<span class="ln">214</span>        )
+<span class="ln">215</span>        
+<span class="ln">216</span>        # SSM parameters
+<span class="ln">217</span>        # A: (d_inner, d_state) - initialized to -1...-16 (log-space)
+<span class="ln">218</span>        self.A_log = nn.Parameter(torch.log(torch.arange(1, config.d_state + 1, dtype=torch.float32).repeat(config.d_inner, 1)))
+<span class="ln">219</span>        
+<span class="ln">220</span>        # D: (d_inner,) - skip connection
+<span class="ln">221</span>        self.D = nn.Parameter(torch.ones(config.d_inner))
+<span class="ln">222</span>        
+<span class="ln">223</span>        # dt_proj: dt_rank -&gt; d_inner
+<span class="ln">224</span>        self.dt_proj = nn.Linear(config.dt_rank_val, config.d_inner, bias=True)
+<span class="ln">225</span>        
+<span class="ln">226</span>        # Output projection
+<span class="ln">227</span>        self.out_proj = nn.Linear(config.d_inner, config.d_model, bias=config.proj_bias)
+<span class="ln">228</span>        
+<span class="ln">229</span>        self.dropout = nn.Dropout(config.dropout)
+<span class="ln">230</span>    
+<span class="ln">231</span>    def forward(
+<span class="ln">232</span>        self,
+<span class="ln">233</span>        x: Tensor,                    # (B, L, D)
+<span class="ln">234</span>        inference_params: Optional[dict] = None,  # For recurrent inference
+<span class="ln">235</span>    ) -&gt; Tensor:
+<span class="ln">236</span>        &quot;&quot;&quot;
+<span class="ln">237</span>        Forward pass of Mamba mixer.
+<span class="ln">238</span>        
+<span class="ln">239</span>        Args:
+<span class="ln">240</span>            x: (batch, seq_len, d_model)
+<span class="ln">241</span>            inference_params: Optional dict for recurrent inference
+<span class="ln">242</span>                - &#x27;seq_idx&#x27;: current position
+<span class="ln">243</span>                - &#x27;conv_state&#x27;: (batch, d_inner, d_conv-1)
+<span class="ln">244</span>                - &#x27;ssm_state&#x27;: (batch, d_inner, d_state)
+<span class="ln">245</span>        Returns:
+<span class="ln">246</span>            out: (batch, seq_len, d_model)
+<span class="ln">247</span>        &quot;&quot;&quot;
+<span class="ln">248</span>        batch, seqlen, d_model = x.shape
+<span class="ln">249</span>        d_inner = self.d_inner
+<span class="ln">250</span>        d_state = self.d_state
+<span class="ln">251</span>        d_conv = self.d_conv
+<span class="ln">252</span>        
+<span class="ln">253</span>        # Input projection
+<span class="ln">254</span>        # zxBCdt = (B, L, 2*d_inner + 2*dt_rank + 2*d_state)
+<span class="ln">255</span>        zxBCdt = self.in_proj(x)
+<span class="ln">256</span>        
+<span class="ln">257</span>        # Split
+<span class="ln">258</span>        # z: (B, L, d_inner), x: (B, L, d_inner)
+<span class="ln">259</span>        z, x = zxBCdt[:, :, :d_inner], zxBCdt[:, :, d_inner:2*d_inner]
+<span class="ln">260</span>        
+<span class="ln">261</span>        # dt: (B, L, dt_rank), B: (B, L, d_state), C: (B, L, d_state)
+<span class="ln">262</span>        dt = zxBCdt[:, :, 2*d_inner:2*d_inner+self.dt_rank]
+<span class="ln">263</span>        B = zxBCdt[:, :, 2*d_inner+self.dt_rank:2*d_inner+self.dt_rank+d_state]
+<span class="ln">264</span>        C = zxBCdt[:, :, 2*d_inner+self.dt_rank+d_state:2*d_inner+self.dt_rank+2*d_state]
+<span class="ln">265</span>        
+<span class="ln">266</span>        # Conv1D on x
+<span class="ln">267</span>        # x: (B, L, d_inner) -&gt; (B, d_inner, L)
+<span class="ln">268</span>        x = x.transpose(1, 2)
+<span class="ln">269</span>        
+<span class="ln">270</span>        if inference_params is not None and &#x27;conv_state&#x27; in inference_params:
+<span class="ln">271</span>            # Recurrent mode: use cached conv state
+<span class="ln">272</span>            conv_state = inference_params[&#x27;conv_state&#x27;]  # (B, d_inner, d_conv-1)
+<span class="ln">273</span>            # Prepend state to input
+<span class="ln">274</span>            x = torch.cat([conv_state, x], dim=-1)
+<span class="ln">275</span>            # Update conv state for next step
+<span class="ln">276</span>            inference_params[&#x27;conv_state&#x27;] = x[:, :, -(d_conv-1):]
+<span class="ln">277</span>            # Apply conv
+<span class="ln">278</span>            x = self.conv1d(x)[:, :, -seqlen:]  # Keep only current outputs
+<span class="ln">279</span>        else:
+<span class="ln">280</span>            # Parallel mode: full convolution
+<span class="ln">281</span>            x = self.conv1d(x)[:, :, :seqlen]
+<span class="ln">282</span>        
+<span class="ln">283</span>        # x: (B, d_inner, L) -&gt; (B, L, d_inner)
+<span class="ln">284</span>        x = x.transpose(1, 2)
+<span class="ln">285</span>        
+<span class="ln">286</span>        # Activation
+<span class="ln">287</span>        x = F.silu(x)
+<span class="ln">288</span>        
+<span class="ln">289</span>        # Discretize
+<span class="ln">290</span>        # dt: (B, L, dt_rank) -&gt; (B, L, d_inner)
+<span class="ln">291</span>        dt = self.dt_proj(dt)
+<span class="ln">292</span>        dt = F.softplus(dt + self.dt_proj.bias.view(1, 1, -1))  # (B, L, d_inner)
+<span class="ln">293</span>        
+<span class="ln">294</span>        # A: (d_inner, d_state) - from A_log
+<span class="ln">295</span>        A = -torch.exp(self.A_log.float())  # Negative for stability
+<span class="ln">296</span>        
+<span class="ln">297</span>        # D: (d_inner,)
+<span class="ln">298</span>        D = self.D
+<span class="ln">299</span>        
+<span class="ln">300</span>        # Selective scan
+<span class="ln">301</span>        if inference_params is not None and &#x27;ssm_state&#x27; in inference_params:
+<span class="ln">302</span>            # Recurrent mode
+<span class="ln">303</span>            y = self._selective_scan_recurrent(x, dt, A, B, C, D, z, inference_params)
+<span class="ln">304</span>        else:
+<span class="ln">305</span>            # Parallel mode
+<span class="ln">306</span>            y = self._selective_scan_parallel(x, dt, A, B, C, D, z)
+<span class="ln">307</span>        
+<span class="ln">308</span>        # Output projection
+<span class="ln">309</span>        out = self.out_proj(y)
+<span class="ln">310</span>        return out
+<span class="ln">311</span>    
+<span class="ln">312</span>    def _selective_scan_parallel(
+<span class="ln">313</span>        self,
+<span class="ln">314</span>        x: Tensor,       # (B, L, d_inner)
+<span class="ln">315</span>        dt: Tensor,      # (B, L, d_inner)
+<span class="ln">316</span>        A: Tensor,       # (d_inner, d_state)
+<span class="ln">317</span>        B: Tensor,       # (B, L, d_state)
+<span class="ln">318</span>        C: Tensor,       # (B, L, d_state)
+<span class="ln">319</span>        D: Tensor,       # (d_inner,)
+<span class="ln">320</span>        z: Tensor,       # (B, L, d_inner)
+<span class="ln">321</span>    ) -&gt; Tensor:
+<span class="ln">322</span>        &quot;&quot;&quot;Parallel selective scan using sequential loop (correct but not optimized).&quot;&quot;&quot;
+<span class="ln">323</span>        # For production, replace with optimized parallel scan kernel
+<span class="ln">324</span>        y, _ = selective_scan(x, dt, A, B, C, D, z=z, delta_bias=None, delta_softplus=False)
+<span class="ln">325</span>        return y
+<span class="ln">326</span>    
+<span class="ln">327</span>    def _selective_scan_recurrent(
+<span class="ln">328</span>        self,
+<span class="ln">329</span>        x: Tensor,       # (B, 1, d_inner) - single step
+<span class="ln">330</span>        dt: Tensor,      # (B, 1, d_inner)
+<span class="ln">331</span>        A: Tensor,       # (d_inner, d_state) - negative
+<span class="ln">332</span>        B: Tensor,       # (B, 1, d_state)
+<span class="ln">333</span>        C: Tensor,       # (B, 1, d_state)
+<span class="ln">334</span>        D: Tensor,       # (d_inner,)
+<span class="ln">335</span>        z: Tensor,       # (B, 1, d_inner)
+<span class="ln">336</span>        inference_params: dict,
+<span class="ln">337</span>    ) -&gt; Tensor:
+<span class="ln">338</span>        &quot;&quot;&quot;Recurrent selective scan for O(1) inference.&quot;&quot;&quot;
+<span class="ln">339</span>        ssm_state = inference_params[&#x27;ssm_state&#x27;]  # (B, d_inner, d_state)
+<span class="ln">340</span>        
+<span class="ln">341</span>        # Discretize for single step: A is negative, so delta * A is negative
+<span class="ln">342</span>        dA = torch.exp(dt.unsqueeze(-1) * A.unsqueeze(0).unsqueeze(0))  # (B, 1, d_inner, d_state)
+<span class="ln">343</span>        dB = dt.unsqueeze(-1) * B.unsqueeze(2)  # (B, 1, d_inner, d_state)
+<span class="ln">344</span>        
+<span class="ln">345</span>        # Update state: h_t = dA * h_{t-1} + dB * x_t
+<span class="ln">346</span>        ssm_state = dA.squeeze(1) * ssm_state + dB.squeeze(1) * x.unsqueeze(-1)
+<span class="ln">347</span>        inference_params[&#x27;ssm_state&#x27;] = ssm_state
+<span class="ln">348</span>        
+<span class="ln">349</span>        # Output: y_t = C_t * h_t + D * x_t
+<span class="ln">350</span>        y = (C.unsqueeze(2) * ssm_state).sum(dim=-1) + D * x
+<span class="ln">351</span>        
+<span class="ln">352</span>        # Gating
+<span class="ln">353</span>        y = y * F.silu(z)
+<span class="ln">354</span>        
+<span class="ln">355</span>        return y</div><div class="annot-expl"><h3>MambaMixer<span class="annot-kind">class</span></h3><p>Mamba Mixer Block (Selective SSM + Conv1D + Gating).</p>
+
+<p>Architecture:</p>
+<p>x → RMSNorm → in_proj → [x, z] split</p>
+<p>x → Conv1D → SiLU → SSM (selective scan) → out</p>
+<p>z → SiLU (gate)</p>
+<p>out = out * SiLU(z) → out_proj</p><ul class="comment-list"><li>Input projection: d_model -&gt; 2*d_inner + 2*dt_rank + 2*d_state</li><li>Split into: x (d_inner), z (d_inner), dt (dt_rank), B (d_state), C (d_state)</li><li>Local convolution (depthwise)</li><li>SSM parameters</li><li>A: (d_inner, d_state) - initialized to -1...-16 (log-space)</li><li>D: (d_inner,) - skip connection</li><li>dt_proj: dt_rank -&gt; d_inner</li><li>Output projection</li><li>Input projection</li><li>zxBCdt = (B, L, 2*d_inner + 2*dt_rank + 2*d_state)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">193</span>    def __init__(self, config: MambaConfig, layer_idx: int = None):
+<span class="ln">194</span>        super().__init__()
+<span class="ln">195</span>        self.config = config
+<span class="ln">196</span>        self.layer_idx = layer_idx
+<span class="ln">197</span>        self.d_inner = config.d_inner
+<span class="ln">198</span>        self.d_state = config.d_state
+<span class="ln">199</span>        self.dt_rank = config.dt_rank_val
+<span class="ln">200</span>        self.d_conv = config.d_conv
+<span class="ln">201</span>        
+<span class="ln">202</span>        # Input projection: d_model -&gt; 2*d_inner + 2*dt_rank + 2*d_state
+<span class="ln">203</span>        # Split into: x (d_inner), z (d_inner), dt (dt_rank), B (d_state), C (d_state)
+<span class="ln">204</span>        self.in_proj = nn.Linear(config.d_model, 2 * config.d_inner + 2 * config.dt_rank_val + 2 * config.d_state, bias=config.bias)
+<span class="ln">205</span>        
+<span class="ln">206</span>        # Local convolution (depthwise)
+<span class="ln">207</span>        self.conv1d = nn.Conv1d(
+<span class="ln">208</span>            in_channels=config.d_inner,
+<span class="ln">209</span>            out_channels=config.d_inner,
+<span class="ln">210</span>            kernel_size=config.d_conv,
+<span class="ln">211</span>            groups=config.d_inner,
+<span class="ln">212</span>            padding=config.d_conv - 1,
+<span class="ln">213</span>            bias=config.conv_bias
+<span class="ln">214</span>        )
+<span class="ln">215</span>        
+<span class="ln">216</span>        # SSM parameters
+<span class="ln">217</span>        # A: (d_inner, d_state) - initialized to -1...-16 (log-space)
+<span class="ln">218</span>        self.A_log = nn.Parameter(torch.log(torch.arange(1, config.d_state + 1, dtype=torch.float32).repeat(config.d_inner, 1)))
+<span class="ln">219</span>        
+<span class="ln">220</span>        # D: (d_inner,) - skip connection
+<span class="ln">221</span>        self.D = nn.Parameter(torch.ones(config.d_inner))
+<span class="ln">222</span>        
+<span class="ln">223</span>        # dt_proj: dt_rank -&gt; d_inner
+<span class="ln">224</span>        self.dt_proj = nn.Linear(config.dt_rank_val, config.d_inner, bias=True)
+<span class="ln">225</span>        
+<span class="ln">226</span>        # Output projection
+<span class="ln">227</span>        self.out_proj = nn.Linear(config.d_inner, config.d_model, bias=config.proj_bias)
+<span class="ln">228</span>        
+<span class="ln">229</span>        self.dropout = nn.Dropout(config.dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Input projection: d_model -&gt; 2*d_inner + 2*dt_rank + 2*d_state</li><li>Split into: x (d_inner), z (d_inner), dt (dt_rank), B (d_state), C (d_state)</li><li>Local convolution (depthwise)</li><li>SSM parameters</li><li>A: (d_inner, d_state) - initialized to -1...-16 (log-space)</li><li>D: (d_inner,) - skip connection</li><li>dt_proj: dt_rank -&gt; d_inner</li><li>Output projection</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">231</span>    def forward(
+<span class="ln">232</span>        self,
+<span class="ln">233</span>        x: Tensor,                    # (B, L, D)
+<span class="ln">234</span>        inference_params: Optional[dict] = None,  # For recurrent inference
+<span class="ln">235</span>    ) -&gt; Tensor:
+<span class="ln">236</span>        &quot;&quot;&quot;
+<span class="ln">237</span>        Forward pass of Mamba mixer.
+<span class="ln">238</span>        
+<span class="ln">239</span>        Args:
+<span class="ln">240</span>            x: (batch, seq_len, d_model)
+<span class="ln">241</span>            inference_params: Optional dict for recurrent inference
+<span class="ln">242</span>                - &#x27;seq_idx&#x27;: current position
+<span class="ln">243</span>                - &#x27;conv_state&#x27;: (batch, d_inner, d_conv-1)
+<span class="ln">244</span>                - &#x27;ssm_state&#x27;: (batch, d_inner, d_state)
+<span class="ln">245</span>        Returns:
+<span class="ln">246</span>            out: (batch, seq_len, d_model)
+<span class="ln">247</span>        &quot;&quot;&quot;
+<span class="ln">248</span>        batch, seqlen, d_model = x.shape
+<span class="ln">249</span>        d_inner = self.d_inner
+<span class="ln">250</span>        d_state = self.d_state
+<span class="ln">251</span>        d_conv = self.d_conv
+<span class="ln">252</span>        
+<span class="ln">253</span>        # Input projection
+<span class="ln">254</span>        # zxBCdt = (B, L, 2*d_inner + 2*dt_rank + 2*d_state)
+<span class="ln">255</span>        zxBCdt = self.in_proj(x)
+<span class="ln">256</span>        
+<span class="ln">257</span>        # Split
+<span class="ln">258</span>        # z: (B, L, d_inner), x: (B, L, d_inner)
+<span class="ln">259</span>        z, x = zxBCdt[:, :, :d_inner], zxBCdt[:, :, d_inner:2*d_inner]
+<span class="ln">260</span>        
+<span class="ln">261</span>        # dt: (B, L, dt_rank), B: (B, L, d_state), C: (B, L, d_state)
+<span class="ln">262</span>        dt = zxBCdt[:, :, 2*d_inner:2*d_inner+self.dt_rank]
+<span class="ln">263</span>        B = zxBCdt[:, :, 2*d_inner+self.dt_rank:2*d_inner+self.dt_rank+d_state]
+<span class="ln">264</span>        C = zxBCdt[:, :, 2*d_inner+self.dt_rank+d_state:2*d_inner+self.dt_rank+2*d_state]
+<span class="ln">265</span>        
+<span class="ln">266</span>        # Conv1D on x
+<span class="ln">267</span>        # x: (B, L, d_inner) -&gt; (B, d_inner, L)
+<span class="ln">268</span>        x = x.transpose(1, 2)
+<span class="ln">269</span>        
+<span class="ln">270</span>        if inference_params is not None and &#x27;conv_state&#x27; in inference_params:
+<span class="ln">271</span>            # Recurrent mode: use cached conv state
+<span class="ln">272</span>            conv_state = inference_params[&#x27;conv_state&#x27;]  # (B, d_inner, d_conv-1)
+<span class="ln">273</span>            # Prepend state to input
+<span class="ln">274</span>            x = torch.cat([conv_state, x], dim=-1)
+<span class="ln">275</span>            # Update conv state for next step
+<span class="ln">276</span>            inference_params[&#x27;conv_state&#x27;] = x[:, :, -(d_conv-1):]
+<span class="ln">277</span>            # Apply conv
+<span class="ln">278</span>            x = self.conv1d(x)[:, :, -seqlen:]  # Keep only current outputs
+<span class="ln">279</span>        else:
+<span class="ln">280</span>            # Parallel mode: full convolution
+<span class="ln">281</span>            x = self.conv1d(x)[:, :, :seqlen]
+<span class="ln">282</span>        
+<span class="ln">283</span>        # x: (B, d_inner, L) -&gt; (B, L, d_inner)
+<span class="ln">284</span>        x = x.transpose(1, 2)
+<span class="ln">285</span>        
+<span class="ln">286</span>        # Activation
+<span class="ln">287</span>        x = F.silu(x)
+<span class="ln">288</span>        
+<span class="ln">289</span>        # Discretize
+<span class="ln">290</span>        # dt: (B, L, dt_rank) -&gt; (B, L, d_inner)
+<span class="ln">291</span>        dt = self.dt_proj(dt)
+<span class="ln">292</span>        dt = F.softplus(dt + self.dt_proj.bias.view(1, 1, -1))  # (B, L, d_inner)
+<span class="ln">293</span>        
+<span class="ln">294</span>        # A: (d_inner, d_state) - from A_log
+<span class="ln">295</span>        A = -torch.exp(self.A_log.float())  # Negative for stability
+<span class="ln">296</span>        
+<span class="ln">297</span>        # D: (d_inner,)
+<span class="ln">298</span>        D = self.D
+<span class="ln">299</span>        
+<span class="ln">300</span>        # Selective scan
+<span class="ln">301</span>        if inference_params is not None and &#x27;ssm_state&#x27; in inference_params:
+<span class="ln">302</span>            # Recurrent mode
+<span class="ln">303</span>            y = self._selective_scan_recurrent(x, dt, A, B, C, D, z, inference_params)
+<span class="ln">304</span>        else:
+<span class="ln">305</span>            # Parallel mode
+<span class="ln">306</span>            y = self._selective_scan_parallel(x, dt, A, B, C, D, z)
+<span class="ln">307</span>        
+<span class="ln">308</span>        # Output projection
+<span class="ln">309</span>        out = self.out_proj(y)
+<span class="ln">310</span>        return out</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Forward pass of Mamba mixer.</p>
+
+<p>Args:</p>
+<p>    x: (batch, seq_len, d_model)</p>
+<p>    inference_params: Optional dict for recurrent inference</p>
+<p>        - &#x27;seq_idx&#x27;: current position</p>
+<p>        - &#x27;conv_state&#x27;: (batch, d_inner, d_conv-1)</p>
+<p>        - &#x27;ssm_state&#x27;: (batch, d_inner, d_state)</p>
+<p>Returns:</p>
+<p>    out: (batch, seq_len, d_model)</p><ul class="comment-list"><li>Input projection</li><li>zxBCdt = (B, L, 2*d_inner + 2*dt_rank + 2*d_state)</li><li>Split</li><li>z: (B, L, d_inner), x: (B, L, d_inner)</li><li>dt: (B, L, dt_rank), B: (B, L, d_state), C: (B, L, d_state)</li><li>Conv1D on x</li><li>x: (B, L, d_inner) -&gt; (B, d_inner, L)</li><li>Recurrent mode: use cached conv state</li><li>Prepend state to input</li><li>Update conv state for next step</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">312</span>    def _selective_scan_parallel(
+<span class="ln">313</span>        self,
+<span class="ln">314</span>        x: Tensor,       # (B, L, d_inner)
+<span class="ln">315</span>        dt: Tensor,      # (B, L, d_inner)
+<span class="ln">316</span>        A: Tensor,       # (d_inner, d_state)
+<span class="ln">317</span>        B: Tensor,       # (B, L, d_state)
+<span class="ln">318</span>        C: Tensor,       # (B, L, d_state)
+<span class="ln">319</span>        D: Tensor,       # (d_inner,)
+<span class="ln">320</span>        z: Tensor,       # (B, L, d_inner)
+<span class="ln">321</span>    ) -&gt; Tensor:
+<span class="ln">322</span>        &quot;&quot;&quot;Parallel selective scan using sequential loop (correct but not optimized).&quot;&quot;&quot;
+<span class="ln">323</span>        # For production, replace with optimized parallel scan kernel
+<span class="ln">324</span>        y, _ = selective_scan(x, dt, A, B, C, D, z=z, delta_bias=None, delta_softplus=False)
+<span class="ln">325</span>        return y</div><div class="annot-expl"><h3>_selective_scan_parallel<span class="annot-kind">method</span></h3><p>Parallel selective scan using sequential loop (correct but not optimized).</p><ul class="comment-list"><li>For production, replace with optimized parallel scan kernel</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">327</span>    def _selective_scan_recurrent(
+<span class="ln">328</span>        self,
+<span class="ln">329</span>        x: Tensor,       # (B, 1, d_inner) - single step
+<span class="ln">330</span>        dt: Tensor,      # (B, 1, d_inner)
+<span class="ln">331</span>        A: Tensor,       # (d_inner, d_state) - negative
+<span class="ln">332</span>        B: Tensor,       # (B, 1, d_state)
+<span class="ln">333</span>        C: Tensor,       # (B, 1, d_state)
+<span class="ln">334</span>        D: Tensor,       # (d_inner,)
+<span class="ln">335</span>        z: Tensor,       # (B, 1, d_inner)
+<span class="ln">336</span>        inference_params: dict,
+<span class="ln">337</span>    ) -&gt; Tensor:
+<span class="ln">338</span>        &quot;&quot;&quot;Recurrent selective scan for O(1) inference.&quot;&quot;&quot;
+<span class="ln">339</span>        ssm_state = inference_params[&#x27;ssm_state&#x27;]  # (B, d_inner, d_state)
+<span class="ln">340</span>        
+<span class="ln">341</span>        # Discretize for single step: A is negative, so delta * A is negative
+<span class="ln">342</span>        dA = torch.exp(dt.unsqueeze(-1) * A.unsqueeze(0).unsqueeze(0))  # (B, 1, d_inner, d_state)
+<span class="ln">343</span>        dB = dt.unsqueeze(-1) * B.unsqueeze(2)  # (B, 1, d_inner, d_state)
+<span class="ln">344</span>        
+<span class="ln">345</span>        # Update state: h_t = dA * h_{t-1} + dB * x_t
+<span class="ln">346</span>        ssm_state = dA.squeeze(1) * ssm_state + dB.squeeze(1) * x.unsqueeze(-1)
+<span class="ln">347</span>        inference_params[&#x27;ssm_state&#x27;] = ssm_state
+<span class="ln">348</span>        
+<span class="ln">349</span>        # Output: y_t = C_t * h_t + D * x_t
+<span class="ln">350</span>        y = (C.unsqueeze(2) * ssm_state).sum(dim=-1) + D * x
+<span class="ln">351</span>        
+<span class="ln">352</span>        # Gating
+<span class="ln">353</span>        y = y * F.silu(z)
+<span class="ln">354</span>        
+<span class="ln">355</span>        return y</div><div class="annot-expl"><h3>_selective_scan_recurrent<span class="annot-kind">method</span></h3><p>Recurrent selective scan for O(1) inference.</p><ul class="comment-list"><li>Discretize for single step: A is negative, so delta * A is negative</li><li>Update state: h_t = dA * h_{t-1} + dB * x_t</li><li>Output: y_t = C_t * h_t + D * x_t</li><li>Gating</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">358</span>class MambaBlock(nn.Module):
+<span class="ln">359</span>    &quot;&quot;&quot;Single Mamba block: Mixer + Residual + Norm.&quot;&quot;&quot;
+<span class="ln">360</span>    
+<span class="ln">361</span>    def __init__(self, config: MambaConfig, layer_idx: int = None):
+<span class="ln">362</span>        super().__init__()
+<span class="ln">363</span>        self.config = config
+<span class="ln">364</span>        self.mixer = MambaMixer(config, layer_idx)
+<span class="ln">365</span>        self.norm = RMSNorm(config.d_model, config.rms_norm_eps)
+<span class="ln">366</span>        self.residual_in_fp32 = config.residual_in_fp32
+<span class="ln">367</span>    
+<span class="ln">368</span>    def forward(
+<span class="ln">369</span>        self,
+<span class="ln">370</span>        x: Tensor,
+<span class="ln">371</span>        inference_params: Optional[dict] = None,
+<span class="ln">372</span>    ) -&gt; Tensor:
+<span class="ln">373</span>        # Pre-norm
+<span class="ln">374</span>        residual = x
+<span class="ln">375</span>        x = self.norm(x)
+<span class="ln">376</span>        
+<span class="ln">377</span>        # Mixer
+<span class="ln">378</span>        x = self.mixer(x, inference_params)
+<span class="ln">379</span>        
+<span class="ln">380</span>        # Residual
+<span class="ln">381</span>        if self.residual_in_fp32:
+<span class="ln">382</span>            residual = residual.to(torch.float32)
+<span class="ln">383</span>            x = x.to(torch.float32)
+<span class="ln">384</span>        out = residual + x
+<span class="ln">385</span>        return out.to(x.dtype)</div><div class="annot-expl"><h3>MambaBlock<span class="annot-kind">class</span></h3><p>Single Mamba block: Mixer + Residual + Norm.</p><ul class="comment-list"><li>Pre-norm</li><li>Mixer</li><li>Residual</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">361</span>    def __init__(self, config: MambaConfig, layer_idx: int = None):
+<span class="ln">362</span>        super().__init__()
+<span class="ln">363</span>        self.config = config
+<span class="ln">364</span>        self.mixer = MambaMixer(config, layer_idx)
+<span class="ln">365</span>        self.norm = RMSNorm(config.d_model, config.rms_norm_eps)
+<span class="ln">366</span>        self.residual_in_fp32 = config.residual_in_fp32</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">368</span>    def forward(
+<span class="ln">369</span>        self,
+<span class="ln">370</span>        x: Tensor,
+<span class="ln">371</span>        inference_params: Optional[dict] = None,
+<span class="ln">372</span>    ) -&gt; Tensor:
+<span class="ln">373</span>        # Pre-norm
+<span class="ln">374</span>        residual = x
+<span class="ln">375</span>        x = self.norm(x)
+<span class="ln">376</span>        
+<span class="ln">377</span>        # Mixer
+<span class="ln">378</span>        x = self.mixer(x, inference_params)
+<span class="ln">379</span>        
+<span class="ln">380</span>        # Residual
+<span class="ln">381</span>        if self.residual_in_fp32:
+<span class="ln">382</span>            residual = residual.to(torch.float32)
+<span class="ln">383</span>            x = x.to(torch.float32)
+<span class="ln">384</span>        out = residual + x
+<span class="ln">385</span>        return out.to(x.dtype)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Pre-norm</li><li>Mixer</li><li>Residual</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">392</span>class Mamba(nn.Module):
+<span class="ln">393</span>    &quot;&quot;&quot;Mamba language model.&quot;&quot;&quot;
+<span class="ln">394</span>    
+<span class="ln">395</span>    def __init__(self, config: MambaConfig):
+<span class="ln">396</span>        super().__init__()
+<span class="ln">397</span>        self.config = config
+<span class="ln">398</span>        
+<span class="ln">399</span>        # Embedding
+<span class="ln">400</span>        self.embedding = nn.Embedding(config.vocab_size, config.d_model)
+<span class="ln">401</span>        
+<span class="ln">402</span>        # Blocks
+<span class="ln">403</span>        self.layers = nn.ModuleList([
+<span class="ln">404</span>            MambaBlock(config, layer_idx=i)
+<span class="ln">405</span>            for i in range(config.n_layers)
+<span class="ln">406</span>        ])
+<span class="ln">407</span>        
+<span class="ln">408</span>        # Final norm
+<span class="ln">409</span>        self.norm_f = RMSNorm(config.d_model, config.rms_norm_eps)
+<span class="ln">410</span>        
+<span class="ln">411</span>        # Output head
+<span class="ln">412</span>        self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
+<span class="ln">413</span>        
+<span class="ln">414</span>        # Tie weights
+<span class="ln">415</span>        self.lm_head.weight = self.embedding.weight
+<span class="ln">416</span>        
+<span class="ln">417</span>        # Initialize
+<span class="ln">418</span>        self.apply(self._init_weights)
+<span class="ln">419</span>        
+<span class="ln">420</span>        # Special init for A_log and dt_proj
+<span class="ln">421</span>        for name, module in self.named_modules():
+<span class="ln">422</span>            if isinstance(module, MambaMixer):
+<span class="ln">423</span>                # A_log already initialized in MambaMixer
+<span class="ln">424</span>                # dt_proj bias init
+<span class="ln">425</span>                dt_init_std = config.dt_rank_val ** -0.5 * config.dt_scale
+<span class="ln">426</span>                if config.dt_init == &quot;constant&quot;:
+<span class="ln">427</span>                    nn.init.constant_(module.dt_proj.bias, config.dt_init_floor)
+<span class="ln">428</span>                elif config.dt_init == &quot;random&quot;:
+<span class="ln">429</span>                    nn.init.uniform_(module.dt_proj.bias, -dt_init_std, dt_init_std)
+<span class="ln">430</span>    
+<span class="ln">431</span>    def _init_weights(self, module: nn.Module):
+<span class="ln">432</span>        if isinstance(module, nn.Linear):
+<span class="ln">433</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">434</span>            if module.bias is not None:
+<span class="ln">435</span>                nn.init.zeros_(module.bias)
+<span class="ln">436</span>        elif isinstance(module, nn.Embedding):
+<span class="ln">437</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">438</span>        elif isinstance(module, nn.Conv1d):
+<span class="ln">439</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">440</span>            if module.bias is not None:
+<span class="ln">441</span>                nn.init.zeros_(module.bias)
+<span class="ln">442</span>    
+<span class="ln">443</span>    def forward(
+<span class="ln">444</span>        self,
+<span class="ln">445</span>        input_ids: Tensor,
+<span class="ln">446</span>        targets: Optional[Tensor] = None,
+<span class="ln">447</span>        inference_params: Optional[dict] = None,
+<span class="ln">448</span>    ) -&gt; Tuple[Tensor, Optional[Tensor]]:
+<span class="ln">449</span>        &quot;&quot;&quot;
+<span class="ln">450</span>        Args:
+<span class="ln">451</span>            input_ids: (batch, seq_len)
+<span class="ln">452</span>            targets: (batch, seq_len) for loss
+<span class="ln">453</span>            inference_params: For recurrent inference
+<span class="ln">454</span>        &quot;&quot;&quot;
+<span class="ln">455</span>        x = self.embedding(input_ids)
+<span class="ln">456</span>        
+<span class="ln">457</span>        for layer in self.layers:
+<span class="ln">458</span>            x = layer(x, inference_params)
+<span class="ln">459</span>        
+<span class="ln">460</span>        x = self.norm_f(x)
+<span class="ln">461</span>        logits = self.lm_head(x)
+<span class="ln">462</span>        
+<span class="ln">463</span>        loss = None
+<span class="ln">464</span>        if targets is not None:
+<span class="ln">465</span>            loss = F.cross_entropy(
+<span class="ln">466</span>                logits.view(-1, logits.size(-1)),
+<span class="ln">467</span>                targets.view(-1),
+<span class="ln">468</span>                ignore_index=-1
+<span class="ln">469</span>            )
+<span class="ln">470</span>        
+<span class="ln">471</span>        return logits, loss
+<span class="ln">472</span>    
+<span class="ln">473</span>    @torch.inference_mode()
+<span class="ln">474</span>    def generate(
+<span class="ln">475</span>        self,
+<span class="ln">476</span>        input_ids: Tensor,
+<span class="ln">477</span>        max_new_tokens: int,
+<span class="ln">478</span>        temperature: float = 1.0,
+<span class="ln">479</span>        top_k: Optional[int] = None,
+<span class="ln">480</span>        top_p: float = 1.0,
+<span class="ln">481</span>        stop_tokens: Optional[list] = None,
+<span class="ln">482</span>    ) -&gt; Tensor:
+<span class="ln">483</span>        &quot;&quot;&quot;Generate tokens using recurrent mode (O(1) per token).&quot;&quot;&quot;
+<span class="ln">484</span>        batch, seqlen = input_ids.shape
+<span class="ln">485</span>        
+<span class="ln">486</span>        # Initialize inference cache
+<span class="ln">487</span>        inference_params = {
+<span class="ln">488</span>            &#x27;seq_idx&#x27;: seqlen,
+<span class="ln">489</span>            &#x27;conv_state&#x27;: torch.zeros(
+<span class="ln">490</span>                batch, self.config.d_inner, self.config.d_conv - 1,
+<span class="ln">491</span>                device=input_ids.device, dtype=torch.float32
+<span class="ln">492</span>            ),
+<span class="ln">493</span>            &#x27;ssm_state&#x27;: torch.zeros(
+<span class="ln">494</span>                batch, self.config.d_inner, self.config.d_state,
+<span class="ln">495</span>                device=input_ids.device, dtype=torch.float32
+<span class="ln">496</span>            )
+<span class="ln">497</span>        }
+<span class="ln">498</span>        
+<span class="ln">499</span>        # Process prompt (parallel)
+<span class="ln">500</span>        _, _ = self.forward(input_ids, inference_params=inference_params)
+<span class="ln">501</span>        
+<span class="ln">502</span>        # Generate new tokens (recurrent)
+<span class="ln">503</span>        next_token = input_ids[:, -1:]
+<span class="ln">504</span>        
+<span class="ln">505</span>        for _ in range(max_new_tokens):
+<span class="ln">506</span>            inference_params[&#x27;seq_idx&#x27;] += 1
+<span class="ln">507</span>            
+<span class="ln">508</span>            logits, _ = self.forward(
+<span class="ln">509</span>                next_token,
+<span class="ln">510</span>                inference_params=inference_params
+<span class="ln">511</span>            )
+<span class="ln">512</span>            
+<span class="ln">513</span>            logits = logits[:, -1, :] / temperature
+<span class="ln">514</span>            
+<span class="ln">515</span>            if top_k is not None:
+<span class="ln">516</span>                v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
+<span class="ln">517</span>                logits[logits &lt; v[:, [-1]]] = -float(&quot;inf&quot;)
+<span class="ln">518</span>            
+<span class="ln">519</span>            if top_p &lt; 1.0:
+<span class="ln">520</span>                sorted_logits, sorted_indices = torch.sort(logits, descending=True)
+<span class="ln">521</span>                cumulative_probs = torch.cumsum(F.softmax(sorted_logits, dim=-1), dim=-1)
+<span class="ln">522</span>                sorted_indices_to_remove = cumulative_probs &gt; top_p
+<span class="ln">523</span>                sorted_indices_to_remove[:, 1:] = sorted_indices_to_remove[:, :-1].clone()
+<span class="ln">524</span>                sorted_indices_to_remove[:, 0] = 0
+<span class="ln">525</span>                indices_to_remove = sorted_indices_to_remove.scatter(1, sorted_indices, sorted_indices_to_remove)
+<span class="ln">526</span>                logits[indices_to_remove] = -float(&quot;inf&quot;)
+<span class="ln">527</span>            
+<span class="ln">528</span>            probs = F.softmax(logits, dim=-1)
+<span class="ln">529</span>            next_token = torch.multinomial(probs, num_samples=1)
+<span class="ln">530</span>            input_ids = torch.cat([input_ids, next_token], dim=1)
+<span class="ln">531</span>            
+<span class="ln">532</span>            if stop_tokens and next_token.item() in stop_tokens:
+<span class="ln">533</span>                break
+<span class="ln">534</span>        
+<span class="ln">535</span>        return input_ids
+<span class="ln">536</span>    
+<span class="ln">537</span>    @classmethod
+<span class="ln">538</span>    def from_pretrained_name(cls, name: str) -&gt; &quot;Mamba&quot;:
+<span class="ln">539</span>        if name not in MAMBA_CONFIGS:
+<span class="ln">540</span>            raise ValueError(f&quot;Unknown model: {name}. Choose from {list(MAMBA_CONFIGS.keys())}&quot;)
+<span class="ln">541</span>        return cls(MAMBA_CONFIGS[name])
+<span class="ln">542</span>    
+<span class="ln">543</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">544</span>        n_params = sum(p.numel() for p in self.parameters())
+<span class="ln">545</span>        if non_embedding:
+<span class="ln">546</span>            n_params -= self.embedding.weight.numel()
+<span class="ln">547</span>        return n_params
+<span class="ln">548</span>    
+<span class="ln">549</span>    def allocate_inference_cache(self, batch_size: int, max_seqlen: int, dtype: torch.dtype = torch.float32, device: str = None):
+<span class="ln">550</span>        &quot;&quot;&quot;Allocate inference cache for recurrent generation.&quot;&quot;&quot;
+<span class="ln">551</span>        if device is None:
+<span class="ln">552</span>            device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+<span class="ln">553</span>        return {
+<span class="ln">554</span>            &#x27;seq_idx&#x27;: 0,
+<span class="ln">555</span>            &#x27;conv_state&#x27;: torch.zeros(
+<span class="ln">556</span>                batch_size, self.config.d_inner, self.config.d_conv - 1,
+<span class="ln">557</span>                device=device, dtype=dtype
+<span class="ln">558</span>            ),
+<span class="ln">559</span>            &#x27;ssm_state&#x27;: torch.zeros(
+<span class="ln">560</span>                batch_size, self.config.d_inner, self.config.d_state,
+<span class="ln">561</span>                device=device, dtype=dtype
+<span class="ln">562</span>            )
+<span class="ln">563</span>        }</div><div class="annot-expl"><h3>Mamba<span class="annot-kind">class</span></h3><p>Mamba language model.</p><ul class="comment-list"><li>Embedding</li><li>Blocks</li><li>Final norm</li><li>Output head</li><li>Tie weights</li><li>Initialize</li><li>Special init for A_log and dt_proj</li><li>A_log already initialized in MambaMixer</li><li>dt_proj bias init</li><li>Initialize inference cache</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">395</span>    def __init__(self, config: MambaConfig):
+<span class="ln">396</span>        super().__init__()
+<span class="ln">397</span>        self.config = config
+<span class="ln">398</span>        
+<span class="ln">399</span>        # Embedding
+<span class="ln">400</span>        self.embedding = nn.Embedding(config.vocab_size, config.d_model)
+<span class="ln">401</span>        
+<span class="ln">402</span>        # Blocks
+<span class="ln">403</span>        self.layers = nn.ModuleList([
+<span class="ln">404</span>            MambaBlock(config, layer_idx=i)
+<span class="ln">405</span>            for i in range(config.n_layers)
+<span class="ln">406</span>        ])
+<span class="ln">407</span>        
+<span class="ln">408</span>        # Final norm
+<span class="ln">409</span>        self.norm_f = RMSNorm(config.d_model, config.rms_norm_eps)
+<span class="ln">410</span>        
+<span class="ln">411</span>        # Output head
+<span class="ln">412</span>        self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
+<span class="ln">413</span>        
+<span class="ln">414</span>        # Tie weights
+<span class="ln">415</span>        self.lm_head.weight = self.embedding.weight
+<span class="ln">416</span>        
+<span class="ln">417</span>        # Initialize
+<span class="ln">418</span>        self.apply(self._init_weights)
+<span class="ln">419</span>        
+<span class="ln">420</span>        # Special init for A_log and dt_proj
+<span class="ln">421</span>        for name, module in self.named_modules():
+<span class="ln">422</span>            if isinstance(module, MambaMixer):
+<span class="ln">423</span>                # A_log already initialized in MambaMixer
+<span class="ln">424</span>                # dt_proj bias init
+<span class="ln">425</span>                dt_init_std = config.dt_rank_val ** -0.5 * config.dt_scale
+<span class="ln">426</span>                if config.dt_init == &quot;constant&quot;:
+<span class="ln">427</span>                    nn.init.constant_(module.dt_proj.bias, config.dt_init_floor)
+<span class="ln">428</span>                elif config.dt_init == &quot;random&quot;:
+<span class="ln">429</span>                    nn.init.uniform_(module.dt_proj.bias, -dt_init_std, dt_init_std)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Embedding</li><li>Blocks</li><li>Final norm</li><li>Output head</li><li>Tie weights</li><li>Initialize</li><li>Special init for A_log and dt_proj</li><li>A_log already initialized in MambaMixer</li><li>dt_proj bias init</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">431</span>    def _init_weights(self, module: nn.Module):
+<span class="ln">432</span>        if isinstance(module, nn.Linear):
+<span class="ln">433</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">434</span>            if module.bias is not None:
+<span class="ln">435</span>                nn.init.zeros_(module.bias)
+<span class="ln">436</span>        elif isinstance(module, nn.Embedding):
+<span class="ln">437</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">438</span>        elif isinstance(module, nn.Conv1d):
+<span class="ln">439</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">440</span>            if module.bias is not None:
+<span class="ln">441</span>                nn.init.zeros_(module.bias)</div><div class="annot-expl"><h3>_init_weights<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">443</span>    def forward(
+<span class="ln">444</span>        self,
+<span class="ln">445</span>        input_ids: Tensor,
+<span class="ln">446</span>        targets: Optional[Tensor] = None,
+<span class="ln">447</span>        inference_params: Optional[dict] = None,
+<span class="ln">448</span>    ) -&gt; Tuple[Tensor, Optional[Tensor]]:
+<span class="ln">449</span>        &quot;&quot;&quot;
+<span class="ln">450</span>        Args:
+<span class="ln">451</span>            input_ids: (batch, seq_len)
+<span class="ln">452</span>            targets: (batch, seq_len) for loss
+<span class="ln">453</span>            inference_params: For recurrent inference
+<span class="ln">454</span>        &quot;&quot;&quot;
+<span class="ln">455</span>        x = self.embedding(input_ids)
+<span class="ln">456</span>        
+<span class="ln">457</span>        for layer in self.layers:
+<span class="ln">458</span>            x = layer(x, inference_params)
+<span class="ln">459</span>        
+<span class="ln">460</span>        x = self.norm_f(x)
+<span class="ln">461</span>        logits = self.lm_head(x)
+<span class="ln">462</span>        
+<span class="ln">463</span>        loss = None
+<span class="ln">464</span>        if targets is not None:
+<span class="ln">465</span>            loss = F.cross_entropy(
+<span class="ln">466</span>                logits.view(-1, logits.size(-1)),
+<span class="ln">467</span>                targets.view(-1),
+<span class="ln">468</span>                ignore_index=-1
+<span class="ln">469</span>            )
+<span class="ln">470</span>        
+<span class="ln">471</span>        return logits, loss</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Args:</p>
+<p>    input_ids: (batch, seq_len)</p>
+<p>    targets: (batch, seq_len) for loss</p>
+<p>    inference_params: For recurrent inference</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">474</span>    def generate(
+<span class="ln">475</span>        self,
+<span class="ln">476</span>        input_ids: Tensor,
+<span class="ln">477</span>        max_new_tokens: int,
+<span class="ln">478</span>        temperature: float = 1.0,
+<span class="ln">479</span>        top_k: Optional[int] = None,
+<span class="ln">480</span>        top_p: float = 1.0,
+<span class="ln">481</span>        stop_tokens: Optional[list] = None,
+<span class="ln">482</span>    ) -&gt; Tensor:
+<span class="ln">483</span>        &quot;&quot;&quot;Generate tokens using recurrent mode (O(1) per token).&quot;&quot;&quot;
+<span class="ln">484</span>        batch, seqlen = input_ids.shape
+<span class="ln">485</span>        
+<span class="ln">486</span>        # Initialize inference cache
+<span class="ln">487</span>        inference_params = {
+<span class="ln">488</span>            &#x27;seq_idx&#x27;: seqlen,
+<span class="ln">489</span>            &#x27;conv_state&#x27;: torch.zeros(
+<span class="ln">490</span>                batch, self.config.d_inner, self.config.d_conv - 1,
+<span class="ln">491</span>                device=input_ids.device, dtype=torch.float32
+<span class="ln">492</span>            ),
+<span class="ln">493</span>            &#x27;ssm_state&#x27;: torch.zeros(
+<span class="ln">494</span>                batch, self.config.d_inner, self.config.d_state,
+<span class="ln">495</span>                device=input_ids.device, dtype=torch.float32
+<span class="ln">496</span>            )
+<span class="ln">497</span>        }
+<span class="ln">498</span>        
+<span class="ln">499</span>        # Process prompt (parallel)
+<span class="ln">500</span>        _, _ = self.forward(input_ids, inference_params=inference_params)
+<span class="ln">501</span>        
+<span class="ln">502</span>        # Generate new tokens (recurrent)
+<span class="ln">503</span>        next_token = input_ids[:, -1:]
+<span class="ln">504</span>        
+<span class="ln">505</span>        for _ in range(max_new_tokens):
+<span class="ln">506</span>            inference_params[&#x27;seq_idx&#x27;] += 1
+<span class="ln">507</span>            
+<span class="ln">508</span>            logits, _ = self.forward(
+<span class="ln">509</span>                next_token,
+<span class="ln">510</span>                inference_params=inference_params
+<span class="ln">511</span>            )
+<span class="ln">512</span>            
+<span class="ln">513</span>            logits = logits[:, -1, :] / temperature
+<span class="ln">514</span>            
+<span class="ln">515</span>            if top_k is not None:
+<span class="ln">516</span>                v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
+<span class="ln">517</span>                logits[logits &lt; v[:, [-1]]] = -float(&quot;inf&quot;)
+<span class="ln">518</span>            
+<span class="ln">519</span>            if top_p &lt; 1.0:
+<span class="ln">520</span>                sorted_logits, sorted_indices = torch.sort(logits, descending=True)
+<span class="ln">521</span>                cumulative_probs = torch.cumsum(F.softmax(sorted_logits, dim=-1), dim=-1)
+<span class="ln">522</span>                sorted_indices_to_remove = cumulative_probs &gt; top_p
+<span class="ln">523</span>                sorted_indices_to_remove[:, 1:] = sorted_indices_to_remove[:, :-1].clone()
+<span class="ln">524</span>                sorted_indices_to_remove[:, 0] = 0
+<span class="ln">525</span>                indices_to_remove = sorted_indices_to_remove.scatter(1, sorted_indices, sorted_indices_to_remove)
+<span class="ln">526</span>                logits[indices_to_remove] = -float(&quot;inf&quot;)
+<span class="ln">527</span>            
+<span class="ln">528</span>            probs = F.softmax(logits, dim=-1)
+<span class="ln">529</span>            next_token = torch.multinomial(probs, num_samples=1)
+<span class="ln">530</span>            input_ids = torch.cat([input_ids, next_token], dim=1)
+<span class="ln">531</span>            
+<span class="ln">532</span>            if stop_tokens and next_token.item() in stop_tokens:
+<span class="ln">533</span>                break
+<span class="ln">534</span>        
+<span class="ln">535</span>        return input_ids</div><div class="annot-expl"><h3>generate<span class="annot-kind">method</span></h3><p>Generate tokens using recurrent mode (O(1) per token).</p><ul class="comment-list"><li>Initialize inference cache</li><li>Process prompt (parallel)</li><li>Generate new tokens (recurrent)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">538</span>    def from_pretrained_name(cls, name: str) -&gt; &quot;Mamba&quot;:
+<span class="ln">539</span>        if name not in MAMBA_CONFIGS:
+<span class="ln">540</span>            raise ValueError(f&quot;Unknown model: {name}. Choose from {list(MAMBA_CONFIGS.keys())}&quot;)
+<span class="ln">541</span>        return cls(MAMBA_CONFIGS[name])</div><div class="annot-expl"><h3>from_pretrained_name<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">543</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">544</span>        n_params = sum(p.numel() for p in self.parameters())
+<span class="ln">545</span>        if non_embedding:
+<span class="ln">546</span>            n_params -= self.embedding.weight.numel()
+<span class="ln">547</span>        return n_params</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">549</span>    def allocate_inference_cache(self, batch_size: int, max_seqlen: int, dtype: torch.dtype = torch.float32, device: str = None):
+<span class="ln">550</span>        &quot;&quot;&quot;Allocate inference cache for recurrent generation.&quot;&quot;&quot;
+<span class="ln">551</span>        if device is None:
+<span class="ln">552</span>            device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+<span class="ln">553</span>        return {
+<span class="ln">554</span>            &#x27;seq_idx&#x27;: 0,
+<span class="ln">555</span>            &#x27;conv_state&#x27;: torch.zeros(
+<span class="ln">556</span>                batch_size, self.config.d_inner, self.config.d_conv - 1,
+<span class="ln">557</span>                device=device, dtype=dtype
+<span class="ln">558</span>            ),
+<span class="ln">559</span>            &#x27;ssm_state&#x27;: torch.zeros(
+<span class="ln">560</span>                batch_size, self.config.d_inner, self.config.d_state,
+<span class="ln">561</span>                device=device, dtype=dtype
+<span class="ln">562</span>            )
+<span class="ln">563</span>        }</div><div class="annot-expl"><h3>allocate_inference_cache<span class="annot-kind">method</span></h3><p>Allocate inference cache for recurrent generation.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">570</span>def mamba_loss(logits: Tensor, targets: Tensor) -&gt; Tensor:
+<span class="ln">571</span>    return F.cross_entropy(
+<span class="ln">572</span>        logits.view(-1, logits.size(-1)),
+<span class="ln">573</span>        targets.view(-1),
+<span class="ln">574</span>        ignore_index=-1
+<span class="ln">575</span>    )</div><div class="annot-expl"><h3>mamba_loss<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>353,152</td>
+      <td>353,152</td>
+      <td>6.33 ms</td>
+      <td>6.28 ms</td>
+      <td>316 samples/s</td>
+      <td>tokens(2,32)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</h2>
+
+<p>Implementation of <strong>Mamba</strong> from the paper:</p>
+<p>&gt; <a href="https://arxiv.org/abs/2312.00752">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a> (Gu &amp; Dao, 2023)</p>
+
+<h3>Key Features</h3>
+
+<ul><li><strong>Selective State Spaces (S6)</strong>: Input-dependent SSM parameters (B, C, Δ)</li>
+<li><strong>Linear-time complexity</strong>: O(L) training and O(1) inference per token</li>
+<li><strong>Hardware-aware parallel scan</strong>: Efficient associative scan algorithm</li>
+<li><strong>No attention</strong>: Replaces quadratic attention with selective SSM</li>
+<li><strong>Long context</strong>: Handles unlimited context length efficiently</li>
+<li><strong>Matches Transformer quality</strong>: On language modeling benchmarks</li>
+</ul>
+<h3>Architecture</h3>
+
+<pre class='md-code'><code>Mamba Block:
+├── RMSNorm
+├── In-Projection (x, z, dt, B, C)
+├── Conv1D (depthwise, local context)
+├── SiLU
+├── Selective SSM (S6)
+│   ├── Discretization (Δ)
+│   ├── A (state transition)
+│   ├── B, C (input/output projections)
+│   └── Parallel Scan / Recurrent Step
+├── SiLU (gate from z)
+├── Out-Projection
+└── Residual</code></pre>
+
+<h3>Quick Start</h3>
+
+<pre class='md-code'><code>import torch
+from mamba import Mamba, MambaConfig
+
+# Create small model for testing
+config = MambaConfig(
+    d_model=256,
+    n_layers=4,
+    vocab_size=1000,
+    d_state=16,
+    d_conv=4,
+    expand=2
+)
+model = Mamba(config)
+
+# Forward pass (parallel)
+x = torch.randint(0, 1000, (2, 32))
+logits, loss = model(x, targets=x)
+
+# Generate using recurrent mode (O(1) per token)
+prompt = torch.randint(0, 1000, (1, 10))
+generated = model.generate(prompt, max_new_tokens=20, temperature=0.8)
+
+# Load preset config
+model_130m = Mamba.from_pretrained_name(&quot;130M&quot;)
+print(f&quot;Params: {model_130m.get_num_params():,}&quot;)</code></pre>
+
+<h3>Files</h3>
+
+<table class='md-table'><tr><td>File</td><td>Description</td></tr>
+<tr><td><code>mamba.py</code></td><td>Main implementation</td></tr>
+<tr><td><code>test_mamba.py</code></td><td>Unit &amp; integration tests</td></tr>
+<tr><td><code>paper.yaml</code></td><td>Paper metadata</td></tr>
+<tr><td><code>config.py</code></td><td>Training configurations</td></tr>
+<tr><td><code>train.py</code></td><td>Training script</td></tr>
+<tr><td><code>eval.py</code></td><td>Evaluation script</td></tr>
+<tr><td><code>inference.py</code></td><td>Inference utilities</td></tr>
+<tr><td><code>benchmark.py</code></td><td>Benchmarking</td></tr>
+<tr><td><code>examples/</code></td><td>Example scripts</td></tr>
+</table>
+<h3>Running Tests</h3>
+
+<pre class='md-code'><code>cd paper_implementations/05_transformers_llm/mamba
+pytest test_mamba.py -v</code></pre>
+
+<h3>Training</h3>
+
+<pre class='md-code'><code>python train.py --config smoke  # Quick CPU test
+python train.py --config dev    # Small GPU run
+python train.py --config paper  # Full reproduction (multi-GPU)</code></pre>
+
+<h3>Model Specifications (from paper)</h3>
+
+<table class='md-table'><tr><td>Model</td><td>d_model</td><td>Layers</td><td>d_state</td><td>d_conv</td><td>Expand</td><td>Params</td></tr>
+<tr><td>Mamba-130M</td><td>768</td><td>24</td><td>16</td><td>4</td><td>2</td><td>~130M</td></tr>
+<tr><td>Mamba-370M</td><td>1024</td><td>24</td><td>16</td><td>4</td><td>2</td><td>~370M</td></tr>
+<tr><td>Mamba-790M</td><td>1536</td><td>24</td><td>16</td><td>4</td><td>2</td><td>~790M</td></tr>
+<tr><td>Mamba-1.4B</td><td>2048</td><td>24</td><td>16</td><td>4</td><td>2</td><td>~1.4B</td></tr>
+<tr><td>Mamba-2.8B</td><td>2560</td><td>48</td><td>16</td><td>4</td><td>2</td><td>~2.8B</td></tr>
+</table>
+<h3>Key Concepts</h3>
+
+<h4>Selective State Spaces (S6)</h4>
+<p>Unlike traditional SSMs (S4) with fixed A, B, C matrices, Mamba makes B, C, and Δ <strong>input-dependent</strong>:</p>
+<ul><li><strong>Δ (delta)</strong>: Controls timescale/step size (input-dependent)</li>
+<li><strong>B</strong>: Input projection (input-dependent)</li>
+<li><strong>C</strong>: Output projection (input-dependent)</li>
+<li><strong>A</strong>: State transition (fixed, initialized log-space)</li>
+</ul>
+<h4>Parallel Scan (Associative Scan)</h4>
+<p>Training uses parallel scan algorithm for O(L) time:</p>
+<pre class='md-code'><code>h_t = A_t * h_{t-1} + B_t * u_t
+y_t = C_t * h_t + D * u_t</code></pre>
+<p>This is computed in parallel using associative scan (like prefix sum).</p>
+
+<h4>Recurrent Inference</h4>
+<p>Inference runs in recurrent mode with O(1) per token:</p>
+<ul><li>Maintains <code>conv_state</code> (for Conv1D) and <code>ssm_state</code> (for SSM)</li>
+<li>No KV cache needed (unlike Transformers)</li>
+<li>Constant memory regardless of sequence length</li>
+</ul>
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@article{gu2023mamba,
+  title={Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+  author={Gu, Albert and Dao, Tri},
+  journal={arXiv preprint arXiv:2312.00752},
+  year={2023}
+}</code></pre>
+
+<h3>License</h3>
+
+<p>Apache 2.0 (original paper), MIT (this implementation)</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>05_transformers_llm/mamba</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

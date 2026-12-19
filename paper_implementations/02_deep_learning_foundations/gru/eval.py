@@ -75,7 +75,7 @@ def evaluate(model, loader, criterion, device, config):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=f"Evaluate Gru")
+    parser = argparse.ArgumentParser(description=f"Evaluate GRU")
     parser.add_argument("--checkpoint", required=True, help="Path to checkpoint (.pt)")
     parser.add_argument("--config", default="paper", choices=list(__import__("config").CONFIGS.keys()))
     parser.add_argument("--device", default=None, help="Override device")

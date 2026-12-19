@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixtral of Experts · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link active" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Transformers &amp; LLMs / mixtral</div>
+<header class="paper-header">
+  <h1>Mixtral of Experts</h1>
+  <div class="authors">Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas et al.</div>
+  <div class="paper-meta">
+    <b>2024</b> · arXiv preprint · <a href="https://arxiv.org/abs/2401.04088" target="_blank">arXiv:2401.04088</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">llm</span><span class="chip">mixture-of-experts</span><span class="chip">moe</span><span class="chip">sparse-model</span><span class="chip">efficient-training</span><span class="chip">open-weights</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">First open-weight Mixture-of-Experts LLM; 8 experts with top-2 routing; matches LLaMA 2 70B with 13B active params; Apache 2.0</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Top-2 expert routing</div><div class="math">$$y=\sum_{i=1}^{N} \mathrm{TopK}\!\left(\mathrm{softmax}(W_r x)\right)_i \cdot \mathrm{FFN}_i(x)$$</div></div><div class="eq"><div class="eq-title">Router load-balancing aux loss</div><div class="math">$$\mathcal{L}_{aux}=\alpha\cdot \mathrm{KL}\!\left(\frac{1}{T}\sum_t p_t\,\Big\|\, \frac{1}{N}\mathbf{1}\right)$$</div></div><div class="eq"><div class="eq-title">Active parameter ratio</div><div class="math">$$\frac{2}{8}\text{ experts active per token} \;\Rightarrow\; \sim 13\text{B active of }46.7\text{B total}$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/05_transformers_llm/mixtral/mixtral.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Mixtral of Experts</p>
+<p>Implementation based on: https://arxiv.org/abs/2401.04088</p>
+
+<p>Key innovations:</p>
+<ul><li>Mixture of Experts (MoE) with 8 experts per layer</li>
+<li>Top-2 expert routing (each token routed to 2 experts)</li>
+<li>Based on Mistral 7B architecture (SWA + GQA + RoPE + SwiGLU + RMSNorm)</li>
+<li>~46.7B total params, ~13B active params per token</li>
+<li>Matches/outperforms LLaMA 2 70B with 5x fewer active params</li>
+<li>Apache 2.0 license</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">23</span>class MixtralConfig:
+<span class="ln">24</span>    &quot;&quot;&quot;Configuration for Mixtral models.&quot;&quot;&quot;
+<span class="ln">25</span>    # Mixtral 8x7B (only model in paper)
+<span class="ln">26</span>    dim: int = 4096
+<span class="ln">27</span>    n_layers: int = 32
+<span class="ln">28</span>    n_heads: int = 32
+<span class="ln">29</span>    n_kv_heads: int = 8  # GQA
+<span class="ln">30</span>    vocab_size: int = 32000
+<span class="ln">31</span>    hidden_dim: Optional[int] = None  # None -&gt; computed; preset sets 14336
+<span class="ln">32</span>    max_seq_len: int = 32768  # Supports long context
+<span class="ln">33</span>    sliding_window: int = 4096  # SWA window
+<span class="ln">34</span>    norm_eps: float = 1e-5
+<span class="ln">35</span>    rope_theta: float = 1000000.0
+<span class="ln">36</span>    dropout: float = 0.0
+<span class="ln">37</span>    tie_weights: bool = True
+<span class="ln">38</span>    
+<span class="ln">39</span>    # MoE specific
+<span class="ln">40</span>    num_experts: int = 8
+<span class="ln">41</span>    num_experts_per_tok: int = 2  # top-2 routing
+<span class="ln">42</span>    router_aux_loss_coef: float = 0.001  # Load balancing loss coefficient
+<span class="ln">43</span>    
+<span class="ln">44</span>    @property
+<span class="ln">45</span>    def head_dim(self) -&gt; int:
+<span class="ln">46</span>        return self.dim // self.n_heads
+<span class="ln">47</span>    
+<span class="ln">48</span>    @property
+<span class="ln">49</span>    def ffn_hidden_dim(self) -&gt; int:
+<span class="ln">50</span>        if self.hidden_dim is not None:
+<span class="ln">51</span>            return self.hidden_dim
+<span class="ln">52</span>        hidden = int(4 * self.dim * 2 / 3)
+<span class="ln">53</span>        return ((hidden + 255) // 256) * 256
+<span class="ln">54</span>    
+<span class="ln">55</span>    @property
+<span class="ln">56</span>    def actual_n_kv_heads(self) -&gt; int:
+<span class="ln">57</span>        return self.n_kv_heads</div><div class="annot-expl"><h3>MixtralConfig<span class="annot-kind">class</span></h3><p>Configuration for Mixtral models.</p><ul class="comment-list"><li>Mixtral 8x7B (only model in paper)</li><li>MoE specific</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">45</span>    def head_dim(self) -&gt; int:
+<span class="ln">46</span>        return self.dim // self.n_heads</div><div class="annot-expl"><h3>head_dim<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">49</span>    def ffn_hidden_dim(self) -&gt; int:
+<span class="ln">50</span>        if self.hidden_dim is not None:
+<span class="ln">51</span>            return self.hidden_dim
+<span class="ln">52</span>        hidden = int(4 * self.dim * 2 / 3)
+<span class="ln">53</span>        return ((hidden + 255) // 256) * 256</div><div class="annot-expl"><h3>ffn_hidden_dim<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">56</span>    def actual_n_kv_heads(self) -&gt; int:
+<span class="ln">57</span>        return self.n_kv_heads</div><div class="annot-expl"><h3>actual_n_kv_heads<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">75</span>class RMSNorm(nn.Module):
+<span class="ln">76</span>    def __init__(self, dim: int, eps: float = 1e-5):
+<span class="ln">77</span>        super().__init__()
+<span class="ln">78</span>        self.eps = eps
+<span class="ln">79</span>        self.weight = nn.Parameter(torch.ones(dim))
+<span class="ln">80</span>    
+<span class="ln">81</span>    def _norm(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">82</span>        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+<span class="ln">83</span>    
+<span class="ln">84</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">85</span>        return self._norm(x.float()).type_as(x) * self.weight</div><div class="annot-expl"><h3>RMSNorm<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">76</span>    def __init__(self, dim: int, eps: float = 1e-5):
+<span class="ln">77</span>        super().__init__()
+<span class="ln">78</span>        self.eps = eps
+<span class="ln">79</span>        self.weight = nn.Parameter(torch.ones(dim))</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">81</span>    def _norm(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">82</span>        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)</div><div class="annot-expl"><h3>_norm<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">84</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">85</span>        return self._norm(x.float()).type_as(x) * self.weight</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">88</span>def precompute_freqs_cis(dim: int, end: int, theta: float = 1000000.0) -&gt; torch.Tensor:
+<span class="ln">89</span>    freqs = 1.0 / (theta ** (torch.arange(0, dim, 2)[: (dim // 2)].float() / dim))
+<span class="ln">90</span>    t = torch.arange(end, device=freqs.device, dtype=torch.float32)
+<span class="ln">91</span>    freqs = torch.outer(t, freqs)
+<span class="ln">92</span>    return torch.polar(torch.ones_like(freqs), freqs)</div><div class="annot-expl"><h3>precompute_freqs_cis<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">95</span>def apply_rotary_emb(xq: torch.Tensor, xk: torch.Tensor, freqs_cis: torch.Tensor) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+<span class="ln">96</span>    xq_ = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))
+<span class="ln">97</span>    xk_ = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))
+<span class="ln">98</span>    freqs_cis = freqs_cis.unsqueeze(0).unsqueeze(2)
+<span class="ln">99</span>    xq_out = torch.view_as_real(xq_ * freqs_cis).flatten(3)
+<span class="ln">100</span>    xk_out = torch.view_as_real(xk_ * freqs_cis).flatten(3)
+<span class="ln">101</span>    return xq_out.type_as(xq), xk_out.type_as(xk)</div><div class="annot-expl"><h3>apply_rotary_emb<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">104</span>class SwiGLU(nn.Module):
+<span class="ln">105</span>    def __init__(self, dim: int, hidden_dim: int):
+<span class="ln">106</span>        super().__init__()
+<span class="ln">107</span>        self.w1 = nn.Linear(dim, hidden_dim, bias=False)
+<span class="ln">108</span>        self.w2 = nn.Linear(dim, hidden_dim, bias=False)
+<span class="ln">109</span>        self.w3 = nn.Linear(hidden_dim, dim, bias=False)
+<span class="ln">110</span>    
+<span class="ln">111</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">112</span>        return self.w3(F.silu(self.w1(x)) * self.w2(x))</div><div class="annot-expl"><h3>SwiGLU<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">105</span>    def __init__(self, dim: int, hidden_dim: int):
+<span class="ln">106</span>        super().__init__()
+<span class="ln">107</span>        self.w1 = nn.Linear(dim, hidden_dim, bias=False)
+<span class="ln">108</span>        self.w2 = nn.Linear(dim, hidden_dim, bias=False)
+<span class="ln">109</span>        self.w3 = nn.Linear(hidden_dim, dim, bias=False)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">111</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">112</span>        return self.w3(F.silu(self.w1(x)) * self.w2(x))</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">119</span>class MoELayer(nn.Module):
+<span class="ln">120</span>    &quot;&quot;&quot;
+<span class="ln">121</span>    Mixture of Experts layer with top-k routing.
+<span class="ln">122</span>    
+<span class="ln">123</span>    Each expert is a SwiGLU FFN. Router selects top-k experts per token.
+<span class="ln">124</span>    Includes auxiliary loss for load balancing.
+<span class="ln">125</span>    &quot;&quot;&quot;
+<span class="ln">126</span>    
+<span class="ln">127</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">128</span>        super().__init__()
+<span class="ln">129</span>        self.config = config
+<span class="ln">130</span>        self.num_experts = config.num_experts
+<span class="ln">131</span>        self.top_k = config.num_experts_per_tok
+<span class="ln">132</span>        self.dim = config.dim
+<span class="ln">133</span>        self.hidden_dim = config.ffn_hidden_dim
+<span class="ln">134</span>        
+<span class="ln">135</span>        # Expert networks (each is a SwiGLU)
+<span class="ln">136</span>        self.experts = nn.ModuleList([
+<span class="ln">137</span>            SwiGLU(config.dim, config.ffn_hidden_dim)
+<span class="ln">138</span>            for _ in range(config.num_experts)
+<span class="ln">139</span>        ])
+<span class="ln">140</span>        
+<span class="ln">141</span>        # Router (gate) - projects to num_experts logits
+<span class="ln">142</span>        self.gate = nn.Linear(config.dim, config.num_experts, bias=False)
+<span class="ln">143</span>        
+<span class="ln">144</span>        self.aux_loss_coef = config.router_aux_loss_coef
+<span class="ln">145</span>    
+<span class="ln">146</span>    def forward(self, x: torch.Tensor) -&gt; Tuple[torch.Tensor, Optional[torch.Tensor]]:
+<span class="ln">147</span>        &quot;&quot;&quot;
+<span class="ln">148</span>        Args:
+<span class="ln">149</span>            x: (batch * seq_len, dim) or (batch, seq_len, dim)
+<span class="ln">150</span>        Returns:
+<span class="ln">151</span>            out: same shape as input
+<span class="ln">152</span>            aux_loss: scalar tensor for load balancing (None if not training)
+<span class="ln">153</span>        &quot;&quot;&quot;
+<span class="ln">154</span>        original_shape = x.shape
+<span class="ln">155</span>        if x.dim() == 3:
+<span class="ln">156</span>            batch, seq_len, dim = x.shape
+<span class="ln">157</span>            x = x.view(-1, dim)  # (batch * seq_len, dim)
+<span class="ln">158</span>        else:
+<span class="ln">159</span>            batch = 1
+<span class="ln">160</span>            seq_len = x.shape[0]
+<span class="ln">161</span>        
+<span class="ln">162</span>        # Router logits: (batch * seq_len, num_experts)
+<span class="ln">163</span>        router_logits = self.gate(x)
+<span class="ln">164</span>        
+<span class="ln">165</span>        # Top-k routing
+<span class="ln">166</span>        router_probs = F.softmax(router_logits, dim=-1)
+<span class="ln">167</span>        expert_weights, expert_indices = torch.topk(router_probs, self.top_k, dim=-1)
+<span class="ln">168</span>        # expert_weights: (batch * seq_len, top_k)
+<span class="ln">169</span>        # expert_indices: (batch * seq_len, top_k)
+<span class="ln">170</span>        
+<span class="ln">171</span>        # Normalize expert weights
+<span class="ln">172</span>        expert_weights = expert_weights / expert_weights.sum(dim=-1, keepdim=True)
+<span class="ln">173</span>        
+<span class="ln">174</span>        # Dispatch to experts
+<span class="ln">175</span>        # One-hot for scatter: (batch * seq_len, top_k, num_experts)
+<span class="ln">176</span>        expert_mask = F.one_hot(expert_indices, num_classes=self.num_experts).float()
+<span class="ln">177</span>        # Combine weights with mask: (batch * seq_len, num_experts)
+<span class="ln">178</span>        dispatch_weights = (expert_mask * expert_weights.unsqueeze(-1)).sum(dim=1)
+<span class="ln">179</span>        
+<span class="ln">180</span>        # Compute expert outputs
+<span class="ln">181</span>        expert_outputs = []
+<span class="ln">182</span>        for expert in self.experts:
+<span class="ln">183</span>            expert_outputs.append(expert(x))  # (batch * seq_len, dim)
+<span class="ln">184</span>        expert_outputs = torch.stack(expert_outputs, dim=1)  # (batch * seq_len, num_experts, dim)
+<span class="ln">185</span>        
+<span class="ln">186</span>        # Combine: (batch * seq_len, num_experts, dim) * (batch * seq_len, num_experts, 1)
+<span class="ln">187</span>        out = (expert_outputs * dispatch_weights.unsqueeze(-1)).sum(dim=1)
+<span class="ln">188</span>        
+<span class="ln">189</span>        # Auxiliary load balancing loss
+<span class="ln">190</span>        aux_loss = None
+<span class="ln">191</span>        if self.training and self.aux_loss_coef &gt; 0:
+<span class="ln">192</span>            # Fraction of tokens routed to each expert
+<span class="ln">193</span>            tokens_per_expert = dispatch_weights.mean(dim=0)  # (num_experts,)
+<span class="ln">194</span>            # Uniform target distribution
+<span class="ln">195</span>            uniform = torch.full_like(tokens_per_expert, 1.0 / self.num_experts)
+<span class="ln">196</span>            # KL divergence or simple MSE
+<span class="ln">197</span>            aux_loss = torch.sum(tokens_per_expert * (torch.log(tokens_per_expert + 1e-10) - torch.log(uniform + 1e-10)))
+<span class="ln">198</span>            aux_loss = aux_loss * self.aux_loss_coef
+<span class="ln">199</span>        
+<span class="ln">200</span>        # Restore shape
+<span class="ln">201</span>        out = out.view(original_shape)
+<span class="ln">202</span>        return out, aux_loss</div><div class="annot-expl"><h3>MoELayer<span class="annot-kind">class</span></h3><p>Mixture of Experts layer with top-k routing.</p>
+
+<p>Each expert is a SwiGLU FFN. Router selects top-k experts per token.</p>
+<p>Includes auxiliary loss for load balancing.</p><ul class="comment-list"><li>Expert networks (each is a SwiGLU)</li><li>Router (gate) - projects to num_experts logits</li><li>Router logits: (batch * seq_len, num_experts)</li><li>Top-k routing</li><li>expert_weights: (batch * seq_len, top_k)</li><li>expert_indices: (batch * seq_len, top_k)</li><li>Normalize expert weights</li><li>Dispatch to experts</li><li>One-hot for scatter: (batch * seq_len, top_k, num_experts)</li><li>Combine weights with mask: (batch * seq_len, num_experts)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">127</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">128</span>        super().__init__()
+<span class="ln">129</span>        self.config = config
+<span class="ln">130</span>        self.num_experts = config.num_experts
+<span class="ln">131</span>        self.top_k = config.num_experts_per_tok
+<span class="ln">132</span>        self.dim = config.dim
+<span class="ln">133</span>        self.hidden_dim = config.ffn_hidden_dim
+<span class="ln">134</span>        
+<span class="ln">135</span>        # Expert networks (each is a SwiGLU)
+<span class="ln">136</span>        self.experts = nn.ModuleList([
+<span class="ln">137</span>            SwiGLU(config.dim, config.ffn_hidden_dim)
+<span class="ln">138</span>            for _ in range(config.num_experts)
+<span class="ln">139</span>        ])
+<span class="ln">140</span>        
+<span class="ln">141</span>        # Router (gate) - projects to num_experts logits
+<span class="ln">142</span>        self.gate = nn.Linear(config.dim, config.num_experts, bias=False)
+<span class="ln">143</span>        
+<span class="ln">144</span>        self.aux_loss_coef = config.router_aux_loss_coef</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Expert networks (each is a SwiGLU)</li><li>Router (gate) - projects to num_experts logits</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">146</span>    def forward(self, x: torch.Tensor) -&gt; Tuple[torch.Tensor, Optional[torch.Tensor]]:
+<span class="ln">147</span>        &quot;&quot;&quot;
+<span class="ln">148</span>        Args:
+<span class="ln">149</span>            x: (batch * seq_len, dim) or (batch, seq_len, dim)
+<span class="ln">150</span>        Returns:
+<span class="ln">151</span>            out: same shape as input
+<span class="ln">152</span>            aux_loss: scalar tensor for load balancing (None if not training)
+<span class="ln">153</span>        &quot;&quot;&quot;
+<span class="ln">154</span>        original_shape = x.shape
+<span class="ln">155</span>        if x.dim() == 3:
+<span class="ln">156</span>            batch, seq_len, dim = x.shape
+<span class="ln">157</span>            x = x.view(-1, dim)  # (batch * seq_len, dim)
+<span class="ln">158</span>        else:
+<span class="ln">159</span>            batch = 1
+<span class="ln">160</span>            seq_len = x.shape[0]
+<span class="ln">161</span>        
+<span class="ln">162</span>        # Router logits: (batch * seq_len, num_experts)
+<span class="ln">163</span>        router_logits = self.gate(x)
+<span class="ln">164</span>        
+<span class="ln">165</span>        # Top-k routing
+<span class="ln">166</span>        router_probs = F.softmax(router_logits, dim=-1)
+<span class="ln">167</span>        expert_weights, expert_indices = torch.topk(router_probs, self.top_k, dim=-1)
+<span class="ln">168</span>        # expert_weights: (batch * seq_len, top_k)
+<span class="ln">169</span>        # expert_indices: (batch * seq_len, top_k)
+<span class="ln">170</span>        
+<span class="ln">171</span>        # Normalize expert weights
+<span class="ln">172</span>        expert_weights = expert_weights / expert_weights.sum(dim=-1, keepdim=True)
+<span class="ln">173</span>        
+<span class="ln">174</span>        # Dispatch to experts
+<span class="ln">175</span>        # One-hot for scatter: (batch * seq_len, top_k, num_experts)
+<span class="ln">176</span>        expert_mask = F.one_hot(expert_indices, num_classes=self.num_experts).float()
+<span class="ln">177</span>        # Combine weights with mask: (batch * seq_len, num_experts)
+<span class="ln">178</span>        dispatch_weights = (expert_mask * expert_weights.unsqueeze(-1)).sum(dim=1)
+<span class="ln">179</span>        
+<span class="ln">180</span>        # Compute expert outputs
+<span class="ln">181</span>        expert_outputs = []
+<span class="ln">182</span>        for expert in self.experts:
+<span class="ln">183</span>            expert_outputs.append(expert(x))  # (batch * seq_len, dim)
+<span class="ln">184</span>        expert_outputs = torch.stack(expert_outputs, dim=1)  # (batch * seq_len, num_experts, dim)
+<span class="ln">185</span>        
+<span class="ln">186</span>        # Combine: (batch * seq_len, num_experts, dim) * (batch * seq_len, num_experts, 1)
+<span class="ln">187</span>        out = (expert_outputs * dispatch_weights.unsqueeze(-1)).sum(dim=1)
+<span class="ln">188</span>        
+<span class="ln">189</span>        # Auxiliary load balancing loss
+<span class="ln">190</span>        aux_loss = None
+<span class="ln">191</span>        if self.training and self.aux_loss_coef &gt; 0:
+<span class="ln">192</span>            # Fraction of tokens routed to each expert
+<span class="ln">193</span>            tokens_per_expert = dispatch_weights.mean(dim=0)  # (num_experts,)
+<span class="ln">194</span>            # Uniform target distribution
+<span class="ln">195</span>            uniform = torch.full_like(tokens_per_expert, 1.0 / self.num_experts)
+<span class="ln">196</span>            # KL divergence or simple MSE
+<span class="ln">197</span>            aux_loss = torch.sum(tokens_per_expert * (torch.log(tokens_per_expert + 1e-10) - torch.log(uniform + 1e-10)))
+<span class="ln">198</span>            aux_loss = aux_loss * self.aux_loss_coef
+<span class="ln">199</span>        
+<span class="ln">200</span>        # Restore shape
+<span class="ln">201</span>        out = out.view(original_shape)
+<span class="ln">202</span>        return out, aux_loss</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Args:</p>
+<p>    x: (batch * seq_len, dim) or (batch, seq_len, dim)</p>
+<p>Returns:</p>
+<p>    out: same shape as input</p>
+<p>    aux_loss: scalar tensor for load balancing (None if not training)</p><ul class="comment-list"><li>Router logits: (batch * seq_len, num_experts)</li><li>Top-k routing</li><li>expert_weights: (batch * seq_len, top_k)</li><li>expert_indices: (batch * seq_len, top_k)</li><li>Normalize expert weights</li><li>Dispatch to experts</li><li>One-hot for scatter: (batch * seq_len, top_k, num_experts)</li><li>Combine weights with mask: (batch * seq_len, num_experts)</li><li>Compute expert outputs</li><li>Combine: (batch * seq_len, num_experts, dim) * (batch * seq_len, num_experts, 1)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">209</span>class SlidingWindowAttention(nn.Module):
+<span class="ln">210</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">211</span>        super().__init__()
+<span class="ln">212</span>        self.config = config
+<span class="ln">213</span>        self.n_heads = config.n_heads
+<span class="ln">214</span>        self.n_kv_heads = config.actual_n_kv_heads
+<span class="ln">215</span>        self.head_dim = config.head_dim
+<span class="ln">216</span>        self.n_rep = self.n_heads // self.n_kv_heads
+<span class="ln">217</span>        self.sliding_window = config.sliding_window
+<span class="ln">218</span>        
+<span class="ln">219</span>        self.wq = nn.Linear(config.dim, config.n_heads * self.head_dim, bias=False)
+<span class="ln">220</span>        self.wk = nn.Linear(config.dim, self.n_kv_heads * self.head_dim, bias=False)
+<span class="ln">221</span>        self.wv = nn.Linear(config.dim, self.n_kv_heads * self.head_dim, bias=False)
+<span class="ln">222</span>        self.wo = nn.Linear(config.n_heads * self.head_dim, config.dim, bias=False)
+<span class="ln">223</span>        
+<span class="ln">224</span>        self.dropout = nn.Dropout(config.dropout)
+<span class="ln">225</span>        
+<span class="ln">226</span>        self.register_buffer(&quot;freqs_cis&quot;, precompute_freqs_cis(
+<span class="ln">227</span>            self.head_dim, config.max_seq_len * 2, config.rope_theta
+<span class="ln">228</span>        ), persistent=False)
+<span class="ln">229</span>    
+<span class="ln">230</span>    def forward(
+<span class="ln">231</span>        self,
+<span class="ln">232</span>        x: torch.Tensor,
+<span class="ln">233</span>        start_pos: int = 0,
+<span class="ln">234</span>        mask: Optional[torch.Tensor] = None,
+<span class="ln">235</span>        freqs_cis: Optional[torch.Tensor] = None
+<span class="ln">236</span>    ) -&gt; torch.Tensor:
+<span class="ln">237</span>        bsz, seqlen, _ = x.shape
+<span class="ln">238</span>        
+<span class="ln">239</span>        xq = self.wq(x).view(bsz, seqlen, self.n_heads, self.head_dim)
+<span class="ln">240</span>        xk = self.wk(x).view(bsz, seqlen, self.n_kv_heads, self.head_dim)
+<span class="ln">241</span>        xv = self.wv(x).view(bsz, seqlen, self.n_kv_heads, self.head_dim)
+<span class="ln">242</span>        
+<span class="ln">243</span>        if freqs_cis is None:
+<span class="ln">244</span>            freqs_cis = self.freqs_cis[start_pos : start_pos + seqlen]
+<span class="ln">245</span>        xq, xk = apply_rotary_emb(xq, xk, freqs_cis)
+<span class="ln">246</span>        
+<span class="ln">247</span>        if self.n_rep &gt; 1:
+<span class="ln">248</span>            xk = xk.repeat_interleave(self.n_rep, dim=2)
+<span class="ln">249</span>            xv = xv.repeat_interleave(self.n_rep, dim=2)
+<span class="ln">250</span>        
+<span class="ln">251</span>        xq = xq.transpose(1, 2)
+<span class="ln">252</span>        xk = xk.transpose(1, 2)
+<span class="ln">253</span>        xv = xv.transpose(1, 2)
+<span class="ln">254</span>        
+<span class="ln">255</span>        # Sliding window mask
+<span class="ln">256</span>        if self.sliding_window is not None and seqlen &gt; 1:
+<span class="ln">257</span>            window_mask = torch.full((seqlen, seqlen), float(&quot;-inf&quot;), device=x.device)
+<span class="ln">258</span>            window_mask = torch.triu(window_mask, diagonal=1)
+<span class="ln">259</span>            window_mask = window_mask + torch.tril(window_mask, diagonal=-self.sliding_window)
+<span class="ln">260</span>            window_mask = window_mask.unsqueeze(0).unsqueeze(0)
+<span class="ln">261</span>            
+<span class="ln">262</span>            if mask is not None:
+<span class="ln">263</span>                mask = mask + window_mask
+<span class="ln">264</span>            else:
+<span class="ln">265</span>                mask = window_mask
+<span class="ln">266</span>        
+<span class="ln">267</span>        scores = torch.matmul(xq, xk.transpose(-2, -1)) / math.sqrt(self.head_dim)
+<span class="ln">268</span>        
+<span class="ln">269</span>        if mask is not None:
+<span class="ln">270</span>            scores = scores + mask
+<span class="ln">271</span>        
+<span class="ln">272</span>        scores = F.softmax(scores.float(), dim=-1).type_as(xq)
+<span class="ln">273</span>        scores = self.dropout(scores)
+<span class="ln">274</span>        
+<span class="ln">275</span>        output = torch.matmul(scores, xv)
+<span class="ln">276</span>        output = output.transpose(1, 2).contiguous().view(bsz, seqlen, -1)
+<span class="ln">277</span>        
+<span class="ln">278</span>        return self.wo(output)</div><div class="annot-expl"><h3>SlidingWindowAttention<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Sliding window mask</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">210</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">211</span>        super().__init__()
+<span class="ln">212</span>        self.config = config
+<span class="ln">213</span>        self.n_heads = config.n_heads
+<span class="ln">214</span>        self.n_kv_heads = config.actual_n_kv_heads
+<span class="ln">215</span>        self.head_dim = config.head_dim
+<span class="ln">216</span>        self.n_rep = self.n_heads // self.n_kv_heads
+<span class="ln">217</span>        self.sliding_window = config.sliding_window
+<span class="ln">218</span>        
+<span class="ln">219</span>        self.wq = nn.Linear(config.dim, config.n_heads * self.head_dim, bias=False)
+<span class="ln">220</span>        self.wk = nn.Linear(config.dim, self.n_kv_heads * self.head_dim, bias=False)
+<span class="ln">221</span>        self.wv = nn.Linear(config.dim, self.n_kv_heads * self.head_dim, bias=False)
+<span class="ln">222</span>        self.wo = nn.Linear(config.n_heads * self.head_dim, config.dim, bias=False)
+<span class="ln">223</span>        
+<span class="ln">224</span>        self.dropout = nn.Dropout(config.dropout)
+<span class="ln">225</span>        
+<span class="ln">226</span>        self.register_buffer(&quot;freqs_cis&quot;, precompute_freqs_cis(
+<span class="ln">227</span>            self.head_dim, config.max_seq_len * 2, config.rope_theta
+<span class="ln">228</span>        ), persistent=False)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">230</span>    def forward(
+<span class="ln">231</span>        self,
+<span class="ln">232</span>        x: torch.Tensor,
+<span class="ln">233</span>        start_pos: int = 0,
+<span class="ln">234</span>        mask: Optional[torch.Tensor] = None,
+<span class="ln">235</span>        freqs_cis: Optional[torch.Tensor] = None
+<span class="ln">236</span>    ) -&gt; torch.Tensor:
+<span class="ln">237</span>        bsz, seqlen, _ = x.shape
+<span class="ln">238</span>        
+<span class="ln">239</span>        xq = self.wq(x).view(bsz, seqlen, self.n_heads, self.head_dim)
+<span class="ln">240</span>        xk = self.wk(x).view(bsz, seqlen, self.n_kv_heads, self.head_dim)
+<span class="ln">241</span>        xv = self.wv(x).view(bsz, seqlen, self.n_kv_heads, self.head_dim)
+<span class="ln">242</span>        
+<span class="ln">243</span>        if freqs_cis is None:
+<span class="ln">244</span>            freqs_cis = self.freqs_cis[start_pos : start_pos + seqlen]
+<span class="ln">245</span>        xq, xk = apply_rotary_emb(xq, xk, freqs_cis)
+<span class="ln">246</span>        
+<span class="ln">247</span>        if self.n_rep &gt; 1:
+<span class="ln">248</span>            xk = xk.repeat_interleave(self.n_rep, dim=2)
+<span class="ln">249</span>            xv = xv.repeat_interleave(self.n_rep, dim=2)
+<span class="ln">250</span>        
+<span class="ln">251</span>        xq = xq.transpose(1, 2)
+<span class="ln">252</span>        xk = xk.transpose(1, 2)
+<span class="ln">253</span>        xv = xv.transpose(1, 2)
+<span class="ln">254</span>        
+<span class="ln">255</span>        # Sliding window mask
+<span class="ln">256</span>        if self.sliding_window is not None and seqlen &gt; 1:
+<span class="ln">257</span>            window_mask = torch.full((seqlen, seqlen), float(&quot;-inf&quot;), device=x.device)
+<span class="ln">258</span>            window_mask = torch.triu(window_mask, diagonal=1)
+<span class="ln">259</span>            window_mask = window_mask + torch.tril(window_mask, diagonal=-self.sliding_window)
+<span class="ln">260</span>            window_mask = window_mask.unsqueeze(0).unsqueeze(0)
+<span class="ln">261</span>            
+<span class="ln">262</span>            if mask is not None:
+<span class="ln">263</span>                mask = mask + window_mask
+<span class="ln">264</span>            else:
+<span class="ln">265</span>                mask = window_mask
+<span class="ln">266</span>        
+<span class="ln">267</span>        scores = torch.matmul(xq, xk.transpose(-2, -1)) / math.sqrt(self.head_dim)
+<span class="ln">268</span>        
+<span class="ln">269</span>        if mask is not None:
+<span class="ln">270</span>            scores = scores + mask
+<span class="ln">271</span>        
+<span class="ln">272</span>        scores = F.softmax(scores.float(), dim=-1).type_as(xq)
+<span class="ln">273</span>        scores = self.dropout(scores)
+<span class="ln">274</span>        
+<span class="ln">275</span>        output = torch.matmul(scores, xv)
+<span class="ln">276</span>        output = output.transpose(1, 2).contiguous().view(bsz, seqlen, -1)
+<span class="ln">277</span>        
+<span class="ln">278</span>        return self.wo(output)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Sliding window mask</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">285</span>class MixtralBlock(nn.Module):
+<span class="ln">286</span>    &quot;&quot;&quot;Mixtral transformer block: Attention + MoE FFN.&quot;&quot;&quot;
+<span class="ln">287</span>    
+<span class="ln">288</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">289</span>        super().__init__()
+<span class="ln">290</span>        self.attention = SlidingWindowAttention(config)
+<span class="ln">291</span>        self.feed_forward = MoELayer(config)
+<span class="ln">292</span>        self.attention_norm = RMSNorm(config.dim, config.norm_eps)
+<span class="ln">293</span>        self.ffn_norm = RMSNorm(config.dim, config.norm_eps)
+<span class="ln">294</span>    
+<span class="ln">295</span>    def forward(
+<span class="ln">296</span>        self,
+<span class="ln">297</span>        x: torch.Tensor,
+<span class="ln">298</span>        start_pos: int = 0,
+<span class="ln">299</span>        mask: Optional[torch.Tensor] = None,
+<span class="ln">300</span>        freqs_cis: Optional[torch.Tensor] = None
+<span class="ln">301</span>    ) -&gt; Tuple[torch.Tensor, Optional[torch.Tensor]]:
+<span class="ln">302</span>        # Pre-normalization attention
+<span class="ln">303</span>        h = x + self.attention(self.attention_norm(x), start_pos, mask, freqs_cis)
+<span class="ln">304</span>        # Pre-normalization MoE FFN
+<span class="ln">305</span>        ffn_out, aux_loss = self.feed_forward(self.ffn_norm(h))
+<span class="ln">306</span>        out = h + ffn_out
+<span class="ln">307</span>        return out, aux_loss</div><div class="annot-expl"><h3>MixtralBlock<span class="annot-kind">class</span></h3><p>Mixtral transformer block: Attention + MoE FFN.</p><ul class="comment-list"><li>Pre-normalization attention</li><li>Pre-normalization MoE FFN</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">288</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">289</span>        super().__init__()
+<span class="ln">290</span>        self.attention = SlidingWindowAttention(config)
+<span class="ln">291</span>        self.feed_forward = MoELayer(config)
+<span class="ln">292</span>        self.attention_norm = RMSNorm(config.dim, config.norm_eps)
+<span class="ln">293</span>        self.ffn_norm = RMSNorm(config.dim, config.norm_eps)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">295</span>    def forward(
+<span class="ln">296</span>        self,
+<span class="ln">297</span>        x: torch.Tensor,
+<span class="ln">298</span>        start_pos: int = 0,
+<span class="ln">299</span>        mask: Optional[torch.Tensor] = None,
+<span class="ln">300</span>        freqs_cis: Optional[torch.Tensor] = None
+<span class="ln">301</span>    ) -&gt; Tuple[torch.Tensor, Optional[torch.Tensor]]:
+<span class="ln">302</span>        # Pre-normalization attention
+<span class="ln">303</span>        h = x + self.attention(self.attention_norm(x), start_pos, mask, freqs_cis)
+<span class="ln">304</span>        # Pre-normalization MoE FFN
+<span class="ln">305</span>        ffn_out, aux_loss = self.feed_forward(self.ffn_norm(h))
+<span class="ln">306</span>        out = h + ffn_out
+<span class="ln">307</span>        return out, aux_loss</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Pre-normalization attention</li><li>Pre-normalization MoE FFN</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">314</span>class Mixtral(nn.Module):
+<span class="ln">315</span>    &quot;&quot;&quot;Mixtral 8x7B language model.&quot;&quot;&quot;
+<span class="ln">316</span>    
+<span class="ln">317</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">318</span>        super().__init__()
+<span class="ln">319</span>        self.config = config
+<span class="ln">320</span>        self.vocab_size = config.vocab_size
+<span class="ln">321</span>        self.max_seq_len = config.max_seq_len
+<span class="ln">322</span>        
+<span class="ln">323</span>        self.tok_embeddings = nn.Embedding(config.vocab_size, config.dim)
+<span class="ln">324</span>        self.layers = nn.ModuleList([
+<span class="ln">325</span>            MixtralBlock(config) for _ in range(config.n_layers)
+<span class="ln">326</span>        ])
+<span class="ln">327</span>        self.norm = RMSNorm(config.dim, config.norm_eps)
+<span class="ln">328</span>        self.output = nn.Linear(config.dim, config.vocab_size, bias=False)
+<span class="ln">329</span>        
+<span class="ln">330</span>        if config.tie_weights:
+<span class="ln">331</span>            self.output.weight = self.tok_embeddings.weight
+<span class="ln">332</span>        
+<span class="ln">333</span>        self.register_buffer(&quot;freqs_cis&quot;, precompute_freqs_cis(
+<span class="ln">334</span>            config.head_dim, config.max_seq_len * 2, config.rope_theta
+<span class="ln">335</span>        ), persistent=False)
+<span class="ln">336</span>        
+<span class="ln">337</span>        self.apply(self._init_weights)
+<span class="ln">338</span>    
+<span class="ln">339</span>    def _init_weights(self, module: nn.Module):
+<span class="ln">340</span>        if isinstance(module, nn.Linear):
+<span class="ln">341</span>            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">342</span>            if module.bias is not None:
+<span class="ln">343</span>                torch.nn.init.zeros_(module.bias)
+<span class="ln">344</span>        elif isinstance(module, nn.Embedding):
+<span class="ln">345</span>            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">346</span>    
+<span class="ln">347</span>    def forward(
+<span class="ln">348</span>        self,
+<span class="ln">349</span>        tokens: torch.Tensor,
+<span class="ln">350</span>        start_pos: int = 0,
+<span class="ln">351</span>        targets: Optional[torch.Tensor] = None
+<span class="ln">352</span>    ) -&gt; Tuple[torch.Tensor, Optional[torch.Tensor], Optional[torch.Tensor]]:
+<span class="ln">353</span>        &quot;&quot;&quot;
+<span class="ln">354</span>        Args:
+<span class="ln">355</span>            tokens: (batch, seq_len) token indices
+<span class="ln">356</span>            start_pos: Starting position for RoPE (for kv-cache inference)
+<span class="ln">357</span>            targets: (batch, seq_len) target tokens for loss computation
+<span class="ln">358</span>        Returns:
+<span class="ln">359</span>            logits: (batch, seq_len, vocab_size)
+<span class="ln">360</span>            loss: Cross-entropy loss if targets provided
+<span class="ln">361</span>            aux_loss: Router auxiliary loss for load balancing
+<span class="ln">362</span>        &quot;&quot;&quot;
+<span class="ln">363</span>        bsz, seqlen = tokens.shape
+<span class="ln">364</span>        h = self.tok_embeddings(tokens)
+<span class="ln">365</span>        
+<span class="ln">366</span>        mask = None
+<span class="ln">367</span>        if seqlen &gt; 1:
+<span class="ln">368</span>            mask = torch.full((seqlen, seqlen), float(&quot;-inf&quot;), device=tokens.device)
+<span class="ln">369</span>            mask = torch.triu(mask, diagonal=1)
+<span class="ln">370</span>            mask = mask.unsqueeze(0).unsqueeze(0)
+<span class="ln">371</span>        
+<span class="ln">372</span>        freqs_cis = self.freqs_cis[start_pos : start_pos + seqlen]
+<span class="ln">373</span>        
+<span class="ln">374</span>        total_aux_loss = None
+<span class="ln">375</span>        for layer in self.layers:
+<span class="ln">376</span>            h, aux_loss = layer(h, start_pos, mask, freqs_cis)
+<span class="ln">377</span>            if aux_loss is not None:
+<span class="ln">378</span>                if total_aux_loss is None:
+<span class="ln">379</span>                    total_aux_loss = aux_loss
+<span class="ln">380</span>                else:
+<span class="ln">381</span>                    total_aux_loss = total_aux_loss + aux_loss
+<span class="ln">382</span>        
+<span class="ln">383</span>        h = self.norm(h)
+<span class="ln">384</span>        logits = self.output(h)
+<span class="ln">385</span>        
+<span class="ln">386</span>        loss = None
+<span class="ln">387</span>        if targets is not None:
+<span class="ln">388</span>            loss = F.cross_entropy(
+<span class="ln">389</span>                logits.view(-1, logits.size(-1)),
+<span class="ln">390</span>                targets.view(-1),
+<span class="ln">391</span>                ignore_index=-1
+<span class="ln">392</span>            )
+<span class="ln">393</span>            # Add auxiliary loss to main loss
+<span class="ln">394</span>            if total_aux_loss is not None:
+<span class="ln">395</span>                loss = loss + total_aux_loss
+<span class="ln">396</span>        
+<span class="ln">397</span>        return logits, loss, total_aux_loss
+<span class="ln">398</span>    
+<span class="ln">399</span>    @torch.inference_mode()
+<span class="ln">400</span>    def generate(
+<span class="ln">401</span>        self,
+<span class="ln">402</span>        tokens: torch.Tensor,
+<span class="ln">403</span>        max_new_tokens: int,
+<span class="ln">404</span>        temperature: float = 1.0,
+<span class="ln">405</span>        top_k: Optional[int] = None,
+<span class="ln">406</span>        top_p: float = 1.0,
+<span class="ln">407</span>        stop_tokens: Optional[List[int]] = None
+<span class="ln">408</span>    ) -&gt; torch.Tensor:
+<span class="ln">409</span>        for _ in range(max_new_tokens):
+<span class="ln">410</span>            logits, _, _ = self.forward(tokens, start_pos=tokens.shape[1] - 1)
+<span class="ln">411</span>            logits = logits[:, -1, :] / temperature
+<span class="ln">412</span>            
+<span class="ln">413</span>            if top_k is not None:
+<span class="ln">414</span>                v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
+<span class="ln">415</span>                logits[logits &lt; v[:, [-1]]] = -float(&quot;inf&quot;)
+<span class="ln">416</span>            
+<span class="ln">417</span>            if top_p &lt; 1.0:
+<span class="ln">418</span>                sorted_logits, sorted_indices = torch.sort(logits, descending=True)
+<span class="ln">419</span>                cumulative_probs = torch.cumsum(F.softmax(sorted_logits, dim=-1), dim=-1)
+<span class="ln">420</span>                sorted_indices_to_remove = cumulative_probs &gt; top_p
+<span class="ln">421</span>                sorted_indices_to_remove[:, 1:] = sorted_indices_to_remove[:, :-1].clone()
+<span class="ln">422</span>                sorted_indices_to_remove[:, 0] = 0
+<span class="ln">423</span>                indices_to_remove = sorted_indices_to_remove.scatter(1, sorted_indices, sorted_indices_to_remove)
+<span class="ln">424</span>                logits[indices_to_remove] = -float(&quot;inf&quot;)
+<span class="ln">425</span>            
+<span class="ln">426</span>            probs = F.softmax(logits, dim=-1)
+<span class="ln">427</span>            next_token = torch.multinomial(probs, num_samples=1)
+<span class="ln">428</span>            tokens = torch.cat([tokens, next_token], dim=1)
+<span class="ln">429</span>            
+<span class="ln">430</span>            if stop_tokens and next_token.item() in stop_tokens:
+<span class="ln">431</span>                break
+<span class="ln">432</span>        
+<span class="ln">433</span>        return tokens
+<span class="ln">434</span>    
+<span class="ln">435</span>    @classmethod
+<span class="ln">436</span>    def from_pretrained_name(cls, name: str) -&gt; &quot;Mixtral&quot;:
+<span class="ln">437</span>        if name not in MIXTRAL_CONFIGS:
+<span class="ln">438</span>            raise ValueError(f&quot;Unknown model: {name}. Choose from {list(MIXTRAL_CONFIGS.keys())}&quot;)
+<span class="ln">439</span>        return cls(MIXTRAL_CONFIGS[name])
+<span class="ln">440</span>    
+<span class="ln">441</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">442</span>        n_params = sum(p.numel() for p in self.parameters())
+<span class="ln">443</span>        if non_embedding:
+<span class="ln">444</span>            n_params -= self.tok_embeddings.weight.numel()
+<span class="ln">445</span>        return n_params
+<span class="ln">446</span>    
+<span class="ln">447</span>    def get_active_params(self) -&gt; int:
+<span class="ln">448</span>        &quot;&quot;&quot;Return active params per token (excludes inactive experts).&quot;&quot;&quot;
+<span class="ln">449</span>        # Active params = embedding + attention + 2 experts per layer + output
+<span class="ln">450</span>        total = self.get_num_params(non_embedding=True)
+<span class="ln">451</span>        # Subtract 6/8 of expert params (only 2 of 8 active)
+<span class="ln">452</span>        expert_params = sum(p.numel() for name, p in self.named_parameters() if &#x27;experts&#x27; in name)
+<span class="ln">453</span>        active = total - expert_params * (6/8)
+<span class="ln">454</span>        return int(active)</div><div class="annot-expl"><h3>Mixtral<span class="annot-kind">class</span></h3><p>Mixtral 8x7B language model.</p><ul class="comment-list"><li>Add auxiliary loss to main loss</li><li>Active params = embedding + attention + 2 experts per layer + output</li><li>Subtract 6/8 of expert params (only 2 of 8 active)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">317</span>    def __init__(self, config: MixtralConfig):
+<span class="ln">318</span>        super().__init__()
+<span class="ln">319</span>        self.config = config
+<span class="ln">320</span>        self.vocab_size = config.vocab_size
+<span class="ln">321</span>        self.max_seq_len = config.max_seq_len
+<span class="ln">322</span>        
+<span class="ln">323</span>        self.tok_embeddings = nn.Embedding(config.vocab_size, config.dim)
+<span class="ln">324</span>        self.layers = nn.ModuleList([
+<span class="ln">325</span>            MixtralBlock(config) for _ in range(config.n_layers)
+<span class="ln">326</span>        ])
+<span class="ln">327</span>        self.norm = RMSNorm(config.dim, config.norm_eps)
+<span class="ln">328</span>        self.output = nn.Linear(config.dim, config.vocab_size, bias=False)
+<span class="ln">329</span>        
+<span class="ln">330</span>        if config.tie_weights:
+<span class="ln">331</span>            self.output.weight = self.tok_embeddings.weight
+<span class="ln">332</span>        
+<span class="ln">333</span>        self.register_buffer(&quot;freqs_cis&quot;, precompute_freqs_cis(
+<span class="ln">334</span>            config.head_dim, config.max_seq_len * 2, config.rope_theta
+<span class="ln">335</span>        ), persistent=False)
+<span class="ln">336</span>        
+<span class="ln">337</span>        self.apply(self._init_weights)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">339</span>    def _init_weights(self, module: nn.Module):
+<span class="ln">340</span>        if isinstance(module, nn.Linear):
+<span class="ln">341</span>            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">342</span>            if module.bias is not None:
+<span class="ln">343</span>                torch.nn.init.zeros_(module.bias)
+<span class="ln">344</span>        elif isinstance(module, nn.Embedding):
+<span class="ln">345</span>            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)</div><div class="annot-expl"><h3>_init_weights<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">347</span>    def forward(
+<span class="ln">348</span>        self,
+<span class="ln">349</span>        tokens: torch.Tensor,
+<span class="ln">350</span>        start_pos: int = 0,
+<span class="ln">351</span>        targets: Optional[torch.Tensor] = None
+<span class="ln">352</span>    ) -&gt; Tuple[torch.Tensor, Optional[torch.Tensor], Optional[torch.Tensor]]:
+<span class="ln">353</span>        &quot;&quot;&quot;
+<span class="ln">354</span>        Args:
+<span class="ln">355</span>            tokens: (batch, seq_len) token indices
+<span class="ln">356</span>            start_pos: Starting position for RoPE (for kv-cache inference)
+<span class="ln">357</span>            targets: (batch, seq_len) target tokens for loss computation
+<span class="ln">358</span>        Returns:
+<span class="ln">359</span>            logits: (batch, seq_len, vocab_size)
+<span class="ln">360</span>            loss: Cross-entropy loss if targets provided
+<span class="ln">361</span>            aux_loss: Router auxiliary loss for load balancing
+<span class="ln">362</span>        &quot;&quot;&quot;
+<span class="ln">363</span>        bsz, seqlen = tokens.shape
+<span class="ln">364</span>        h = self.tok_embeddings(tokens)
+<span class="ln">365</span>        
+<span class="ln">366</span>        mask = None
+<span class="ln">367</span>        if seqlen &gt; 1:
+<span class="ln">368</span>            mask = torch.full((seqlen, seqlen), float(&quot;-inf&quot;), device=tokens.device)
+<span class="ln">369</span>            mask = torch.triu(mask, diagonal=1)
+<span class="ln">370</span>            mask = mask.unsqueeze(0).unsqueeze(0)
+<span class="ln">371</span>        
+<span class="ln">372</span>        freqs_cis = self.freqs_cis[start_pos : start_pos + seqlen]
+<span class="ln">373</span>        
+<span class="ln">374</span>        total_aux_loss = None
+<span class="ln">375</span>        for layer in self.layers:
+<span class="ln">376</span>            h, aux_loss = layer(h, start_pos, mask, freqs_cis)
+<span class="ln">377</span>            if aux_loss is not None:
+<span class="ln">378</span>                if total_aux_loss is None:
+<span class="ln">379</span>                    total_aux_loss = aux_loss
+<span class="ln">380</span>                else:
+<span class="ln">381</span>                    total_aux_loss = total_aux_loss + aux_loss
+<span class="ln">382</span>        
+<span class="ln">383</span>        h = self.norm(h)
+<span class="ln">384</span>        logits = self.output(h)
+<span class="ln">385</span>        
+<span class="ln">386</span>        loss = None
+<span class="ln">387</span>        if targets is not None:
+<span class="ln">388</span>            loss = F.cross_entropy(
+<span class="ln">389</span>                logits.view(-1, logits.size(-1)),
+<span class="ln">390</span>                targets.view(-1),
+<span class="ln">391</span>                ignore_index=-1
+<span class="ln">392</span>            )
+<span class="ln">393</span>            # Add auxiliary loss to main loss
+<span class="ln">394</span>            if total_aux_loss is not None:
+<span class="ln">395</span>                loss = loss + total_aux_loss
+<span class="ln">396</span>        
+<span class="ln">397</span>        return logits, loss, total_aux_loss</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Args:</p>
+<p>    tokens: (batch, seq_len) token indices</p>
+<p>    start_pos: Starting position for RoPE (for kv-cache inference)</p>
+<p>    targets: (batch, seq_len) target tokens for loss computation</p>
+<p>Returns:</p>
+<p>    logits: (batch, seq_len, vocab_size)</p>
+<p>    loss: Cross-entropy loss if targets provided</p>
+<p>    aux_loss: Router auxiliary loss for load balancing</p><ul class="comment-list"><li>Add auxiliary loss to main loss</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">400</span>    def generate(
+<span class="ln">401</span>        self,
+<span class="ln">402</span>        tokens: torch.Tensor,
+<span class="ln">403</span>        max_new_tokens: int,
+<span class="ln">404</span>        temperature: float = 1.0,
+<span class="ln">405</span>        top_k: Optional[int] = None,
+<span class="ln">406</span>        top_p: float = 1.0,
+<span class="ln">407</span>        stop_tokens: Optional[List[int]] = None
+<span class="ln">408</span>    ) -&gt; torch.Tensor:
+<span class="ln">409</span>        for _ in range(max_new_tokens):
+<span class="ln">410</span>            logits, _, _ = self.forward(tokens, start_pos=tokens.shape[1] - 1)
+<span class="ln">411</span>            logits = logits[:, -1, :] / temperature
+<span class="ln">412</span>            
+<span class="ln">413</span>            if top_k is not None:
+<span class="ln">414</span>                v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
+<span class="ln">415</span>                logits[logits &lt; v[:, [-1]]] = -float(&quot;inf&quot;)
+<span class="ln">416</span>            
+<span class="ln">417</span>            if top_p &lt; 1.0:
+<span class="ln">418</span>                sorted_logits, sorted_indices = torch.sort(logits, descending=True)
+<span class="ln">419</span>                cumulative_probs = torch.cumsum(F.softmax(sorted_logits, dim=-1), dim=-1)
+<span class="ln">420</span>                sorted_indices_to_remove = cumulative_probs &gt; top_p
+<span class="ln">421</span>                sorted_indices_to_remove[:, 1:] = sorted_indices_to_remove[:, :-1].clone()
+<span class="ln">422</span>                sorted_indices_to_remove[:, 0] = 0
+<span class="ln">423</span>                indices_to_remove = sorted_indices_to_remove.scatter(1, sorted_indices, sorted_indices_to_remove)
+<span class="ln">424</span>                logits[indices_to_remove] = -float(&quot;inf&quot;)
+<span class="ln">425</span>            
+<span class="ln">426</span>            probs = F.softmax(logits, dim=-1)
+<span class="ln">427</span>            next_token = torch.multinomial(probs, num_samples=1)
+<span class="ln">428</span>            tokens = torch.cat([tokens, next_token], dim=1)
+<span class="ln">429</span>            
+<span class="ln">430</span>            if stop_tokens and next_token.item() in stop_tokens:
+<span class="ln">431</span>                break
+<span class="ln">432</span>        
+<span class="ln">433</span>        return tokens</div><div class="annot-expl"><h3>generate<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">436</span>    def from_pretrained_name(cls, name: str) -&gt; &quot;Mixtral&quot;:
+<span class="ln">437</span>        if name not in MIXTRAL_CONFIGS:
+<span class="ln">438</span>            raise ValueError(f&quot;Unknown model: {name}. Choose from {list(MIXTRAL_CONFIGS.keys())}&quot;)
+<span class="ln">439</span>        return cls(MIXTRAL_CONFIGS[name])</div><div class="annot-expl"><h3>from_pretrained_name<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">441</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">442</span>        n_params = sum(p.numel() for p in self.parameters())
+<span class="ln">443</span>        if non_embedding:
+<span class="ln">444</span>            n_params -= self.tok_embeddings.weight.numel()
+<span class="ln">445</span>        return n_params</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">447</span>    def get_active_params(self) -&gt; int:
+<span class="ln">448</span>        &quot;&quot;&quot;Return active params per token (excludes inactive experts).&quot;&quot;&quot;
+<span class="ln">449</span>        # Active params = embedding + attention + 2 experts per layer + output
+<span class="ln">450</span>        total = self.get_num_params(non_embedding=True)
+<span class="ln">451</span>        # Subtract 6/8 of expert params (only 2 of 8 active)
+<span class="ln">452</span>        expert_params = sum(p.numel() for name, p in self.named_parameters() if &#x27;experts&#x27; in name)
+<span class="ln">453</span>        active = total - expert_params * (6/8)
+<span class="ln">454</span>        return int(active)</div><div class="annot-expl"><h3>get_active_params<span class="annot-kind">method</span></h3><p>Return active params per token (excludes inactive experts).</p><ul class="comment-list"><li>Active params = embedding + attention + 2 experts per layer + output</li><li>Subtract 6/8 of expert params (only 2 of 8 active)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">461</span>def mixtral_loss(
+<span class="ln">462</span>    logits: torch.Tensor,
+<span class="ln">463</span>    targets: torch.Tensor,
+<span class="ln">464</span>    aux_loss: Optional[torch.Tensor] = None
+<span class="ln">465</span>) -&gt; torch.Tensor:
+<span class="ln">466</span>    loss = F.cross_entropy(
+<span class="ln">467</span>        logits.view(-1, logits.size(-1)),
+<span class="ln">468</span>        targets.view(-1),
+<span class="ln">469</span>        ignore_index=-1
+<span class="ln">470</span>    )
+<span class="ln">471</span>    if aux_loss is not None:
+<span class="ln">472</span>        loss = loss + aux_loss
+<span class="ln">473</span>    return loss</div><div class="annot-expl"><h3>mixtral_loss<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>1,800,832</td>
+      <td>1,800,832</td>
+      <td>6.34 ms</td>
+      <td>6.32 ms</td>
+      <td>316 samples/s</td>
+      <td>tokens(2,32)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Mixtral of Experts</h2>
+
+<p>Implementation of <strong>Mixtral of Experts</strong> from the paper:</p>
+<p>&gt; <a href="https://arxiv.org/abs/2401.04088">Mixtral of Experts</a> (Jiang et al., 2024)</p>
+
+<h3>Key Features</h3>
+
+<ul><li><strong>Mixture of Experts (MoE)</strong>: 8 experts per layer, top-2 routing</li>
+<li><strong>Sparse activation</strong>: Only 13B active params per token (out of 46.7B total)</li>
+<li><strong>Architecture</strong>: Based on Mistral 7B (SWA + GQA + RoPE + SwiGLU + RMSNorm)</li>
+<li><strong>Performance</strong>: Matches/outperforms LLaMA 2 70B with 5x fewer active params</li>
+<li><strong>License</strong>: Apache 2.0</li>
+</ul>
+<h3>Architecture</h3>
+
+<pre class='md-code'><code>Mixtral Block:
+├── Attention (Sliding Window + GQA)
+│   ├── RMSNorm
+│   ├── Multi-head Attention (32 Q heads, 8 KV heads)
+│   ├── RoPE (θ=1,000,000)
+│   └── Sliding Window (4096)
+└── MoE FFN (Top-2 of 8 experts)
+    ├── RMSNorm
+    ├── Router (Linear gate → top-2)
+    ├── 8 Expert SwiGLUs (14,336 hidden dim)
+    └── Auxiliary Load Balancing Loss</code></pre>
+
+<h3>Quick Start</h3>
+
+<pre class='md-code'><code>import torch
+from mixtral import Mixtral, MixtralConfig
+
+# Create small model for testing
+config = MixtralConfig(
+    dim=256,
+    n_layers=4,
+    n_heads=8,
+    n_kv_heads=2,
+    vocab_size=1000,
+    num_experts=4,
+    num_experts_per_tok=2
+)
+model = Mixtral(config)
+
+# Forward pass
+x = torch.randint(0, 1000, (2, 32))
+logits, loss, aux_loss = model(x, targets=x)
+
+# Generate
+prompt = torch.randint(0, 1000, (1, 10))
+generated = model.generate(prompt, max_new_tokens=20, temperature=0.8)
+
+# Load preset config (8x7B)
+model_8x7b = Mixtral.from_pretrained_name(&quot;8x7B&quot;)
+print(f&quot;Total params: {model_8x7b.get_num_params():,}&quot;)
+print(f&quot;Active params/token: {model_8x7b.get_active_params():,}&quot;)</code></pre>
+
+<h3>Files</h3>
+
+<table class='md-table'><tr><td>File</td><td>Description</td></tr>
+<tr><td><code>mixtral.py</code></td><td>Main implementation</td></tr>
+<tr><td><code>test_mixtral.py</code></td><td>Unit &amp; integration tests</td></tr>
+<tr><td><code>paper.yaml</code></td><td>Paper metadata</td></tr>
+<tr><td><code>config.py</code></td><td>Training configurations</td></tr>
+<tr><td><code>train.py</code></td><td>Training script</td></tr>
+<tr><td><code>eval.py</code></td><td>Evaluation script</td></tr>
+<tr><td><code>inference.py</code></td><td>Inference utilities</td></tr>
+<tr><td><code>benchmark.py</code></td><td>Benchmarking</td></tr>
+<tr><td><code>examples/</code></td><td>Example scripts</td></tr>
+</table>
+<h3>Running Tests</h3>
+
+<pre class='md-code'><code>cd paper_implementations/05_transformers_llm/mixtral
+pytest test_mixtral.py -v</code></pre>
+
+<h3>Training</h3>
+
+<pre class='md-code'><code>python train.py --config smoke  # Quick CPU test
+python train.py --config dev    # Small GPU run
+python train.py --config paper  # Full reproduction (multi-GPU)</code></pre>
+
+<h3>Model Specifications (from paper)</h3>
+
+<table class='md-table'><tr><td>Model</td><td>Total Params</td><td>Active Params</td><td>Layers</td><td>Experts</td><td>Top-k</td></tr>
+<tr><td>Mixtral 8x7B</td><td>46.7B</td><td>12.9B</td><td>32</td><td>8</td><td>2</td></tr>
+</table>
+<h3>MoE Details</h3>
+
+<ul><li><strong>Router</strong>: Linear layer projecting to 8 logits, softmax, top-2</li>
+<li><strong>Experts</strong>: 8 independent SwiGLU FFNs (same as Mistral)</li>
+<li><strong>Load Balancing</strong>: Auxiliary loss encourages uniform expert utilization</li>
+<li><strong>Inference</strong>: Only 2 experts computed per token → 4x compute savings vs dense</li>
+</ul>
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@article{jiang2024mixtral,
+  title={Mixtral of Experts},
+  author={Jiang, Albert Q. and Sablayrolles, Alexandre and Mensch, Arthur and Bamford, Chris and Chaplot, Devendra Singh and de las Casas, Diego and Bressand, Florian and Lengyel, Gianna and Lample, Guillaume and Saulnier, Lucile and others},
+  journal={arXiv preprint arXiv:2401.04088},
+  year={2024}
+}</code></pre>
+
+<h3>License</h3>
+
+<p>Apache 2.0 (original paper), MIT (this implementation)</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>05_transformers_llm/mixtral</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

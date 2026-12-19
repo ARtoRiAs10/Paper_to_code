@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropout: A Simple Way to Prevent Neural Networks from Overfitting · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link active" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Deep Learning Foundations / dropout</div>
+<header class="paper-header">
+  <h1>Dropout: A Simple Way to Prevent Neural Networks from Overfitting</h1>
+  <div class="authors">Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, Ruslan Salakhutdinov</div>
+  <div class="paper-meta">
+    <b>2014</b> · Journal of Machine Learning Research · <a href="https://arxiv.org/abs/1207.0580" target="_blank">arXiv:1207.0580</a>
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">dropout</span><span class="chip">regularization</span><span class="chip">overfitting</span><span class="chip">deep-learning</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Simple regularization by randomly dropping units during training; enabled much deeper networks</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/02_deep_learning_foundations/dropout/Dropout.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">3</span>class Dropout:
+<span class="ln">4</span>    def __init__(self, dropout_rate=0.5):
+<span class="ln">5</span>        &quot;&quot;&quot;
+<span class="ln">6</span>        Initialize dropout layer.
+<span class="ln">7</span>        
+<span class="ln">8</span>        Args:
+<span class="ln">9</span>            dropout_rate (float): Probability of dropping a neuron (default: 0.5).
+<span class="ln">10</span>        &quot;&quot;&quot;
+<span class="ln">11</span>        self.dropout_rate = dropout_rate
+<span class="ln">12</span>        self.mask = None
+<span class="ln">13</span>
+<span class="ln">14</span>    def forward(self, X, training=True):
+<span class="ln">15</span>        &quot;&quot;&quot;
+<span class="ln">16</span>        Forward pass for dropout.
+<span class="ln">17</span>        
+<span class="ln">18</span>        Args:
+<span class="ln">19</span>            X (numpy.ndarray): Input data.
+<span class="ln">20</span>            training (bool): Whether the model is in training mode (default: True).
+<span class="ln">21</span>        
+<span class="ln">22</span>        Returns:
+<span class="ln">23</span>            numpy.ndarray: Output after applying dropout.
+<span class="ln">24</span>        &quot;&quot;&quot;
+<span class="ln">25</span>        if training:
+<span class="ln">26</span>            # Generate a binary mask with probability (1 - dropout_rate)
+<span class="ln">27</span>            self.mask = np.random.binomial(1, 1 - self.dropout_rate, size=X.shape) / (1 - self.dropout_rate)
+<span class="ln">28</span>            return X * self.mask
+<span class="ln">29</span>        else:
+<span class="ln">30</span>            # During inference, no dropout is applied
+<span class="ln">31</span>            return X
+<span class="ln">32</span>
+<span class="ln">33</span>    def backward(self, dX):
+<span class="ln">34</span>        &quot;&quot;&quot;
+<span class="ln">35</span>        Backward pass for dropout.
+<span class="ln">36</span>        
+<span class="ln">37</span>        Args:
+<span class="ln">38</span>            dX (numpy.ndarray): Gradient of the loss with respect to the output.
+<span class="ln">39</span>        
+<span class="ln">40</span>        Returns:
+<span class="ln">41</span>            numpy.ndarray: Gradient of the loss with respect to the input.
+<span class="ln">42</span>        &quot;&quot;&quot;
+<span class="ln">43</span>        return dX * self.mask</div><div class="annot-expl"><h3>Dropout<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Generate a binary mask with probability (1 - dropout_rate)</li><li>During inference, no dropout is applied</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">4</span>    def __init__(self, dropout_rate=0.5):
+<span class="ln">5</span>        &quot;&quot;&quot;
+<span class="ln">6</span>        Initialize dropout layer.
+<span class="ln">7</span>        
+<span class="ln">8</span>        Args:
+<span class="ln">9</span>            dropout_rate (float): Probability of dropping a neuron (default: 0.5).
+<span class="ln">10</span>        &quot;&quot;&quot;
+<span class="ln">11</span>        self.dropout_rate = dropout_rate
+<span class="ln">12</span>        self.mask = None</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Initialize dropout layer.</p>
+
+<p>Args:</p>
+<p>    dropout_rate (float): Probability of dropping a neuron (default: 0.5).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>    def forward(self, X, training=True):
+<span class="ln">15</span>        &quot;&quot;&quot;
+<span class="ln">16</span>        Forward pass for dropout.
+<span class="ln">17</span>        
+<span class="ln">18</span>        Args:
+<span class="ln">19</span>            X (numpy.ndarray): Input data.
+<span class="ln">20</span>            training (bool): Whether the model is in training mode (default: True).
+<span class="ln">21</span>        
+<span class="ln">22</span>        Returns:
+<span class="ln">23</span>            numpy.ndarray: Output after applying dropout.
+<span class="ln">24</span>        &quot;&quot;&quot;
+<span class="ln">25</span>        if training:
+<span class="ln">26</span>            # Generate a binary mask with probability (1 - dropout_rate)
+<span class="ln">27</span>            self.mask = np.random.binomial(1, 1 - self.dropout_rate, size=X.shape) / (1 - self.dropout_rate)
+<span class="ln">28</span>            return X * self.mask
+<span class="ln">29</span>        else:
+<span class="ln">30</span>            # During inference, no dropout is applied
+<span class="ln">31</span>            return X</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Forward pass for dropout.</p>
+
+<p>Args:</p>
+<p>    X (numpy.ndarray): Input data.</p>
+<p>    training (bool): Whether the model is in training mode (default: True).</p>
+
+<p>Returns:</p>
+<p>    numpy.ndarray: Output after applying dropout.</p><ul class="comment-list"><li>Generate a binary mask with probability (1 - dropout_rate)</li><li>During inference, no dropout is applied</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>    def backward(self, dX):
+<span class="ln">34</span>        &quot;&quot;&quot;
+<span class="ln">35</span>        Backward pass for dropout.
+<span class="ln">36</span>        
+<span class="ln">37</span>        Args:
+<span class="ln">38</span>            dX (numpy.ndarray): Gradient of the loss with respect to the output.
+<span class="ln">39</span>        
+<span class="ln">40</span>        Returns:
+<span class="ln">41</span>            numpy.ndarray: Gradient of the loss with respect to the input.
+<span class="ln">42</span>        &quot;&quot;&quot;
+<span class="ln">43</span>        return dX * self.mask</div><div class="annot-expl"><h3>backward<span class="annot-kind">method</span></h3><p>Backward pass for dropout.</p>
+
+<p>Args:</p>
+<p>    dX (numpy.ndarray): Gradient of the loss with respect to the output.</p>
+
+<p>Returns:</p>
+<p>    numpy.ndarray: Gradient of the loss with respect to the input.</p></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>02_deep_learning_foundations/dropout</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

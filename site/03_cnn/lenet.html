@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient-Based Learning Applied to Document Recognition · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link active" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / CNN Architectures / lenet</div>
+<header class="paper-header">
+  <h1>Gradient-Based Learning Applied to Document Recognition</h1>
+  <div class="authors">Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner</div>
+  <div class="paper-meta">
+    <b>1998</b> · Proceedings of the IEEE
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">lenet</span><span class="chip">cnn</span><span class="chip">convolutional-networks</span><span class="chip">document-recognition</span><span class="chip">mnist</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">First practical CNN architecture; proved convolutional networks work for document recognition</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/03_cnn/lenet/LeNet2.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">6</span>class LeNet5(nn.Module):
+<span class="ln">7</span>    def __init__(self):
+<span class="ln">8</span>        super(LeNet5, self).__init__()
+<span class="ln">9</span>        self.conv1 = nn.Conv2d(1, 6, kernel_size=5, stride=1)
+<span class="ln">10</span>        self.pool1 = nn.AvgPool2d(kernel_size=2, stride=2)
+<span class="ln">11</span>        self.conv2 = nn.Conv2d(6, 16, kernel_size=5, stride=1)
+<span class="ln">12</span>        self.pool2 = nn.AvgPool2d(kernel_size=2, stride=2)
+<span class="ln">13</span>        self.fc1 = nn.Linear(16 * 4 * 4, 120)
+<span class="ln">14</span>        self.fc2 = nn.Linear(120, 84)
+<span class="ln">15</span>        self.fc3 = nn.Linear(84, 10)
+<span class="ln">16</span>
+<span class="ln">17</span>    def forward(self, x):
+<span class="ln">18</span>        x = torch.tanh(self.conv1(x))
+<span class="ln">19</span>        x = self.pool1(x)
+<span class="ln">20</span>        x = torch.tanh(self.conv2(x))
+<span class="ln">21</span>        x = self.pool2(x)
+<span class="ln">22</span>        x = x.view(-1, 16 * 4 * 4)  # Flatten
+<span class="ln">23</span>        x = torch.tanh(self.fc1(x))
+<span class="ln">24</span>        x = torch.tanh(self.fc2(x))
+<span class="ln">25</span>        x = self.fc3(x)
+<span class="ln">26</span>        return x</div><div class="annot-expl"><h3>LeNet5<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">7</span>    def __init__(self):
+<span class="ln">8</span>        super(LeNet5, self).__init__()
+<span class="ln">9</span>        self.conv1 = nn.Conv2d(1, 6, kernel_size=5, stride=1)
+<span class="ln">10</span>        self.pool1 = nn.AvgPool2d(kernel_size=2, stride=2)
+<span class="ln">11</span>        self.conv2 = nn.Conv2d(6, 16, kernel_size=5, stride=1)
+<span class="ln">12</span>        self.pool2 = nn.AvgPool2d(kernel_size=2, stride=2)
+<span class="ln">13</span>        self.fc1 = nn.Linear(16 * 4 * 4, 120)
+<span class="ln">14</span>        self.fc2 = nn.Linear(120, 84)
+<span class="ln">15</span>        self.fc3 = nn.Linear(84, 10)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">17</span>    def forward(self, x):
+<span class="ln">18</span>        x = torch.tanh(self.conv1(x))
+<span class="ln">19</span>        x = self.pool1(x)
+<span class="ln">20</span>        x = torch.tanh(self.conv2(x))
+<span class="ln">21</span>        x = self.pool2(x)
+<span class="ln">22</span>        x = x.view(-1, 16 * 4 * 4)  # Flatten
+<span class="ln">23</span>        x = torch.tanh(self.fc1(x))
+<span class="ln">24</span>        x = torch.tanh(self.fc2(x))
+<span class="ln">25</span>        x = self.fc3(x)
+<span class="ln">26</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>03_cnn/lenet</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

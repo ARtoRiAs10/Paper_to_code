@@ -1,3 +1,6 @@
+import pytest
+pytest.importorskip("nltk")
+
 from preprocessing import TextPreprocessor
 from lda import LDA
 

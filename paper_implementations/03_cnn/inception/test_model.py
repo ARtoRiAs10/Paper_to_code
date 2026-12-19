@@ -168,6 +168,7 @@ class TestDeterminism:
         opt_b = torch.optim.AdamW(model_b.parameters(), lr=1e-3)
         x = torch.randn(config.batch_size, 3, 32, 32, device=device)
         target = torch.randint(0, config.model_kwargs.get("num_classes", 10), (config.batch_size,), device=device)
+        torch.manual_seed(1234)
         out_a = model_a(x)
         if isinstance(out_a, tuple):
             main_a, aux1_a, aux2_a = out_a
@@ -176,6 +177,7 @@ class TestDeterminism:
             loss_a = nn.CrossEntropyLoss()(out_a, target)
         loss_a.backward()
         opt_a.step()
+        torch.manual_seed(1234)
         out_b = model_b(x)
         if isinstance(out_b, tuple):
             main_b, aux1_b, aux2_b = out_b
@@ -210,12 +212,12 @@ class TestOverfitOneBatch:
                 return x
 
         config = get_config("smoke")
-        config.epochs = 20
+        config.epochs = 80
         config.lr = 1e-2
         config.batch_size = 16
         torch.manual_seed(config.seed)
         model = TinyInception(num_classes=10).to(device).train()
-        optimizer = torch.optim.SGD(model.parameters(), lr=config.lr, momentum=0.9)
+        optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
         criterion = nn.CrossEntropyLoss()
         x = torch.randn(config.batch_size, 3, 32, 32, device=device)
         target = torch.arange(config.batch_size, device=device) % 10

@@ -1,3 +1,8 @@
+import torch
+import torch.nn as nn
+
+from attention import BertSelfAttention
+
 class BertEncoderLayer(nn.Module):
     def __init__(self, config):
         super().__init__()

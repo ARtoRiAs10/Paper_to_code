@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention Is All You Need · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link active" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Transformers &amp; LLMs / transformer</div>
+<header class="paper-header">
+  <h1>Attention Is All You Need</h1>
+  <div class="authors">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez et al.</div>
+  <div class="paper-meta">
+    <b>2017</b> · NeurIPS · <a href="https://arxiv.org/abs/1706.03762" target="_blank">arXiv:1706.03762</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">transformer</span><span class="chip">attention</span><span class="chip">self-attention</span><span class="chip">sequence-modeling</span><span class="chip">nlp</span><span class="chip">mt</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Replaced recurrence with self-attention; enabled parallelization and became foundation for modern LLMs</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Scaled dot-product attention</div><div class="math">$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$</div></div><div class="eq"><div class="eq-title">Multi-head attention</div><div class="math">$$\mathrm{MultiHead}(Q,K,V)=\mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^O$$</div></div><div class="eq"><div class="eq-title">Position-wise FFN</div><div class="math">$$\mathrm{FFN}(x)=\max(0,xW_1+b_1)W_2+b_2$$</div></div><div class="eq"><div class="eq-title">Sinusoidal positional encoding</div><div class="math">$$PE_{(pos,2i)}=\sin\!\left(pos/10000^{2i/d_{model}}\right)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/05_transformers_llm/transformer/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Transformer — Attention Is All You Need (2017)</p>
+
+<p>Reference: &quot;Attention Is All You Need&quot; (Vaswani et al., 2017)</p>
+<p>arXiv: 1706.03762</p>
+
+<p>Paper section mapping:</p>
+<ul><li>Section 3.1: Encoder-Decoder Architecture -&gt; Transformer class</li>
+<li>Section 3.2: Attention -&gt; MultiHeadAttention, scaled_dot_product_attention</li>
+<li>Section 3.3: Position-wise FFN -&gt; PositionWiseFFN</li>
+<li>Section 3.4: Embeddings &amp; Positional Encoding -&gt; Embeddings, PositionalEncoding</li>
+<li>Section 3.5: Regularization -&gt; Dropout in residual connections</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">36</span>def scaled_dot_product_attention(
+<span class="ln">37</span>    query: torch.Tensor,
+<span class="ln">38</span>    key: torch.Tensor,
+<span class="ln">39</span>    value: torch.Tensor,
+<span class="ln">40</span>    mask: Optional[torch.Tensor] = None,
+<span class="ln">41</span>    dropout: Optional[nn.Dropout] = None
+<span class="ln">42</span>) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+<span class="ln">43</span>    &quot;&quot;&quot;
+<span class="ln">44</span>    Scaled Dot-Product Attention.
+<span class="ln">45</span>
+<span class="ln">46</span>    Paper section: 3.2.1
+<span class="ln">47</span>    Equation: Attention(Q, K, V) = softmax(QK^T / sqrt(d_k)) V
+<span class="ln">48</span>    &quot;&quot;&quot;
+<span class="ln">49</span>    d_k = query.size(-1)
+<span class="ln">50</span>    scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(d_k)
+<span class="ln">51</span>
+<span class="ln">52</span>    if mask is not None:
+<span class="ln">53</span>        scores = scores.masked_fill(mask == 0, -1e9)
+<span class="ln">54</span>
+<span class="ln">55</span>    attn_weights = F.softmax(scores, dim=-1)
+<span class="ln">56</span>
+<span class="ln">57</span>    if dropout is not None:
+<span class="ln">58</span>        attn_weights = dropout(attn_weights)
+<span class="ln">59</span>
+<span class="ln">60</span>    output = torch.matmul(attn_weights, value)
+<span class="ln">61</span>    return output, attn_weights</div><div class="annot-expl"><h3>scaled_dot_product_attention<span class="annot-kind">function</span></h3><p>Scaled Dot-Product Attention.</p>
+
+<p>Paper section: 3.2.1</p>
+<p>Equation: Attention(Q, K, V) = softmax(QK^T / sqrt(d_k)) V</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">64</span>class MultiHeadAttention(nn.Module):
+<span class="ln">65</span>    &quot;&quot;&quot;
+<span class="ln">66</span>    Multi-Head Attention.
+<span class="ln">67</span>
+<span class="ln">68</span>    Paper section: 3.2.2
+<span class="ln">69</span>    Allows model to jointly attend to information from different representation subspaces.
+<span class="ln">70</span>    &quot;&quot;&quot;
+<span class="ln">71</span>
+<span class="ln">72</span>    def __init__(self, d_model: int, num_heads: int, dropout: float = 0.1):
+<span class="ln">73</span>        super().__init__()
+<span class="ln">74</span>        assert d_model % num_heads == 0, &quot;d_model must be divisible by num_heads&quot;
+<span class="ln">75</span>
+<span class="ln">76</span>        self.d_model = d_model
+<span class="ln">77</span>        self.num_heads = num_heads
+<span class="ln">78</span>        self.d_k = d_model // num_heads
+<span class="ln">79</span>
+<span class="ln">80</span>        # Linear projections
+<span class="ln">81</span>        self.W_q = nn.Linear(d_model, d_model)
+<span class="ln">82</span>        self.W_k = nn.Linear(d_model, d_model)
+<span class="ln">83</span>        self.W_v = nn.Linear(d_model, d_model)
+<span class="ln">84</span>        self.W_o = nn.Linear(d_model, d_model)
+<span class="ln">85</span>
+<span class="ln">86</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">87</span>
+<span class="ln">88</span>    def split_heads(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">89</span>        &quot;&quot;&quot;Split into (batch, num_heads, seq_len, d_k)&quot;&quot;&quot;
+<span class="ln">90</span>        return x.view(x.size(0), -1, self.num_heads, self.d_k).transpose(1, 2)
+<span class="ln">91</span>
+<span class="ln">92</span>    def combine_heads(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">93</span>        &quot;&quot;&quot;Combine heads back to (batch, seq_len, d_model)&quot;&quot;&quot;
+<span class="ln">94</span>        return x.transpose(1, 2).contiguous().view(x.size(0), -1, self.d_model)
+<span class="ln">95</span>
+<span class="ln">96</span>    def forward(
+<span class="ln">97</span>        self,
+<span class="ln">98</span>        query: torch.Tensor,
+<span class="ln">99</span>        key: torch.Tensor,
+<span class="ln">100</span>        value: torch.Tensor,
+<span class="ln">101</span>        mask: Optional[torch.Tensor] = None
+<span class="ln">102</span>    ) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+<span class="ln">103</span>        batch_size = query.size(0)
+<span class="ln">104</span>
+<span class="ln">105</span>        # Linear projections
+<span class="ln">106</span>        Q = self.W_q(query)
+<span class="ln">107</span>        K = self.W_k(key)
+<span class="ln">108</span>        V = self.W_v(value)
+<span class="ln">109</span>
+<span class="ln">110</span>        # Split heads
+<span class="ln">111</span>        Q = self.split_heads(Q)
+<span class="ln">112</span>        K = self.split_heads(K)
+<span class="ln">113</span>        V = self.split_heads(V)
+<span class="ln">114</span>
+<span class="ln">115</span>        # Attention
+<span class="ln">116</span>        attn_output, attn_weights = scaled_dot_product_attention(
+<span class="ln">117</span>            Q, K, V, mask=mask, dropout=self.dropout
+<span class="ln">118</span>        )
+<span class="ln">119</span>
+<span class="ln">120</span>        # Combine heads and project
+<span class="ln">121</span>        output = self.W_o(self.combine_heads(attn_output))
+<span class="ln">122</span>        return output, attn_weights</div><div class="annot-expl"><h3>MultiHeadAttention<span class="annot-kind">class</span></h3><p>Multi-Head Attention.</p>
+
+<p>Paper section: 3.2.2</p>
+<p>Allows model to jointly attend to information from different representation subspaces.</p><ul class="comment-list"><li>Linear projections</li><li>Linear projections</li><li>Split heads</li><li>Attention</li><li>Combine heads and project</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">72</span>    def __init__(self, d_model: int, num_heads: int, dropout: float = 0.1):
+<span class="ln">73</span>        super().__init__()
+<span class="ln">74</span>        assert d_model % num_heads == 0, &quot;d_model must be divisible by num_heads&quot;
+<span class="ln">75</span>
+<span class="ln">76</span>        self.d_model = d_model
+<span class="ln">77</span>        self.num_heads = num_heads
+<span class="ln">78</span>        self.d_k = d_model // num_heads
+<span class="ln">79</span>
+<span class="ln">80</span>        # Linear projections
+<span class="ln">81</span>        self.W_q = nn.Linear(d_model, d_model)
+<span class="ln">82</span>        self.W_k = nn.Linear(d_model, d_model)
+<span class="ln">83</span>        self.W_v = nn.Linear(d_model, d_model)
+<span class="ln">84</span>        self.W_o = nn.Linear(d_model, d_model)
+<span class="ln">85</span>
+<span class="ln">86</span>        self.dropout = nn.Dropout(dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Linear projections</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">88</span>    def split_heads(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">89</span>        &quot;&quot;&quot;Split into (batch, num_heads, seq_len, d_k)&quot;&quot;&quot;
+<span class="ln">90</span>        return x.view(x.size(0), -1, self.num_heads, self.d_k).transpose(1, 2)</div><div class="annot-expl"><h3>split_heads<span class="annot-kind">method</span></h3><p>Split into (batch, num_heads, seq_len, d_k)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">92</span>    def combine_heads(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">93</span>        &quot;&quot;&quot;Combine heads back to (batch, seq_len, d_model)&quot;&quot;&quot;
+<span class="ln">94</span>        return x.transpose(1, 2).contiguous().view(x.size(0), -1, self.d_model)</div><div class="annot-expl"><h3>combine_heads<span class="annot-kind">method</span></h3><p>Combine heads back to (batch, seq_len, d_model)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">96</span>    def forward(
+<span class="ln">97</span>        self,
+<span class="ln">98</span>        query: torch.Tensor,
+<span class="ln">99</span>        key: torch.Tensor,
+<span class="ln">100</span>        value: torch.Tensor,
+<span class="ln">101</span>        mask: Optional[torch.Tensor] = None
+<span class="ln">102</span>    ) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+<span class="ln">103</span>        batch_size = query.size(0)
+<span class="ln">104</span>
+<span class="ln">105</span>        # Linear projections
+<span class="ln">106</span>        Q = self.W_q(query)
+<span class="ln">107</span>        K = self.W_k(key)
+<span class="ln">108</span>        V = self.W_v(value)
+<span class="ln">109</span>
+<span class="ln">110</span>        # Split heads
+<span class="ln">111</span>        Q = self.split_heads(Q)
+<span class="ln">112</span>        K = self.split_heads(K)
+<span class="ln">113</span>        V = self.split_heads(V)
+<span class="ln">114</span>
+<span class="ln">115</span>        # Attention
+<span class="ln">116</span>        attn_output, attn_weights = scaled_dot_product_attention(
+<span class="ln">117</span>            Q, K, V, mask=mask, dropout=self.dropout
+<span class="ln">118</span>        )
+<span class="ln">119</span>
+<span class="ln">120</span>        # Combine heads and project
+<span class="ln">121</span>        output = self.W_o(self.combine_heads(attn_output))
+<span class="ln">122</span>        return output, attn_weights</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Linear projections</li><li>Split heads</li><li>Attention</li><li>Combine heads and project</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">129</span>class PositionWiseFFN(nn.Module):
+<span class="ln">130</span>    &quot;&quot;&quot;
+<span class="ln">131</span>    Position-wise Feed-Forward Network.
+<span class="ln">132</span>
+<span class="ln">133</span>    Paper section: 3.3
+<span class="ln">134</span>    FFN(x) = max(0, xW_1 + b_1)W_2 + b_2
+<span class="ln">135</span>    &quot;&quot;&quot;
+<span class="ln">136</span>
+<span class="ln">137</span>    def __init__(self, d_model: int, d_ff: int, dropout: float = 0.1):
+<span class="ln">138</span>        super().__init__()
+<span class="ln">139</span>        self.linear1 = nn.Linear(d_model, d_ff)
+<span class="ln">140</span>        self.linear2 = nn.Linear(d_ff, d_model)
+<span class="ln">141</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">142</span>
+<span class="ln">143</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">144</span>        return self.linear2(self.dropout(F.relu(self.linear1(x))))</div><div class="annot-expl"><h3>PositionWiseFFN<span class="annot-kind">class</span></h3><p>Position-wise Feed-Forward Network.</p>
+
+<p>Paper section: 3.3</p>
+<p>FFN(x) = max(0, xW_1 + b_1)W_2 + b_2</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">137</span>    def __init__(self, d_model: int, d_ff: int, dropout: float = 0.1):
+<span class="ln">138</span>        super().__init__()
+<span class="ln">139</span>        self.linear1 = nn.Linear(d_model, d_ff)
+<span class="ln">140</span>        self.linear2 = nn.Linear(d_ff, d_model)
+<span class="ln">141</span>        self.dropout = nn.Dropout(dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">143</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">144</span>        return self.linear2(self.dropout(F.relu(self.linear1(x))))</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">151</span>class Embeddings(nn.Module):
+<span class="ln">152</span>    &quot;&quot;&quot;
+<span class="ln">153</span>    Token embeddings with scaling by sqrt(d_model).
+<span class="ln">154</span>
+<span class="ln">155</span>    Paper section: 3.4
+<span class="ln">156</span>    &quot;&quot;&quot;
+<span class="ln">157</span>
+<span class="ln">158</span>    def __init__(self, vocab_size: int, d_model: int):
+<span class="ln">159</span>        super().__init__()
+<span class="ln">160</span>        self.embedding = nn.Embedding(vocab_size, d_model)
+<span class="ln">161</span>        self.d_model = d_model
+<span class="ln">162</span>
+<span class="ln">163</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">164</span>        return self.embedding(x) * math.sqrt(self.d_model)</div><div class="annot-expl"><h3>Embeddings<span class="annot-kind">class</span></h3><p>Token embeddings with scaling by sqrt(d_model).</p>
+
+<p>Paper section: 3.4</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">158</span>    def __init__(self, vocab_size: int, d_model: int):
+<span class="ln">159</span>        super().__init__()
+<span class="ln">160</span>        self.embedding = nn.Embedding(vocab_size, d_model)
+<span class="ln">161</span>        self.d_model = d_model</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">163</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">164</span>        return self.embedding(x) * math.sqrt(self.d_model)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">167</span>class PositionalEncoding(nn.Module):
+<span class="ln">168</span>    &quot;&quot;&quot;
+<span class="ln">169</span>    Sinusoidal positional encoding.
+<span class="ln">170</span>
+<span class="ln">171</span>    Paper section: 3.5
+<span class="ln">172</span>    PE(pos, 2i) = sin(pos / 10000^(2i/d_model))
+<span class="ln">173</span>    PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
+<span class="ln">174</span>    &quot;&quot;&quot;
+<span class="ln">175</span>
+<span class="ln">176</span>    def __init__(self, d_model: int, max_seq_len: int = 5000, dropout: float = 0.1):
+<span class="ln">177</span>        super().__init__()
+<span class="ln">178</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">179</span>
+<span class="ln">180</span>        pe = torch.zeros(max_seq_len, d_model)
+<span class="ln">181</span>        position = torch.arange(0, max_seq_len, dtype=torch.float).unsqueeze(1)
+<span class="ln">182</span>        div_term = torch.exp(
+<span class="ln">183</span>            torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model)
+<span class="ln">184</span>        )
+<span class="ln">185</span>
+<span class="ln">186</span>        pe[:, 0::2] = torch.sin(position * div_term)
+<span class="ln">187</span>        pe[:, 1::2] = torch.cos(position * div_term)
+<span class="ln">188</span>        pe = pe.unsqueeze(0)  # (1, max_seq_len, d_model)
+<span class="ln">189</span>
+<span class="ln">190</span>        self.register_buffer(&quot;pe&quot;, pe)
+<span class="ln">191</span>
+<span class="ln">192</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">193</span>        &quot;&quot;&quot;Add positional encoding to embeddings.&quot;&quot;&quot;
+<span class="ln">194</span>        x = x + self.pe[:, :x.size(1), :].to(x.device)
+<span class="ln">195</span>        return self.dropout(x)</div><div class="annot-expl"><h3>PositionalEncoding<span class="annot-kind">class</span></h3><p>Sinusoidal positional encoding.</p>
+
+<p>Paper section: 3.5</p>
+<p>PE(pos, 2i) = sin(pos / 10000^(2i/d_model))</p>
+<p>PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">176</span>    def __init__(self, d_model: int, max_seq_len: int = 5000, dropout: float = 0.1):
+<span class="ln">177</span>        super().__init__()
+<span class="ln">178</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">179</span>
+<span class="ln">180</span>        pe = torch.zeros(max_seq_len, d_model)
+<span class="ln">181</span>        position = torch.arange(0, max_seq_len, dtype=torch.float).unsqueeze(1)
+<span class="ln">182</span>        div_term = torch.exp(
+<span class="ln">183</span>            torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model)
+<span class="ln">184</span>        )
+<span class="ln">185</span>
+<span class="ln">186</span>        pe[:, 0::2] = torch.sin(position * div_term)
+<span class="ln">187</span>        pe[:, 1::2] = torch.cos(position * div_term)
+<span class="ln">188</span>        pe = pe.unsqueeze(0)  # (1, max_seq_len, d_model)
+<span class="ln">189</span>
+<span class="ln">190</span>        self.register_buffer(&quot;pe&quot;, pe)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">192</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">193</span>        &quot;&quot;&quot;Add positional encoding to embeddings.&quot;&quot;&quot;
+<span class="ln">194</span>        x = x + self.pe[:, :x.size(1), :].to(x.device)
+<span class="ln">195</span>        return self.dropout(x)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Add positional encoding to embeddings.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">202</span>class EncoderLayer(nn.Module):
+<span class="ln">203</span>    &quot;&quot;&quot;
+<span class="ln">204</span>    Single Encoder Layer.
+<span class="ln">205</span>
+<span class="ln">206</span>    Paper section: 3.1 (Encoder)
+<span class="ln">207</span>    Structure: MultiHeadAttention -&gt; Add&amp;Norm -&gt; FFN -&gt; Add&amp;Norm
+<span class="ln">208</span>    &quot;&quot;&quot;
+<span class="ln">209</span>
+<span class="ln">210</span>    def __init__(self, d_model: int, num_heads: int, d_ff: int, dropout: float = 0.1):
+<span class="ln">211</span>        super().__init__()
+<span class="ln">212</span>        self.self_attn = MultiHeadAttention(d_model, num_heads, dropout)
+<span class="ln">213</span>        self.ffn = PositionWiseFFN(d_model, d_ff, dropout)
+<span class="ln">214</span>        self.norm1 = nn.LayerNorm(d_model)
+<span class="ln">215</span>        self.norm2 = nn.LayerNorm(d_model)
+<span class="ln">216</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">217</span>
+<span class="ln">218</span>    def forward(self, x: torch.Tensor, mask: Optional[torch.Tensor] = None) -&gt; torch.Tensor:
+<span class="ln">219</span>        # Self-attention
+<span class="ln">220</span>        attn_output, _ = self.self_attn(x, x, x, mask)
+<span class="ln">221</span>        x = self.norm1(x + self.dropout(attn_output))
+<span class="ln">222</span>
+<span class="ln">223</span>        # Feed-forward
+<span class="ln">224</span>        ffn_output = self.ffn(x)
+<span class="ln">225</span>        x = self.norm2(x + self.dropout(ffn_output))
+<span class="ln">226</span>        return x</div><div class="annot-expl"><h3>EncoderLayer<span class="annot-kind">class</span></h3><p>Single Encoder Layer.</p>
+
+<p>Paper section: 3.1 (Encoder)</p>
+<p>Structure: MultiHeadAttention -&gt; Add&amp;Norm -&gt; FFN -&gt; Add&amp;Norm</p><ul class="comment-list"><li>Self-attention</li><li>Feed-forward</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">210</span>    def __init__(self, d_model: int, num_heads: int, d_ff: int, dropout: float = 0.1):
+<span class="ln">211</span>        super().__init__()
+<span class="ln">212</span>        self.self_attn = MultiHeadAttention(d_model, num_heads, dropout)
+<span class="ln">213</span>        self.ffn = PositionWiseFFN(d_model, d_ff, dropout)
+<span class="ln">214</span>        self.norm1 = nn.LayerNorm(d_model)
+<span class="ln">215</span>        self.norm2 = nn.LayerNorm(d_model)
+<span class="ln">216</span>        self.dropout = nn.Dropout(dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">218</span>    def forward(self, x: torch.Tensor, mask: Optional[torch.Tensor] = None) -&gt; torch.Tensor:
+<span class="ln">219</span>        # Self-attention
+<span class="ln">220</span>        attn_output, _ = self.self_attn(x, x, x, mask)
+<span class="ln">221</span>        x = self.norm1(x + self.dropout(attn_output))
+<span class="ln">222</span>
+<span class="ln">223</span>        # Feed-forward
+<span class="ln">224</span>        ffn_output = self.ffn(x)
+<span class="ln">225</span>        x = self.norm2(x + self.dropout(ffn_output))
+<span class="ln">226</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Self-attention</li><li>Feed-forward</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">229</span>class DecoderLayer(nn.Module):
+<span class="ln">230</span>    &quot;&quot;&quot;
+<span class="ln">231</span>    Single Decoder Layer.
+<span class="ln">232</span>
+<span class="ln">233</span>    Paper section: 3.1 (Decoder)
+<span class="ln">234</span>    Structure: Masked MultiHeadAttention -&gt; Add&amp;Norm -&gt;
+<span class="ln">235</span>               Cross-Attention -&gt; Add&amp;Norm -&gt;
+<span class="ln">236</span>               FFN -&gt; Add&amp;Norm
+<span class="ln">237</span>    &quot;&quot;&quot;
+<span class="ln">238</span>
+<span class="ln">239</span>    def __init__(self, d_model: int, num_heads: int, d_ff: int, dropout: float = 0.1):
+<span class="ln">240</span>        super().__init__()
+<span class="ln">241</span>        self.self_attn = MultiHeadAttention(d_model, num_heads, dropout)
+<span class="ln">242</span>        self.cross_attn = MultiHeadAttention(d_model, num_heads, dropout)
+<span class="ln">243</span>        self.ffn = PositionWiseFFN(d_model, d_ff, dropout)
+<span class="ln">244</span>        self.norm1 = nn.LayerNorm(d_model)
+<span class="ln">245</span>        self.norm2 = nn.LayerNorm(d_model)
+<span class="ln">246</span>        self.norm3 = nn.LayerNorm(d_model)
+<span class="ln">247</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">248</span>
+<span class="ln">249</span>    def forward(
+<span class="ln">250</span>        self,
+<span class="ln">251</span>        x: torch.Tensor,
+<span class="ln">252</span>        enc_output: torch.Tensor,
+<span class="ln">253</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">254</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">255</span>    ) -&gt; torch.Tensor:
+<span class="ln">256</span>        # Masked self-attention
+<span class="ln">257</span>        attn_output, _ = self.self_attn(x, x, x, tgt_mask)
+<span class="ln">258</span>        x = self.norm1(x + self.dropout(attn_output))
+<span class="ln">259</span>
+<span class="ln">260</span>        # Cross-attention
+<span class="ln">261</span>        attn_output, _ = self.cross_attn(x, enc_output, enc_output, src_mask)
+<span class="ln">262</span>        x = self.norm2(x + self.dropout(attn_output))
+<span class="ln">263</span>
+<span class="ln">264</span>        # Feed-forward
+<span class="ln">265</span>        ffn_output = self.ffn(x)
+<span class="ln">266</span>        x = self.norm3(x + self.dropout(ffn_output))
+<span class="ln">267</span>        return x</div><div class="annot-expl"><h3>DecoderLayer<span class="annot-kind">class</span></h3><p>Single Decoder Layer.</p>
+
+<p>Paper section: 3.1 (Decoder)</p>
+<p>Structure: Masked MultiHeadAttention -&gt; Add&amp;Norm -&gt;</p>
+<p>           Cross-Attention -&gt; Add&amp;Norm -&gt;</p>
+<p>           FFN -&gt; Add&amp;Norm</p><ul class="comment-list"><li>Masked self-attention</li><li>Cross-attention</li><li>Feed-forward</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">239</span>    def __init__(self, d_model: int, num_heads: int, d_ff: int, dropout: float = 0.1):
+<span class="ln">240</span>        super().__init__()
+<span class="ln">241</span>        self.self_attn = MultiHeadAttention(d_model, num_heads, dropout)
+<span class="ln">242</span>        self.cross_attn = MultiHeadAttention(d_model, num_heads, dropout)
+<span class="ln">243</span>        self.ffn = PositionWiseFFN(d_model, d_ff, dropout)
+<span class="ln">244</span>        self.norm1 = nn.LayerNorm(d_model)
+<span class="ln">245</span>        self.norm2 = nn.LayerNorm(d_model)
+<span class="ln">246</span>        self.norm3 = nn.LayerNorm(d_model)
+<span class="ln">247</span>        self.dropout = nn.Dropout(dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">249</span>    def forward(
+<span class="ln">250</span>        self,
+<span class="ln">251</span>        x: torch.Tensor,
+<span class="ln">252</span>        enc_output: torch.Tensor,
+<span class="ln">253</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">254</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">255</span>    ) -&gt; torch.Tensor:
+<span class="ln">256</span>        # Masked self-attention
+<span class="ln">257</span>        attn_output, _ = self.self_attn(x, x, x, tgt_mask)
+<span class="ln">258</span>        x = self.norm1(x + self.dropout(attn_output))
+<span class="ln">259</span>
+<span class="ln">260</span>        # Cross-attention
+<span class="ln">261</span>        attn_output, _ = self.cross_attn(x, enc_output, enc_output, src_mask)
+<span class="ln">262</span>        x = self.norm2(x + self.dropout(attn_output))
+<span class="ln">263</span>
+<span class="ln">264</span>        # Feed-forward
+<span class="ln">265</span>        ffn_output = self.ffn(x)
+<span class="ln">266</span>        x = self.norm3(x + self.dropout(ffn_output))
+<span class="ln">267</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Masked self-attention</li><li>Cross-attention</li><li>Feed-forward</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">274</span>class Encoder(nn.Module):
+<span class="ln">275</span>    &quot;&quot;&quot;Encoder stack.&quot;&quot;&quot;
+<span class="ln">276</span>
+<span class="ln">277</span>    def __init__(
+<span class="ln">278</span>        self,
+<span class="ln">279</span>        num_layers: int,
+<span class="ln">280</span>        d_model: int,
+<span class="ln">281</span>        num_heads: int,
+<span class="ln">282</span>        d_ff: int,
+<span class="ln">283</span>        dropout: float = 0.1,
+<span class="ln">284</span>        vocab_size: int = 10000,
+<span class="ln">285</span>        max_seq_len: int = 5000
+<span class="ln">286</span>    ):
+<span class="ln">287</span>        super().__init__()
+<span class="ln">288</span>        self.embeddings = Embeddings(vocab_size, d_model)
+<span class="ln">289</span>        self.pos_encoding = PositionalEncoding(d_model, max_seq_len, dropout)
+<span class="ln">290</span>        self.layers = nn.ModuleList([
+<span class="ln">291</span>            EncoderLayer(d_model, num_heads, d_ff, dropout)
+<span class="ln">292</span>            for _ in range(num_layers)
+<span class="ln">293</span>        ])
+<span class="ln">294</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">295</span>
+<span class="ln">296</span>    def forward(self, x: torch.Tensor, mask: Optional[torch.Tensor] = None) -&gt; torch.Tensor:
+<span class="ln">297</span>        x = self.embeddings(x)
+<span class="ln">298</span>        x = self.pos_encoding(x)
+<span class="ln">299</span>        for layer in self.layers:
+<span class="ln">300</span>            x = layer(x, mask)
+<span class="ln">301</span>        return x</div><div class="annot-expl"><h3>Encoder<span class="annot-kind">class</span></h3><p>Encoder stack.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">277</span>    def __init__(
+<span class="ln">278</span>        self,
+<span class="ln">279</span>        num_layers: int,
+<span class="ln">280</span>        d_model: int,
+<span class="ln">281</span>        num_heads: int,
+<span class="ln">282</span>        d_ff: int,
+<span class="ln">283</span>        dropout: float = 0.1,
+<span class="ln">284</span>        vocab_size: int = 10000,
+<span class="ln">285</span>        max_seq_len: int = 5000
+<span class="ln">286</span>    ):
+<span class="ln">287</span>        super().__init__()
+<span class="ln">288</span>        self.embeddings = Embeddings(vocab_size, d_model)
+<span class="ln">289</span>        self.pos_encoding = PositionalEncoding(d_model, max_seq_len, dropout)
+<span class="ln">290</span>        self.layers = nn.ModuleList([
+<span class="ln">291</span>            EncoderLayer(d_model, num_heads, d_ff, dropout)
+<span class="ln">292</span>            for _ in range(num_layers)
+<span class="ln">293</span>        ])
+<span class="ln">294</span>        self.dropout = nn.Dropout(dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">296</span>    def forward(self, x: torch.Tensor, mask: Optional[torch.Tensor] = None) -&gt; torch.Tensor:
+<span class="ln">297</span>        x = self.embeddings(x)
+<span class="ln">298</span>        x = self.pos_encoding(x)
+<span class="ln">299</span>        for layer in self.layers:
+<span class="ln">300</span>            x = layer(x, mask)
+<span class="ln">301</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">304</span>class Decoder(nn.Module):
+<span class="ln">305</span>    &quot;&quot;&quot;Decoder stack.&quot;&quot;&quot;
+<span class="ln">306</span>
+<span class="ln">307</span>    def __init__(
+<span class="ln">308</span>        self,
+<span class="ln">309</span>        num_layers: int,
+<span class="ln">310</span>        d_model: int,
+<span class="ln">311</span>        num_heads: int,
+<span class="ln">312</span>        d_ff: int,
+<span class="ln">313</span>        dropout: float = 0.1,
+<span class="ln">314</span>        vocab_size: int = 10000,
+<span class="ln">315</span>        max_seq_len: int = 5000
+<span class="ln">316</span>    ):
+<span class="ln">317</span>        super().__init__()
+<span class="ln">318</span>        self.embeddings = Embeddings(vocab_size, d_model)
+<span class="ln">319</span>        self.pos_encoding = PositionalEncoding(d_model, max_seq_len, dropout)
+<span class="ln">320</span>        self.layers = nn.ModuleList([
+<span class="ln">321</span>            DecoderLayer(d_model, num_heads, d_ff, dropout)
+<span class="ln">322</span>            for _ in range(num_layers)
+<span class="ln">323</span>        ])
+<span class="ln">324</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">325</span>
+<span class="ln">326</span>    def forward(
+<span class="ln">327</span>        self,
+<span class="ln">328</span>        x: torch.Tensor,
+<span class="ln">329</span>        enc_output: torch.Tensor,
+<span class="ln">330</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">331</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">332</span>    ) -&gt; torch.Tensor:
+<span class="ln">333</span>        x = self.embeddings(x)
+<span class="ln">334</span>        x = self.pos_encoding(x)
+<span class="ln">335</span>        for layer in self.layers:
+<span class="ln">336</span>            x = layer(x, enc_output, src_mask, tgt_mask)
+<span class="ln">337</span>        return x</div><div class="annot-expl"><h3>Decoder<span class="annot-kind">class</span></h3><p>Decoder stack.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">307</span>    def __init__(
+<span class="ln">308</span>        self,
+<span class="ln">309</span>        num_layers: int,
+<span class="ln">310</span>        d_model: int,
+<span class="ln">311</span>        num_heads: int,
+<span class="ln">312</span>        d_ff: int,
+<span class="ln">313</span>        dropout: float = 0.1,
+<span class="ln">314</span>        vocab_size: int = 10000,
+<span class="ln">315</span>        max_seq_len: int = 5000
+<span class="ln">316</span>    ):
+<span class="ln">317</span>        super().__init__()
+<span class="ln">318</span>        self.embeddings = Embeddings(vocab_size, d_model)
+<span class="ln">319</span>        self.pos_encoding = PositionalEncoding(d_model, max_seq_len, dropout)
+<span class="ln">320</span>        self.layers = nn.ModuleList([
+<span class="ln">321</span>            DecoderLayer(d_model, num_heads, d_ff, dropout)
+<span class="ln">322</span>            for _ in range(num_layers)
+<span class="ln">323</span>        ])
+<span class="ln">324</span>        self.dropout = nn.Dropout(dropout)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">326</span>    def forward(
+<span class="ln">327</span>        self,
+<span class="ln">328</span>        x: torch.Tensor,
+<span class="ln">329</span>        enc_output: torch.Tensor,
+<span class="ln">330</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">331</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">332</span>    ) -&gt; torch.Tensor:
+<span class="ln">333</span>        x = self.embeddings(x)
+<span class="ln">334</span>        x = self.pos_encoding(x)
+<span class="ln">335</span>        for layer in self.layers:
+<span class="ln">336</span>            x = layer(x, enc_output, src_mask, tgt_mask)
+<span class="ln">337</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">344</span>class Transformer(nn.Module):
+<span class="ln">345</span>    &quot;&quot;&quot;
+<span class="ln">346</span>    Full Transformer model (Encoder-Decoder).
+<span class="ln">347</span>
+<span class="ln">348</span>    Paper section: 3.1
+<span class="ln">349</span>    Architecture: Encoder -&gt; Decoder -&gt; Linear -&gt; Softmax
+<span class="ln">350</span>    &quot;&quot;&quot;
+<span class="ln">351</span>
+<span class="ln">352</span>    def __init__(self, config: Config):
+<span class="ln">353</span>        super().__init__()
+<span class="ln">354</span>        self.config = config
+<span class="ln">355</span>
+<span class="ln">356</span>        # Model hyperparameters from config
+<span class="ln">357</span>        d_model = config.model_kwargs.get(&quot;d_model&quot;, 512)
+<span class="ln">358</span>        num_layers = config.model_kwargs.get(&quot;num_layers&quot;, 6)
+<span class="ln">359</span>        num_heads = config.model_kwargs.get(&quot;num_heads&quot;, 8)
+<span class="ln">360</span>        d_ff = config.model_kwargs.get(&quot;d_ff&quot;, 2048)
+<span class="ln">361</span>        dropout = config.model_kwargs.get(&quot;dropout&quot;, 0.1)
+<span class="ln">362</span>        src_vocab_size = config.src_vocab_size
+<span class="ln">363</span>        tgt_vocab_size = config.tgt_vocab_size
+<span class="ln">364</span>        max_seq_len = config.max_seq_len
+<span class="ln">365</span>
+<span class="ln">366</span>        self.encoder = Encoder(
+<span class="ln">367</span>            num_layers, d_model, num_heads, d_ff, dropout,
+<span class="ln">368</span>            src_vocab_size, max_seq_len
+<span class="ln">369</span>        )
+<span class="ln">370</span>        self.decoder = Decoder(
+<span class="ln">371</span>            num_layers, d_model, num_heads, d_ff, dropout,
+<span class="ln">372</span>            tgt_vocab_size, max_seq_len
+<span class="ln">373</span>        )
+<span class="ln">374</span>        self.fc_out = nn.Linear(d_model, tgt_vocab_size)
+<span class="ln">375</span>
+<span class="ln">376</span>        # Initialize weights
+<span class="ln">377</span>        self.apply(self._init_weights)
+<span class="ln">378</span>
+<span class="ln">379</span>    def _init_weights(self, module: nn.Module):
+<span class="ln">380</span>        &quot;&quot;&quot;Initialize weights following paper (Xavier uniform).&quot;&quot;&quot;
+<span class="ln">381</span>        if isinstance(module, nn.Linear):
+<span class="ln">382</span>            nn.init.xavier_uniform_(module.weight)
+<span class="ln">383</span>            if module.bias is not None:
+<span class="ln">384</span>                nn.init.zeros_(module.bias)
+<span class="ln">385</span>        elif isinstance(module, nn.Embedding):
+<span class="ln">386</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">387</span>        elif isinstance(module, nn.LayerNorm):
+<span class="ln">388</span>            nn.init.ones_(module.weight)
+<span class="ln">389</span>            nn.init.zeros_(module.bias)
+<span class="ln">390</span>
+<span class="ln">391</span>    def make_src_mask(self, src: torch.Tensor, pad_idx: int = 0) -&gt; torch.Tensor:
+<span class="ln">392</span>        &quot;&quot;&quot;Create padding mask for source.&quot;&quot;&quot;
+<span class="ln">393</span>        # (batch, 1, 1, src_len)
+<span class="ln">394</span>        return (src != pad_idx).unsqueeze(1).unsqueeze(2)
+<span class="ln">395</span>
+<span class="ln">396</span>    def make_tgt_mask(self, tgt: torch.Tensor, pad_idx: int = 0) -&gt; torch.Tensor:
+<span class="ln">397</span>        &quot;&quot;&quot;Create causal + padding mask for target.&quot;&quot;&quot;
+<span class="ln">398</span>        batch_size, tgt_len = tgt.shape
+<span class="ln">399</span>        # Padding mask
+<span class="ln">400</span>        pad_mask = (tgt != pad_idx).unsqueeze(1).unsqueeze(2)  # (batch, 1, 1, tgt_len)
+<span class="ln">401</span>        # Causal mask
+<span class="ln">402</span>        causal_mask = torch.tril(torch.ones(tgt_len, tgt_len, device=tgt.device)).bool()
+<span class="ln">403</span>        causal_mask = causal_mask.unsqueeze(0).unsqueeze(0)  # (1, 1, tgt_len, tgt_len)
+<span class="ln">404</span>        # Combine
+<span class="ln">405</span>        return pad_mask &amp; causal_mask
+<span class="ln">406</span>
+<span class="ln">407</span>    def forward(
+<span class="ln">408</span>        self,
+<span class="ln">409</span>        src: torch.Tensor,
+<span class="ln">410</span>        tgt: torch.Tensor,
+<span class="ln">411</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">412</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">413</span>    ) -&gt; torch.Tensor:
+<span class="ln">414</span>        &quot;&quot;&quot;
+<span class="ln">415</span>        Args:
+<span class="ln">416</span>            src: (batch, src_seq_len)
+<span class="ln">417</span>            tgt: (batch, tgt_seq_len)
+<span class="ln">418</span>            src_mask: optional mask for encoder
+<span class="ln">419</span>            tgt_mask: optional mask for decoder
+<span class="ln">420</span>        Returns:
+<span class="ln">421</span>            logits: (batch, tgt_seq_len, tgt_vocab_size)
+<span class="ln">422</span>        &quot;&quot;&quot;
+<span class="ln">423</span>        if src_mask is None:
+<span class="ln">424</span>            src_mask = self.make_src_mask(src)
+<span class="ln">425</span>        if tgt_mask is None:
+<span class="ln">426</span>            tgt_mask = self.make_tgt_mask(tgt)
+<span class="ln">427</span>
+<span class="ln">428</span>        enc_output = self.encoder(src, src_mask)
+<span class="ln">429</span>        dec_output = self.decoder(tgt, enc_output, src_mask, tgt_mask)
+<span class="ln">430</span>        logits = self.fc_out(dec_output)
+<span class="ln">431</span>        return logits
+<span class="ln">432</span>
+<span class="ln">433</span>    def encode(self, src: torch.Tensor, src_mask: Optional[torch.Tensor] = None) -&gt; torch.Tensor:
+<span class="ln">434</span>        &quot;&quot;&quot;Encode source sequence.&quot;&quot;&quot;
+<span class="ln">435</span>        if src_mask is None:
+<span class="ln">436</span>            src_mask = self.make_src_mask(src)
+<span class="ln">437</span>        return self.encoder(src, src_mask)
+<span class="ln">438</span>
+<span class="ln">439</span>    def decode(
+<span class="ln">440</span>        self,
+<span class="ln">441</span>        tgt: torch.Tensor,
+<span class="ln">442</span>        enc_output: torch.Tensor,
+<span class="ln">443</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">444</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">445</span>    ) -&gt; torch.Tensor:
+<span class="ln">446</span>        &quot;&quot;&quot;Decode target sequence given encoder output.&quot;&quot;&quot;
+<span class="ln">447</span>        if tgt_mask is None:
+<span class="ln">448</span>            tgt_mask = self.make_tgt_mask(tgt)
+<span class="ln">449</span>        return self.decoder(tgt, enc_output, src_mask, tgt_mask)
+<span class="ln">450</span>
+<span class="ln">451</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">452</span>        &quot;&quot;&quot;Return number of parameters.&quot;&quot;&quot;
+<span class="ln">453</span>        n_params = sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">454</span>        if non_embedding:
+<span class="ln">455</span>            n_params -= self.encoder.embeddings.embedding.weight.numel()
+<span class="ln">456</span>            n_params -= self.decoder.embeddings.embedding.weight.numel()
+<span class="ln">457</span>        return n_params
+<span class="ln">458</span>
+<span class="ln">459</span>    @classmethod
+<span class="ln">460</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;Transformer&quot;:
+<span class="ln">461</span>        if config is None:
+<span class="ln">462</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">463</span>        model = cls(config)
+<span class="ln">464</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">465</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">466</span>        return model</div><div class="annot-expl"><h3>Transformer<span class="annot-kind">class</span></h3><p>Full Transformer model (Encoder-Decoder).</p>
+
+<p>Paper section: 3.1</p>
+<p>Architecture: Encoder -&gt; Decoder -&gt; Linear -&gt; Softmax</p><ul class="comment-list"><li>Model hyperparameters from config</li><li>Initialize weights</li><li>(batch, 1, 1, src_len)</li><li>Padding mask</li><li>Causal mask</li><li>Combine</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">352</span>    def __init__(self, config: Config):
+<span class="ln">353</span>        super().__init__()
+<span class="ln">354</span>        self.config = config
+<span class="ln">355</span>
+<span class="ln">356</span>        # Model hyperparameters from config
+<span class="ln">357</span>        d_model = config.model_kwargs.get(&quot;d_model&quot;, 512)
+<span class="ln">358</span>        num_layers = config.model_kwargs.get(&quot;num_layers&quot;, 6)
+<span class="ln">359</span>        num_heads = config.model_kwargs.get(&quot;num_heads&quot;, 8)
+<span class="ln">360</span>        d_ff = config.model_kwargs.get(&quot;d_ff&quot;, 2048)
+<span class="ln">361</span>        dropout = config.model_kwargs.get(&quot;dropout&quot;, 0.1)
+<span class="ln">362</span>        src_vocab_size = config.src_vocab_size
+<span class="ln">363</span>        tgt_vocab_size = config.tgt_vocab_size
+<span class="ln">364</span>        max_seq_len = config.max_seq_len
+<span class="ln">365</span>
+<span class="ln">366</span>        self.encoder = Encoder(
+<span class="ln">367</span>            num_layers, d_model, num_heads, d_ff, dropout,
+<span class="ln">368</span>            src_vocab_size, max_seq_len
+<span class="ln">369</span>        )
+<span class="ln">370</span>        self.decoder = Decoder(
+<span class="ln">371</span>            num_layers, d_model, num_heads, d_ff, dropout,
+<span class="ln">372</span>            tgt_vocab_size, max_seq_len
+<span class="ln">373</span>        )
+<span class="ln">374</span>        self.fc_out = nn.Linear(d_model, tgt_vocab_size)
+<span class="ln">375</span>
+<span class="ln">376</span>        # Initialize weights
+<span class="ln">377</span>        self.apply(self._init_weights)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Model hyperparameters from config</li><li>Initialize weights</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">379</span>    def _init_weights(self, module: nn.Module):
+<span class="ln">380</span>        &quot;&quot;&quot;Initialize weights following paper (Xavier uniform).&quot;&quot;&quot;
+<span class="ln">381</span>        if isinstance(module, nn.Linear):
+<span class="ln">382</span>            nn.init.xavier_uniform_(module.weight)
+<span class="ln">383</span>            if module.bias is not None:
+<span class="ln">384</span>                nn.init.zeros_(module.bias)
+<span class="ln">385</span>        elif isinstance(module, nn.Embedding):
+<span class="ln">386</span>            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+<span class="ln">387</span>        elif isinstance(module, nn.LayerNorm):
+<span class="ln">388</span>            nn.init.ones_(module.weight)
+<span class="ln">389</span>            nn.init.zeros_(module.bias)</div><div class="annot-expl"><h3>_init_weights<span class="annot-kind">method</span></h3><p>Initialize weights following paper (Xavier uniform).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">391</span>    def make_src_mask(self, src: torch.Tensor, pad_idx: int = 0) -&gt; torch.Tensor:
+<span class="ln">392</span>        &quot;&quot;&quot;Create padding mask for source.&quot;&quot;&quot;
+<span class="ln">393</span>        # (batch, 1, 1, src_len)
+<span class="ln">394</span>        return (src != pad_idx).unsqueeze(1).unsqueeze(2)</div><div class="annot-expl"><h3>make_src_mask<span class="annot-kind">method</span></h3><p>Create padding mask for source.</p><ul class="comment-list"><li>(batch, 1, 1, src_len)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">396</span>    def make_tgt_mask(self, tgt: torch.Tensor, pad_idx: int = 0) -&gt; torch.Tensor:
+<span class="ln">397</span>        &quot;&quot;&quot;Create causal + padding mask for target.&quot;&quot;&quot;
+<span class="ln">398</span>        batch_size, tgt_len = tgt.shape
+<span class="ln">399</span>        # Padding mask
+<span class="ln">400</span>        pad_mask = (tgt != pad_idx).unsqueeze(1).unsqueeze(2)  # (batch, 1, 1, tgt_len)
+<span class="ln">401</span>        # Causal mask
+<span class="ln">402</span>        causal_mask = torch.tril(torch.ones(tgt_len, tgt_len, device=tgt.device)).bool()
+<span class="ln">403</span>        causal_mask = causal_mask.unsqueeze(0).unsqueeze(0)  # (1, 1, tgt_len, tgt_len)
+<span class="ln">404</span>        # Combine
+<span class="ln">405</span>        return pad_mask &amp; causal_mask</div><div class="annot-expl"><h3>make_tgt_mask<span class="annot-kind">method</span></h3><p>Create causal + padding mask for target.</p><ul class="comment-list"><li>Padding mask</li><li>Causal mask</li><li>Combine</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">407</span>    def forward(
+<span class="ln">408</span>        self,
+<span class="ln">409</span>        src: torch.Tensor,
+<span class="ln">410</span>        tgt: torch.Tensor,
+<span class="ln">411</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">412</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">413</span>    ) -&gt; torch.Tensor:
+<span class="ln">414</span>        &quot;&quot;&quot;
+<span class="ln">415</span>        Args:
+<span class="ln">416</span>            src: (batch, src_seq_len)
+<span class="ln">417</span>            tgt: (batch, tgt_seq_len)
+<span class="ln">418</span>            src_mask: optional mask for encoder
+<span class="ln">419</span>            tgt_mask: optional mask for decoder
+<span class="ln">420</span>        Returns:
+<span class="ln">421</span>            logits: (batch, tgt_seq_len, tgt_vocab_size)
+<span class="ln">422</span>        &quot;&quot;&quot;
+<span class="ln">423</span>        if src_mask is None:
+<span class="ln">424</span>            src_mask = self.make_src_mask(src)
+<span class="ln">425</span>        if tgt_mask is None:
+<span class="ln">426</span>            tgt_mask = self.make_tgt_mask(tgt)
+<span class="ln">427</span>
+<span class="ln">428</span>        enc_output = self.encoder(src, src_mask)
+<span class="ln">429</span>        dec_output = self.decoder(tgt, enc_output, src_mask, tgt_mask)
+<span class="ln">430</span>        logits = self.fc_out(dec_output)
+<span class="ln">431</span>        return logits</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Args:</p>
+<p>    src: (batch, src_seq_len)</p>
+<p>    tgt: (batch, tgt_seq_len)</p>
+<p>    src_mask: optional mask for encoder</p>
+<p>    tgt_mask: optional mask for decoder</p>
+<p>Returns:</p>
+<p>    logits: (batch, tgt_seq_len, tgt_vocab_size)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">433</span>    def encode(self, src: torch.Tensor, src_mask: Optional[torch.Tensor] = None) -&gt; torch.Tensor:
+<span class="ln">434</span>        &quot;&quot;&quot;Encode source sequence.&quot;&quot;&quot;
+<span class="ln">435</span>        if src_mask is None:
+<span class="ln">436</span>            src_mask = self.make_src_mask(src)
+<span class="ln">437</span>        return self.encoder(src, src_mask)</div><div class="annot-expl"><h3>encode<span class="annot-kind">method</span></h3><p>Encode source sequence.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">439</span>    def decode(
+<span class="ln">440</span>        self,
+<span class="ln">441</span>        tgt: torch.Tensor,
+<span class="ln">442</span>        enc_output: torch.Tensor,
+<span class="ln">443</span>        src_mask: Optional[torch.Tensor] = None,
+<span class="ln">444</span>        tgt_mask: Optional[torch.Tensor] = None
+<span class="ln">445</span>    ) -&gt; torch.Tensor:
+<span class="ln">446</span>        &quot;&quot;&quot;Decode target sequence given encoder output.&quot;&quot;&quot;
+<span class="ln">447</span>        if tgt_mask is None:
+<span class="ln">448</span>            tgt_mask = self.make_tgt_mask(tgt)
+<span class="ln">449</span>        return self.decoder(tgt, enc_output, src_mask, tgt_mask)</div><div class="annot-expl"><h3>decode<span class="annot-kind">method</span></h3><p>Decode target sequence given encoder output.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">451</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">452</span>        &quot;&quot;&quot;Return number of parameters.&quot;&quot;&quot;
+<span class="ln">453</span>        n_params = sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">454</span>        if non_embedding:
+<span class="ln">455</span>            n_params -= self.encoder.embeddings.embedding.weight.numel()
+<span class="ln">456</span>            n_params -= self.decoder.embeddings.embedding.weight.numel()
+<span class="ln">457</span>        return n_params</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Return number of parameters.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">460</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;Transformer&quot;:
+<span class="ln">461</span>        if config is None:
+<span class="ln">462</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">463</span>        model = cls(config)
+<span class="ln">464</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">465</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">466</span>        return model</div><div class="annot-expl"><h3>from_pretrained<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">473</span>def transformer_loss(
+<span class="ln">474</span>    logits: torch.Tensor,
+<span class="ln">475</span>    targets: torch.Tensor,
+<span class="ln">476</span>    pad_idx: int = 0,
+<span class="ln">477</span>    label_smoothing: float = 0.0
+<span class="ln">478</span>) -&gt; torch.Tensor:
+<span class="ln">479</span>    &quot;&quot;&quot;
+<span class="ln">480</span>    Cross-entropy loss with label smoothing.
+<span class="ln">481</span>
+<span class="ln">482</span>    Paper section: 7 (Training)
+<span class="ln">483</span>    &quot;&quot;&quot;
+<span class="ln">484</span>    if label_smoothing &gt; 0:
+<span class="ln">485</span>        return F.cross_entropy(
+<span class="ln">486</span>            logits.view(-1, logits.size(-1)),
+<span class="ln">487</span>            targets.view(-1),
+<span class="ln">488</span>            ignore_index=pad_idx,
+<span class="ln">489</span>            label_smoothing=label_smoothing
+<span class="ln">490</span>        )
+<span class="ln">491</span>    return F.cross_entropy(
+<span class="ln">492</span>        logits.view(-1, logits.size(-1)),
+<span class="ln">493</span>        targets.view(-1),
+<span class="ln">494</span>        ignore_index=pad_idx
+<span class="ln">495</span>    )</div><div class="annot-expl"><h3>transformer_loss<span class="annot-kind">function</span></h3><p>Cross-entropy loss with label smoothing.</p>
+
+<p>Paper section: 7 (Training)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">502</span>def Transformer_Base(config: Config = None, **kwargs) -&gt; Transformer:
+<span class="ln">503</span>    &quot;&quot;&quot;Transformer Base (512 d_model, 6 layers, 8 heads)&quot;&quot;&quot;
+<span class="ln">504</span>    if config is None:
+<span class="ln">505</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">506</span>    config.model_kwargs.update({
+<span class="ln">507</span>        &quot;d_model&quot;: 512, &quot;num_layers&quot;: 6, &quot;num_heads&quot;: 8, &quot;d_ff&quot;: 2048, **kwargs
+<span class="ln">508</span>    })
+<span class="ln">509</span>    return Transformer(config)</div><div class="annot-expl"><h3>Transformer_Base<span class="annot-kind">function</span></h3><p>Transformer Base (512 d_model, 6 layers, 8 heads)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">512</span>def Transformer_Big(config: Config = None, **kwargs) -&gt; Transformer:
+<span class="ln">513</span>    &quot;&quot;&quot;Transformer Big (1024 d_model, 6 layers, 16 heads)&quot;&quot;&quot;
+<span class="ln">514</span>    if config is None:
+<span class="ln">515</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">516</span>    config.model_kwargs.update({
+<span class="ln">517</span>        &quot;d_model&quot;: 1024, &quot;num_layers&quot;: 6, &quot;num_heads&quot;: 16, &quot;d_ff&quot;: 4096, **kwargs
+<span class="ln">518</span>    })
+<span class="ln">519</span>    return Transformer(config)</div><div class="annot-expl"><h3>Transformer_Big<span class="annot-kind">function</span></h3><p>Transformer Big (1024 d_model, 6 layers, 16 heads)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">522</span>def build_model(config: Config = None) -&gt; Transformer:
+<span class="ln">523</span>    &quot;&quot;&quot;Factory function.&quot;&quot;&quot;
+<span class="ln">524</span>    if config is None:
+<span class="ln">525</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">526</span>    return Transformer(config)</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Factory function.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>1,118,196</td>
+      <td>1,118,196</td>
+      <td>46.17 ms</td>
+      <td>45.92 ms</td>
+      <td>346 samples/s</td>
+      <td>src,tgt(16,64)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Transformer — Attention Is All You Need</h2>
+
+<p><strong>Paper:</strong> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></p>
+<p><strong>Authors:</strong> Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin</p>
+<p><strong>Venue:</strong> NeurIPS 2017</p>
+<p><strong>arXiv:</strong> <a href="https://arxiv.org/abs/1706.03762">1706.03762</a></p>
+
+<p>---</p>
+
+<h3>Pivotal Shift</h3>
+
+<p>&gt; Replaced recurrence with self-attention; enabled parallelization and became foundation for modern LLMs</p>
+
+<p>The Transformer architecture replaced RNNs/LSTMs with pure self-attention mechanisms, enabling:</p>
+<ul><li><strong>Full parallelization</strong> during training (no sequential dependencies)</li>
+<li><strong>Long-range dependencies</strong> via direct attention paths</li>
+<li><strong>Scalability</strong> to massive models (BERT, GPT, T5, LLaMA, etc.)</li>
+</ul>
+<p>---</p>
+
+<h3>Implementation Status</h3>
+
+<table class='md-table'><tr><td>Component</td><td>Status</td><td>Notes</td></tr>
+<tr><td>Multi-Head Attention</td><td>✅ Complete</td><td>Scaled dot-product + masking</td></tr>
+<tr><td>Position-wise FFN</td><td>✅ Complete</td><td>ReLU activation</td></tr>
+<tr><td>Sinusoidal Positional Encoding</td><td>✅ Complete</td><td>Fixed, non-learned</td></tr>
+<tr><td>Encoder Stack</td><td>✅ Complete</td><td>6 layers (configurable)</td></tr>
+<tr><td>Decoder Stack</td><td>✅ Complete</td><td>Masked self-attn + cross-attn</td></tr>
+<tr><td>Label Smoothing</td><td>✅ Complete</td><td>0.1 as in paper</td></tr>
+<tr><td>Learning Rate Schedule</td><td>✅ Complete</td><td>Warmup + inverse sqrt decay</td></tr>
+<tr><td>Beam Search / Greedy Decoding</td><td>✅ Complete</td><td>Inference utilities</td></tr>
+<tr><td>Training Loop</td><td>✅ Complete</td><td>With synthetic data</td></tr>
+<tr><td>Tests</td><td>✅ Complete</td><td>Shapes, gradients, determinism, overfit</td></tr>
+</table>
+<p>---</p>
+
+<h3>Quick Start</h3>
+
+<h4>Installation</h4>
+
+<pre class='md-code'><code># From repo root
+pip install -e &quot;.[torch]&quot;</code></pre>
+
+<h4>Smoke Test (CPU, &lt; 1 min)</h4>
+
+<pre class='md-code'><code>cd paper_implementations/05_transformers_llm/transformer
+python -m pytest test_model.py -v
+# Or run directly:
+python test_model.py</code></pre>
+
+<h4>Training</h4>
+
+<pre class='md-code'><code># Minimal smoke training
+python train.py --config smoke
+
+# Development config (GPU recommended)
+python train.py --config dev --wandb
+
+# Full paper config (requires multi-GPU)
+python train.py --config paper --wandb</code></pre>
+
+<h4>Evaluation</h4>
+
+<pre class='md-code'><code>python eval.py --checkpoint checkpoints/smoke/best.pt --config smoke</code></pre>
+
+<h4>Inference / Demo</h4>
+
+<pre class='md-code'><code># Single sequence
+python inference.py --checkpoint checkpoints/smoke/best.pt --config smoke --src &quot;hello world&quot;
+
+# Interactive mode
+python inference.py --checkpoint checkpoints/smoke/best.pt --config smoke --interactive
+
+# Beam search
+python inference.py --checkpoint checkpoints/smoke/best.pt --config smoke --src &quot;hello world&quot; --beam 4</code></pre>
+
+<p>---</p>
+
+<h3>Architecture Details</h3>
+
+<h4>Model Variants (from paper)</h4>
+
+<table class='md-table'><tr><td>Variant</td><td>d_model</td><td>Layers</td><td>Heads</td><td>d_ff</td><td>Params</td></tr>
+<tr><td>Base</td><td>512</td><td>6</td><td>8</td><td>2048</td><td>~65M</td></tr>
+<tr><td>Big</td><td>1024</td><td>6</td><td>16</td><td>4096</td><td>~213M</td></tr>
+</table>
+<h4>Key Components</h4>
+
+<pre class='md-code'><code>Transformer
+├── Encoder
+│   ├── Embeddings (×√d_model)
+│   ├── PositionalEncoding (sinusoidal)
+│   └── N × EncoderLayer
+│       ├── MultiHeadAttention
+│       ├── Add &amp; LayerNorm
+│       ├── PositionWiseFFN
+│       └── Add &amp; LayerNorm
+├── Decoder
+│   ├── Embeddings (×√d_model)
+│   ├── PositionalEncoding (sinusoidal)
+│   └── N × DecoderLayer
+│       ├── Masked MultiHeadAttention
+│       ├── Add &amp; LayerNorm
+│       ├── Cross-Attention (Enc-Dec)
+│       ├── Add &amp; LayerNorm
+│       ├── PositionWiseFFN
+│       └── Add &amp; LayerNorm
+└── Linear (d_model → tgt_vocab)</code></pre>
+
+<h4>Attention Mechanism</h4>
+
+<p><strong>Scaled Dot-Product Attention:</strong></p>
+<pre class='md-code'><code>Attention(Q, K, V) = softmax(QK^T / √d_k) V</code></pre>
+
+<p><strong>Multi-Head Attention:</strong></p>
+<pre class='md-code'><code>MultiHead(Q, K, V) = Concat(head_1, ..., head_h) W^O
+where head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)</code></pre>
+
+<p>---</p>
+
+<h3>Configurations</h3>
+
+<table class='md-table'><tr><td>Config</td><td>Device</td><td>Batch</td><td>Epochs</td><td>Seq Len</td><td>d_model</td><td>Layers</td><td>Use Case</td></tr>
+<tr><td><code>smoke</code></td><td>CPU</td><td>16</td><td>1</td><td>64</td><td>128</td><td>2</td><td>CI/testing</td></tr>
+<tr><td><code>dev</code></td><td>GPU</td><td>32</td><td>10</td><td>128</td><td>256</td><td>4</td><td>Development</td></tr>
+<tr><td><code>base</code></td><td>GPU</td><td>64</td><td>20</td><td>256</td><td>512</td><td>6</td><td>Paper Base</td></tr>
+<tr><td><code>big</code></td><td>GPU</td><td>32</td><td>20</td><td>512</td><td>1024</td><td>6</td><td>Paper Big</td></tr>
+<tr><td><code>paper</code></td><td>GPU</td><td>4096*</td><td>12</td><td>512</td><td>512</td><td>6</td><td>Full reproduction</td></tr>
+</table>
+<p>*Tokens per batch (gradient accumulation)</p>
+
+<p>---</p>
+
+<h3>Paper Reproduction Notes</h3>
+
+<p>The original paper trained on WMT 2014 English-German (~4.5M sentence pairs) and English-French (~36M pairs).</p>
+
+<p><strong>Hardware:</strong> 8 × NVIDIA P100 GPUs</p>
+<p><strong>Training time:</strong> 12 hours (Base), 3.5 days (Big)</p>
+<p><strong>BPE vocabulary:</strong> 32K tokens</p>
+<p><strong>Label smoothing:</strong> 0.1</p>
+<p><strong>Dropout:</strong> 0.1 (Base), 0.3 (Big)</p>
+<p><strong>LR schedule:</strong> Warmup 4000 steps, then inverse sqrt decay</p>
+
+<h4>To reproduce:</h4>
+<p>1. Download WMT14 dataset</p>
+<p>2. Apply BPE tokenization (32K merges)</p>
+<p>3. Use <code>paper</code> config with 8 GPUs</p>
+<p>4. Train for 100K steps (Base) / 300K steps (Big)</p>
+
+<p>Current implementation uses synthetic data for smoke/dev tests. Replace <code>get_dataloaders()</code> in <code>train.py</code> with real dataset loading.</p>
+
+<p>---</p>
+
+<h3>Benchmark Results</h3>
+
+<p>Run benchmarks:</p>
+<pre class='md-code'><code>python benchmark.py</code></pre>
+
+<p>Expected results (approximate, on A100 40GB):</p>
+
+<table class='md-table'><tr><td>Config</td><td>Params</td><td>Train tok/s</td><td>Inference ms</td><td>Peak Mem</td></tr>
+<tr><td>smoke</td><td>0.5M</td><td>~500K</td><td>~2ms</td><td>~500 MB</td></tr>
+<tr><td>dev</td><td>5M</td><td>~200K</td><td>~5ms</td><td>~1.5 GB</td></tr>
+<tr><td>base</td><td>65M</td><td>~50K</td><td>~20ms</td><td>~8 GB</td></tr>
+<tr><td>big</td><td>213M</td><td>~15K</td><td>~60ms</td><td>~24 GB</td></tr>
+</table>
+<p>---</p>
+
+<h3>Testing</h3>
+
+<pre class='md-code'><code># Run all tests
+python -m pytest test_model.py -v
+
+# Specific test classes
+python -m pytest test_model.py::TestModelBasics -v
+python -m pytest test_model.py::TestForwardPass -v
+python -m pytest test_model.py::TestTrainingBasics -v
+python -m pytest test_model.py::TestDeterminism -v
+python -m pytest test_model.py::TestOverfitOneBatch -v
+python -m pytest test_model.py::TestModelIO -v
+python -m pytest test_model.py::TestMasks -v</code></pre>
+
+<h4>Test Coverage</h4>
+
+<ul><li>✅ Model instantiation</li>
+<li>✅ Parameter counting</li>
+<li>✅ Forward pass shapes &amp; dtypes</li>
+<li>✅ NaN/Inf detection</li>
+<li>✅ Backward pass gradients</li>
+<li>✅ Optimizer step updates</li>
+<li>✅ Deterministic forward</li>
+<li>✅ Deterministic training step</li>
+<li>✅ Overfit single batch (capacity test)</li>
+<li>✅ Checkpoint save/load</li>
+<li>✅ Source/target mask generation</li>
+<li>✅ Causal masking correctness</li>
+</ul>
+<p>---</p>
+
+<h3>File Structure</h3>
+
+<pre class='md-code'><code>transformer/
+├── paper.yaml          # Paper metadata
+├── config.py           # Config dataclasses (smoke, dev, paper, base, big)
+├── model.py            # Core implementation
+├── train.py            # Training loop
+├── eval.py             # Evaluation script
+├── inference.py        # Inference/generation demo
+├── benchmark.py        # Performance benchmarking
+├── test_model.py       # Unit tests
+├── requirements.txt    # Dependencies
+├── examples/           # Example scripts
+│   └── basic_usage.py
+└── tests/              # Additional test files</code></pre>
+
+<p>---</p>
+
+<h3>Extending</h3>
+
+<h4>Add Real Dataset</h4>
+
+<p>Modify <code>get_dataloaders()</code> in <code>train.py</code>:</p>
+
+<pre class='md-code'><code>def get_dataloaders(config: Config):
+    from datasets import load_dataset
+    from tokenizers import Tokenizer
+    
+    # Load WMT14
+    dataset = load_dataset(&quot;wmt14&quot;, &quot;de-en&quot;)
+    
+    # Tokenize with BPE
+    tokenizer = Tokenizer.from_file(&quot;bpe_tokenizer.json&quot;)
+    # ... preprocessing ...
+    
+    return train_loader, val_loader, test_loader</code></pre>
+
+<h4>Add New Variants</h4>
+
+<p>In <code>config.py</code>, add new config to <code>CONFIGS</code>:</p>
+
+<pre class='md-code'><code>&quot;custom&quot;: Config(
+    name=&quot;custom&quot;,
+    model_kwargs={
+        &quot;d_model&quot;: 768,
+        &quot;num_layers&quot;: 12,
+        &quot;num_heads&quot;: 12,
+        &quot;d_ff&quot;: 3072,
+    },
+),</code></pre>
+
+<p>Then use: <code>python train.py --config custom</code></p>
+
+<p>---</p>
+
+<h3>References</h3>
+
+<ul><li><a href="https://arxiv.org/abs/1706.03762">Original Paper</a></li>
+<li><a href="https://github.com/tensorflow/tensor2tensor">Tensor2Tensor Implementation</a></li>
+<li><a href="https://nlp.seas.harvard.edu/2018/04/03/attention.html">Annotated Transformer</a></li>
+<li><a href="https://pytorch.org/tutorials/beginner/transformer_tutorial.html">PyTorch Official Tutorial</a></li>
+</ul>
+<p>---</p>
+
+<h3>License</h3>
+
+<p>MIT License - see LICENSE file in repo root.</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>05_transformers_llm/transformer</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

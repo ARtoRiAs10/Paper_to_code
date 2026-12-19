@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link active" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Transformers &amp; LLMs / deepseekmath</div>
+<header class="paper-header">
+  <h1>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</h1>
+  <div class="authors">Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi et al.</div>
+  <div class="paper-meta">
+    <b>2024</b> · arXiv preprint · <a href="https://arxiv.org/abs/2402.03300" target="_blank">arXiv:2402.03300</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">deepseekmath</span><span class="chip">grpo</span><span class="chip">group-relative-policy-optimization</span><span class="chip">mathematical-reasoning</span><span class="chip">rlvr</span><span class="chip">rl-post-training</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">7B math-specialised LLM reaching 51.7% on MATH; introduces GRPO (Group Relative Policy Optimization) — critic-free RL that became the backbone of DeepSeek-R1 and modern LLM reasoning</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Group-relative advantage</div><div class="math">$$A_i = \frac{r_i - \mathrm{mean}(r_1,\dots,r_G)}{\mathrm{std}(r_1,\dots,r_G)}$$</div></div><div class="eq"><div class="eq-title">Clipped GRPO objective</div><div class="math">$$J_{GRPO}(\theta)=\mathbb{E}\left[\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\sum_{t=1}^{|o_i|}\min\!\left(r_{i,t}A_{i,t},\operatorname{clip}(r_{i,t},1-\epsilon,1+\epsilon)A_{i,t}\right)-\beta D_{KL}(\pi_\theta\,\|\,\pi_{ref})\right]$$</div></div><div class="eq"><div class="eq-title">Probability ratio</div><div class="math">$$r_{i,t}=\frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}{\pi_{\theta_{old}}(o_{i,t}\mid q,o_{i,<t})}$$</div></div><div class="eq"><div class="eq-title">Unbiased k3 KL estimator</div><div class="math">$$D_{KL}=\frac{\pi_{ref}}{\pi_\theta}-\log\frac{\pi_{ref}}{\pi_\theta}-1$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/05_transformers_llm/deepseekmath/deepseekmath.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</p>
+<p>Implementation based on: https://arxiv.org/abs/2402.03300</p>
+
+<p>This implementation focuses on the paper&#x27;s key algorithmic contribution:</p>
+<p><strong>GRPO — Group Relative Policy Optimization</strong> (Section 4.1), a critic-free</p>
+<p>policy-gradient method for RL with verifiable rewards (RLVR).</p>
+
+<p>Key equations (paper Eq. 3-4):</p>
+<p>    A_i = (r_i - mean(r_1..r_G)) / std(r_1..r_G)                        (group-relative advantage)</p>
+<p>    ratio_{i,t} = pi_theta(o_{i,t} | q, o_{i,&lt;t}) / pi_old(...)</p>
+<p>    J_GRPO = E[ 1/G sum_i 1/|o_i| sum_t (</p>
+<p>                  min(ratio_{i,t} * A_i, clip(ratio_{i,t}, 1-eps, 1+eps) * A_i)</p>
+<p>                  - beta * D_KL(pi_theta || pi_ref)</p>
+<p>              ) ]</p>
+<p>    D_KL = pi_ref/pi_theta - log(pi_ref/pi_theta) - 1      (k3 unbiased estimator)</p>
+
+<p>Unlike PPO, GRPO removes the value network (critic) by using the <strong>group</strong></p>
+<p>of sampled outputs for the same prompt as the baseline.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">38</span>class GRPOConfig:
+<span class="ln">39</span>    &quot;&quot;&quot;Hyper-parameters for GRPO.&quot;&quot;&quot;
+<span class="ln">40</span>    group_size: int = 4           # G: completions sampled per prompt
+<span class="ln">41</span>    clip_eps: float = 0.2         # PPO-style clipping eps
+<span class="ln">42</span>    kl_coef: float = 0.04         # beta: KL penalty coefficient
+<span class="ln">43</span>    lr: float = 1e-3
+<span class="ln">44</span>    max_grad_norm: float = 1.0
+<span class="ln">45</span>    epochs_per_batch: int = 1
+<span class="ln">46</span>    loss_type: str = &quot;grpo&quot;       # &quot;grpo&quot; (per-response) | &quot;dr_grpo&quot; (Dr. GRPO, token-mean)
+<span class="ln">47</span>    advantage_eps: float = 1e-8
+<span class="ln">48</span>    device: str = &quot;cpu&quot;</div><div class="annot-expl"><h3>GRPOConfig<span class="annot-kind">class</span></h3><p>Hyper-parameters for GRPO.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">55</span>def compute_group_advantages(
+<span class="ln">56</span>    rewards: torch.Tensor,
+<span class="ln">57</span>    group_size: Optional[int] = None,
+<span class="ln">58</span>    unbiased_std: bool = True,
+<span class="ln">59</span>    eps: float = 1e-8,
+<span class="ln">60</span>) -&gt; torch.Tensor:
+<span class="ln">61</span>    &quot;&quot;&quot;
+<span class="ln">62</span>    Compute GRPO group-relative advantages.
+<span class="ln">63</span>
+<span class="ln">64</span>    A_i = (r_i - mean(r_group)) / (std(r_group) + eps)
+<span class="ln">65</span>
+<span class="ln">66</span>    Args:
+<span class="ln">67</span>        rewards: (B*G,) or (B, G) tensor of scalar rewards.
+<span class="ln">68</span>        group_size: G. If None and 2D, inferred from shape[-1]; if 1D required.
+<span class="ln">69</span>        unbiased_std: use Bessel-corrected std (n-1) when True.
+<span class="ln">70</span>        eps: numerical stability.
+<span class="ln">71</span>    Returns:
+<span class="ln">72</span>        advantages with the same shape as rewards.
+<span class="ln">73</span>    &quot;&quot;&quot;
+<span class="ln">74</span>    if rewards.dim() == 1:
+<span class="ln">75</span>        if group_size is None:
+<span class="ln">76</span>            raise ValueError(&quot;group_size must be provided for 1D rewards&quot;)
+<span class="ln">77</span>        if rewards.numel() % group_size != 0:
+<span class="ln">78</span>            raise ValueError(
+<span class="ln">79</span>                f&quot;rewards numel {rewards.numel()} not divisible by group_size {group_size}&quot;
+<span class="ln">80</span>            )
+<span class="ln">81</span>        rewards_2d = rewards.view(-1, group_size)
+<span class="ln">82</span>        original_shape = rewards.shape
+<span class="ln">83</span>    elif rewards.dim() == 2:
+<span class="ln">84</span>        rewards_2d = rewards
+<span class="ln">85</span>        original_shape = rewards.shape
+<span class="ln">86</span>    else:
+<span class="ln">87</span>        raise ValueError(&quot;rewards must be 1D (B*G) or 2D (B, G)&quot;)
+<span class="ln">88</span>
+<span class="ln">89</span>    mean = rewards_2d.mean(dim=-1, keepdim=True)
+<span class="ln">90</span>    centered = rewards_2d - mean
+<span class="ln">91</span>    if rewards_2d.shape[-1] &gt; 1:
+<span class="ln">92</span>        denominator = rewards_2d.std(dim=-1, keepdim=True, unbiased=unbiased_std)
+<span class="ln">93</span>    else:
+<span class="ln">94</span>        denominator = torch.ones_like(mean)
+<span class="ln">95</span>    advantages = centered / (denominator + eps)
+<span class="ln">96</span>    return advantages.view(original_shape)</div><div class="annot-expl"><h3>compute_group_advantages<span class="annot-kind">function</span></h3><p>Compute GRPO group-relative advantages.</p>
+
+<p>A_i = (r_i - mean(r_group)) / (std(r_group) + eps)</p>
+
+<p>Args:</p>
+<p>    rewards: (B*G,) or (B, G) tensor of scalar rewards.</p>
+<p>    group_size: G. If None and 2D, inferred from shape[-1]; if 1D required.</p>
+<p>    unbiased_std: use Bessel-corrected std (n-1) when True.</p>
+<p>    eps: numerical stability.</p>
+<p>Returns:</p>
+<p>    advantages with the same shape as rewards.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">103</span>def grpo_loss(
+<span class="ln">104</span>    logprobs: torch.Tensor,          # (B, T) log pi_theta(a_t | s)
+<span class="ln">105</span>    old_logprobs: torch.Tensor,      # (B, T) log pi_old
+<span class="ln">106</span>    ref_logprobs: torch.Tensor,      # (B, T) log pi_ref
+<span class="ln">107</span>    advantages: torch.Tensor,        # (B,) per-response or (B, T) per-token
+<span class="ln">108</span>    config: GRPOConfig,
+<span class="ln">109</span>    mask: Optional[torch.Tensor] = None,   # (B, T) 1 for response tokens
+<span class="ln">110</span>    return_stats: bool = False,
+<span class="ln">111</span>):
+<span class="ln">112</span>    &quot;&quot;&quot;
+<span class="ln">113</span>    Compute the GRPO loss (to be minimized).
+<span class="ln">114</span>
+<span class="ln">115</span>    Per-token objective:
+<span class="ln">116</span>        min(ratio * A, clip(ratio, 1-eps, 1+eps) * A) - beta * KL_k3
+<span class="ln">117</span>    Loss = - average over response tokens; for ``loss_type=&quot;grpo&quot;`` each
+<span class="ln">118</span>    response is first averaged over its |o_i| tokens and then over the G
+<span class="ln">119</span>    responses per prompt (paper Eq. 4).
+<span class="ln">120</span>
+<span class="ln">121</span>    Args:
+<span class="ln">122</span>        logprobs: current policy log-probs of the sampled tokens.
+<span class="ln">123</span>        old_logprobs: behaviour policy log-probs (from sampling time).
+<span class="ln">124</span>        ref_logprobs: reference policy log-probs (frozen SFT model).
+<span class="ln">125</span>        advantages: group-relative advantages. If (B,) broadcast over T.
+<span class="ln">126</span>        config: GRPOConfig.
+<span class="ln">127</span>        mask: optional completion mask (1 = completion token, 0 = prompt/pad).
+<span class="ln">128</span>        return_stats: also return diagnostics dict.
+<span class="ln">129</span>    &quot;&quot;&quot;
+<span class="ln">130</span>    if advantages.dim() == 1:
+<span class="ln">131</span>        advantages = advantages.unsqueeze(-1).expand_as(logprobs)
+<span class="ln">132</span>
+<span class="ln">133</span>    if mask is None:
+<span class="ln">134</span>        mask = torch.ones_like(logprobs)
+<span class="ln">135</span>
+<span class="ln">136</span>    # Probability ratio
+<span class="ln">137</span>    log_ratio = logprobs - old_logprobs
+<span class="ln">138</span>    ratio = torch.exp(log_ratio)
+<span class="ln">139</span>
+<span class="ln">140</span>    # Clipped surrogate
+<span class="ln">141</span>    surr1 = ratio * advantages
+<span class="ln">142</span>    surr2 = torch.clamp(ratio, 1.0 - config.clip_eps, 1.0 + config.clip_eps) * advantages
+<span class="ln">143</span>    surrogate = torch.minimum(surr1, surr2)
+<span class="ln">144</span>
+<span class="ln">145</span>    # Unbiased k3 KL estimator (always &gt;= 0): pi_ref/pi_theta - log(pi_ref/pi_theta) - 1
+<span class="ln">146</span>    log_ref_ratio = ref_logprobs - logprobs
+<span class="ln">147</span>    kl = torch.exp(log_ref_ratio) - log_ref_ratio - 1.0
+<span class="ln">148</span>    kl = torch.clamp(kl, min=0.0)
+<span class="ln">149</span>
+<span class="ln">150</span>    per_token_obj = surrogate - config.kl_coef * kl
+<span class="ln">151</span>
+<span class="ln">152</span>    if config.loss_type == &quot;dr_grpo&quot;:
+<span class="ln">153</span>        # Dr. GRPO: normalize by the same constant (max length) across tokens
+<span class="ln">154</span>        denom = mask.sum().clamp(min=1.0)
+<span class="ln">155</span>        loss = -(per_token_obj * mask).sum() / denom
+<span class="ln">156</span>    else:
+<span class="ln">157</span>        # Response-level normalization: 1/|o_i| per response, then mean over batch (G responses)
+<span class="ln">158</span>        token_counts = mask.sum(dim=-1).clamp(min=1.0)
+<span class="ln">159</span>        per_response = (per_token_obj * mask).sum(dim=-1) / token_counts
+<span class="ln">160</span>        loss = -per_response.mean()
+<span class="ln">161</span>
+<span class="ln">162</span>    if not return_stats:
+<span class="ln">163</span>        return loss
+<span class="ln">164</span>
+<span class="ln">165</span>    with torch.no_grad():
+<span class="ln">166</span>        valid = mask &gt; 0
+<span class="ln">167</span>        ratio_det = ratio[valid] if valid.any() else ratio.flatten()
+<span class="ln">168</span>        stats = {
+<span class="ln">169</span>            &quot;loss&quot;: loss.detach().item(),
+<span class="ln">170</span>            &quot;kl&quot;: kl[valid].mean().item() if valid.any() else kl.mean().item(),
+<span class="ln">171</span>            &quot;ratio_mean&quot;: ratio_det.mean().item(),
+<span class="ln">172</span>            &quot;clip_fraction&quot;: ((ratio_det - 1.0).abs() &gt; config.clip_eps).float().mean().item(),
+<span class="ln">173</span>            &quot;advantage_mean&quot;: advantages.mean().item(),
+<span class="ln">174</span>        }
+<span class="ln">175</span>    return loss, stats</div><div class="annot-expl"><h3>grpo_loss<span class="annot-kind">function</span></h3><p>Compute the GRPO loss (to be minimized).</p>
+
+<p>Per-token objective:</p>
+<p>    min(ratio * A, clip(ratio, 1-eps, 1+eps) * A) - beta * KL_k3</p>
+<p>Loss = - average over response tokens; for `<code>loss_type=&quot;grpo&quot;</code>` each</p>
+<p>response is first averaged over its |o_i| tokens and then over the G</p>
+<p>responses per prompt (paper Eq. 4).</p>
+
+<p>Args:</p>
+<p>    logprobs: current policy log-probs of the sampled tokens.</p>
+<p>    old_logprobs: behaviour policy log-probs (from sampling time).</p>
+<p>    ref_logprobs: reference policy log-probs (frozen SFT model).</p>
+<p>    advantages: group-relative advantages. If (B,) broadcast over T.</p>
+<p>    config: GRPOConfig.</p>
+<p>    mask: optional completion mask (1 = completion token, 0 = prompt/pad).</p>
+<p>    return_stats: also return diagnostics dict.</p><ul class="comment-list"><li>Probability ratio</li><li>Clipped surrogate</li><li>Unbiased k3 KL estimator (always &gt;= 0): pi_ref/pi_theta - log(pi_ref/pi_theta) - 1</li><li>Dr. GRPO: normalize by the same constant (max length) across tokens</li><li>Response-level normalization: 1/|o_i| per response, then mean over batch (G responses)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">182</span>class TinyCausalLM(nn.Module):
+<span class="ln">183</span>    &quot;&quot;&quot;Minimal causal transformer language model used for toy RL tests.&quot;&quot;&quot;
+<span class="ln">184</span>
+<span class="ln">185</span>    def __init__(
+<span class="ln">186</span>        self,
+<span class="ln">187</span>        vocab_size: int = 16,
+<span class="ln">188</span>        d_model: int = 32,
+<span class="ln">189</span>        n_layers: int = 1,
+<span class="ln">190</span>        n_heads: int = 2,
+<span class="ln">191</span>        max_seq_len: int = 16,
+<span class="ln">192</span>    ):
+<span class="ln">193</span>        super().__init__()
+<span class="ln">194</span>        assert d_model % n_heads == 0
+<span class="ln">195</span>        self.head_dim = d_model // n_heads
+<span class="ln">196</span>        self.n_heads = n_heads
+<span class="ln">197</span>        self.max_seq_len = max_seq_len
+<span class="ln">198</span>        self.tok_emb = nn.Embedding(vocab_size, d_model)
+<span class="ln">199</span>        self.pos_emb = nn.Embedding(max_seq_len, d_model)
+<span class="ln">200</span>        self.blocks = nn.ModuleList([
+<span class="ln">201</span>            nn.TransformerEncoderLayer(
+<span class="ln">202</span>                d_model=d_model, nhead=n_heads, dim_feedforward=d_model * 4,
+<span class="ln">203</span>                dropout=0.0, batch_first=True, norm_first=True, activation=&quot;gelu&quot;,
+<span class="ln">204</span>            )
+<span class="ln">205</span>            for _ in range(n_layers)
+<span class="ln">206</span>        ])
+<span class="ln">207</span>        self.norm = nn.LayerNorm(d_model)
+<span class="ln">208</span>        self.head = nn.Linear(d_model, vocab_size, bias=False)
+<span class="ln">209</span>
+<span class="ln">210</span>    def forward(self, input_ids: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">211</span>        &quot;&quot;&quot;Return logits (B, T, V).&quot;&quot;&quot;
+<span class="ln">212</span>        B, T = input_ids.shape
+<span class="ln">213</span>        positions = torch.arange(T, device=input_ids.device)
+<span class="ln">214</span>        x = self.tok_emb(input_ids) + self.pos_emb(positions).unsqueeze(0)
+<span class="ln">215</span>        causal = torch.triu(
+<span class="ln">216</span>            torch.ones(T, T, device=input_ids.device, dtype=torch.bool), diagonal=1
+<span class="ln">217</span>        )
+<span class="ln">218</span>        for blk in self.blocks:
+<span class="ln">219</span>            x = blk(x, src_mask=causal)
+<span class="ln">220</span>        x = self.norm(x)
+<span class="ln">221</span>        return self.head(x)</div><div class="annot-expl"><h3>TinyCausalLM<span class="annot-kind">class</span></h3><p>Minimal causal transformer language model used for toy RL tests.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">185</span>    def __init__(
+<span class="ln">186</span>        self,
+<span class="ln">187</span>        vocab_size: int = 16,
+<span class="ln">188</span>        d_model: int = 32,
+<span class="ln">189</span>        n_layers: int = 1,
+<span class="ln">190</span>        n_heads: int = 2,
+<span class="ln">191</span>        max_seq_len: int = 16,
+<span class="ln">192</span>    ):
+<span class="ln">193</span>        super().__init__()
+<span class="ln">194</span>        assert d_model % n_heads == 0
+<span class="ln">195</span>        self.head_dim = d_model // n_heads
+<span class="ln">196</span>        self.n_heads = n_heads
+<span class="ln">197</span>        self.max_seq_len = max_seq_len
+<span class="ln">198</span>        self.tok_emb = nn.Embedding(vocab_size, d_model)
+<span class="ln">199</span>        self.pos_emb = nn.Embedding(max_seq_len, d_model)
+<span class="ln">200</span>        self.blocks = nn.ModuleList([
+<span class="ln">201</span>            nn.TransformerEncoderLayer(
+<span class="ln">202</span>                d_model=d_model, nhead=n_heads, dim_feedforward=d_model * 4,
+<span class="ln">203</span>                dropout=0.0, batch_first=True, norm_first=True, activation=&quot;gelu&quot;,
+<span class="ln">204</span>            )
+<span class="ln">205</span>            for _ in range(n_layers)
+<span class="ln">206</span>        ])
+<span class="ln">207</span>        self.norm = nn.LayerNorm(d_model)
+<span class="ln">208</span>        self.head = nn.Linear(d_model, vocab_size, bias=False)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">210</span>    def forward(self, input_ids: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">211</span>        &quot;&quot;&quot;Return logits (B, T, V).&quot;&quot;&quot;
+<span class="ln">212</span>        B, T = input_ids.shape
+<span class="ln">213</span>        positions = torch.arange(T, device=input_ids.device)
+<span class="ln">214</span>        x = self.tok_emb(input_ids) + self.pos_emb(positions).unsqueeze(0)
+<span class="ln">215</span>        causal = torch.triu(
+<span class="ln">216</span>            torch.ones(T, T, device=input_ids.device, dtype=torch.bool), diagonal=1
+<span class="ln">217</span>        )
+<span class="ln">218</span>        for blk in self.blocks:
+<span class="ln">219</span>            x = blk(x, src_mask=causal)
+<span class="ln">220</span>        x = self.norm(x)
+<span class="ln">221</span>        return self.head(x)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Return logits (B, T, V).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">224</span>def sequence_logprobs(
+<span class="ln">225</span>    logits: torch.Tensor,     # (B, T, V)
+<span class="ln">226</span>    input_ids: torch.Tensor,  # (B, T)
+<span class="ln">227</span>) -&gt; torch.Tensor:
+<span class="ln">228</span>    &quot;&quot;&quot;Log-probability of each token given previous tokens: (B, T).&quot;&quot;&quot;
+<span class="ln">229</span>    log_probs = F.log_softmax(logits, dim=-1)
+<span class="ln">230</span>    return log_probs.gather(-1, input_ids.unsqueeze(-1)).squeeze(-1)</div><div class="annot-expl"><h3>sequence_logprobs<span class="annot-kind">function</span></h3><p>Log-probability of each token given previous tokens: (B, T).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">237</span>class ToyArithmeticReward:
+<span class="ln">238</span>    &quot;&quot;&quot;
+<span class="ln">239</span>    Toy RLVR environment: prompt gives a target token; the policy must
+<span class="ln">240</span>    complete the sequence with that token repeated (deterministic check).
+<span class="ln">241</span>
+<span class="ln">242</span>    reward(prompt_sequence, completion) = 1.0 if all completion tokens equal
+<span class="ln">243</span>    the target (last prompt token modulo vocab), else 0.0.
+<span class="ln">244</span>    &quot;&quot;&quot;
+<span class="ln">245</span>
+<span class="ln">246</span>    def __init__(self, vocab_size: int = 8):
+<span class="ln">247</span>        self.vocab_size = vocab_size
+<span class="ln">248</span>
+<span class="ln">249</span>    def __call__(self, prompts: torch.Tensor, completions: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">250</span>        &quot;&quot;&quot;prompts: (B, P), completions: (B, G, C) -&gt; rewards (B, G).&quot;&quot;&quot;
+<span class="ln">251</span>        targets = prompts[:, -1] % self.vocab_size  # (B,)
+<span class="ln">252</span>        # A completion earns reward if it matches the target pattern on every position.
+<span class="ln">253</span>        match = (completions == targets[:, None, None]).all(dim=-1).float()
+<span class="ln">254</span>        # Partial credit: fraction of matching tokens (makes learning easier in smoke tests)
+<span class="ln">255</span>        frac = (completions == targets[:, None, None]).float().mean(dim=-1)
+<span class="ln">256</span>        return 0.5 * match + 0.5 * frac</div><div class="annot-expl"><h3>ToyArithmeticReward<span class="annot-kind">class</span></h3><p>Toy RLVR environment: prompt gives a target token; the policy must</p>
+<p>complete the sequence with that token repeated (deterministic check).</p>
+
+<p>reward(prompt_sequence, completion) = 1.0 if all completion tokens equal</p>
+<p>the target (last prompt token modulo vocab), else 0.0.</p><ul class="comment-list"><li>A completion earns reward if it matches the target pattern on every position.</li><li>Partial credit: fraction of matching tokens (makes learning easier in smoke tests)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">246</span>    def __init__(self, vocab_size: int = 8):
+<span class="ln">247</span>        self.vocab_size = vocab_size</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">249</span>    def __call__(self, prompts: torch.Tensor, completions: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">250</span>        &quot;&quot;&quot;prompts: (B, P), completions: (B, G, C) -&gt; rewards (B, G).&quot;&quot;&quot;
+<span class="ln">251</span>        targets = prompts[:, -1] % self.vocab_size  # (B,)
+<span class="ln">252</span>        # A completion earns reward if it matches the target pattern on every position.
+<span class="ln">253</span>        match = (completions == targets[:, None, None]).all(dim=-1).float()
+<span class="ln">254</span>        # Partial credit: fraction of matching tokens (makes learning easier in smoke tests)
+<span class="ln">255</span>        frac = (completions == targets[:, None, None]).float().mean(dim=-1)
+<span class="ln">256</span>        return 0.5 * match + 0.5 * frac</div><div class="annot-expl"><h3>__call__<span class="annot-kind">method</span></h3><p>prompts: (B, P), completions: (B, G, C) -&gt; rewards (B, G).</p><ul class="comment-list"><li>A completion earns reward if it matches the target pattern on every position.</li><li>Partial credit: fraction of matching tokens (makes learning easier in smoke tests)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">264</span>class GRPOStats:
+<span class="ln">265</span>    loss: float = 0.0
+<span class="ln">266</span>    reward_mean: float = 0.0
+<span class="ln">267</span>    kl: float = 0.0
+<span class="ln">268</span>    clip_fraction: float = 0.0
+<span class="ln">269</span>    ratio_mean: float = 1.0</div><div class="annot-expl"><h3>GRPOStats<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">272</span>class GRPOTrainer:
+<span class="ln">273</span>    &quot;&quot;&quot;
+<span class="ln">274</span>    Minimal GRPO trainer for causal language models.
+<span class="ln">275</span>
+<span class="ln">276</span>    Loop per batch of prompts:
+<span class="ln">277</span>      1. Sample G completions per prompt with the current policy (no grad).
+<span class="ln">278</span>      2. Score completions with `reward_fn` -&gt; rewards (B, G).
+<span class="ln">279</span>      3. Compute group-relative advantages (per prompt group).
+<span class="ln">280</span>      4. Compute log-probs under current/old/reference policy.
+<span class="ln">281</span>      5. Minimize GRPO loss with clipping + KL penalty.
+<span class="ln">282</span>    &quot;&quot;&quot;
+<span class="ln">283</span>
+<span class="ln">284</span>    def __init__(
+<span class="ln">285</span>        self,
+<span class="ln">286</span>        policy: nn.Module,
+<span class="ln">287</span>        ref_policy: Optional[nn.Module] = None,
+<span class="ln">288</span>        reward_fn: Optional[Callable] = None,
+<span class="ln">289</span>        config: Optional[GRPOConfig] = None,
+<span class="ln">290</span>        prompt_len: int = 1,
+<span class="ln">291</span>        completion_len: int = 4,
+<span class="ln">292</span>        vocab_size: int = 8,
+<span class="ln">293</span>    ):
+<span class="ln">294</span>        self.config = config or GRPOConfig()
+<span class="ln">295</span>        self.policy = policy
+<span class="ln">296</span>        self.ref_policy = ref_policy if ref_policy is not None else copy.deepcopy(policy)
+<span class="ln">297</span>        for p in self.ref_policy.parameters():
+<span class="ln">298</span>            p.requires_grad_(False)
+<span class="ln">299</span>        self.ref_policy.eval()
+<span class="ln">300</span>        self.old_policy = copy.deepcopy(policy)
+<span class="ln">301</span>        for p in self.old_policy.parameters():
+<span class="ln">302</span>            p.requires_grad_(False)
+<span class="ln">303</span>        self.old_policy.eval()
+<span class="ln">304</span>
+<span class="ln">305</span>        self.reward_fn = reward_fn or ToyArithmeticReward(vocab_size)
+<span class="ln">306</span>        self.prompt_len = prompt_len
+<span class="ln">307</span>        self.completion_len = completion_len
+<span class="ln">308</span>        self.vocab_size = vocab_size
+<span class="ln">309</span>
+<span class="ln">310</span>        self.optimizer = torch.optim.AdamW(
+<span class="ln">311</span>            [p for p in self.policy.parameters() if p.requires_grad],
+<span class="ln">312</span>            lr=self.config.lr,
+<span class="ln">313</span>        )
+<span class="ln">314</span>
+<span class="ln">315</span>    @torch.no_grad()
+<span class="ln">316</span>    def sample_group(self, prompts: torch.Tensor, group_size: int) -&gt; torch.Tensor:
+<span class="ln">317</span>        &quot;&quot;&quot;Sample G completions per prompt -&gt; (B, G, C).&quot;&quot;&quot;
+<span class="ln">318</span>        B, P = prompts.shape
+<span class="ln">319</span>        policy_device = next(self.policy.parameters()).device
+<span class="ln">320</span>        prompts = prompts.to(policy_device)
+<span class="ln">321</span>        completions = []
+<span class="ln">322</span>        for _ in range(group_size):
+<span class="ln">323</span>            seq = prompts.clone()
+<span class="ln">324</span>            for _ in range(self.completion_len):
+<span class="ln">325</span>                logits = self.policy(seq)[:, -1, :]
+<span class="ln">326</span>                probs = F.softmax(logits, dim=-1)
+<span class="ln">327</span>                next_tok = torch.multinomial(probs, num_samples=1)
+<span class="ln">328</span>                seq = torch.cat([seq, next_tok], dim=1)
+<span class="ln">329</span>            completions.append(seq[:, P:])
+<span class="ln">330</span>        return torch.stack(completions, dim=1)  # (B, G, C)
+<span class="ln">331</span>
+<span class="ln">332</span>    def _sequence_logprobs_for_completions(
+<span class="ln">333</span>        self, model: nn.Module, prompts: torch.Tensor, completions_flat: torch.Tensor
+<span class="ln">334</span>    ) -&gt; torch.Tensor:
+<span class="ln">335</span>        &quot;&quot;&quot;
+<span class="ln">336</span>        Compute completion-token log-probs.
+<span class="ln">337</span>
+<span class="ln">338</span>        prompts: (B, P); completions_flat: (B*G, C) aligned row-major with prompts.repeat_interleave(G).
+<span class="ln">339</span>        Returns (B*G, C).
+<span class="ln">340</span>        &quot;&quot;&quot;
+<span class="ln">341</span>        B = prompts.shape[0]
+<span class="ln">342</span>        G = completions_flat.shape[0] // B
+<span class="ln">343</span>        prompts_exp = prompts.repeat_interleave(G, dim=0)
+<span class="ln">344</span>        full = torch.cat([prompts_exp, completions_flat], dim=1)
+<span class="ln">345</span>        logits = model(full)
+<span class="ln">346</span>        # logits at positions P-1 .. P+C-2 predict completion tokens P .. P+C-1
+<span class="ln">347</span>        P = prompts.shape[1]
+<span class="ln">348</span>        pred_logits = logits[:, P - 1:P - 1 + self.completion_len, :]
+<span class="ln">349</span>        log_probs = F.log_softmax(pred_logits, dim=-1)
+<span class="ln">350</span>        tok_logprobs = log_probs.gather(-1, completions_flat.unsqueeze(-1)).squeeze(-1)
+<span class="ln">351</span>        return tok_logprobs
+<span class="ln">352</span>
+<span class="ln">353</span>    def step(self, prompts: torch.Tensor) -&gt; GRPOStats:
+<span class="ln">354</span>        &quot;&quot;&quot;One GRPO update step on a batch of prompts.&quot;&quot;&quot;
+<span class="ln">355</span>        B = prompts.shape[0]
+<span class="ln">356</span>        G = self.config.group_size
+<span class="ln">357</span>        self.policy.train()
+<span class="ln">358</span>
+<span class="ln">359</span>        # 1. Sample G completions per prompt
+<span class="ln">360</span>        completions = self.sample_group(prompts, G)              # (B, G, C)
+<span class="ln">361</span>        completions_flat = completions.view(B * G, self.completion_len)
+<span class="ln">362</span>
+<span class="ln">363</span>        # 2. Rewards -&gt; (B, G)
+<span class="ln">364</span>        rewards = self.reward_fn(prompts, completions)
+<span class="ln">365</span>        if rewards.dim() == 1:
+<span class="ln">366</span>            rewards = rewards.view(B, G)
+<span class="ln">367</span>
+<span class="ln">368</span>        # 3. Group-relative advantages -&gt; (B, G) -&gt; flatten (B*G,)
+<span class="ln">369</span>        advantages = compute_group_advantages(rewards, group_size=G)
+<span class="ln">370</span>        advantages_flat = advantages.reshape(-1)
+<span class="ln">371</span>
+<span class="ln">372</span>        # 4. Old/ref logprobs
+<span class="ln">373</span>        with torch.no_grad():
+<span class="ln">374</span>            old_lp = self._sequence_logprobs_for_completions(
+<span class="ln">375</span>                self.old_policy, prompts, completions_flat
+<span class="ln">376</span>            )
+<span class="ln">377</span>            ref_lp = self._sequence_logprobs_for_completions(
+<span class="ln">378</span>                self.ref_policy, prompts, completions_flat
+<span class="ln">379</span>            )
+<span class="ln">380</span>
+<span class="ln">381</span>        stats = GRPOStats()
+<span class="ln">382</span>        for _ in range(self.config.epochs_per_batch):
+<span class="ln">383</span>            cur_lp = self._sequence_logprobs_for_completions(
+<span class="ln">384</span>                self.policy, prompts, completions_flat
+<span class="ln">385</span>            )
+<span class="ln">386</span>            loss, loss_stats = grpo_loss(
+<span class="ln">387</span>                cur_lp, old_lp, ref_lp, advantages_flat, self.config, return_stats=True
+<span class="ln">388</span>            )
+<span class="ln">389</span>            self.optimizer.zero_grad()
+<span class="ln">390</span>            loss.backward()
+<span class="ln">391</span>            if self.config.max_grad_norm &gt; 0:
+<span class="ln">392</span>                nn.utils.clip_grad_norm_(self.policy.parameters(), self.config.max_grad_norm)
+<span class="ln">393</span>            self.optimizer.step()
+<span class="ln">394</span>
+<span class="ln">395</span>        # Refresh old policy after update (PPO-style periodic update; here each step)
+<span class="ln">396</span>        self.old_policy = copy.deepcopy(self.policy)
+<span class="ln">397</span>        for p in self.old_policy.parameters():
+<span class="ln">398</span>            p.requires_grad_(False)
+<span class="ln">399</span>        self.old_policy.eval()
+<span class="ln">400</span>
+<span class="ln">401</span>        stats.loss = loss_stats[&quot;loss&quot;]
+<span class="ln">402</span>        stats.reward_mean = rewards.mean().item()
+<span class="ln">403</span>        stats.kl = loss_stats[&quot;kl&quot;]
+<span class="ln">404</span>        stats.clip_fraction = loss_stats[&quot;clip_fraction&quot;]
+<span class="ln">405</span>        stats.ratio_mean = loss_stats[&quot;ratio_mean&quot;]
+<span class="ln">406</span>        return stats</div><div class="annot-expl"><h3>GRPOTrainer<span class="annot-kind">class</span></h3><p>Minimal GRPO trainer for causal language models.</p>
+
+<p>Loop per batch of prompts:</p>
+<p>  1. Sample G completions per prompt with the current policy (no grad).</p>
+<p>  2. Score completions with <code>reward_fn</code> -&gt; rewards (B, G).</p>
+<p>  3. Compute group-relative advantages (per prompt group).</p>
+<p>  4. Compute log-probs under current/old/reference policy.</p>
+<p>  5. Minimize GRPO loss with clipping + KL penalty.</p><ul class="comment-list"><li>logits at positions P-1 .. P+C-2 predict completion tokens P .. P+C-1</li><li>1. Sample G completions per prompt</li><li>2. Rewards -&gt; (B, G)</li><li>3. Group-relative advantages -&gt; (B, G) -&gt; flatten (B*G,)</li><li>4. Old/ref logprobs</li><li>Refresh old policy after update (PPO-style periodic update; here each step)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">284</span>    def __init__(
+<span class="ln">285</span>        self,
+<span class="ln">286</span>        policy: nn.Module,
+<span class="ln">287</span>        ref_policy: Optional[nn.Module] = None,
+<span class="ln">288</span>        reward_fn: Optional[Callable] = None,
+<span class="ln">289</span>        config: Optional[GRPOConfig] = None,
+<span class="ln">290</span>        prompt_len: int = 1,
+<span class="ln">291</span>        completion_len: int = 4,
+<span class="ln">292</span>        vocab_size: int = 8,
+<span class="ln">293</span>    ):
+<span class="ln">294</span>        self.config = config or GRPOConfig()
+<span class="ln">295</span>        self.policy = policy
+<span class="ln">296</span>        self.ref_policy = ref_policy if ref_policy is not None else copy.deepcopy(policy)
+<span class="ln">297</span>        for p in self.ref_policy.parameters():
+<span class="ln">298</span>            p.requires_grad_(False)
+<span class="ln">299</span>        self.ref_policy.eval()
+<span class="ln">300</span>        self.old_policy = copy.deepcopy(policy)
+<span class="ln">301</span>        for p in self.old_policy.parameters():
+<span class="ln">302</span>            p.requires_grad_(False)
+<span class="ln">303</span>        self.old_policy.eval()
+<span class="ln">304</span>
+<span class="ln">305</span>        self.reward_fn = reward_fn or ToyArithmeticReward(vocab_size)
+<span class="ln">306</span>        self.prompt_len = prompt_len
+<span class="ln">307</span>        self.completion_len = completion_len
+<span class="ln">308</span>        self.vocab_size = vocab_size
+<span class="ln">309</span>
+<span class="ln">310</span>        self.optimizer = torch.optim.AdamW(
+<span class="ln">311</span>            [p for p in self.policy.parameters() if p.requires_grad],
+<span class="ln">312</span>            lr=self.config.lr,
+<span class="ln">313</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">316</span>    def sample_group(self, prompts: torch.Tensor, group_size: int) -&gt; torch.Tensor:
+<span class="ln">317</span>        &quot;&quot;&quot;Sample G completions per prompt -&gt; (B, G, C).&quot;&quot;&quot;
+<span class="ln">318</span>        B, P = prompts.shape
+<span class="ln">319</span>        policy_device = next(self.policy.parameters()).device
+<span class="ln">320</span>        prompts = prompts.to(policy_device)
+<span class="ln">321</span>        completions = []
+<span class="ln">322</span>        for _ in range(group_size):
+<span class="ln">323</span>            seq = prompts.clone()
+<span class="ln">324</span>            for _ in range(self.completion_len):
+<span class="ln">325</span>                logits = self.policy(seq)[:, -1, :]
+<span class="ln">326</span>                probs = F.softmax(logits, dim=-1)
+<span class="ln">327</span>                next_tok = torch.multinomial(probs, num_samples=1)
+<span class="ln">328</span>                seq = torch.cat([seq, next_tok], dim=1)
+<span class="ln">329</span>            completions.append(seq[:, P:])
+<span class="ln">330</span>        return torch.stack(completions, dim=1)  # (B, G, C)</div><div class="annot-expl"><h3>sample_group<span class="annot-kind">method</span></h3><p>Sample G completions per prompt -&gt; (B, G, C).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">332</span>    def _sequence_logprobs_for_completions(
+<span class="ln">333</span>        self, model: nn.Module, prompts: torch.Tensor, completions_flat: torch.Tensor
+<span class="ln">334</span>    ) -&gt; torch.Tensor:
+<span class="ln">335</span>        &quot;&quot;&quot;
+<span class="ln">336</span>        Compute completion-token log-probs.
+<span class="ln">337</span>
+<span class="ln">338</span>        prompts: (B, P); completions_flat: (B*G, C) aligned row-major with prompts.repeat_interleave(G).
+<span class="ln">339</span>        Returns (B*G, C).
+<span class="ln">340</span>        &quot;&quot;&quot;
+<span class="ln">341</span>        B = prompts.shape[0]
+<span class="ln">342</span>        G = completions_flat.shape[0] // B
+<span class="ln">343</span>        prompts_exp = prompts.repeat_interleave(G, dim=0)
+<span class="ln">344</span>        full = torch.cat([prompts_exp, completions_flat], dim=1)
+<span class="ln">345</span>        logits = model(full)
+<span class="ln">346</span>        # logits at positions P-1 .. P+C-2 predict completion tokens P .. P+C-1
+<span class="ln">347</span>        P = prompts.shape[1]
+<span class="ln">348</span>        pred_logits = logits[:, P - 1:P - 1 + self.completion_len, :]
+<span class="ln">349</span>        log_probs = F.log_softmax(pred_logits, dim=-1)
+<span class="ln">350</span>        tok_logprobs = log_probs.gather(-1, completions_flat.unsqueeze(-1)).squeeze(-1)
+<span class="ln">351</span>        return tok_logprobs</div><div class="annot-expl"><h3>_sequence_logprobs_for_completions<span class="annot-kind">method</span></h3><p>Compute completion-token log-probs.</p>
+
+<p>prompts: (B, P); completions_flat: (B*G, C) aligned row-major with prompts.repeat_interleave(G).</p>
+<p>Returns (B*G, C).</p><ul class="comment-list"><li>logits at positions P-1 .. P+C-2 predict completion tokens P .. P+C-1</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">353</span>    def step(self, prompts: torch.Tensor) -&gt; GRPOStats:
+<span class="ln">354</span>        &quot;&quot;&quot;One GRPO update step on a batch of prompts.&quot;&quot;&quot;
+<span class="ln">355</span>        B = prompts.shape[0]
+<span class="ln">356</span>        G = self.config.group_size
+<span class="ln">357</span>        self.policy.train()
+<span class="ln">358</span>
+<span class="ln">359</span>        # 1. Sample G completions per prompt
+<span class="ln">360</span>        completions = self.sample_group(prompts, G)              # (B, G, C)
+<span class="ln">361</span>        completions_flat = completions.view(B * G, self.completion_len)
+<span class="ln">362</span>
+<span class="ln">363</span>        # 2. Rewards -&gt; (B, G)
+<span class="ln">364</span>        rewards = self.reward_fn(prompts, completions)
+<span class="ln">365</span>        if rewards.dim() == 1:
+<span class="ln">366</span>            rewards = rewards.view(B, G)
+<span class="ln">367</span>
+<span class="ln">368</span>        # 3. Group-relative advantages -&gt; (B, G) -&gt; flatten (B*G,)
+<span class="ln">369</span>        advantages = compute_group_advantages(rewards, group_size=G)
+<span class="ln">370</span>        advantages_flat = advantages.reshape(-1)
+<span class="ln">371</span>
+<span class="ln">372</span>        # 4. Old/ref logprobs
+<span class="ln">373</span>        with torch.no_grad():
+<span class="ln">374</span>            old_lp = self._sequence_logprobs_for_completions(
+<span class="ln">375</span>                self.old_policy, prompts, completions_flat
+<span class="ln">376</span>            )
+<span class="ln">377</span>            ref_lp = self._sequence_logprobs_for_completions(
+<span class="ln">378</span>                self.ref_policy, prompts, completions_flat
+<span class="ln">379</span>            )
+<span class="ln">380</span>
+<span class="ln">381</span>        stats = GRPOStats()
+<span class="ln">382</span>        for _ in range(self.config.epochs_per_batch):
+<span class="ln">383</span>            cur_lp = self._sequence_logprobs_for_completions(
+<span class="ln">384</span>                self.policy, prompts, completions_flat
+<span class="ln">385</span>            )
+<span class="ln">386</span>            loss, loss_stats = grpo_loss(
+<span class="ln">387</span>                cur_lp, old_lp, ref_lp, advantages_flat, self.config, return_stats=True
+<span class="ln">388</span>            )
+<span class="ln">389</span>            self.optimizer.zero_grad()
+<span class="ln">390</span>            loss.backward()
+<span class="ln">391</span>            if self.config.max_grad_norm &gt; 0:
+<span class="ln">392</span>                nn.utils.clip_grad_norm_(self.policy.parameters(), self.config.max_grad_norm)
+<span class="ln">393</span>            self.optimizer.step()
+<span class="ln">394</span>
+<span class="ln">395</span>        # Refresh old policy after update (PPO-style periodic update; here each step)
+<span class="ln">396</span>        self.old_policy = copy.deepcopy(self.policy)
+<span class="ln">397</span>        for p in self.old_policy.parameters():
+<span class="ln">398</span>            p.requires_grad_(False)
+<span class="ln">399</span>        self.old_policy.eval()
+<span class="ln">400</span>
+<span class="ln">401</span>        stats.loss = loss_stats[&quot;loss&quot;]
+<span class="ln">402</span>        stats.reward_mean = rewards.mean().item()
+<span class="ln">403</span>        stats.kl = loss_stats[&quot;kl&quot;]
+<span class="ln">404</span>        stats.clip_fraction = loss_stats[&quot;clip_fraction&quot;]
+<span class="ln">405</span>        stats.ratio_mean = loss_stats[&quot;ratio_mean&quot;]
+<span class="ln">406</span>        return stats</div><div class="annot-expl"><h3>step<span class="annot-kind">method</span></h3><p>One GRPO update step on a batch of prompts.</p><ul class="comment-list"><li>1. Sample G completions per prompt</li><li>2. Rewards -&gt; (B, G)</li><li>3. Group-relative advantages -&gt; (B, G) -&gt; flatten (B*G,)</li><li>4. Old/ref logprobs</li><li>Refresh old policy after update (PPO-style periodic update; here each step)</li></ul></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>13,536</td>
+      <td>13,536</td>
+      <td>0.33 ms</td>
+      <td>0.32 ms</td>
+      <td>6069 samples/s</td>
+      <td>tokens(2,6)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</h2>
+
+<p>Implementation of <strong>DeepSeekMath</strong> (arXiv:2402.03300) — the paper that introduced</p>
+<p><strong>GRPO (Group Relative Policy Optimization)</strong>.</p>
+
+<p>&gt; Selected as the most-cited paper (12,171 citations) for 2024–2025 on the</p>
+<p>&gt; <a href="https://www.ml-quant.com/papers/ml/">ML-Quant ML papers</a> tracker.</p>
+
+<h3>Key contributions</h3>
+
+<p>1. <strong>DeepSeekMath-Base 7B</strong> — math-specialised pretraining corpus (120B math tokens)</p>
+<p>   with a 7B model reaching 51.7% on the MATH benchmark.</p>
+<p>2. <strong>GRPO</strong> — a critic-free reinforcement learning algorithm for RL with</p>
+<p>   verifiable rewards (RLVR). Instead of training a value network (critic) like</p>
+<p>   PPO, GRPO uses the <strong>group of sampled completions for the same prompt</strong> as</p>
+<p>   the baseline for advantage estimation.</p>
+
+<h3>GRPO algorithm</h3>
+
+<p>For each prompt $q$, sample a group of $G$ completions $\{o_1,\dots,o_G\}$ from</p>
+<p>the old policy and receive scalar rewards $r_i$:</p>
+
+<pre class='md-code'><code>A_i = (r_i - mean(r_1..r_G)) / std(r_1..r_G)              # group-relative advantage
+
+ratio_{i,t} = pi_theta(o_{i,t} | q, o_{i,&lt;t}) / pi_old(...)
+surrogate   = min(ratio * A_i, clip(ratio, 1-eps, 1+eps) * A_i)
+KL_k3       = pi_ref/pi_theta - log(pi_ref/pi_theta) - 1  # unbiased, &gt;= 0
+
+J_GRPO = E[ 1/G sum_i 1/|o_i| sum_t (surrogate - beta * KL_k3) ]</code></pre>
+
+<p>The critic is eliminated, halving memory versus PPO and enabling large-scale</p>
+<p>RL post-training (this became the backbone of DeepSeek-R1).</p>
+
+<h3>Implementation (<code>deepseekmath.py</code>)</h3>
+
+<table class='md-table'><tr><td>Component</td><td>Description</td></tr>
+<tr><td><code>GRPOConfig</code></td><td>group_size, clip_eps, kl_coef, lr, loss_type</td></tr>
+<tr><td><code>compute_group_advantages</code></td><td>per-group mean/std normalisation</td></tr>
+<tr><td><code>grpo_loss</code></td><td>clipped surrogate + k3 KL, prompt masking, per-response normalisation</td></tr>
+<tr><td><code>TinyCausalLM</code></td><td>small causal transformer for toy experiments</td></tr>
+<tr><td><code>ToyArithmeticReward</code></td><td>verifiable-reward toy environment</td></tr>
+<tr><td><code>GRPOTrainer</code></td><td>sampling loop, group advantage, policy update</td></tr>
+</table>
+<h3>Quick start</h3>
+
+<pre class='md-code'><code>import torch
+from deepseekmath import (
+    GRPOConfig, GRPOTrainer, TinyCausalLM, ToyArithmeticReward, compute_group_advantages
+)
+
+# Group-relative advantages
+rewards = torch.tensor([[1.0, 0.0, 0.0, 1.0], [2.0, 1.0, 0.0, 1.0]])
+adv = compute_group_advantages(rewards)   # group mean 0, std 1
+
+# Toy GRPO training
+policy = TinyCausalLM(vocab_size=8, d_model=32, n_layers=1, n_heads=2, max_seq_len=8)
+trainer = GRPOTrainer(
+    policy,
+    reward_fn=ToyArithmeticReward(vocab_size=8),
+    config=GRPOConfig(group_size=4, lr=3e-3, kl_coef=0.0),
+    prompt_len=1, completion_len=2, vocab_size=8,
+)
+prompts = torch.tensor([[3], [5]])
+for _ in range(40):
+    stats = trainer.step(prompts)
+print(stats.reward_mean)   # improves from ~0.06 -&gt; ~1.0</code></pre>
+
+<h3>Tests</h3>
+
+<pre class='md-code'><code>pytest test_deepseekmath.py -v    # 28 tests</code></pre>
+
+<p>Covers: group-relative normalisation (zero-mean/unit-std/group independence),</p>
+<p>loss formula against manual calculation, clipping, KL estimator, masking,</p>
+<p>causality of <code>TinyCausalLM</code>, reward range, trainer reward improvement, frozen</p>
+<p>reference policy, and gradient flow.</p>
+
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@article{shao2024deepseekmath,
+  title={DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models},
+  author={Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and others},
+  journal={arXiv preprint arXiv:2402.03300},
+  year={2024}
+}</code></pre></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>05_transformers_llm/deepseekmath</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

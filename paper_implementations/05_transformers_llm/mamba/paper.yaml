@@ -1,0 +1,18 @@
+paper:
+  title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+  authors: ["Albert Gu", "Tri Dao"]
+  year: 2023
+  venue: "arXiv preprint"
+  arxiv: "2312.00752"
+  doi: ""
+  pivotal_shift: "Linear-time sequence modeling via selective state spaces; matches Transformer quality with O(L) scaling; hardware-aware parallel scan implementation"
+  keywords: [ssm, state-space-model, selective-ssm, linear-attention, long-context, efficient-inference]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 2
+  paper_reproduction: false
+
+license: "MIT"

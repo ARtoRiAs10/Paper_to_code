@@ -195,7 +195,7 @@ def run_benchmark(config: Config, runs: int = 100, duration_sec: float = 5.0) ->
 
 
 def main():
-    parser = argparse.ArgumentParser(description=f"Benchmark Gru")
+    parser = argparse.ArgumentParser(description=f"Benchmark GRU")
     parser.add_argument("--config", default="smoke", choices=list(__import__("config").CONFIGS.keys()))
     parser.add_argument("--device", default=None, help="Override device (cpu, cuda)")
     parser.add_argument("--runs", type=int, default=100, help="Number of latency runs")
@@ -216,7 +216,7 @@ def main():
 
     # Add metadata
     results.update({
-        "model_class": "Gru",
+        "model_class": "GRU",
         "paper_slug": "gru",
         "commit": get_git_commit(),
         "torch_version": torch.__version__,

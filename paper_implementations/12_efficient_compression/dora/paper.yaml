@@ -1,0 +1,18 @@
+paper:
+  title: "DoRA: Weight-Decomposed Low-Rank Adaptation"
+  authors: ["Shih-Yang Liu", "Chien-Yi Wang", "Hongxu Yin", "Pavlo Molchanov", "Yu-Chiang Frank Wang", "Kwang-Ting Cheng", "Min-Hung Chen"]
+  year: 2024
+  venue: "ICML 2024"
+  arxiv: "2402.09353"
+  doi: ""
+  pivotal_shift: "Decomposes weights into magnitude and direction; applies LoRA to direction component; outperforms LoRA at same param count"
+  keywords: [dora, lora, low-rank-adaptation, weight-decomposition, parameter-efficient-finetuning]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

@@ -1,0 +1,18 @@
+paper:
+  title: "LLaMA: Open and Efficient Foundation Language Models"
+  authors: ["Hugo Touvron", "Thibaut Lavril", "Gautier Izacard", "Xavier Martinet", "Marie-Anne Lachaux", "Timothée Lacroix", "Baptiste Rozière", "Naman Goyal", "Eric Hambro", "Faisal Azhar", "Aurelien Rodriguez", "Armand Joulin", "Edouard Grave", "Guillaume Lample"]
+  year: 2023
+  venue: "arXiv preprint"
+  arxiv: "2302.13971"
+  doi: ""
+  pivotal_shift: "First high-quality open foundation LLM family (7B-65B) showing smaller models trained longer can match larger models; sparked open LLM revolution"
+  keywords: [llm, foundation-model, open-source, transformer, scaling-laws, efficient-training]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 2
+  paper_reproduction: false
+
+license: "MIT"

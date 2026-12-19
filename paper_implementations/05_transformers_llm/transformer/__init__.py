@@ -4,12 +4,22 @@ Transformer — Vaswani et al. (2017)
 Reference: "Attention Is All You Need"
 """
 
-from .transformer import Transformer
-from .encoder import Encoder
-from .decoder import Decoder
-from .embeddings import Embeddings
-from .attention import MultiHeadAttention
-from .mask import create_padding_mask, create_look_ahead_mask
+from .model import (
+    Transformer,
+    Encoder,
+    Decoder,
+    Embeddings,
+    MultiHeadAttention,
+    PositionWiseFFN,
+    EncoderLayer,
+    DecoderLayer,
+    PositionalEncoding,
+    scaled_dot_product_attention,
+    transformer_loss,
+    Transformer_Base,
+    Transformer_Big,
+    build_model,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -18,8 +28,15 @@ __all__ = [
     "Decoder",
     "Embeddings",
     "MultiHeadAttention",
-    "create_padding_mask",
-    "create_look_ahead_mask",
+    "PositionWiseFFN",
+    "EncoderLayer",
+    "DecoderLayer",
+    "PositionalEncoding",
+    "scaled_dot_product_attention",
+    "transformer_loss",
+    "Transformer_Base",
+    "Transformer_Big",
+    "build_model",
 ]
 
 PAPER_METADATA = {

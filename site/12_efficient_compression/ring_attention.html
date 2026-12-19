@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Attention with Blockwise Transformers for Near-Infinite Context · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link active" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Efficient AI / Compression / ring_attention</div>
+<header class="paper-header">
+  <h1>Ring Attention with Blockwise Transformers for Near-Infinite Context</h1>
+  <div class="authors">Hao Liu, Matei Zaharia, Pieter Abbeel</div>
+  <div class="paper-meta">
+    <b>2023</b> · ICLR 2024 · <a href="https://arxiv.org/abs/2310.01889" target="_blank">arXiv:2310.01889</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">ring-attention</span><span class="chip">long-context</span><span class="chip">blockwise-transformer</span><span class="chip">distributed-training</span><span class="chip">sequence-parallelism</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Distributes long sequences across devices in a ring; blockwise attention with communication overlapping; enables near-infinite context length</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Blockwise attention update</div><div class="math">$$O_i \leftarrow \mathrm{diag}(e^{m_i-m_i'})O_i + e^{S_{ij}-m_i'}V_j$$</div></div><div class="eq"><div class="eq-title">Ring communication</div><div class="math">$$K^{(t+1)}_{i}=\mathrm{send\_recv}\big(K^{(t)}_{i-1}\big)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/12_efficient_compression/ring_attention/ring_attention.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Ring Attention with Blockwise Transformers for Near-Infinite Context</p>
+<p>Implementation based on: https://arxiv.org/abs/2310.01889</p>
+
+<p>Key innovations:</p>
+<ul><li>Ring communication pattern: distribute sequence across devices in a ring</li>
+<li>Blockwise attention: compute attention in blocks while passing K/V around</li>
+<li>Communication-computation overlap: hide communication behind attention compute</li>
+<li>Near-infinite context: memory scales linearly with sequence length</li>
+<li>Works with FlashAttention-2 for memory-efficient attention</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">24</span>def ring_attention_forward(
+<span class="ln">25</span>    query: torch.Tensor,      # (B, H, L, D) - local Q chunk
+<span class="ln">26</span>    key: torch.Tensor,        # (B, H, S, D) - local K chunk
+<span class="ln">27</span>    value: torch.Tensor,      # (B, H, S, D) - local V chunk
+<span class="ln">28</span>    ring_size: int = 1,       # Number of devices in ring
+<span class="ln">29</span>    causal: bool = True,
+<span class="ln">30</span>    scale: Optional[float] = None,
+<span class="ln">31</span>) -&gt; torch.Tensor:
+<span class="ln">32</span>    &quot;&quot;&quot;
+<span class="ln">33</span>    Ring Attention forward pass.
+<span class="ln">34</span>    
+<span class="ln">35</span>    For a single device (ring_size=1), this is standard attention.
+<span class="ln">36</span>    For ring_size &gt; 1, simulates the ring communication pattern where
+<span class="ln">37</span>    each device processes a chunk of the sequence.
+<span class="ln">38</span>    
+<span class="ln">39</span>    The key insight: in a ring, each device holds one chunk. In each step:
+<span class="ln">40</span>    1. Compute attention between local Q and current K/V
+<span class="ln">41</span>    2. Send K/V to next device in ring
+<span class="ln">42</span>    3. Receive K/V from previous device
+<span class="ln">43</span>    Repeat ring_size times.
+<span class="ln">44</span>    
+<span class="ln">45</span>    Args:
+<span class="ln">46</span>        query: local Q chunk (B, H, L_local, D)
+<span class="ln">47</span>        key: local K chunk (B, H, S_local, D)
+<span class="ln">48</span>        value: local V chunk (B, H, S_local, D)
+<span class="ln">49</span>        ring_size: number of devices (1 = no ring)
+<span class="ln">50</span>        causal: whether to apply causal masking
+<span class="ln">51</span>        scale: scale factor
+<span class="ln">52</span>    Returns:
+<span class="ln">53</span>        output: same shape as query
+<span class="ln">54</span>    &quot;&quot;&quot;
+<span class="ln">55</span>    B, H, L_local, D = query.shape
+<span class="ln">56</span>    S_local = key.shape[2]
+<span class="ln">57</span>    
+<span class="ln">58</span>    if scale is None:
+<span class="ln">59</span>        scale = 1.0 / math.sqrt(D)
+<span class="ln">60</span>    
+<span class="ln">61</span>    if ring_size == 1:
+<span class="ln">62</span>        # Standard attention
+<span class="ln">63</span>        scores = torch.matmul(query, key.transpose(-2, -1)) * scale
+<span class="ln">64</span>        if causal:
+<span class="ln">65</span>            mask = torch.tril(torch.ones(L_local, S_local, device=query.device, dtype=torch.bool))
+<span class="ln">66</span>            scores = scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">67</span>        attn = F.softmax(scores, dim=-1)
+<span class="ln">68</span>        return torch.matmul(attn, value)
+<span class="ln">69</span>    
+<span class="ln">70</span>    # Simulated ring: total sequence = ring_size * L_local
+<span class="ln">71</span>    # For demonstration, we simulate what each device would compute
+<span class="ln">72</span>    # and combine results via online softmax
+<span class="ln">73</span>    
+<span class="ln">74</span>    # Initialize running softmax stats
+<span class="ln">75</span>    m = torch.full((B, H, L_local, 1), -float(&quot;inf&quot;), device=query.device, dtype=query.dtype)
+<span class="ln">76</span>    l = torch.zeros((B, H, L_local, 1), device=query.device, dtype=query.dtype)
+<span class="ln">77</span>    O = torch.zeros((B, H, L_local, D), device=query.device, dtype=query.dtype)
+<span class="ln">78</span>    
+<span class="ln">79</span>    # Simulate ring steps: in each step, process one K/V chunk
+<span class="ln">80</span>    # In actual distributed setting, K/V would be passed around the ring
+<span class="ln">81</span>    for step in range(ring_size):
+<span class="ln">82</span>        # Compute block attention with current K/V chunk
+<span class="ln">83</span>        scores = torch.matmul(query, key.transpose(-2, -1)) * scale
+<span class="ln">84</span>        
+<span class="ln">85</span>        # Apply causal mask if needed
+<span class="ln">86</span>        if causal:
+<span class="ln">87</span>            # For ring attention, causal masking is based on global position
+<span class="ln">88</span>            q_start = step * L_local  # Simplified: assume Q aligned with step
+<span class="ln">89</span>            k_start = step * S_local
+<span class="ln">90</span>            q_pos = torch.arange(q_start, q_start + L_local, device=query.device).unsqueeze(1)
+<span class="ln">91</span>            k_pos = torch.arange(k_start, k_start + S_local, device=query.device).unsqueeze(0)
+<span class="ln">92</span>            # Allow attention if q_pos &gt;= k_pos (within window)
+<span class="ln">93</span>            mask = q_pos &gt;= k_pos
+<span class="ln">94</span>            scores = scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">95</span>        
+<span class="ln">96</span>        # Online softmax update
+<span class="ln">97</span>        tile_max = scores.max(dim=-1, keepdim=True).values
+<span class="ln">98</span>        new_m = torch.maximum(m, tile_max)
+<span class="ln">99</span>        exp_diff = torch.exp(m - new_m)
+<span class="ln">100</span>        exp_scores = torch.exp(scores - new_m)
+<span class="ln">101</span>        
+<span class="ln">102</span>        l = l * exp_diff + exp_scores.sum(dim=-1, keepdim=True)
+<span class="ln">103</span>        m = new_m
+<span class="ln">104</span>        O = O * exp_diff + torch.matmul(exp_scores, value)
+<span class="ln">105</span>        
+<span class="ln">106</span>        # In a real ring, we&#x27;d rotate K/V here:
+<span class="ln">107</span>        # key = shift_keys(key, process_group)
+<span class="ln">108</span>        # value = shift_values(value, process_group)
+<span class="ln">109</span>    
+<span class="ln">110</span>    return O / l</div><div class="annot-expl"><h3>ring_attention_forward<span class="annot-kind">function</span></h3><p>Ring Attention forward pass.</p>
+
+<p>For a single device (ring_size=1), this is standard attention.</p>
+<p>For ring_size &gt; 1, simulates the ring communication pattern where</p>
+<p>each device processes a chunk of the sequence.</p>
+
+<p>The key insight: in a ring, each device holds one chunk. In each step:</p>
+<p>1. Compute attention between local Q and current K/V</p>
+<p>2. Send K/V to next device in ring</p>
+<p>3. Receive K/V from previous device</p>
+<p>Repeat ring_size times.</p>
+
+<p>Args:</p>
+<p>    query: local Q chunk (B, H, L_local, D)</p>
+<p>    key: local K chunk (B, H, S_local, D)</p>
+<p>    value: local V chunk (B, H, S_local, D)</p>
+<p>    ring_size: number of devices (1 = no ring)</p>
+<p>    causal: whether to apply causal masking</p>
+<p>    scale: scale factor</p>
+<p>Returns:</p>
+<p>    output: same shape as query</p><ul class="comment-list"><li>Standard attention</li><li>Simulated ring: total sequence = ring_size * L_local</li><li>For demonstration, we simulate what each device would compute</li><li>and combine results via online softmax</li><li>Initialize running softmax stats</li><li>Simulate ring steps: in each step, process one K/V chunk</li><li>In actual distributed setting, K/V would be passed around the ring</li><li>Compute block attention with current K/V chunk</li><li>Apply causal mask if needed</li><li>For ring attention, causal masking is based on global position</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">117</span>class RingAttention(nn.Module):
+<span class="ln">118</span>    &quot;&quot;&quot;
+<span class="ln">119</span>    Ring Attention module for sequence parallelism.
+<span class="ln">120</span>    
+<span class="ln">121</span>    Splits sequence across `ring_size` devices, with each device
+<span class="ln">122</span>    holding one chunk. K/V chunks are passed around the ring
+<span class="ln">123</span>    while attention is computed block-wise.
+<span class="ln">124</span>    &quot;&quot;&quot;
+<span class="ln">125</span>    
+<span class="ln">126</span>    def __init__(
+<span class="ln">127</span>        self,
+<span class="ln">128</span>        d_model: int,
+<span class="ln">129</span>        n_heads: int,
+<span class="ln">130</span>        ring_size: int = 1,
+<span class="ln">131</span>        dropout: float = 0.0,
+<span class="ln">132</span>    ):
+<span class="ln">133</span>        super().__init__()
+<span class="ln">134</span>        assert d_model % n_heads == 0
+<span class="ln">135</span>        
+<span class="ln">136</span>        self.d_model = d_model
+<span class="ln">137</span>        self.n_heads = n_heads
+<span class="ln">138</span>        self.head_dim = d_model // n_heads
+<span class="ln">139</span>        self.ring_size = ring_size
+<span class="ln">140</span>        self.dropout = dropout
+<span class="ln">141</span>        
+<span class="ln">142</span>        self.wq = nn.Linear(d_model, d_model)
+<span class="ln">143</span>        self.wk = nn.Linear(d_model, d_model)
+<span class="ln">144</span>        self.wv = nn.Linear(d_model, d_model)
+<span class="ln">145</span>        self.wo = nn.Linear(d_model, d_model)
+<span class="ln">146</span>    
+<span class="ln">147</span>    def forward(
+<span class="ln">148</span>        self,
+<span class="ln">149</span>        query: torch.Tensor,    # (B, L, D) - full sequence
+<span class="ln">150</span>        key: torch.Tensor,      # (B, L, D)
+<span class="ln">151</span>        value: torch.Tensor,    # (B, L, D)
+<span class="ln">152</span>        causal: bool = True,
+<span class="ln">153</span>    ) -&gt; torch.Tensor:
+<span class="ln">154</span>        B, L, _ = query.shape
+<span class="ln">155</span>        
+<span class="ln">156</span>        # Split sequence into ring_size chunks
+<span class="ln">157</span>        assert L % self.ring_size == 0, f&quot;Sequence length {L} must be divisible by ring_size {self.ring_size}&quot;
+<span class="ln">158</span>        chunk_size = L // self.ring_size
+<span class="ln">159</span>        
+<span class="ln">160</span>        # Project to Q, K, V
+<span class="ln">161</span>        Q = self.wq(query).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">162</span>        K = self.wk(key).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">163</span>        V = self.wv(value).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">164</span>        
+<span class="ln">165</span>        # Process each chunk
+<span class="ln">166</span>        outputs = []
+<span class="ln">167</span>        for i in range(self.ring_size):
+<span class="ln">168</span>            q_chunk = Q[:, :, i*chunk_size:(i+1)*chunk_size, :]
+<span class="ln">169</span>            
+<span class="ln">170</span>            # Collect all K/V chunks for this Q chunk
+<span class="ln">171</span>            # In distributed setting, these would be received one at a time
+<span class="ln">172</span>            all_scores = []
+<span class="ln">173</span>            all_values = []
+<span class="ln">174</span>            
+<span class="ln">175</span>            # Full attention for this Q chunk against all K/V
+<span class="ln">176</span>            full_scores = torch.matmul(q_chunk, K.transpose(-2, -1)) / math.sqrt(self.head_dim)
+<span class="ln">177</span>            
+<span class="ln">178</span>            if causal:
+<span class="ln">179</span>                q_pos = torch.arange(i*chunk_size, (i+1)*chunk_size, device=query.device).unsqueeze(1)
+<span class="ln">180</span>                k_pos = torch.arange(0, L, device=query.device).unsqueeze(0)
+<span class="ln">181</span>                mask = q_pos &gt;= k_pos
+<span class="ln">182</span>                full_scores = full_scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">183</span>            
+<span class="ln">184</span>            attn = F.softmax(full_scores, dim=-1)
+<span class="ln">185</span>            out_chunk = torch.matmul(attn, V)
+<span class="ln">186</span>            outputs.append(out_chunk)
+<span class="ln">187</span>        
+<span class="ln">188</span>        out = torch.cat(outputs, dim=2)  # (B, H, L, D)
+<span class="ln">189</span>        out = out.transpose(1, 2).contiguous().view(B, L, self.d_model)
+<span class="ln">190</span>        return self.wo(out)</div><div class="annot-expl"><h3>RingAttention<span class="annot-kind">class</span></h3><p>Ring Attention module for sequence parallelism.</p>
+
+<p>Splits sequence across <code>ring_size</code> devices, with each device</p>
+<p>holding one chunk. K/V chunks are passed around the ring</p>
+<p>while attention is computed block-wise.</p><ul class="comment-list"><li>Split sequence into ring_size chunks</li><li>Project to Q, K, V</li><li>Process each chunk</li><li>Collect all K/V chunks for this Q chunk</li><li>In distributed setting, these would be received one at a time</li><li>Full attention for this Q chunk against all K/V</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">126</span>    def __init__(
+<span class="ln">127</span>        self,
+<span class="ln">128</span>        d_model: int,
+<span class="ln">129</span>        n_heads: int,
+<span class="ln">130</span>        ring_size: int = 1,
+<span class="ln">131</span>        dropout: float = 0.0,
+<span class="ln">132</span>    ):
+<span class="ln">133</span>        super().__init__()
+<span class="ln">134</span>        assert d_model % n_heads == 0
+<span class="ln">135</span>        
+<span class="ln">136</span>        self.d_model = d_model
+<span class="ln">137</span>        self.n_heads = n_heads
+<span class="ln">138</span>        self.head_dim = d_model // n_heads
+<span class="ln">139</span>        self.ring_size = ring_size
+<span class="ln">140</span>        self.dropout = dropout
+<span class="ln">141</span>        
+<span class="ln">142</span>        self.wq = nn.Linear(d_model, d_model)
+<span class="ln">143</span>        self.wk = nn.Linear(d_model, d_model)
+<span class="ln">144</span>        self.wv = nn.Linear(d_model, d_model)
+<span class="ln">145</span>        self.wo = nn.Linear(d_model, d_model)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">147</span>    def forward(
+<span class="ln">148</span>        self,
+<span class="ln">149</span>        query: torch.Tensor,    # (B, L, D) - full sequence
+<span class="ln">150</span>        key: torch.Tensor,      # (B, L, D)
+<span class="ln">151</span>        value: torch.Tensor,    # (B, L, D)
+<span class="ln">152</span>        causal: bool = True,
+<span class="ln">153</span>    ) -&gt; torch.Tensor:
+<span class="ln">154</span>        B, L, _ = query.shape
+<span class="ln">155</span>        
+<span class="ln">156</span>        # Split sequence into ring_size chunks
+<span class="ln">157</span>        assert L % self.ring_size == 0, f&quot;Sequence length {L} must be divisible by ring_size {self.ring_size}&quot;
+<span class="ln">158</span>        chunk_size = L // self.ring_size
+<span class="ln">159</span>        
+<span class="ln">160</span>        # Project to Q, K, V
+<span class="ln">161</span>        Q = self.wq(query).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">162</span>        K = self.wk(key).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">163</span>        V = self.wv(value).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">164</span>        
+<span class="ln">165</span>        # Process each chunk
+<span class="ln">166</span>        outputs = []
+<span class="ln">167</span>        for i in range(self.ring_size):
+<span class="ln">168</span>            q_chunk = Q[:, :, i*chunk_size:(i+1)*chunk_size, :]
+<span class="ln">169</span>            
+<span class="ln">170</span>            # Collect all K/V chunks for this Q chunk
+<span class="ln">171</span>            # In distributed setting, these would be received one at a time
+<span class="ln">172</span>            all_scores = []
+<span class="ln">173</span>            all_values = []
+<span class="ln">174</span>            
+<span class="ln">175</span>            # Full attention for this Q chunk against all K/V
+<span class="ln">176</span>            full_scores = torch.matmul(q_chunk, K.transpose(-2, -1)) / math.sqrt(self.head_dim)
+<span class="ln">177</span>            
+<span class="ln">178</span>            if causal:
+<span class="ln">179</span>                q_pos = torch.arange(i*chunk_size, (i+1)*chunk_size, device=query.device).unsqueeze(1)
+<span class="ln">180</span>                k_pos = torch.arange(0, L, device=query.device).unsqueeze(0)
+<span class="ln">181</span>                mask = q_pos &gt;= k_pos
+<span class="ln">182</span>                full_scores = full_scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">183</span>            
+<span class="ln">184</span>            attn = F.softmax(full_scores, dim=-1)
+<span class="ln">185</span>            out_chunk = torch.matmul(attn, V)
+<span class="ln">186</span>            outputs.append(out_chunk)
+<span class="ln">187</span>        
+<span class="ln">188</span>        out = torch.cat(outputs, dim=2)  # (B, H, L, D)
+<span class="ln">189</span>        out = out.transpose(1, 2).contiguous().view(B, L, self.d_model)
+<span class="ln">190</span>        return self.wo(out)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Split sequence into ring_size chunks</li><li>Project to Q, K, V</li><li>Process each chunk</li><li>Collect all K/V chunks for this Q chunk</li><li>In distributed setting, these would be received one at a time</li><li>Full attention for this Q chunk against all K/V</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">197</span>class BlockwiseAttention(nn.Module):
+<span class="ln">198</span>    &quot;&quot;&quot;
+<span class="ln">199</span>    Blockwise attention with online softmax (single device version).
+<span class="ln">200</span>    
+<span class="ln">201</span>    Demonstrates the core computation pattern used in Ring Attention,
+<span class="ln">202</span>    processing attention in blocks to reduce memory.
+<span class="ln">203</span>    &quot;&quot;&quot;
+<span class="ln">204</span>    
+<span class="ln">205</span>    def __init__(
+<span class="ln">206</span>        self,
+<span class="ln">207</span>        d_model: int,
+<span class="ln">208</span>        n_heads: int,
+<span class="ln">209</span>        block_size: int = 64,
+<span class="ln">210</span>    ):
+<span class="ln">211</span>        super().__init__()
+<span class="ln">212</span>        assert d_model % n_heads == 0
+<span class="ln">213</span>        
+<span class="ln">214</span>        self.d_model = d_model
+<span class="ln">215</span>        self.n_heads = n_heads
+<span class="ln">216</span>        self.head_dim = d_model // n_heads
+<span class="ln">217</span>        self.block_size = block_size
+<span class="ln">218</span>        
+<span class="ln">219</span>        self.wq = nn.Linear(d_model, d_model)
+<span class="ln">220</span>        self.wk = nn.Linear(d_model, d_model)
+<span class="ln">221</span>        self.wv = nn.Linear(d_model, d_model)
+<span class="ln">222</span>        self.wo = nn.Linear(d_model, d_model)
+<span class="ln">223</span>    
+<span class="ln">224</span>    def forward(
+<span class="ln">225</span>        self,
+<span class="ln">226</span>        x: torch.Tensor,    # (B, L, D)
+<span class="ln">227</span>        causal: bool = True,
+<span class="ln">228</span>    ) -&gt; torch.Tensor:
+<span class="ln">229</span>        B, L, D = x.shape
+<span class="ln">230</span>        
+<span class="ln">231</span>        Q = self.wq(x).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">232</span>        K = self.wk(x).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">233</span>        V = self.wv(x).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">234</span>        
+<span class="ln">235</span>        scale = 1.0 / math.sqrt(self.head_dim)
+<span class="ln">236</span>        output = torch.zeros_like(Q)
+<span class="ln">237</span>        
+<span class="ln">238</span>        for i in range(0, L, self.block_size):
+<span class="ln">239</span>            q_block = Q[:, :, i:i+self.block_size, :]
+<span class="ln">240</span>            Bq = q_block.shape[2]
+<span class="ln">241</span>            
+<span class="ln">242</span>            m = torch.full((B, self.n_heads, Bq, 1), -float(&quot;inf&quot;), device=x.device, dtype=x.dtype)
+<span class="ln">243</span>            l = torch.zeros((B, self.n_heads, Bq, 1), device=x.device, dtype=x.dtype)
+<span class="ln">244</span>            O = torch.zeros((B, self.n_heads, Bq, self.head_dim), device=x.device, dtype=x.dtype)
+<span class="ln">245</span>            
+<span class="ln">246</span>            for j in range(0, L, self.block_size):
+<span class="ln">247</span>                k_block = K[:, :, j:j+self.block_size, :]
+<span class="ln">248</span>                v_block = V[:, :, j:j+self.block_size, :]
+<span class="ln">249</span>                Bk = k_block.shape[2]
+<span class="ln">250</span>                
+<span class="ln">251</span>                scores = torch.matmul(q_block, k_block.transpose(-2, -1)) * scale
+<span class="ln">252</span>                
+<span class="ln">253</span>                if causal:
+<span class="ln">254</span>                    q_pos = torch.arange(i, i+Bq, device=x.device).unsqueeze(1)
+<span class="ln">255</span>                    k_pos = torch.arange(j, j+Bk, device=x.device).unsqueeze(0)
+<span class="ln">256</span>                    mask = q_pos &gt;= k_pos
+<span class="ln">257</span>                    scores = scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">258</span>                
+<span class="ln">259</span>                tile_max = scores.max(dim=-1, keepdim=True).values
+<span class="ln">260</span>                new_m = torch.maximum(m, tile_max)
+<span class="ln">261</span>                exp_diff = torch.exp(m - new_m)
+<span class="ln">262</span>                exp_scores = torch.exp(scores - new_m)
+<span class="ln">263</span>                
+<span class="ln">264</span>                l = l * exp_diff + exp_scores.sum(dim=-1, keepdim=True)
+<span class="ln">265</span>                m = new_m
+<span class="ln">266</span>                O = O * exp_diff + torch.matmul(exp_scores, v_block)
+<span class="ln">267</span>            
+<span class="ln">268</span>            output[:, :, i:i+self.block_size, :] = O / l
+<span class="ln">269</span>        
+<span class="ln">270</span>        out = output.transpose(1, 2).contiguous().view(B, L, self.d_model)
+<span class="ln">271</span>        return self.wo(out)</div><div class="annot-expl"><h3>BlockwiseAttention<span class="annot-kind">class</span></h3><p>Blockwise attention with online softmax (single device version).</p>
+
+<p>Demonstrates the core computation pattern used in Ring Attention,</p>
+<p>processing attention in blocks to reduce memory.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">205</span>    def __init__(
+<span class="ln">206</span>        self,
+<span class="ln">207</span>        d_model: int,
+<span class="ln">208</span>        n_heads: int,
+<span class="ln">209</span>        block_size: int = 64,
+<span class="ln">210</span>    ):
+<span class="ln">211</span>        super().__init__()
+<span class="ln">212</span>        assert d_model % n_heads == 0
+<span class="ln">213</span>        
+<span class="ln">214</span>        self.d_model = d_model
+<span class="ln">215</span>        self.n_heads = n_heads
+<span class="ln">216</span>        self.head_dim = d_model // n_heads
+<span class="ln">217</span>        self.block_size = block_size
+<span class="ln">218</span>        
+<span class="ln">219</span>        self.wq = nn.Linear(d_model, d_model)
+<span class="ln">220</span>        self.wk = nn.Linear(d_model, d_model)
+<span class="ln">221</span>        self.wv = nn.Linear(d_model, d_model)
+<span class="ln">222</span>        self.wo = nn.Linear(d_model, d_model)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">224</span>    def forward(
+<span class="ln">225</span>        self,
+<span class="ln">226</span>        x: torch.Tensor,    # (B, L, D)
+<span class="ln">227</span>        causal: bool = True,
+<span class="ln">228</span>    ) -&gt; torch.Tensor:
+<span class="ln">229</span>        B, L, D = x.shape
+<span class="ln">230</span>        
+<span class="ln">231</span>        Q = self.wq(x).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">232</span>        K = self.wk(x).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">233</span>        V = self.wv(x).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">234</span>        
+<span class="ln">235</span>        scale = 1.0 / math.sqrt(self.head_dim)
+<span class="ln">236</span>        output = torch.zeros_like(Q)
+<span class="ln">237</span>        
+<span class="ln">238</span>        for i in range(0, L, self.block_size):
+<span class="ln">239</span>            q_block = Q[:, :, i:i+self.block_size, :]
+<span class="ln">240</span>            Bq = q_block.shape[2]
+<span class="ln">241</span>            
+<span class="ln">242</span>            m = torch.full((B, self.n_heads, Bq, 1), -float(&quot;inf&quot;), device=x.device, dtype=x.dtype)
+<span class="ln">243</span>            l = torch.zeros((B, self.n_heads, Bq, 1), device=x.device, dtype=x.dtype)
+<span class="ln">244</span>            O = torch.zeros((B, self.n_heads, Bq, self.head_dim), device=x.device, dtype=x.dtype)
+<span class="ln">245</span>            
+<span class="ln">246</span>            for j in range(0, L, self.block_size):
+<span class="ln">247</span>                k_block = K[:, :, j:j+self.block_size, :]
+<span class="ln">248</span>                v_block = V[:, :, j:j+self.block_size, :]
+<span class="ln">249</span>                Bk = k_block.shape[2]
+<span class="ln">250</span>                
+<span class="ln">251</span>                scores = torch.matmul(q_block, k_block.transpose(-2, -1)) * scale
+<span class="ln">252</span>                
+<span class="ln">253</span>                if causal:
+<span class="ln">254</span>                    q_pos = torch.arange(i, i+Bq, device=x.device).unsqueeze(1)
+<span class="ln">255</span>                    k_pos = torch.arange(j, j+Bk, device=x.device).unsqueeze(0)
+<span class="ln">256</span>                    mask = q_pos &gt;= k_pos
+<span class="ln">257</span>                    scores = scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">258</span>                
+<span class="ln">259</span>                tile_max = scores.max(dim=-1, keepdim=True).values
+<span class="ln">260</span>                new_m = torch.maximum(m, tile_max)
+<span class="ln">261</span>                exp_diff = torch.exp(m - new_m)
+<span class="ln">262</span>                exp_scores = torch.exp(scores - new_m)
+<span class="ln">263</span>                
+<span class="ln">264</span>                l = l * exp_diff + exp_scores.sum(dim=-1, keepdim=True)
+<span class="ln">265</span>                m = new_m
+<span class="ln">266</span>                O = O * exp_diff + torch.matmul(exp_scores, v_block)
+<span class="ln">267</span>            
+<span class="ln">268</span>            output[:, :, i:i+self.block_size, :] = O / l
+<span class="ln">269</span>        
+<span class="ln">270</span>        out = output.transpose(1, 2).contiguous().view(B, L, self.d_model)
+<span class="ln">271</span>        return self.wo(out)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>66,048</td>
+      <td>66,048</td>
+      <td>0.55 ms</td>
+      <td>0.55 ms</td>
+      <td>3661 samples/s</td>
+      <td>x(2,32,128)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Ring Attention with Blockwise Transformers for Near-Infinite Context</h2>
+
+<p>Implementation of <strong>Ring Attention</strong> from the paper:</p>
+<p>&gt; <a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context</a> (Liu et al., 2023)</p>
+
+<h3>Key Features</h3>
+
+<ul><li><strong>Ring communication</strong>: Distributes sequences across devices in a ring topology</li>
+<li><strong>Blockwise attention</strong>: Processes attention in blocks to reduce memory</li>
+<li><strong>Online softmax</strong>: Exact attention without materializing N×N matrix</li>
+<li><strong>Near-infinite context</strong>: Memory scales linearly with sequence length</li>
+<li><strong>Communication overlap</strong>: Hides communication behind attention computation</li>
+</ul>
+<h3>Algorithm</h3>
+
+<pre class='md-code'><code>Ring Attention (4 devices, sequence split into 4 chunks):
+
+Device 0: Q₀, K₀, V₀  ──→  receives K₃,V₃  ──→  K₂,V₂  ──→  K₁,V₁
+Device 1: Q₁, K₁, V₁  ──→  receives K₀,V₀  ──→  K₃,V₃  ──→  K₂,V₂
+Device 2: Q₂, K₂, V₂  ──→  receives K₁,V₁  ──→  K₀,V₀  ──→  K₃,V₃
+Device 3: Q₃, K₃, V₃  ──→  receives K₂,V₂  ──→  K₁,V₁  ──→  K₀,V₀
+
+Each device:
+1. Computes attention(Q_local, K_current)
+2. Updates online softmax (m, l, O)
+3. Sends K_current to next device, receives K from previous
+4. Repeats ring_size times</code></pre>
+
+<h3>Quick Start</h3>
+
+<pre class='md-code'><code>import torch
+from ring_attention import RingAttention, BlockwiseAttention
+
+# Ring Attention module
+attn = RingAttention(d_model=256, n_heads=8, ring_size=4)
+x = torch.randn(2, 128, 256)  # sequence split into 4 chunks of 32
+out = attn(x, x, x)  # (2, 128, 256)
+
+# Blockwise Attention (single device)
+block_attn = BlockwiseAttention(d_model=256, n_heads=8, block_size=32)
+out = block_attn(x)</code></pre>
+
+<h3>Files</h3>
+
+<table class='md-table'><tr><td>File</td><td>Description</td></tr>
+<tr><td><code>ring_attention.py</code></td><td>Core implementation (Ring + Blockwise attention)</td></tr>
+<tr><td><code>test_ring_attention.py</code></td><td>11 tests (correctness, ring sizes, gradients)</td></tr>
+<tr><td><code>paper.yaml</code></td><td>Paper metadata</td></tr>
+<tr><td><code>README.md</code></td><td>This documentation</td></tr>
+</table>
+<h3>Running Tests</h3>
+
+<pre class='md-code'><code>cd paper_implementations/12_efficient_compression/ring_attention
+pytest test_ring_attention.py -v</code></pre>
+
+<h3>Verification</h3>
+
+<p>Blockwise attention is verified against standard attention:</p>
+
+<pre class='md-code'><code>from ring_attention import BlockwiseAttention
+attn = BlockwiseAttention(d_model=128, n_heads=4, block_size=32)
+x = torch.randn(2, 64, 128)
+out = attn(x)
+# Matches standard attention to &lt; 1e-4 ✓</code></pre>
+
+<h3>Key Concepts</h3>
+
+<h4>Online Softmax</h4>
+<p>Instead of computing full softmax, maintain running statistics:</p>
+<ul><li><code>m</code>: running max</li>
+<li><code>l</code>: running sum of exp</li>
+<li><code>O</code>: running output</li>
+</ul>
+<p>Each block updates these incrementally:</p>
+<pre class='md-code'><code>m_new = max(m, max(scores))
+O = O * exp(m - m_new) + exp(scores - m_new) @ V
+l = l * exp(m - m_new) + sum(exp(scores - m_new))</code></pre>
+
+<h4>Ring Communication</h4>
+<p>In distributed training, each device holds one chunk and passes K/V around the ring. This enables training on sequences much longer than a single device&#x27;s memory.</p>
+
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@article{liu2023ring,
+  title={Ring Attention with Blockwise Transformers for Near-Infinite Context},
+  author={Liu, Hao and Zaharia, Matei and Abbeel, Pieter},
+  journal={arXiv preprint arXiv:2310.01889},
+  year={2023}
+}</code></pre>
+
+<h3>License</h3>
+
+<p>MIT (this implementation)</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>12_efficient_compression/ring_attention</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ def postprocess_output(output: torch.Tensor, config: Config):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=f"Run inference with Mobilenetv2")
+    parser = argparse.ArgumentParser(description=f"Run inference with MobileNetV2")
     parser.add_argument("--checkpoint", required=True, help="Path to checkpoint (.pt)")
     parser.add_argument("--config", default="paper", choices=list(__import__("config").CONFIGS.keys()))
     parser.add_argument("--device", default=None, help="Override device (cpu, cuda)")

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Title · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link active" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / CNN Architectures / inception</div>
+<header class="paper-header">
+  <h1>Paper Title</h1>
+  <div class="authors">Author One, Author Two</div>
+  <div class="paper-meta">
+    <b>2024</b> · Conference/Journal · <a href="https://arxiv.org/abs/xxxx.xxxxx" target="_blank">arXiv:xxxx.xxxxx</a>
+    · <span class="badge planned">planned</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">field</span><span class="chip">subfield</span><span class="chip">key-technique</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">One-sentence description of why this paper matters</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Inception branch concat</div><div class="math">$$y = \mathrm{Concat}\big(\mathrm{Conv}_{1\times1}(x), \mathrm{Conv}_{3\times3}(x), \mathrm{Conv}_{5\times5}(x), \mathrm{Pool}(x)\big)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/03_cnn/inception/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Going Deeper with Convolutions — 2014</p>
+
+<p>Reference: arXiv:1409.4842</p>
+<p>Paper: &quot;Going Deeper with Convolutions&quot;</p>
+<p>Authors: Christian Szegedy, Wei Liu, Yangqing Jia, Pierre Sermanet, Scott Reed,</p>
+<p>         Dragomir Anguelov, Dumitru Erhan, Vincent Vanhoucke, Andrew Rabinovich</p>
+<p>Venue: CVPR 2015 (GoogleNet/Inception v1)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">17</span>class BasicConv2d(nn.Module):
+<span class="ln">18</span>    &quot;&quot;&quot;Basic convolution with BatchNorm and ReLU.&quot;&quot;&quot;
+<span class="ln">19</span>
+<span class="ln">20</span>    def __init__(self, in_channels: int, out_channels: int, **kwargs):
+<span class="ln">21</span>        super().__init__()
+<span class="ln">22</span>        self.conv = nn.Conv2d(in_channels, out_channels, bias=False, **kwargs)
+<span class="ln">23</span>        self.bn = nn.BatchNorm2d(out_channels, eps=0.001)
+<span class="ln">24</span>        self.relu = nn.ReLU(inplace=True)
+<span class="ln">25</span>
+<span class="ln">26</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">27</span>        x = self.conv(x)
+<span class="ln">28</span>        x = self.bn(x)
+<span class="ln">29</span>        x = self.relu(x)
+<span class="ln">30</span>        return x</div><div class="annot-expl"><h3>BasicConv2d<span class="annot-kind">class</span></h3><p>Basic convolution with BatchNorm and ReLU.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">20</span>    def __init__(self, in_channels: int, out_channels: int, **kwargs):
+<span class="ln">21</span>        super().__init__()
+<span class="ln">22</span>        self.conv = nn.Conv2d(in_channels, out_channels, bias=False, **kwargs)
+<span class="ln">23</span>        self.bn = nn.BatchNorm2d(out_channels, eps=0.001)
+<span class="ln">24</span>        self.relu = nn.ReLU(inplace=True)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">26</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">27</span>        x = self.conv(x)
+<span class="ln">28</span>        x = self.bn(x)
+<span class="ln">29</span>        x = self.relu(x)
+<span class="ln">30</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>class Inception(nn.Module):
+<span class="ln">34</span>    &quot;&quot;&quot;
+<span class="ln">35</span>    Inception module (Figure 5 in paper).
+<span class="ln">36</span>
+<span class="ln">37</span>    Performs parallel convolutions at multiple scales:
+<span class="ln">38</span>    - 1x1 conv
+<span class="ln">39</span>    - 1x1 conv -&gt; 3x3 conv
+<span class="ln">40</span>    - 1x1 conv -&gt; 5x5 conv
+<span class="ln">41</span>    - 3x3 maxpool -&gt; 1x1 conv
+<span class="ln">42</span>    &quot;&quot;&quot;
+<span class="ln">43</span>
+<span class="ln">44</span>    def __init__(
+<span class="ln">45</span>        self,
+<span class="ln">46</span>        in_channels: int,
+<span class="ln">47</span>        ch1x1: int,
+<span class="ln">48</span>        ch3x3red: int,
+<span class="ln">49</span>        ch3x3: int,
+<span class="ln">50</span>        ch5x5red: int,
+<span class="ln">51</span>        ch5x5: int,
+<span class="ln">52</span>        pool_proj: int,
+<span class="ln">53</span>    ):
+<span class="ln">54</span>        super().__init__()
+<span class="ln">55</span>
+<span class="ln">56</span>        # Branch 1: 1x1 conv
+<span class="ln">57</span>        self.branch1 = BasicConv2d(in_channels, ch1x1, kernel_size=1)
+<span class="ln">58</span>
+<span class="ln">59</span>        # Branch 2: 1x1 -&gt; 3x3
+<span class="ln">60</span>        self.branch2 = nn.Sequential(
+<span class="ln">61</span>            BasicConv2d(in_channels, ch3x3red, kernel_size=1),
+<span class="ln">62</span>            BasicConv2d(ch3x3red, ch3x3, kernel_size=3, padding=1),
+<span class="ln">63</span>        )
+<span class="ln">64</span>
+<span class="ln">65</span>        # Branch 3: 1x1 -&gt; 5x5
+<span class="ln">66</span>        self.branch3 = nn.Sequential(
+<span class="ln">67</span>            BasicConv2d(in_channels, ch5x5red, kernel_size=1),
+<span class="ln">68</span>            BasicConv2d(ch5x5red, ch5x5, kernel_size=5, padding=2),
+<span class="ln">69</span>        )
+<span class="ln">70</span>
+<span class="ln">71</span>        # Branch 4: 3x3 maxpool -&gt; 1x1
+<span class="ln">72</span>        self.branch4 = nn.Sequential(
+<span class="ln">73</span>            nn.MaxPool2d(kernel_size=3, stride=1, padding=1, ceil_mode=True),
+<span class="ln">74</span>            BasicConv2d(in_channels, pool_proj, kernel_size=1),
+<span class="ln">75</span>        )
+<span class="ln">76</span>
+<span class="ln">77</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">78</span>        branch1 = self.branch1(x)
+<span class="ln">79</span>        branch2 = self.branch2(x)
+<span class="ln">80</span>        branch3 = self.branch3(x)
+<span class="ln">81</span>        branch4 = self.branch4(x)
+<span class="ln">82</span>
+<span class="ln">83</span>        # Concatenate along channel dimension
+<span class="ln">84</span>        outputs = [branch1, branch2, branch3, branch4]
+<span class="ln">85</span>        return torch.cat(outputs, 1)</div><div class="annot-expl"><h3>Inception<span class="annot-kind">class</span></h3><p>Inception module (Figure 5 in paper).</p>
+
+<p>Performs parallel convolutions at multiple scales:</p>
+<ul><li>1x1 conv</li>
+<li>1x1 conv -&gt; 3x3 conv</li>
+<li>1x1 conv -&gt; 5x5 conv</li>
+<li>3x3 maxpool -&gt; 1x1 conv</li></ul><ul class="comment-list"><li>Branch 1: 1x1 conv</li><li>Branch 2: 1x1 -&gt; 3x3</li><li>Branch 3: 1x1 -&gt; 5x5</li><li>Branch 4: 3x3 maxpool -&gt; 1x1</li><li>Concatenate along channel dimension</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">44</span>    def __init__(
+<span class="ln">45</span>        self,
+<span class="ln">46</span>        in_channels: int,
+<span class="ln">47</span>        ch1x1: int,
+<span class="ln">48</span>        ch3x3red: int,
+<span class="ln">49</span>        ch3x3: int,
+<span class="ln">50</span>        ch5x5red: int,
+<span class="ln">51</span>        ch5x5: int,
+<span class="ln">52</span>        pool_proj: int,
+<span class="ln">53</span>    ):
+<span class="ln">54</span>        super().__init__()
+<span class="ln">55</span>
+<span class="ln">56</span>        # Branch 1: 1x1 conv
+<span class="ln">57</span>        self.branch1 = BasicConv2d(in_channels, ch1x1, kernel_size=1)
+<span class="ln">58</span>
+<span class="ln">59</span>        # Branch 2: 1x1 -&gt; 3x3
+<span class="ln">60</span>        self.branch2 = nn.Sequential(
+<span class="ln">61</span>            BasicConv2d(in_channels, ch3x3red, kernel_size=1),
+<span class="ln">62</span>            BasicConv2d(ch3x3red, ch3x3, kernel_size=3, padding=1),
+<span class="ln">63</span>        )
+<span class="ln">64</span>
+<span class="ln">65</span>        # Branch 3: 1x1 -&gt; 5x5
+<span class="ln">66</span>        self.branch3 = nn.Sequential(
+<span class="ln">67</span>            BasicConv2d(in_channels, ch5x5red, kernel_size=1),
+<span class="ln">68</span>            BasicConv2d(ch5x5red, ch5x5, kernel_size=5, padding=2),
+<span class="ln">69</span>        )
+<span class="ln">70</span>
+<span class="ln">71</span>        # Branch 4: 3x3 maxpool -&gt; 1x1
+<span class="ln">72</span>        self.branch4 = nn.Sequential(
+<span class="ln">73</span>            nn.MaxPool2d(kernel_size=3, stride=1, padding=1, ceil_mode=True),
+<span class="ln">74</span>            BasicConv2d(in_channels, pool_proj, kernel_size=1),
+<span class="ln">75</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Branch 1: 1x1 conv</li><li>Branch 2: 1x1 -&gt; 3x3</li><li>Branch 3: 1x1 -&gt; 5x5</li><li>Branch 4: 3x3 maxpool -&gt; 1x1</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">77</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">78</span>        branch1 = self.branch1(x)
+<span class="ln">79</span>        branch2 = self.branch2(x)
+<span class="ln">80</span>        branch3 = self.branch3(x)
+<span class="ln">81</span>        branch4 = self.branch4(x)
+<span class="ln">82</span>
+<span class="ln">83</span>        # Concatenate along channel dimension
+<span class="ln">84</span>        outputs = [branch1, branch2, branch3, branch4]
+<span class="ln">85</span>        return torch.cat(outputs, 1)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Concatenate along channel dimension</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">88</span>class InceptionAux(nn.Module):
+<span class="ln">89</span>    &quot;&quot;&quot;Auxiliary classifier (used in GoogLeNet for deeper supervision).&quot;&quot;&quot;
+<span class="ln">90</span>
+<span class="ln">91</span>    def __init__(self, in_channels: int, num_classes: int):
+<span class="ln">92</span>        super().__init__()
+<span class="ln">93</span>        self.avgpool = nn.AdaptiveAvgPool2d((4, 4))
+<span class="ln">94</span>        self.conv = BasicConv2d(in_channels, 128, kernel_size=1)
+<span class="ln">95</span>        self.fc1 = nn.Linear(128 * 4 * 4, 1024)
+<span class="ln">96</span>        self.fc2 = nn.Linear(1024, num_classes)
+<span class="ln">97</span>        self.relu = nn.ReLU(inplace=True)
+<span class="ln">98</span>        self.dropout = nn.Dropout(0.7)
+<span class="ln">99</span>
+<span class="ln">100</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">101</span>        x = self.avgpool(x)
+<span class="ln">102</span>        x = self.conv(x)
+<span class="ln">103</span>        x = torch.flatten(x, 1)
+<span class="ln">104</span>        x = self.relu(self.fc1(x))
+<span class="ln">105</span>        x = self.dropout(x)
+<span class="ln">106</span>        x = self.fc2(x)
+<span class="ln">107</span>        return x</div><div class="annot-expl"><h3>InceptionAux<span class="annot-kind">class</span></h3><p>Auxiliary classifier (used in GoogLeNet for deeper supervision).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">91</span>    def __init__(self, in_channels: int, num_classes: int):
+<span class="ln">92</span>        super().__init__()
+<span class="ln">93</span>        self.avgpool = nn.AdaptiveAvgPool2d((4, 4))
+<span class="ln">94</span>        self.conv = BasicConv2d(in_channels, 128, kernel_size=1)
+<span class="ln">95</span>        self.fc1 = nn.Linear(128 * 4 * 4, 1024)
+<span class="ln">96</span>        self.fc2 = nn.Linear(1024, num_classes)
+<span class="ln">97</span>        self.relu = nn.ReLU(inplace=True)
+<span class="ln">98</span>        self.dropout = nn.Dropout(0.7)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">100</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">101</span>        x = self.avgpool(x)
+<span class="ln">102</span>        x = self.conv(x)
+<span class="ln">103</span>        x = torch.flatten(x, 1)
+<span class="ln">104</span>        x = self.relu(self.fc1(x))
+<span class="ln">105</span>        x = self.dropout(x)
+<span class="ln">106</span>        x = self.fc2(x)
+<span class="ln">107</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">110</span>class GoogLeNet(nn.Module):
+<span class="ln">111</span>    &quot;&quot;&quot;
+<span class="ln">112</span>    GoogLeNet / Inception v1 implementation.
+<span class="ln">113</span>
+<span class="ln">114</span>    Paper section mapping:
+<span class="ln">115</span>    - Section 2: Inception Architecture -&gt; Inception module class
+<span class="ln">116</span>    - Section 3: GoogLeNet Architecture -&gt; GoogLeNet class (Table 1)
+<span class="ln">117</span>    - Section 4.2: Auxiliary Classifiers -&gt; InceptionAux class
+<span class="ln">118</span>    - Section 4.3: Training Details -&gt; Weight initialization
+<span class="ln">119</span>
+<span class="ln">120</span>    Architecture (Table 1):
+<span class="ln">121</span>    - 22 layers with parameters (27 including pooling)
+<span class="ln">122</span>    - 9 Inception modules
+<span class="ln">123</span>    - 2 auxiliary classifiers (used only during training)
+<span class="ln">124</span>    &quot;&quot;&quot;
+<span class="ln">125</span>
+<span class="ln">126</span>    def __init__(self, config: Config):
+<span class="ln">127</span>        super().__init__()
+<span class="ln">128</span>        self.config = config
+<span class="ln">129</span>
+<span class="ln">130</span>        num_classes = config.model_kwargs.get(&quot;num_classes&quot;, 1000)
+<span class="ln">131</span>        aux_logits = config.model_kwargs.get(&quot;aux_logits&quot;, True)
+<span class="ln">132</span>        dropout = config.model_kwargs.get(&quot;dropout&quot;, 0.4)
+<span class="ln">133</span>        init_weights = config.model_kwargs.get(&quot;init_weights&quot;, True)
+<span class="ln">134</span>
+<span class="ln">135</span>        self.aux_logits = aux_logits
+<span class="ln">136</span>
+<span class="ln">137</span>        # ---- Stem (pre-Inception layers) ----
+<span class="ln">138</span>        # Paper Table 1: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool -&gt; 1x1 conv -&gt; 3x3 conv -&gt; 3x3 maxpool
+<span class="ln">139</span>        self.conv1 = BasicConv2d(3, 64, kernel_size=7, stride=2, padding=3)
+<span class="ln">140</span>        self.maxpool1 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">141</span>        self.conv2 = BasicConv2d(64, 64, kernel_size=1)
+<span class="ln">142</span>        self.conv3 = BasicConv2d(64, 192, kernel_size=3, padding=1)
+<span class="ln">143</span>        self.maxpool2 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">144</span>
+<span class="ln">145</span>        # ---- Inception modules (Table 1) ----
+<span class="ln">146</span>        # 3a: 256 + 128 + 32 + 32 = 480? Wait, paper says:
+<span class="ln">147</span>        # 3a: 1x1=64, 3x3=128, 5x5=32, pool=32 -&gt; 64+128+32+32=256
+<span class="ln">148</span>        self.inception3a = Inception(192, 64, 96, 128, 16, 32, 32)  # 256
+<span class="ln">149</span>        self.inception3b = Inception(256, 128, 128, 192, 32, 96, 64)  # 480
+<span class="ln">150</span>        self.maxpool3 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">151</span>
+<span class="ln">152</span>        # 4a: 1x1=192, 3x3=208, 5x5=48, pool=64 -&gt; 512
+<span class="ln">153</span>        self.inception4a = Inception(480, 192, 96, 208, 16, 48, 64)  # 512
+<span class="ln">154</span>        # 4b: 1x1=160, 3x3=224, 5x5=64, pool=64 -&gt; 512
+<span class="ln">155</span>        self.inception4b = Inception(512, 160, 112, 224, 24, 64, 64)  # 512
+<span class="ln">156</span>        # 4c: 1x1=128, 3x3=256, 5x5=64, pool=64 -&gt; 512
+<span class="ln">157</span>        self.inception4c = Inception(512, 128, 128, 256, 24, 64, 64)  # 512
+<span class="ln">158</span>        # 4d: 1x1=112, 3x3=288, 5x5=64, pool=64 -&gt; 528
+<span class="ln">159</span>        self.inception4d = Inception(512, 112, 144, 288, 32, 64, 64)  # 528
+<span class="ln">160</span>        # 4e: 1x1=256, 3x3=320, 5x5=128, pool=128 -&gt; 832
+<span class="ln">161</span>        self.inception4e = Inception(528, 256, 160, 320, 32, 128, 128)  # 832
+<span class="ln">162</span>        self.maxpool4 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">163</span>
+<span class="ln">164</span>        # 5a: 1x1=256, 3x3=320, 5x5=128, pool=128 -&gt; 832
+<span class="ln">165</span>        self.inception5a = Inception(832, 256, 160, 320, 32, 128, 128)  # 832
+<span class="ln">166</span>        # 5b: 1x1=384, 3x3=384, 5x5=128, pool=128 -&gt; 1024
+<span class="ln">167</span>        self.inception5b = Inception(832, 384, 192, 384, 48, 128, 128)  # 1024
+<span class="ln">168</span>
+<span class="ln">169</span>        # ---- Final layers ----
+<span class="ln">170</span>        self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+<span class="ln">171</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">172</span>        self.fc = nn.Linear(1024, num_classes)
+<span class="ln">173</span>
+<span class="ln">174</span>        # ---- Auxiliary classifiers (only during training) ----
+<span class="ln">175</span>        if aux_logits:
+<span class="ln">176</span>            self.aux1 = InceptionAux(512, num_classes)   # after inception4a
+<span class="ln">177</span>            self.aux2 = InceptionAux(528, num_classes)   # after inception4d
+<span class="ln">178</span>
+<span class="ln">179</span>        if init_weights:
+<span class="ln">180</span>            self._initialize_weights()
+<span class="ln">181</span>
+<span class="ln">182</span>    def _initialize_weights(self):
+<span class="ln">183</span>        for m in self.modules():
+<span class="ln">184</span>            if isinstance(m, nn.Conv2d):
+<span class="ln">185</span>                nn.init.kaiming_normal_(m.weight, mode=&quot;fan_out&quot;, nonlinearity=&quot;relu&quot;)
+<span class="ln">186</span>            elif isinstance(m, nn.BatchNorm2d):
+<span class="ln">187</span>                nn.init.constant_(m.weight, 1)
+<span class="ln">188</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">189</span>            elif isinstance(m, nn.Linear):
+<span class="ln">190</span>                nn.init.normal_(m.weight, 0, 0.01)
+<span class="ln">191</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">192</span>
+<span class="ln">193</span>    def forward(self, x: torch.Tensor):
+<span class="ln">194</span>        # Stem
+<span class="ln">195</span>        x = self.conv1(x)
+<span class="ln">196</span>        x = self.maxpool1(x)
+<span class="ln">197</span>        x = self.conv2(x)
+<span class="ln">198</span>        x = self.conv3(x)
+<span class="ln">199</span>        x = self.maxpool2(x)
+<span class="ln">200</span>
+<span class="ln">201</span>        # Inception 3a, 3b
+<span class="ln">202</span>        x = self.inception3a(x)
+<span class="ln">203</span>        x = self.inception3b(x)
+<span class="ln">204</span>        x = self.maxpool3(x)
+<span class="ln">205</span>
+<span class="ln">206</span>        # Inception 4a
+<span class="ln">207</span>        x = self.inception4a(x)
+<span class="ln">208</span>
+<span class="ln">209</span>        aux1 = None
+<span class="ln">210</span>        if self.aux_logits and self.training:
+<span class="ln">211</span>            aux1 = self.aux1(x)
+<span class="ln">212</span>
+<span class="ln">213</span>        # Inception 4b, 4c, 4d
+<span class="ln">214</span>        x = self.inception4b(x)
+<span class="ln">215</span>        x = self.inception4c(x)
+<span class="ln">216</span>        x = self.inception4d(x)
+<span class="ln">217</span>
+<span class="ln">218</span>        aux2 = None
+<span class="ln">219</span>        if self.aux_logits and self.training:
+<span class="ln">220</span>            aux2 = self.aux2(x)
+<span class="ln">221</span>
+<span class="ln">222</span>        # Inception 4e, maxpool, 5a, 5b
+<span class="ln">223</span>        x = self.inception4e(x)
+<span class="ln">224</span>        x = self.maxpool4(x)
+<span class="ln">225</span>        x = self.inception5a(x)
+<span class="ln">226</span>        x = self.inception5b(x)
+<span class="ln">227</span>
+<span class="ln">228</span>        # Final
+<span class="ln">229</span>        x = self.avgpool(x)
+<span class="ln">230</span>        x = torch.flatten(x, 1)
+<span class="ln">231</span>        x = self.dropout(x)
+<span class="ln">232</span>        x = self.fc(x)
+<span class="ln">233</span>
+<span class="ln">234</span>        if self.aux_logits and self.training:
+<span class="ln">235</span>            return x, aux1, aux2
+<span class="ln">236</span>        return x
+<span class="ln">237</span>
+<span class="ln">238</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">239</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">240</span>
+<span class="ln">241</span>    @classmethod
+<span class="ln">242</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;GoogLeNet&quot;:
+<span class="ln">243</span>        if config is None:
+<span class="ln">244</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">245</span>        model = cls(config)
+<span class="ln">246</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">247</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">248</span>        return model</div><div class="annot-expl"><h3>GoogLeNet<span class="annot-kind">class</span></h3><p>GoogLeNet / Inception v1 implementation.</p>
+
+<p>Paper section mapping:</p>
+<ul><li>Section 2: Inception Architecture -&gt; Inception module class</li>
+<li>Section 3: GoogLeNet Architecture -&gt; GoogLeNet class (Table 1)</li>
+<li>Section 4.2: Auxiliary Classifiers -&gt; InceptionAux class</li>
+<li>Section 4.3: Training Details -&gt; Weight initialization</li>
+</ul>
+<p>Architecture (Table 1):</p>
+<ul><li>22 layers with parameters (27 including pooling)</li>
+<li>9 Inception modules</li>
+<li>2 auxiliary classifiers (used only during training)</li></ul><ul class="comment-list"><li>---- Stem (pre-Inception layers) ----</li><li>Paper Table 1: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool -&gt; 1x1 conv -&gt; 3x3 conv -&gt; 3x3 maxpool</li><li>---- Inception modules (Table 1) ----</li><li>3a: 256 + 128 + 32 + 32 = 480? Wait, paper says:</li><li>3a: 1x1=64, 3x3=128, 5x5=32, pool=32 -&gt; 64+128+32+32=256</li><li>4a: 1x1=192, 3x3=208, 5x5=48, pool=64 -&gt; 512</li><li>4b: 1x1=160, 3x3=224, 5x5=64, pool=64 -&gt; 512</li><li>4c: 1x1=128, 3x3=256, 5x5=64, pool=64 -&gt; 512</li><li>4d: 1x1=112, 3x3=288, 5x5=64, pool=64 -&gt; 528</li><li>4e: 1x1=256, 3x3=320, 5x5=128, pool=128 -&gt; 832</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">126</span>    def __init__(self, config: Config):
+<span class="ln">127</span>        super().__init__()
+<span class="ln">128</span>        self.config = config
+<span class="ln">129</span>
+<span class="ln">130</span>        num_classes = config.model_kwargs.get(&quot;num_classes&quot;, 1000)
+<span class="ln">131</span>        aux_logits = config.model_kwargs.get(&quot;aux_logits&quot;, True)
+<span class="ln">132</span>        dropout = config.model_kwargs.get(&quot;dropout&quot;, 0.4)
+<span class="ln">133</span>        init_weights = config.model_kwargs.get(&quot;init_weights&quot;, True)
+<span class="ln">134</span>
+<span class="ln">135</span>        self.aux_logits = aux_logits
+<span class="ln">136</span>
+<span class="ln">137</span>        # ---- Stem (pre-Inception layers) ----
+<span class="ln">138</span>        # Paper Table 1: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool -&gt; 1x1 conv -&gt; 3x3 conv -&gt; 3x3 maxpool
+<span class="ln">139</span>        self.conv1 = BasicConv2d(3, 64, kernel_size=7, stride=2, padding=3)
+<span class="ln">140</span>        self.maxpool1 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">141</span>        self.conv2 = BasicConv2d(64, 64, kernel_size=1)
+<span class="ln">142</span>        self.conv3 = BasicConv2d(64, 192, kernel_size=3, padding=1)
+<span class="ln">143</span>        self.maxpool2 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">144</span>
+<span class="ln">145</span>        # ---- Inception modules (Table 1) ----
+<span class="ln">146</span>        # 3a: 256 + 128 + 32 + 32 = 480? Wait, paper says:
+<span class="ln">147</span>        # 3a: 1x1=64, 3x3=128, 5x5=32, pool=32 -&gt; 64+128+32+32=256
+<span class="ln">148</span>        self.inception3a = Inception(192, 64, 96, 128, 16, 32, 32)  # 256
+<span class="ln">149</span>        self.inception3b = Inception(256, 128, 128, 192, 32, 96, 64)  # 480
+<span class="ln">150</span>        self.maxpool3 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">151</span>
+<span class="ln">152</span>        # 4a: 1x1=192, 3x3=208, 5x5=48, pool=64 -&gt; 512
+<span class="ln">153</span>        self.inception4a = Inception(480, 192, 96, 208, 16, 48, 64)  # 512
+<span class="ln">154</span>        # 4b: 1x1=160, 3x3=224, 5x5=64, pool=64 -&gt; 512
+<span class="ln">155</span>        self.inception4b = Inception(512, 160, 112, 224, 24, 64, 64)  # 512
+<span class="ln">156</span>        # 4c: 1x1=128, 3x3=256, 5x5=64, pool=64 -&gt; 512
+<span class="ln">157</span>        self.inception4c = Inception(512, 128, 128, 256, 24, 64, 64)  # 512
+<span class="ln">158</span>        # 4d: 1x1=112, 3x3=288, 5x5=64, pool=64 -&gt; 528
+<span class="ln">159</span>        self.inception4d = Inception(512, 112, 144, 288, 32, 64, 64)  # 528
+<span class="ln">160</span>        # 4e: 1x1=256, 3x3=320, 5x5=128, pool=128 -&gt; 832
+<span class="ln">161</span>        self.inception4e = Inception(528, 256, 160, 320, 32, 128, 128)  # 832
+<span class="ln">162</span>        self.maxpool4 = nn.MaxPool2d(3, stride=2, ceil_mode=True)
+<span class="ln">163</span>
+<span class="ln">164</span>        # 5a: 1x1=256, 3x3=320, 5x5=128, pool=128 -&gt; 832
+<span class="ln">165</span>        self.inception5a = Inception(832, 256, 160, 320, 32, 128, 128)  # 832
+<span class="ln">166</span>        # 5b: 1x1=384, 3x3=384, 5x5=128, pool=128 -&gt; 1024
+<span class="ln">167</span>        self.inception5b = Inception(832, 384, 192, 384, 48, 128, 128)  # 1024
+<span class="ln">168</span>
+<span class="ln">169</span>        # ---- Final layers ----
+<span class="ln">170</span>        self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+<span class="ln">171</span>        self.dropout = nn.Dropout(dropout)
+<span class="ln">172</span>        self.fc = nn.Linear(1024, num_classes)
+<span class="ln">173</span>
+<span class="ln">174</span>        # ---- Auxiliary classifiers (only during training) ----
+<span class="ln">175</span>        if aux_logits:
+<span class="ln">176</span>            self.aux1 = InceptionAux(512, num_classes)   # after inception4a
+<span class="ln">177</span>            self.aux2 = InceptionAux(528, num_classes)   # after inception4d
+<span class="ln">178</span>
+<span class="ln">179</span>        if init_weights:
+<span class="ln">180</span>            self._initialize_weights()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>---- Stem (pre-Inception layers) ----</li><li>Paper Table 1: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool -&gt; 1x1 conv -&gt; 3x3 conv -&gt; 3x3 maxpool</li><li>---- Inception modules (Table 1) ----</li><li>3a: 256 + 128 + 32 + 32 = 480? Wait, paper says:</li><li>3a: 1x1=64, 3x3=128, 5x5=32, pool=32 -&gt; 64+128+32+32=256</li><li>4a: 1x1=192, 3x3=208, 5x5=48, pool=64 -&gt; 512</li><li>4b: 1x1=160, 3x3=224, 5x5=64, pool=64 -&gt; 512</li><li>4c: 1x1=128, 3x3=256, 5x5=64, pool=64 -&gt; 512</li><li>4d: 1x1=112, 3x3=288, 5x5=64, pool=64 -&gt; 528</li><li>4e: 1x1=256, 3x3=320, 5x5=128, pool=128 -&gt; 832</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">182</span>    def _initialize_weights(self):
+<span class="ln">183</span>        for m in self.modules():
+<span class="ln">184</span>            if isinstance(m, nn.Conv2d):
+<span class="ln">185</span>                nn.init.kaiming_normal_(m.weight, mode=&quot;fan_out&quot;, nonlinearity=&quot;relu&quot;)
+<span class="ln">186</span>            elif isinstance(m, nn.BatchNorm2d):
+<span class="ln">187</span>                nn.init.constant_(m.weight, 1)
+<span class="ln">188</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">189</span>            elif isinstance(m, nn.Linear):
+<span class="ln">190</span>                nn.init.normal_(m.weight, 0, 0.01)
+<span class="ln">191</span>                nn.init.constant_(m.bias, 0)</div><div class="annot-expl"><h3>_initialize_weights<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">193</span>    def forward(self, x: torch.Tensor):
+<span class="ln">194</span>        # Stem
+<span class="ln">195</span>        x = self.conv1(x)
+<span class="ln">196</span>        x = self.maxpool1(x)
+<span class="ln">197</span>        x = self.conv2(x)
+<span class="ln">198</span>        x = self.conv3(x)
+<span class="ln">199</span>        x = self.maxpool2(x)
+<span class="ln">200</span>
+<span class="ln">201</span>        # Inception 3a, 3b
+<span class="ln">202</span>        x = self.inception3a(x)
+<span class="ln">203</span>        x = self.inception3b(x)
+<span class="ln">204</span>        x = self.maxpool3(x)
+<span class="ln">205</span>
+<span class="ln">206</span>        # Inception 4a
+<span class="ln">207</span>        x = self.inception4a(x)
+<span class="ln">208</span>
+<span class="ln">209</span>        aux1 = None
+<span class="ln">210</span>        if self.aux_logits and self.training:
+<span class="ln">211</span>            aux1 = self.aux1(x)
+<span class="ln">212</span>
+<span class="ln">213</span>        # Inception 4b, 4c, 4d
+<span class="ln">214</span>        x = self.inception4b(x)
+<span class="ln">215</span>        x = self.inception4c(x)
+<span class="ln">216</span>        x = self.inception4d(x)
+<span class="ln">217</span>
+<span class="ln">218</span>        aux2 = None
+<span class="ln">219</span>        if self.aux_logits and self.training:
+<span class="ln">220</span>            aux2 = self.aux2(x)
+<span class="ln">221</span>
+<span class="ln">222</span>        # Inception 4e, maxpool, 5a, 5b
+<span class="ln">223</span>        x = self.inception4e(x)
+<span class="ln">224</span>        x = self.maxpool4(x)
+<span class="ln">225</span>        x = self.inception5a(x)
+<span class="ln">226</span>        x = self.inception5b(x)
+<span class="ln">227</span>
+<span class="ln">228</span>        # Final
+<span class="ln">229</span>        x = self.avgpool(x)
+<span class="ln">230</span>        x = torch.flatten(x, 1)
+<span class="ln">231</span>        x = self.dropout(x)
+<span class="ln">232</span>        x = self.fc(x)
+<span class="ln">233</span>
+<span class="ln">234</span>        if self.aux_logits and self.training:
+<span class="ln">235</span>            return x, aux1, aux2
+<span class="ln">236</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Stem</li><li>Inception 3a, 3b</li><li>Inception 4a</li><li>Inception 4b, 4c, 4d</li><li>Inception 4e, maxpool, 5a, 5b</li><li>Final</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">238</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">239</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">242</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;GoogLeNet&quot;:
+<span class="ln">243</span>        if config is None:
+<span class="ln">244</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">245</span>        model = cls(config)
+<span class="ln">246</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">247</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">248</span>        return model</div><div class="annot-expl"><h3>from_pretrained<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">252</span>def GoogLeNet_v1(config: Config = None, **kwargs) -&gt; GoogLeNet:
+<span class="ln">253</span>    &quot;&quot;&quot;Original GoogLeNet (Inception v1)&quot;&quot;&quot;
+<span class="ln">254</span>    if config is None:
+<span class="ln">255</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">256</span>    config.model_kwargs.update({&quot;aux_logits&quot;: True, **kwargs})
+<span class="ln">257</span>    return GoogLeNet(config)</div><div class="annot-expl"><h3>GoogLeNet_v1<span class="annot-kind">function</span></h3><p>Original GoogLeNet (Inception v1)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">260</span>def InceptionV1(config: Config = None, **kwargs) -&gt; GoogLeNet:
+<span class="ln">261</span>    &quot;&quot;&quot;Alias for GoogLeNet&quot;&quot;&quot;
+<span class="ln">262</span>    return GoogLeNet_v1(config, **kwargs)</div><div class="annot-expl"><h3>InceptionV1<span class="annot-kind">function</span></h3><p>Alias for GoogLeNet</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">265</span>def build_model(config: Config = None) -&gt; GoogLeNet:
+<span class="ln">266</span>    &quot;&quot;&quot;Factory function.&quot;&quot;&quot;
+<span class="ln">267</span>    if config is None:
+<span class="ln">268</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">269</span>    return GoogLeNet(config)</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Factory function.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>10,341,566</td>
+      <td>10,341,566</td>
+      <td>77.67 ms</td>
+      <td>77.64 ms</td>
+      <td>412 samples/s</td>
+      <td>x(32, 3, 32, 32)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Going Deeper with Convolutions</h2>
+
+<p>&gt; <strong>Paper:</strong> Going Deeper with Convolutions (2014)</p>
+<p>&gt; <strong>Authors:</strong> [&#x27;Christian Szegedy&#x27;, &#x27;Wei Liu&#x27;, &#x27;Yangqing Jia&#x27;, &#x27;Pierre Sermanet&#x27;, &#x27;Scott Reed&#x27;, &#x27;Dragomir Anguelov&#x27;, &#x27;Dumitru Erhan&#x27;, &#x27;Vincent Vanhoucke&#x27;, &#x27;Andrew Rabinovich&#x27;]</p>
+<p>&gt; <strong>Venue:</strong> CVPR</p>
+<p>&gt; <strong>arXiv:</strong> <a href="https://arxiv.org/abs/1409.4842">1409.4842</a></p>
+<p>&gt;</p>
+<p>&gt; <strong>Pivotal shift:</strong> Introduced Inception modules with multi-scale convolutions; won ILSVRC 2014 classification</p>
+<p>&gt;</p>
+<p>&gt; <strong>Keywords:</strong> [&#x27;cnn&#x27;, &#x27;inception&#x27;, &#x27;googlenet&#x27;, &#x27;multi-scale&#x27;, &#x27;imagenet&#x27;]</p>
+
+<p>---</p>
+
+<h3>📋 Overview</h3>
+
+<p>Implementation of Going Deeper with Convolutions (2014).</p>
+
+<h4>Key Contributions</h4>
+<ul><li>Contribution 1</li>
+<li>Contribution 2</li>
+<li>Contribution 3</li>
+</ul>
+<p>---</p>
+
+<h3>🚀 Quick Start</h3>
+
+<h4>Installation</h4>
+<pre class='md-code'><code># Core dependencies
+pip install -r requirements.txt
+
+# PyTorch (if needed)
+pip install -r ../../requirements-torch.txt</code></pre>
+
+<h4>Run Smoke Test (CPU, &lt; 1 min)</h4>
+<pre class='md-code'><code>python test_model.py
+# or
+python train.py --config smoke</code></pre>
+
+<h4>Train on Benchmark Dataset</h4>
+<pre class='md-code'><code># Example: CIFAR-10 for CNNs, WikiText-2 for LMs, Cora for GNNs
+python train.py --config paper</code></pre>
+
+<h4>Evaluate</h4>
+<pre class='md-code'><code>python eval.py --checkpoint checkpoints/best.pt</code></pre>
+
+<p>---</p>
+
+<h3>📊 Results</h3>
+
+<table class='md-table'><tr><td>Config</td><td>Dataset</td><td>Metric</td><td>Value</td><td>Paper Reported</td><td>Status</td></tr>
+<tr><td>smoke</td><td>synthetic</td><td>accuracy</td><td>—</td><td>—</td><td>✅ passes</td></tr>
+<tr><td>paper</td><td>TODO</td><td>accuracy</td><td>TBD</td><td>TBD</td><td>🔄 pending</td></tr>
+</table>
+<p>*Run <code>python benchmark.py</code> to populate.*</p>
+
+<p>---</p>
+
+<h3>🏗️ Architecture</h3>
+
+<p>TODO: Add architecture description.</p>
+
+<pre class='md-code'><code># Model structure (from model.py)</code></pre>
+<h2>Model diagram</h2>
+<pre class='md-code'><code></code></pre>
+
+<p>---</p>
+
+<h3>⚙️ Configuration</h3>
+
+<p>See <code>config.py</code> for all configs:</p>
+<ul><li><code>smoke</code>: Tiny model, 1 epoch, synthetic data — CI smoke test</li>
+<li><code>paper</code>: Full reproduction config — matches paper setup</li>
+</ul>
+<pre class='md-code'><code>from config import CONFIGS
+cfg = CONFIGS[&quot;paper&quot;]  # or &quot;smoke&quot;</code></pre>
+
+<p>---</p>
+
+<h3>🧪 Testing</h3>
+
+<pre class='md-code'><code># Unit tests (shapes, gradients, overfit-one-batch, determinism)
+pytest test_model.py -v
+
+# Or run directly
+python test_model.py</code></pre>
+
+<p>---</p>
+
+<h3>📈 Benchmarking</h3>
+
+<pre class='md-code'><code># Params, FLOPs, throughput, memory
+python benchmark.py --config paper</code></pre>
+
+<p>Results are saved to <code>benchmarks/results/03_cnn/inception/</code>.</p>
+
+<p>---</p>
+
+<h3>📝 Citation</h3>
+
+<pre class='md-code'><code>@article{{SLUG}2014,
+  title={Going Deeper with Convolutions},
+  author={Szegedy, Christian and Liu, Wei and Jia, Yangqing and Sermanet, Pierre and Reed, Scott and Anguelov, Dragomir and Erhan, Dumitru and Vanhoucke, Vincent and Rabinovich, Andrew},
+  journal={CVPR},
+  year={2014}
+}</code></pre>
+
+<p>---</p>
+
+<h3>📄 License</h3>
+
+<p>MIT — see <a href="../../../../LICENSE">LICENSE</a> for details.</p>
+
+<p>---</p>
+
+<h3>🔗 Links</h3>
+
+<ul><li>Original paper: https://arxiv.org/abs/1409.4842</li>
+<li>Official code (if any): N/A</li>
+<li>This implementation: <code>paper_implementations/03_cnn/inception/</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>03_cnn/inception</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

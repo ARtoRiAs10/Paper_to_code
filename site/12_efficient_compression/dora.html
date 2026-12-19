@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoRA: Weight-Decomposed Low-Rank Adaptation · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link active" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Efficient AI / Compression / dora</div>
+<header class="paper-header">
+  <h1>DoRA: Weight-Decomposed Low-Rank Adaptation</h1>
+  <div class="authors">Shih-Yang Liu, Chien-Yi Wang, Hongxu Yin, Pavlo Molchanov, Yu-Chiang Frank Wang, Kwang-Ting Cheng et al.</div>
+  <div class="paper-meta">
+    <b>2024</b> · ICML 2024 · <a href="https://arxiv.org/abs/2402.09353" target="_blank">arXiv:2402.09353</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">dora</span><span class="chip">lora</span><span class="chip">low-rank-adaptation</span><span class="chip">weight-decomposition</span><span class="chip">parameter-efficient-finetuning</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Decomposes weights into magnitude and direction; applies LoRA to direction component; outperforms LoRA at same param count</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Magnitude-direction decomposition</div><div class="math">$$W = m\cdot \frac{V}{\|V\|_c},\quad m\in\mathbb{R}^{1\times k},\; V\in\mathbb{R}^{d\times k}$$</div></div><div class="eq"><div class="eq-title">DoRA update</div><div class="math">$$W' = m\cdot\frac{W_0+BA}{\|W_0+BA\|_c}$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/12_efficient_compression/dora/dora.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>DoRA: Weight-Decomposed Low-Rank Adaptation</p>
+<p>Implementation based on: https://arxiv.org/abs/2402.09353</p>
+
+<p>Key innovations:</p>
+<ul><li>Decompose pre-trained weight into magnitude and direction:</li>
+</ul><p>    W = m * (V / ||V||_c)</p>
+<p>  where m is a scalar magnitude vector, V is direction matrix</p>
+<ul><li>Apply LoRA to the direction component only</li>
+<li>MLP: W&#x27; = m * (W_0 + BA) / ||W_0 + BA||_c</li>
+<li>Outperforms LoRA at same parameter count; more similar to full fine-tuning</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">23</span>class DoRAConfig:
+<span class="ln">24</span>    r: int = 8
+<span class="ln">25</span>    alpha: float = 16.0
+<span class="ln">26</span>    dropout: float = 0.0
+<span class="ln">27</span>    target_modules: List[str] = field(default_factory=lambda: [
+<span class="ln">28</span>        &quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;,
+<span class="ln">29</span>        &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;
+<span class="ln">30</span>    ])
+<span class="ln">31</span>    use_dora: bool = True
+<span class="ln">32</span>    @property
+<span class="ln">33</span>    def scaling(self):
+<span class="ln">34</span>        return self.alpha / self.r if self.r &gt; 0 else 0.0</div><div class="annot-expl"><h3>DoRAConfig<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>    def scaling(self):
+<span class="ln">34</span>        return self.alpha / self.r if self.r &gt; 0 else 0.0</div><div class="annot-expl"><h3>scaling<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">37</span>class DoRALinear(nn.Module):
+<span class="ln">38</span>    &quot;&quot;&quot;
+<span class="ln">39</span>    DoRA Linear: weight-decomposed low-rank adaptation.
+<span class="ln">40</span>
+<span class="ln">41</span>    Forward:
+<span class="ln">42</span>      W_combined = W_0 + scaling * B @ A    (direction update)
+<span class="ln">43</span>      W_norm = W_combined / ||W_combined||_col  (column-norm)
+<span class="ln">44</span>      W_eff = magnitude * W_norm
+<span class="ln">45</span>      y = x @ W_eff^T (+ bias)
+<span class="ln">46</span>    &quot;&quot;&quot;
+<span class="ln">47</span>
+<span class="ln">48</span>    def __init__(self, in_features, out_features, config: DoRAConfig, bias=False):
+<span class="ln">49</span>        super().__init__()
+<span class="ln">50</span>        self.in_features = in_features
+<span class="ln">51</span>        self.out_features = out_features
+<span class="ln">52</span>        self.config = config
+<span class="ln">53</span>        self.r = config.r
+<span class="ln">54</span>        self.scaling = config.scaling
+<span class="ln">55</span>
+<span class="ln">56</span>        # Frozen base weight
+<span class="ln">57</span>        self.weight = nn.Parameter(torch.empty(out_features, in_features), requires_grad=False)
+<span class="ln">58</span>        if bias:
+<span class="ln">59</span>            self.bias = nn.Parameter(torch.zeros(out_features))
+<span class="ln">60</span>        else:
+<span class="ln">61</span>            self.register_parameter(&quot;bias&quot;, None)
+<span class="ln">62</span>
+<span class="ln">63</span>        if self.r &gt; 0:
+<span class="ln">64</span>            self.lora_A = nn.Parameter(torch.empty(self.r, in_features))
+<span class="ln">65</span>            self.lora_B = nn.Parameter(torch.empty(out_features, self.r))
+<span class="ln">66</span>            self.lora_dropout = nn.Dropout(config.dropout)
+<span class="ln">67</span>        else:
+<span class="ln">68</span>            self.register_parameter(&quot;lora_A&quot;, None)
+<span class="ln">69</span>            self.register_parameter(&quot;lora_B&quot;, None)
+<span class="ln">70</span>            self.lora_dropout = nn.Identity()
+<span class="ln">71</span>
+<span class="ln">72</span>        # Magnitude vector: initialized from column norms of base weight
+<span class="ln">73</span>        self.magnitude = nn.Parameter(torch.empty(out_features, 1))
+<span class="ln">74</span>        self.reset_parameters()
+<span class="ln">75</span>
+<span class="ln">76</span>    def reset_parameters(self):
+<span class="ln">77</span>        nn.init.kaiming_uniform_(self.weight, a=5**0.5)
+<span class="ln">78</span>        if self.r &gt; 0:
+<span class="ln">79</span>            nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">80</span>            nn.init.zeros_(self.lora_B)
+<span class="ln">81</span>        # Column-wise norm as magnitude init
+<span class="ln">82</span>        with torch.no_grad():
+<span class="ln">83</span>            col_norm = torch.linalg.norm(self.weight, dim=1, keepdim=True)
+<span class="ln">84</span>            self.magnitude.data.copy_(col_norm)
+<span class="ln">85</span>
+<span class="ln">86</span>    def get_effective_weight(self):
+<span class="ln">87</span>        &quot;&quot;&quot;Combine base weight + LoRA delta, then apply magnitude decomposition.&quot;&quot;&quot;
+<span class="ln">88</span>        if self.r &gt; 0:
+<span class="ln">89</span>            lora_delta = (self.lora_B @ self.lora_A) * self.scaling
+<span class="ln">90</span>            W_combined = self.weight + lora_delta
+<span class="ln">91</span>        else:
+<span class="ln">92</span>            W_combined = self.weight
+<span class="ln">93</span>
+<span class="ln">94</span>        if not self.config.use_dora or self.r == 0:
+<span class="ln">95</span>            return W_combined
+<span class="ln">96</span>
+<span class="ln">97</span>        # Column-wise normalization then rescale by learned magnitude
+<span class="ln">98</span>        col_norm = torch.linalg.norm(W_combined, dim=1, keepdim=True).clamp(min=1e-8)
+<span class="ln">99</span>        W_direction = W_combined / col_norm
+<span class="ln">100</span>        return self.magnitude * W_direction
+<span class="ln">101</span>
+<span class="ln">102</span>    def forward(self, x):
+<span class="ln">103</span>        W = self.get_effective_weight()
+<span class="ln">104</span>        return F.linear(x, W, self.bias)
+<span class="ln">105</span>
+<span class="ln">106</span>    def get_trainable_params(self):
+<span class="ln">107</span>        if self.r &gt; 0:
+<span class="ln">108</span>            return self.lora_A.numel() + self.lora_B.numel() + self.magnitude.numel()
+<span class="ln">109</span>        return self.magnitude.numel() if self.config.use_dora else 0</div><div class="annot-expl"><h3>DoRALinear<span class="annot-kind">class</span></h3><p>DoRA Linear: weight-decomposed low-rank adaptation.</p>
+
+<p>Forward:</p>
+<p>  W_combined = W_0 + scaling * B @ A    (direction update)</p>
+<p>  W_norm = W_combined / ||W_combined||_col  (column-norm)</p>
+<p>  W_eff = magnitude * W_norm</p>
+<p>  y = x @ W_eff^T (+ bias)</p><ul class="comment-list"><li>Frozen base weight</li><li>Magnitude vector: initialized from column norms of base weight</li><li>Column-wise norm as magnitude init</li><li>Column-wise normalization then rescale by learned magnitude</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">48</span>    def __init__(self, in_features, out_features, config: DoRAConfig, bias=False):
+<span class="ln">49</span>        super().__init__()
+<span class="ln">50</span>        self.in_features = in_features
+<span class="ln">51</span>        self.out_features = out_features
+<span class="ln">52</span>        self.config = config
+<span class="ln">53</span>        self.r = config.r
+<span class="ln">54</span>        self.scaling = config.scaling
+<span class="ln">55</span>
+<span class="ln">56</span>        # Frozen base weight
+<span class="ln">57</span>        self.weight = nn.Parameter(torch.empty(out_features, in_features), requires_grad=False)
+<span class="ln">58</span>        if bias:
+<span class="ln">59</span>            self.bias = nn.Parameter(torch.zeros(out_features))
+<span class="ln">60</span>        else:
+<span class="ln">61</span>            self.register_parameter(&quot;bias&quot;, None)
+<span class="ln">62</span>
+<span class="ln">63</span>        if self.r &gt; 0:
+<span class="ln">64</span>            self.lora_A = nn.Parameter(torch.empty(self.r, in_features))
+<span class="ln">65</span>            self.lora_B = nn.Parameter(torch.empty(out_features, self.r))
+<span class="ln">66</span>            self.lora_dropout = nn.Dropout(config.dropout)
+<span class="ln">67</span>        else:
+<span class="ln">68</span>            self.register_parameter(&quot;lora_A&quot;, None)
+<span class="ln">69</span>            self.register_parameter(&quot;lora_B&quot;, None)
+<span class="ln">70</span>            self.lora_dropout = nn.Identity()
+<span class="ln">71</span>
+<span class="ln">72</span>        # Magnitude vector: initialized from column norms of base weight
+<span class="ln">73</span>        self.magnitude = nn.Parameter(torch.empty(out_features, 1))
+<span class="ln">74</span>        self.reset_parameters()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Frozen base weight</li><li>Magnitude vector: initialized from column norms of base weight</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">76</span>    def reset_parameters(self):
+<span class="ln">77</span>        nn.init.kaiming_uniform_(self.weight, a=5**0.5)
+<span class="ln">78</span>        if self.r &gt; 0:
+<span class="ln">79</span>            nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">80</span>            nn.init.zeros_(self.lora_B)
+<span class="ln">81</span>        # Column-wise norm as magnitude init
+<span class="ln">82</span>        with torch.no_grad():
+<span class="ln">83</span>            col_norm = torch.linalg.norm(self.weight, dim=1, keepdim=True)
+<span class="ln">84</span>            self.magnitude.data.copy_(col_norm)</div><div class="annot-expl"><h3>reset_parameters<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Column-wise norm as magnitude init</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">86</span>    def get_effective_weight(self):
+<span class="ln">87</span>        &quot;&quot;&quot;Combine base weight + LoRA delta, then apply magnitude decomposition.&quot;&quot;&quot;
+<span class="ln">88</span>        if self.r &gt; 0:
+<span class="ln">89</span>            lora_delta = (self.lora_B @ self.lora_A) * self.scaling
+<span class="ln">90</span>            W_combined = self.weight + lora_delta
+<span class="ln">91</span>        else:
+<span class="ln">92</span>            W_combined = self.weight
+<span class="ln">93</span>
+<span class="ln">94</span>        if not self.config.use_dora or self.r == 0:
+<span class="ln">95</span>            return W_combined
+<span class="ln">96</span>
+<span class="ln">97</span>        # Column-wise normalization then rescale by learned magnitude
+<span class="ln">98</span>        col_norm = torch.linalg.norm(W_combined, dim=1, keepdim=True).clamp(min=1e-8)
+<span class="ln">99</span>        W_direction = W_combined / col_norm
+<span class="ln">100</span>        return self.magnitude * W_direction</div><div class="annot-expl"><h3>get_effective_weight<span class="annot-kind">method</span></h3><p>Combine base weight + LoRA delta, then apply magnitude decomposition.</p><ul class="comment-list"><li>Column-wise normalization then rescale by learned magnitude</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">102</span>    def forward(self, x):
+<span class="ln">103</span>        W = self.get_effective_weight()
+<span class="ln">104</span>        return F.linear(x, W, self.bias)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">106</span>    def get_trainable_params(self):
+<span class="ln">107</span>        if self.r &gt; 0:
+<span class="ln">108</span>            return self.lora_A.numel() + self.lora_B.numel() + self.magnitude.numel()
+<span class="ln">109</span>        return self.magnitude.numel() if self.config.use_dora else 0</div><div class="annot-expl"><h3>get_trainable_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">112</span>class DoRAModel(nn.Module):
+<span class="ln">113</span>    &quot;&quot;&quot;Wrapper applying DoRA to target modules of a base model.&quot;&quot;&quot;
+<span class="ln">114</span>
+<span class="ln">115</span>    def __init__(self, base_model: nn.Module, config: DoRAConfig):
+<span class="ln">116</span>        super().__init__()
+<span class="ln">117</span>        self.base_model = base_model
+<span class="ln">118</span>        self.config = config
+<span class="ln">119</span>        self.target_modules = config.target_modules
+<span class="ln">120</span>        self._replace_modules()
+<span class="ln">121</span>
+<span class="ln">122</span>    def _replace_modules(self):
+<span class="ln">123</span>        for name, module in self.base_model.named_modules():
+<span class="ln">124</span>            if self._is_target(name) and isinstance(module, nn.Linear):
+<span class="ln">125</span>                parent = self._get_parent(name)
+<span class="ln">126</span>                child = name.split(&quot;.&quot;)[-1]
+<span class="ln">127</span>                dora = DoRALinear(module.in_features, module.out_features,
+<span class="ln">128</span>                                  self.config, bias=module.bias is not None)
+<span class="ln">129</span>                dora.weight.data = module.weight.data.clone()
+<span class="ln">130</span>                if module.bias is not None:
+<span class="ln">131</span>                    dora.bias.data = module.bias.data.clone()
+<span class="ln">132</span>                with torch.no_grad():
+<span class="ln">133</span>                    dora.magnitude.data = torch.linalg.norm(dora.weight, dim=1, keepdim=True)
+<span class="ln">134</span>                setattr(parent, child, dora)
+<span class="ln">135</span>
+<span class="ln">136</span>    def _is_target(self, name):
+<span class="ln">137</span>        return any(t in name for t in self.target_modules)
+<span class="ln">138</span>
+<span class="ln">139</span>    def _get_parent(self, name):
+<span class="ln">140</span>        parts = name.split(&quot;.&quot;)
+<span class="ln">141</span>        parent = self.base_model
+<span class="ln">142</span>        for p in parts[:-1]:
+<span class="ln">143</span>            parent = getattr(parent, p)
+<span class="ln">144</span>        return parent
+<span class="ln">145</span>
+<span class="ln">146</span>    def forward(self, *args, **kwargs):
+<span class="ln">147</span>        return self.base_model(*args, **kwargs)
+<span class="ln">148</span>
+<span class="ln">149</span>    def get_lora_params(self):
+<span class="ln">150</span>        return sum(m.get_trainable_params() for m in self.base_model.modules()
+<span class="ln">151</span>                   if isinstance(m, DoRALinear))
+<span class="ln">152</span>
+<span class="ln">153</span>    def get_trainable_params(self):
+<span class="ln">154</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">155</span>
+<span class="ln">156</span>    def print_trainable_params(self):
+<span class="ln">157</span>        total = sum(p.numel() for p in self.parameters())
+<span class="ln">158</span>        trainable = self.get_trainable_params()
+<span class="ln">159</span>        dora_params = self.get_lora_params()
+<span class="ln">160</span>        print(f&quot;Total params: {total:,}&quot;)
+<span class="ln">161</span>        print(f&quot;Trainable params: {trainable:,}&quot;)
+<span class="ln">162</span>        print(f&quot;DoRA params: {dora_params:,}&quot;)
+<span class="ln">163</span>        print(f&quot;Trainable %: {100 * trainable / total:.4f}%&quot;)</div><div class="annot-expl"><h3>DoRAModel<span class="annot-kind">class</span></h3><p>Wrapper applying DoRA to target modules of a base model.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">115</span>    def __init__(self, base_model: nn.Module, config: DoRAConfig):
+<span class="ln">116</span>        super().__init__()
+<span class="ln">117</span>        self.base_model = base_model
+<span class="ln">118</span>        self.config = config
+<span class="ln">119</span>        self.target_modules = config.target_modules
+<span class="ln">120</span>        self._replace_modules()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">122</span>    def _replace_modules(self):
+<span class="ln">123</span>        for name, module in self.base_model.named_modules():
+<span class="ln">124</span>            if self._is_target(name) and isinstance(module, nn.Linear):
+<span class="ln">125</span>                parent = self._get_parent(name)
+<span class="ln">126</span>                child = name.split(&quot;.&quot;)[-1]
+<span class="ln">127</span>                dora = DoRALinear(module.in_features, module.out_features,
+<span class="ln">128</span>                                  self.config, bias=module.bias is not None)
+<span class="ln">129</span>                dora.weight.data = module.weight.data.clone()
+<span class="ln">130</span>                if module.bias is not None:
+<span class="ln">131</span>                    dora.bias.data = module.bias.data.clone()
+<span class="ln">132</span>                with torch.no_grad():
+<span class="ln">133</span>                    dora.magnitude.data = torch.linalg.norm(dora.weight, dim=1, keepdim=True)
+<span class="ln">134</span>                setattr(parent, child, dora)</div><div class="annot-expl"><h3>_replace_modules<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">136</span>    def _is_target(self, name):
+<span class="ln">137</span>        return any(t in name for t in self.target_modules)</div><div class="annot-expl"><h3>_is_target<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">139</span>    def _get_parent(self, name):
+<span class="ln">140</span>        parts = name.split(&quot;.&quot;)
+<span class="ln">141</span>        parent = self.base_model
+<span class="ln">142</span>        for p in parts[:-1]:
+<span class="ln">143</span>            parent = getattr(parent, p)
+<span class="ln">144</span>        return parent</div><div class="annot-expl"><h3>_get_parent<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">146</span>    def forward(self, *args, **kwargs):
+<span class="ln">147</span>        return self.base_model(*args, **kwargs)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">149</span>    def get_lora_params(self):
+<span class="ln">150</span>        return sum(m.get_trainable_params() for m in self.base_model.modules()
+<span class="ln">151</span>                   if isinstance(m, DoRALinear))</div><div class="annot-expl"><h3>get_lora_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">153</span>    def get_trainable_params(self):
+<span class="ln">154</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)</div><div class="annot-expl"><h3>get_trainable_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">156</span>    def print_trainable_params(self):
+<span class="ln">157</span>        total = sum(p.numel() for p in self.parameters())
+<span class="ln">158</span>        trainable = self.get_trainable_params()
+<span class="ln">159</span>        dora_params = self.get_lora_params()
+<span class="ln">160</span>        print(f&quot;Total params: {total:,}&quot;)
+<span class="ln">161</span>        print(f&quot;Trainable params: {trainable:,}&quot;)
+<span class="ln">162</span>        print(f&quot;DoRA params: {dora_params:,}&quot;)
+<span class="ln">163</span>        print(f&quot;Trainable %: {100 * trainable / total:.4f}%&quot;)</div><div class="annot-expl"><h3>print_trainable_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">166</span>def apply_dora(model, r=8, alpha=16.0, target_modules=None, dropout=0.0, use_dora=True):
+<span class="ln">167</span>    if target_modules is None:
+<span class="ln">168</span>        target_modules = []
+<span class="ln">169</span>        for name, m in model.named_modules():
+<span class="ln">170</span>            if isinstance(m, nn.Linear):
+<span class="ln">171</span>                target_modules.append(name)
+<span class="ln">172</span>    config = DoRAConfig(r=r, alpha=alpha, target_modules=target_modules,
+<span class="ln">173</span>                        dropout=dropout, use_dora=use_dora)
+<span class="ln">174</span>    return DoRAModel(model, config)</div><div class="annot-expl"><h3>apply_dora<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>69,376</td>
+      <td>3,840</td>
+      <td>0.33 ms</td>
+      <td>0.33 ms</td>
+      <td>6086 samples/s</td>
+      <td>x(2,10,128)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>DoRA: Weight-Decomposed Low-Rank Adaptation</h2>
+
+<p>Implementation of <strong>DoRA</strong> (arXiv:2402.09353).</p>
+
+<h3>Key idea</h3>
+<p>Decompose a pre-trained weight into <strong>magnitude</strong> and <strong>direction</strong>:</p>
+
+<pre class='md-code'><code>W = m * V / ||V||_c</code></pre>
+
+<p>Apply LoRA to the direction only and learn magnitude as a separate parameter:</p>
+
+<pre class='md-code'><code>W&#x27; = m * (W_0 + BA) / ||W_0 + BA||_c</code></pre>
+
+<p>This behaves more like full fine-tuning than LoRA and performs better at the</p>
+<p>same parameter budget.</p>
+
+<h3>Usage</h3>
+<pre class='md-code'><code>from dora import DoRAConfig, DoRALinear, apply_dora
+layer = DoRALinear(64, 128, DoRAConfig(r=4, alpha=8))
+y = layer(torch.randn(2, 10, 64))</code></pre>
+
+<h3>Tests</h3>
+<pre class='md-code'><code>pytest test_dora.py -v</code></pre></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>12_efficient_compression/dora</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

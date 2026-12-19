@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Estimation of Word Representations in Vector Space · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link active" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Self-Supervised Learning / word2vec</div>
+<header class="paper-header">
+  <h1>Efficient Estimation of Word Representations in Vector Space</h1>
+  <div class="authors">Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean</div>
+  <div class="paper-meta">
+    <b>2013</b> · ICLR Workshop · <a href="https://arxiv.org/abs/1301.3781" target="_blank">arXiv:1301.3781</a>
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">word2vec</span><span class="chip">word-embeddings</span><span class="chip">skip-gram</span><span class="chip">cbow</span><span class="chip">negative-sampling</span><span class="chip">nlp</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Made learning distributed word representations scalable via skip-gram and CBOW with negative sampling</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Skip-gram objective</div><div class="math">$$\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\le j\le c,j\ne0}\log p(w_{t+j}\mid w_t)$$</div></div><div class="eq"><div class="eq-title">Softmax probability</div><div class="math">$$p(w_O\mid w_I)=\frac{\exp(v'_{w_O}{}^\top v_{w_I})}{\sum_{w=1}^{W}\exp(v'_w{}^\top v_{w_I})}$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/08_self_supervised/word2vec/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">5</span>class Word2Vec(nn.Module):
+<span class="ln">6</span>    def __init__(self, vocab_size, embedding_dim):
+<span class="ln">7</span>        super().__init__()
+<span class="ln">8</span>        self.input_embeddings = nn.Embedding(vocab_size, embedding_dim)
+<span class="ln">9</span>        self.output_embeddings = nn.Embedding(vocab_size, embedding_dim)
+<span class="ln">10</span>        self.init_embeddings(embedding_dim)
+<span class="ln">11</span>    
+<span class="ln">12</span>    def init_embeddings(self, embedding_dim):
+<span class="ln">13</span>        self.input_embeddings.weight.data.uniform_(-0.5/embedding_dim, 0.5/embedding_dim)
+<span class="ln">14</span>        self.output_embeddings.weight.data.uniform_(-0.5/embedding_dim, 0.5/embedding_dim)
+<span class="ln">15</span>    
+<span class="ln">16</span>    def forward(self, center, context, negs):
+<span class="ln">17</span>        # Positive pairs
+<span class="ln">18</span>        v = self.input_embeddings(center)     # (B, dim)
+<span class="ln">19</span>        u = self.output_embeddings(context)   # (B, dim)
+<span class="ln">20</span>        
+<span class="ln">21</span>        # Negative pairs
+<span class="ln">22</span>        neg_u = self.output_embeddings(negs)  # (B, K, dim)
+<span class="ln">23</span>        
+<span class="ln">24</span>        # Loss calculation
+<span class="ln">25</span>        pos_score = torch.sum(v * u, dim=1)   # (B,)
+<span class="ln">26</span>        pos_loss = F.logsigmoid(pos_score)
+<span class="ln">27</span>        
+<span class="ln">28</span>        neg_score = torch.bmm(neg_u, v.unsqueeze(2)).squeeze()  # (B, K)
+<span class="ln">29</span>        neg_loss = F.logsigmoid(-neg_score).sum(dim=1)
+<span class="ln">30</span>        
+<span class="ln">31</span>        return -(pos_loss + neg_loss).mean()</div><div class="annot-expl"><h3>Word2Vec<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Positive pairs</li><li>Negative pairs</li><li>Loss calculation</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">6</span>    def __init__(self, vocab_size, embedding_dim):
+<span class="ln">7</span>        super().__init__()
+<span class="ln">8</span>        self.input_embeddings = nn.Embedding(vocab_size, embedding_dim)
+<span class="ln">9</span>        self.output_embeddings = nn.Embedding(vocab_size, embedding_dim)
+<span class="ln">10</span>        self.init_embeddings(embedding_dim)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">12</span>    def init_embeddings(self, embedding_dim):
+<span class="ln">13</span>        self.input_embeddings.weight.data.uniform_(-0.5/embedding_dim, 0.5/embedding_dim)
+<span class="ln">14</span>        self.output_embeddings.weight.data.uniform_(-0.5/embedding_dim, 0.5/embedding_dim)</div><div class="annot-expl"><h3>init_embeddings<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">16</span>    def forward(self, center, context, negs):
+<span class="ln">17</span>        # Positive pairs
+<span class="ln">18</span>        v = self.input_embeddings(center)     # (B, dim)
+<span class="ln">19</span>        u = self.output_embeddings(context)   # (B, dim)
+<span class="ln">20</span>        
+<span class="ln">21</span>        # Negative pairs
+<span class="ln">22</span>        neg_u = self.output_embeddings(negs)  # (B, K, dim)
+<span class="ln">23</span>        
+<span class="ln">24</span>        # Loss calculation
+<span class="ln">25</span>        pos_score = torch.sum(v * u, dim=1)   # (B,)
+<span class="ln">26</span>        pos_loss = F.logsigmoid(pos_score)
+<span class="ln">27</span>        
+<span class="ln">28</span>        neg_score = torch.bmm(neg_u, v.unsqueeze(2)).squeeze()  # (B, K)
+<span class="ln">29</span>        neg_loss = F.logsigmoid(-neg_score).sum(dim=1)
+<span class="ln">30</span>        
+<span class="ln">31</span>        return -(pos_loss + neg_loss).mean()</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Positive pairs</li><li>Negative pairs</li><li>Loss calculation</li></ul></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>08_self_supervised/word2vec</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

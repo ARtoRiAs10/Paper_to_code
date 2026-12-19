@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Title · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link active" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Deep Learning Foundations / lstm</div>
+<header class="paper-header">
+  <h1>Paper Title</h1>
+  <div class="authors">Author One, Author Two</div>
+  <div class="paper-meta">
+    <b>2024</b> · Conference/Journal · <a href="https://arxiv.org/abs/xxxx.xxxxx" target="_blank">arXiv:xxxx.xxxxx</a>
+    · <span class="badge planned">planned</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">field</span><span class="chip">subfield</span><span class="chip">key-technique</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">One-sentence description of why this paper matters</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">LSTM gates</div><div class="math">$$f_t=\sigma(W_f[h_{t-1},x_t]+b_f),\quad i_t=\sigma(W_i[h_{t-1},x_t]+b_i)$$</div></div><div class="eq"><div class="eq-title">Cell update</div><div class="math">$$c_t=f_t\odot c_{t-1}+i_t\odot\tilde{c}_t,\quad \tilde{c}_t=\tanh(W_c[h_{t-1},x_t]+b_c)$$</div></div><div class="eq"><div class="eq-title">Output</div><div class="math">$$h_t=o_t\odot\tanh(c_t),\quad o_t=\sigma(W_o[h_{t-1},x_t]+b_o)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/02_deep_learning_foundations/lstm/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Long Short-Term Memory — 1997</p>
+
+<p>Reference: &quot;Long Short-Term Memory&quot; (Hochreiter &amp; Schmidhuber, 1997)</p>
+<p>DOI: 10.1162/neco.1997.9.8.1735</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>class LSTMCell(nn.Module):
+<span class="ln">15</span>    &quot;&quot;&quot;
+<span class="ln">16</span>    LSTM Cell - the core building block.
+<span class="ln">17</span>
+<span class="ln">18</span>    Paper section mapping:
+<span class="ln">19</span>    - Section 2: Constant Error Carousel -&gt; Cell state with forget gate
+<span class="ln">20</span>    - Section 3: Gated Architecture -&gt; Input, forget, output gates
+<span class="ln">21</span>    - Equations:
+<span class="ln">22</span>        f_t = σ(W_f · [h_{t-1}, x_t] + b_f)  (forget gate)
+<span class="ln">23</span>        i_t = σ(W_i · [h_{t-1}, x_t] + b_i)  (input gate)
+<span class="ln">24</span>        \tilde{C}_t = tanh(W_C · [h_{t-1}, x_t] + b_C)  (candidate cell state)
+<span class="ln">25</span>        C_t = f_t * C_{t-1} + i_t * \tilde{C}_t  (cell state update)
+<span class="ln">26</span>        o_t = σ(W_o · [h_{t-1}, x_t] + b_o)  (output gate)
+<span class="ln">27</span>        h_t = o_t * tanh(C_t)  (hidden state)
+<span class="ln">28</span>    &quot;&quot;&quot;
+<span class="ln">29</span>
+<span class="ln">30</span>    def __init__(self, input_size: int, hidden_size: int, bias: bool = True):
+<span class="ln">31</span>        super().__init__()
+<span class="ln">32</span>        self.input_size = input_size
+<span class="ln">33</span>        self.hidden_size = hidden_size
+<span class="ln">34</span>        self.bias = bias
+<span class="ln">35</span>
+<span class="ln">36</span>        # Combined linear layer for all gates (more efficient)
+<span class="ln">37</span>        self.linear = nn.Linear(input_size + hidden_size, 4 * hidden_size, bias=bias)
+<span class="ln">38</span>
+<span class="ln">39</span>    def forward(self, x: torch.Tensor, hidden: tuple) -&gt; tuple:
+<span class="ln">40</span>        &quot;&quot;&quot;
+<span class="ln">41</span>        Args:
+<span class="ln">42</span>            x: (batch, input_size)
+<span class="ln">43</span>            hidden: tuple of (h_prev, c_prev) each (batch, hidden_size)
+<span class="ln">44</span>
+<span class="ln">45</span>        Returns:
+<span class="ln">46</span>            (h_next, c_next): each (batch, hidden_size)
+<span class="ln">47</span>        &quot;&quot;&quot;
+<span class="ln">48</span>        h_prev, c_prev = hidden
+<span class="ln">49</span>
+<span class="ln">50</span>        # Concatenate input and previous hidden state
+<span class="ln">51</span>        combined = torch.cat([x, h_prev], dim=1)
+<span class="ln">52</span>
+<span class="ln">53</span>        # Compute all gates at once
+<span class="ln">54</span>        gates = self.linear(combined)
+<span class="ln">55</span>
+<span class="ln">56</span>        # Split into 4 gates
+<span class="ln">57</span>        chunk_size = self.hidden_size
+<span class="ln">58</span>        f_gate = torch.sigmoid(gates[:, :chunk_size])           # forget gate
+<span class="ln">59</span>        i_gate = torch.sigmoid(gates[:, chunk_size:2*chunk_size])  # input gate
+<span class="ln">60</span>        c_gate = torch.tanh(gates[:, 2*chunk_size:3*chunk_size])   # candidate cell
+<span class="ln">61</span>        o_gate = torch.sigmoid(gates[:, 3*chunk_size:])           # output gate
+<span class="ln">62</span>
+<span class="ln">63</span>        # Update cell state
+<span class="ln">64</span>        c_next = f_gate * c_prev + i_gate * c_gate
+<span class="ln">65</span>
+<span class="ln">66</span>        # Compute hidden state
+<span class="ln">67</span>        h_next = o_gate * torch.tanh(c_next)
+<span class="ln">68</span>
+<span class="ln">69</span>        return h_next, c_next</div><div class="annot-expl"><h3>LSTMCell<span class="annot-kind">class</span></h3><p>LSTM Cell - the core building block.</p>
+
+<p>Paper section mapping:</p>
+<ul><li>Section 2: Constant Error Carousel -&gt; Cell state with forget gate</li>
+<li>Section 3: Gated Architecture -&gt; Input, forget, output gates</li>
+<li>Equations:</li>
+</ul><p>    f_t = σ(W_f · [h_{t-1}, x_t] + b_f)  (forget gate)</p>
+<p>    i_t = σ(W_i · [h_{t-1}, x_t] + b_i)  (input gate)</p>
+<p>            ilde{C}_t = tanh(W_C · [h_{t-1}, x_t] + b_C)  (candidate cell state)</p>
+<p>    C_t = f_t * C_{t-1} + i_t *     ilde{C}_t  (cell state update)</p>
+<p>    o_t = σ(W_o · [h_{t-1}, x_t] + b_o)  (output gate)</p>
+<p>    h_t = o_t * tanh(C_t)  (hidden state)</p><ul class="comment-list"><li>Combined linear layer for all gates (more efficient)</li><li>Concatenate input and previous hidden state</li><li>Compute all gates at once</li><li>Split into 4 gates</li><li>Update cell state</li><li>Compute hidden state</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">30</span>    def __init__(self, input_size: int, hidden_size: int, bias: bool = True):
+<span class="ln">31</span>        super().__init__()
+<span class="ln">32</span>        self.input_size = input_size
+<span class="ln">33</span>        self.hidden_size = hidden_size
+<span class="ln">34</span>        self.bias = bias
+<span class="ln">35</span>
+<span class="ln">36</span>        # Combined linear layer for all gates (more efficient)
+<span class="ln">37</span>        self.linear = nn.Linear(input_size + hidden_size, 4 * hidden_size, bias=bias)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Combined linear layer for all gates (more efficient)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">39</span>    def forward(self, x: torch.Tensor, hidden: tuple) -&gt; tuple:
+<span class="ln">40</span>        &quot;&quot;&quot;
+<span class="ln">41</span>        Args:
+<span class="ln">42</span>            x: (batch, input_size)
+<span class="ln">43</span>            hidden: tuple of (h_prev, c_prev) each (batch, hidden_size)
+<span class="ln">44</span>
+<span class="ln">45</span>        Returns:
+<span class="ln">46</span>            (h_next, c_next): each (batch, hidden_size)
+<span class="ln">47</span>        &quot;&quot;&quot;
+<span class="ln">48</span>        h_prev, c_prev = hidden
+<span class="ln">49</span>
+<span class="ln">50</span>        # Concatenate input and previous hidden state
+<span class="ln">51</span>        combined = torch.cat([x, h_prev], dim=1)
+<span class="ln">52</span>
+<span class="ln">53</span>        # Compute all gates at once
+<span class="ln">54</span>        gates = self.linear(combined)
+<span class="ln">55</span>
+<span class="ln">56</span>        # Split into 4 gates
+<span class="ln">57</span>        chunk_size = self.hidden_size
+<span class="ln">58</span>        f_gate = torch.sigmoid(gates[:, :chunk_size])           # forget gate
+<span class="ln">59</span>        i_gate = torch.sigmoid(gates[:, chunk_size:2*chunk_size])  # input gate
+<span class="ln">60</span>        c_gate = torch.tanh(gates[:, 2*chunk_size:3*chunk_size])   # candidate cell
+<span class="ln">61</span>        o_gate = torch.sigmoid(gates[:, 3*chunk_size:])           # output gate
+<span class="ln">62</span>
+<span class="ln">63</span>        # Update cell state
+<span class="ln">64</span>        c_next = f_gate * c_prev + i_gate * c_gate
+<span class="ln">65</span>
+<span class="ln">66</span>        # Compute hidden state
+<span class="ln">67</span>        h_next = o_gate * torch.tanh(c_next)
+<span class="ln">68</span>
+<span class="ln">69</span>        return h_next, c_next</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Args:</p>
+<p>    x: (batch, input_size)</p>
+<p>    hidden: tuple of (h_prev, c_prev) each (batch, hidden_size)</p>
+
+<p>Returns:</p>
+<p>    (h_next, c_next): each (batch, hidden_size)</p><ul class="comment-list"><li>Concatenate input and previous hidden state</li><li>Compute all gates at once</li><li>Split into 4 gates</li><li>Update cell state</li><li>Compute hidden state</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">72</span>class LSTM(nn.Module):
+<span class="ln">73</span>    &quot;&quot;&quot;
+<span class="ln">74</span>    Multi-layer LSTM.
+<span class="ln">75</span>
+<span class="ln">76</span>    Paper section mapping:
+<span class="ln">77</span>    - Section 3.1: LSTM Architecture -&gt; LSTMCell class
+<span class="ln">78</span>    - Section 4: Experiments -&gt; Sequence prediction tasks
+<span class="ln">79</span>    - Deep LSTM: Stack multiple LSTM layers
+<span class="ln">80</span>    &quot;&quot;&quot;
+<span class="ln">81</span>
+<span class="ln">82</span>    def __init__(self, config: Config):
+<span class="ln">83</span>        super().__init__()
+<span class="ln">84</span>        self.config = config
+<span class="ln">85</span>
+<span class="ln">86</span>        input_size = config.model_kwargs.get(&quot;input_size&quot;, 10)
+<span class="ln">87</span>        hidden_size = config.model_kwargs.get(&quot;hidden_size&quot;, 128)
+<span class="ln">88</span>        num_layers = config.model_kwargs.get(&quot;num_layers&quot;, 2)
+<span class="ln">89</span>        dropout = config.model_kwargs.get(&quot;dropout&quot;, 0.0)
+<span class="ln">90</span>        bidirectional = config.model_kwargs.get(&quot;bidirectional&quot;, False)
+<span class="ln">91</span>        batch_first = config.model_kwargs.get(&quot;batch_first&quot;, True)
+<span class="ln">92</span>
+<span class="ln">93</span>        self.input_size = input_size
+<span class="ln">94</span>        self.hidden_size = hidden_size
+<span class="ln">95</span>        self.num_layers = num_layers
+<span class="ln">96</span>        self.bidirectional = bidirectional
+<span class="ln">97</span>        self.batch_first = batch_first
+<span class="ln">98</span>
+<span class="ln">99</span>        # Create LSTM cells for each layer
+<span class="ln">100</span>        self.cells = nn.ModuleList()
+<span class="ln">101</span>        for layer in range(num_layers):
+<span class="ln">102</span>            layer_input_size = input_size if layer == 0 else hidden_size * (2 if bidirectional else 1)
+<span class="ln">103</span>            self.cells.append(LSTMCell(layer_input_size, hidden_size))
+<span class="ln">104</span>
+<span class="ln">105</span>            if bidirectional:
+<span class="ln">106</span>                self.cells.append(LSTMCell(layer_input_size, hidden_size))
+<span class="ln">107</span>
+<span class="ln">108</span>        self.dropout = nn.Dropout(dropout) if dropout &gt; 0 else None
+<span class="ln">109</span>
+<span class="ln">110</span>    def forward(self, x: torch.Tensor, hidden: tuple = None) -&gt; tuple:
+<span class="ln">111</span>        &quot;&quot;&quot;
+<span class="ln">112</span>        Args:
+<span class="ln">113</span>            x: (batch, seq_len, input_size) if batch_first else (seq_len, batch, input_size)
+<span class="ln">114</span>            hidden: optional tuple of (h_0, c_0)
+<span class="ln">115</span>                h_0: (num_layers * num_directions, batch, hidden_size)
+<span class="ln">116</span>                c_0: (num_layers * num_directions, batch, hidden_size)
+<span class="ln">117</span>
+<span class="ln">118</span>        Returns:
+<span class="ln">119</span>            output: (batch, seq_len, hidden_size * num_directions) if batch_first
+<span class="ln">120</span>            hidden: tuple of (h_n, c_n)
+<span class="ln">121</span>        &quot;&quot;&quot;
+<span class="ln">122</span>        if not self.batch_first:
+<span class="ln">123</span>            x = x.transpose(0, 1)  # (seq_len, batch, input_size)
+<span class="ln">124</span>
+<span class="ln">125</span>        batch_size, seq_len, _ = x.shape
+<span class="ln">126</span>        num_directions = 2 if self.bidirectional else 1
+<span class="ln">127</span>
+<span class="ln">128</span>        # Initialize hidden states if not provided
+<span class="ln">129</span>        if hidden is None:
+<span class="ln">130</span>            h_0 = x.new_zeros(self.num_layers * num_directions, batch_size, self.hidden_size)
+<span class="ln">131</span>            c_0 = x.new_zeros(self.num_layers * num_directions, batch_size, self.hidden_size)
+<span class="ln">132</span>        else:
+<span class="ln">133</span>            h_0, c_0 = hidden
+<span class="ln">134</span>
+<span class="ln">135</span>        # Process each layer
+<span class="ln">136</span>        layer_outputs = x
+<span class="ln">137</span>        h_n = []
+<span class="ln">138</span>        c_n = []
+<span class="ln">139</span>
+<span class="ln">140</span>        for layer_idx in range(self.num_layers):
+<span class="ln">141</span>            if self.bidirectional:
+<span class="ln">142</span>                # Forward direction
+<span class="ln">143</span>                cell_fwd = self.cells[layer_idx * 2]
+<span class="ln">144</span>                # Backward direction
+<span class="ln">145</span>                cell_bwd = self.cells[layer_idx * 2 + 1]
+<span class="ln">146</span>
+<span class="ln">147</span>                h_fwd = h_0[layer_idx * 2]
+<span class="ln">148</span>                c_fwd = c_0[layer_idx * 2]
+<span class="ln">149</span>                h_bwd = h_0[layer_idx * 2 + 1]
+<span class="ln">150</span>                c_bwd = c_0[layer_idx * 2 + 1]
+<span class="ln">151</span>
+<span class="ln">152</span>                outputs_fwd = []
+<span class="ln">153</span>                outputs_bwd = []
+<span class="ln">154</span>
+<span class="ln">155</span>                for t in range(seq_len):
+<span class="ln">156</span>                    # Forward pass
+<span class="ln">157</span>                    h_fwd, c_fwd = cell_fwd(layer_outputs[:, t, :], (h_fwd, c_fwd))
+<span class="ln">158</span>                    outputs_fwd.append(h_fwd)
+<span class="ln">159</span>
+<span class="ln">160</span>                    # Backward pass (reverse sequence)
+<span class="ln">161</span>                    h_bwd, c_bwd = cell_bwd(layer_outputs[:, seq_len - 1 - t, :], (h_bwd, c_bwd))
+<span class="ln">162</span>                    outputs_bwd.append(h_bwd)
+<span class="ln">163</span>
+<span class="ln">164</span>                # Combine forward and backward
+<span class="ln">165</span>                outputs_fwd = torch.stack(outputs_fwd, dim=1)
+<span class="ln">166</span>                outputs_bwd = torch.stack(list(reversed(outputs_bwd)), dim=1)
+<span class="ln">167</span>                layer_outputs = torch.cat([outputs_fwd, outputs_bwd], dim=2)
+<span class="ln">168</span>
+<span class="ln">169</span>                h_n.append(h_fwd)
+<span class="ln">170</span>                h_n.append(h_bwd)
+<span class="ln">171</span>                c_n.append(c_fwd)
+<span class="ln">172</span>                c_n.append(c_bwd)
+<span class="ln">173</span>            else:
+<span class="ln">174</span>                # Unidirectional
+<span class="ln">175</span>                cell = self.cells[layer_idx]
+<span class="ln">176</span>                h = h_0[layer_idx]
+<span class="ln">177</span>                c = c_0[layer_idx]
+<span class="ln">178</span>
+<span class="ln">179</span>                outputs = []
+<span class="ln">180</span>                for t in range(seq_len):
+<span class="ln">181</span>                    h, c = cell(layer_outputs[:, t, :], (h, c))
+<span class="ln">182</span>                    outputs.append(h)
+<span class="ln">183</span>
+<span class="ln">184</span>                layer_outputs = torch.stack(outputs, dim=1)
+<span class="ln">185</span>
+<span class="ln">186</span>                h_n.append(h)
+<span class="ln">187</span>                c_n.append(c)
+<span class="ln">188</span>
+<span class="ln">189</span>            # Apply dropout between layers (except last)
+<span class="ln">190</span>            if layer_idx &lt; self.num_layers - 1 and self.dropout is not None:
+<span class="ln">191</span>                layer_outputs = self.dropout(layer_outputs)
+<span class="ln">192</span>
+<span class="ln">193</span>        # Stack final hidden states
+<span class="ln">194</span>        h_n = torch.stack(h_n, dim=0)
+<span class="ln">195</span>        c_n = torch.stack(c_n, dim=0)
+<span class="ln">196</span>
+<span class="ln">197</span>        if not self.batch_first:
+<span class="ln">198</span>            layer_outputs = layer_outputs.transpose(0, 1)
+<span class="ln">199</span>
+<span class="ln">200</span>        return layer_outputs, (h_n, c_n)
+<span class="ln">201</span>
+<span class="ln">202</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">203</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">204</span>
+<span class="ln">205</span>    @classmethod
+<span class="ln">206</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;LSTM&quot;:
+<span class="ln">207</span>        if config is None:
+<span class="ln">208</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">209</span>        model = cls(config)
+<span class="ln">210</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">211</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">212</span>        return model</div><div class="annot-expl"><h3>LSTM<span class="annot-kind">class</span></h3><p>Multi-layer LSTM.</p>
+
+<p>Paper section mapping:</p>
+<ul><li>Section 3.1: LSTM Architecture -&gt; LSTMCell class</li>
+<li>Section 4: Experiments -&gt; Sequence prediction tasks</li>
+<li>Deep LSTM: Stack multiple LSTM layers</li></ul><ul class="comment-list"><li>Create LSTM cells for each layer</li><li>Initialize hidden states if not provided</li><li>Process each layer</li><li>Forward direction</li><li>Backward direction</li><li>Forward pass</li><li>Backward pass (reverse sequence)</li><li>Combine forward and backward</li><li>Unidirectional</li><li>Apply dropout between layers (except last)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">82</span>    def __init__(self, config: Config):
+<span class="ln">83</span>        super().__init__()
+<span class="ln">84</span>        self.config = config
+<span class="ln">85</span>
+<span class="ln">86</span>        input_size = config.model_kwargs.get(&quot;input_size&quot;, 10)
+<span class="ln">87</span>        hidden_size = config.model_kwargs.get(&quot;hidden_size&quot;, 128)
+<span class="ln">88</span>        num_layers = config.model_kwargs.get(&quot;num_layers&quot;, 2)
+<span class="ln">89</span>        dropout = config.model_kwargs.get(&quot;dropout&quot;, 0.0)
+<span class="ln">90</span>        bidirectional = config.model_kwargs.get(&quot;bidirectional&quot;, False)
+<span class="ln">91</span>        batch_first = config.model_kwargs.get(&quot;batch_first&quot;, True)
+<span class="ln">92</span>
+<span class="ln">93</span>        self.input_size = input_size
+<span class="ln">94</span>        self.hidden_size = hidden_size
+<span class="ln">95</span>        self.num_layers = num_layers
+<span class="ln">96</span>        self.bidirectional = bidirectional
+<span class="ln">97</span>        self.batch_first = batch_first
+<span class="ln">98</span>
+<span class="ln">99</span>        # Create LSTM cells for each layer
+<span class="ln">100</span>        self.cells = nn.ModuleList()
+<span class="ln">101</span>        for layer in range(num_layers):
+<span class="ln">102</span>            layer_input_size = input_size if layer == 0 else hidden_size * (2 if bidirectional else 1)
+<span class="ln">103</span>            self.cells.append(LSTMCell(layer_input_size, hidden_size))
+<span class="ln">104</span>
+<span class="ln">105</span>            if bidirectional:
+<span class="ln">106</span>                self.cells.append(LSTMCell(layer_input_size, hidden_size))
+<span class="ln">107</span>
+<span class="ln">108</span>        self.dropout = nn.Dropout(dropout) if dropout &gt; 0 else None</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Create LSTM cells for each layer</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">110</span>    def forward(self, x: torch.Tensor, hidden: tuple = None) -&gt; tuple:
+<span class="ln">111</span>        &quot;&quot;&quot;
+<span class="ln">112</span>        Args:
+<span class="ln">113</span>            x: (batch, seq_len, input_size) if batch_first else (seq_len, batch, input_size)
+<span class="ln">114</span>            hidden: optional tuple of (h_0, c_0)
+<span class="ln">115</span>                h_0: (num_layers * num_directions, batch, hidden_size)
+<span class="ln">116</span>                c_0: (num_layers * num_directions, batch, hidden_size)
+<span class="ln">117</span>
+<span class="ln">118</span>        Returns:
+<span class="ln">119</span>            output: (batch, seq_len, hidden_size * num_directions) if batch_first
+<span class="ln">120</span>            hidden: tuple of (h_n, c_n)
+<span class="ln">121</span>        &quot;&quot;&quot;
+<span class="ln">122</span>        if not self.batch_first:
+<span class="ln">123</span>            x = x.transpose(0, 1)  # (seq_len, batch, input_size)
+<span class="ln">124</span>
+<span class="ln">125</span>        batch_size, seq_len, _ = x.shape
+<span class="ln">126</span>        num_directions = 2 if self.bidirectional else 1
+<span class="ln">127</span>
+<span class="ln">128</span>        # Initialize hidden states if not provided
+<span class="ln">129</span>        if hidden is None:
+<span class="ln">130</span>            h_0 = x.new_zeros(self.num_layers * num_directions, batch_size, self.hidden_size)
+<span class="ln">131</span>            c_0 = x.new_zeros(self.num_layers * num_directions, batch_size, self.hidden_size)
+<span class="ln">132</span>        else:
+<span class="ln">133</span>            h_0, c_0 = hidden
+<span class="ln">134</span>
+<span class="ln">135</span>        # Process each layer
+<span class="ln">136</span>        layer_outputs = x
+<span class="ln">137</span>        h_n = []
+<span class="ln">138</span>        c_n = []
+<span class="ln">139</span>
+<span class="ln">140</span>        for layer_idx in range(self.num_layers):
+<span class="ln">141</span>            if self.bidirectional:
+<span class="ln">142</span>                # Forward direction
+<span class="ln">143</span>                cell_fwd = self.cells[layer_idx * 2]
+<span class="ln">144</span>                # Backward direction
+<span class="ln">145</span>                cell_bwd = self.cells[layer_idx * 2 + 1]
+<span class="ln">146</span>
+<span class="ln">147</span>                h_fwd = h_0[layer_idx * 2]
+<span class="ln">148</span>                c_fwd = c_0[layer_idx * 2]
+<span class="ln">149</span>                h_bwd = h_0[layer_idx * 2 + 1]
+<span class="ln">150</span>                c_bwd = c_0[layer_idx * 2 + 1]
+<span class="ln">151</span>
+<span class="ln">152</span>                outputs_fwd = []
+<span class="ln">153</span>                outputs_bwd = []
+<span class="ln">154</span>
+<span class="ln">155</span>                for t in range(seq_len):
+<span class="ln">156</span>                    # Forward pass
+<span class="ln">157</span>                    h_fwd, c_fwd = cell_fwd(layer_outputs[:, t, :], (h_fwd, c_fwd))
+<span class="ln">158</span>                    outputs_fwd.append(h_fwd)
+<span class="ln">159</span>
+<span class="ln">160</span>                    # Backward pass (reverse sequence)
+<span class="ln">161</span>                    h_bwd, c_bwd = cell_bwd(layer_outputs[:, seq_len - 1 - t, :], (h_bwd, c_bwd))
+<span class="ln">162</span>                    outputs_bwd.append(h_bwd)
+<span class="ln">163</span>
+<span class="ln">164</span>                # Combine forward and backward
+<span class="ln">165</span>                outputs_fwd = torch.stack(outputs_fwd, dim=1)
+<span class="ln">166</span>                outputs_bwd = torch.stack(list(reversed(outputs_bwd)), dim=1)
+<span class="ln">167</span>                layer_outputs = torch.cat([outputs_fwd, outputs_bwd], dim=2)
+<span class="ln">168</span>
+<span class="ln">169</span>                h_n.append(h_fwd)
+<span class="ln">170</span>                h_n.append(h_bwd)
+<span class="ln">171</span>                c_n.append(c_fwd)
+<span class="ln">172</span>                c_n.append(c_bwd)
+<span class="ln">173</span>            else:
+<span class="ln">174</span>                # Unidirectional
+<span class="ln">175</span>                cell = self.cells[layer_idx]
+<span class="ln">176</span>                h = h_0[layer_idx]
+<span class="ln">177</span>                c = c_0[layer_idx]
+<span class="ln">178</span>
+<span class="ln">179</span>                outputs = []
+<span class="ln">180</span>                for t in range(seq_len):
+<span class="ln">181</span>                    h, c = cell(layer_outputs[:, t, :], (h, c))
+<span class="ln">182</span>                    outputs.append(h)
+<span class="ln">183</span>
+<span class="ln">184</span>                layer_outputs = torch.stack(outputs, dim=1)
+<span class="ln">185</span>
+<span class="ln">186</span>                h_n.append(h)
+<span class="ln">187</span>                c_n.append(c)
+<span class="ln">188</span>
+<span class="ln">189</span>            # Apply dropout between layers (except last)
+<span class="ln">190</span>            if layer_idx &lt; self.num_layers - 1 and self.dropout is not None:
+<span class="ln">191</span>                layer_outputs = self.dropout(layer_outputs)
+<span class="ln">192</span>
+<span class="ln">193</span>        # Stack final hidden states
+<span class="ln">194</span>        h_n = torch.stack(h_n, dim=0)
+<span class="ln">195</span>        c_n = torch.stack(c_n, dim=0)
+<span class="ln">196</span>
+<span class="ln">197</span>        if not self.batch_first:
+<span class="ln">198</span>            layer_outputs = layer_outputs.transpose(0, 1)
+<span class="ln">199</span>
+<span class="ln">200</span>        return layer_outputs, (h_n, c_n)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Args:</p>
+<p>    x: (batch, seq_len, input_size) if batch_first else (seq_len, batch, input_size)</p>
+<p>    hidden: optional tuple of (h_0, c_0)</p>
+<p>        h_0: (num_layers * num_directions, batch, hidden_size)</p>
+<p>        c_0: (num_layers * num_directions, batch, hidden_size)</p>
+
+<p>Returns:</p>
+<p>    output: (batch, seq_len, hidden_size * num_directions) if batch_first</p>
+<p>    hidden: tuple of (h_n, c_n)</p><ul class="comment-list"><li>Initialize hidden states if not provided</li><li>Process each layer</li><li>Forward direction</li><li>Backward direction</li><li>Forward pass</li><li>Backward pass (reverse sequence)</li><li>Combine forward and backward</li><li>Unidirectional</li><li>Apply dropout between layers (except last)</li><li>Stack final hidden states</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">202</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">203</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">206</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;LSTM&quot;:
+<span class="ln">207</span>        if config is None:
+<span class="ln">208</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">209</span>        model = cls(config)
+<span class="ln">210</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">211</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">212</span>        return model</div><div class="annot-expl"><h3>from_pretrained<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">216</span>def LSTM_Standard(config: Config = None, **kwargs) -&gt; LSTM:
+<span class="ln">217</span>    &quot;&quot;&quot;Standard LSTM&quot;&quot;&quot;
+<span class="ln">218</span>    if config is None:
+<span class="ln">219</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">220</span>    config.model_kwargs.update({&quot;num_layers&quot;: 2, &quot;bidirectional&quot;: False, **kwargs})
+<span class="ln">221</span>    return LSTM(config)</div><div class="annot-expl"><h3>LSTM_Standard<span class="annot-kind">function</span></h3><p>Standard LSTM</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">224</span>def LSTM_Bidirectional(config: Config = None, **kwargs) -&gt; LSTM:
+<span class="ln">225</span>    &quot;&quot;&quot;Bidirectional LSTM&quot;&quot;&quot;
+<span class="ln">226</span>    if config is None:
+<span class="ln">227</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">228</span>    config.model_kwargs.update({&quot;num_layers&quot;: 2, &quot;bidirectional&quot;: True, **kwargs})
+<span class="ln">229</span>    return LSTM(config)</div><div class="annot-expl"><h3>LSTM_Bidirectional<span class="annot-kind">function</span></h3><p>Bidirectional LSTM</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">232</span>def LSTM_Deep(config: Config = None, **kwargs) -&gt; LSTM:
+<span class="ln">233</span>    &quot;&quot;&quot;Deep LSTM (4 layers)&quot;&quot;&quot;
+<span class="ln">234</span>    if config is None:
+<span class="ln">235</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">236</span>    config.model_kwargs.update({&quot;num_layers&quot;: 4, &quot;bidirectional&quot;: False, **kwargs})
+<span class="ln">237</span>    return LSTM(config)</div><div class="annot-expl"><h3>LSTM_Deep<span class="annot-kind">function</span></h3><p>Deep LSTM (4 layers)</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">240</span>def build_model(config: Config = None) -&gt; LSTM:
+<span class="ln">241</span>    &quot;&quot;&quot;Factory function.&quot;&quot;&quot;
+<span class="ln">242</span>    if config is None:
+<span class="ln">243</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">244</span>    return LSTM(config)</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Factory function.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>52,224</td>
+      <td>52,224</td>
+      <td>4.51 ms</td>
+      <td>4.45 ms</td>
+      <td>3544 samples/s</td>
+      <td>x(16, 10, 10)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Long Short-Term Memory</h2>
+
+<p>&gt; <strong>Paper:</strong> Long Short-Term Memory (1997)</p>
+<p>&gt; <strong>Authors:</strong> [&#x27;Sepp Hochreiter&#x27;, &#x27;Jürgen Schmidhuber&#x27;]</p>
+<p>&gt; <strong>Venue:</strong> Neural Computation</p>
+<p>&gt; <strong>arXiv:</strong> [](https://arxiv.org/abs/)</p>
+<p>&gt;</p>
+<p>&gt; <strong>Pivotal shift:</strong> Introduced gated memory cells enabling learning of long-range dependencies in sequences</p>
+<p>&gt;</p>
+<p>&gt; <strong>Keywords:</strong> [&#x27;rnn&#x27;, &#x27;lstm&#x27;, &#x27;gated-recurrent&#x27;, &#x27;long-range-dependencies&#x27;, &#x27;sequences&#x27;]</p>
+
+<p>---</p>
+
+<h3>📋 Overview</h3>
+
+<p>Implementation of Long Short-Term Memory (1997).</p>
+
+<h4>Key Contributions</h4>
+<ul><li>Contribution 1</li>
+<li>Contribution 2</li>
+<li>Contribution 3</li>
+</ul>
+<p>---</p>
+
+<h3>🚀 Quick Start</h3>
+
+<h4>Installation</h4>
+<pre class='md-code'><code># Core dependencies
+pip install -r requirements.txt
+
+# PyTorch (if needed)
+pip install -r ../../requirements-torch.txt</code></pre>
+
+<h4>Run Smoke Test (CPU, &lt; 1 min)</h4>
+<pre class='md-code'><code>python test_model.py
+# or
+python train.py --config smoke</code></pre>
+
+<h4>Train on Benchmark Dataset</h4>
+<pre class='md-code'><code># Example: CIFAR-10 for CNNs, WikiText-2 for LMs, Cora for GNNs
+python train.py --config paper</code></pre>
+
+<h4>Evaluate</h4>
+<pre class='md-code'><code>python eval.py --checkpoint checkpoints/best.pt</code></pre>
+
+<p>---</p>
+
+<h3>📊 Results</h3>
+
+<table class='md-table'><tr><td>Config</td><td>Dataset</td><td>Metric</td><td>Value</td><td>Paper Reported</td><td>Status</td></tr>
+<tr><td>smoke</td><td>synthetic</td><td>accuracy</td><td>—</td><td>—</td><td>✅ passes</td></tr>
+<tr><td>paper</td><td>TODO</td><td>accuracy</td><td>TBD</td><td>TBD</td><td>🔄 pending</td></tr>
+</table>
+<p>*Run <code>python benchmark.py</code> to populate.*</p>
+
+<p>---</p>
+
+<h3>🏗️ Architecture</h3>
+
+<p>TODO: Add architecture description.</p>
+
+<pre class='md-code'><code># Model structure (from model.py)</code></pre>
+<h2>Model diagram</h2>
+<pre class='md-code'><code></code></pre>
+
+<p>---</p>
+
+<h3>⚙️ Configuration</h3>
+
+<p>See <code>config.py</code> for all configs:</p>
+<ul><li><code>smoke</code>: Tiny model, 1 epoch, synthetic data — CI smoke test</li>
+<li><code>paper</code>: Full reproduction config — matches paper setup</li>
+</ul>
+<pre class='md-code'><code>from config import CONFIGS
+cfg = CONFIGS[&quot;paper&quot;]  # or &quot;smoke&quot;</code></pre>
+
+<p>---</p>
+
+<h3>🧪 Testing</h3>
+
+<pre class='md-code'><code># Unit tests (shapes, gradients, overfit-one-batch, determinism)
+pytest test_model.py -v
+
+# Or run directly
+python test_model.py</code></pre>
+
+<p>---</p>
+
+<h3>📈 Benchmarking</h3>
+
+<pre class='md-code'><code># Params, FLOPs, throughput, memory
+python benchmark.py --config paper</code></pre>
+
+<p>Results are saved to <code>benchmarks/results/02_deep_learning_foundations/lstm/</code>.</p>
+
+<p>---</p>
+
+<h3>📝 Citation</h3>
+
+<pre class='md-code'><code>@article{{SLUG}1997,
+  title={Long Short-Term Memory},
+  author={Hochreiter, Sepp and Schmidhuber, Jürgen},
+  journal={Neural Computation},
+  year={1997}
+}</code></pre>
+
+<p>---</p>
+
+<h3>📄 License</h3>
+
+<p>MIT — see <a href="../../../../LICENSE">LICENSE</a> for details.</p>
+
+<p>---</p>
+
+<h3>🔗 Links</h3>
+
+<ul><li>Original paper: https://arxiv.org/abs/</li>
+<li>Official code (if any): N/A</li>
+<li>This implementation: <code>paper_implementations/02_deep_learning_foundations/lstm/</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>02_deep_learning_foundations/lstm</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

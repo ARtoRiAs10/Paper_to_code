@@ -139,7 +139,7 @@ def evaluate(model, loader, criterion, device, config):
 # ============================================================
 
 def main():
-    parser = argparse.ArgumentParser(description=f"Train Densenet")
+    parser = argparse.ArgumentParser(description=f"Train DenseNet")
     parser.add_argument("--config", default="smoke", choices=list(__import__("config").CONFIGS.keys()),
                         help="Config name (smoke, dev, paper)")
     parser.add_argument("--seed", type=int, default=None, help="Override seed")

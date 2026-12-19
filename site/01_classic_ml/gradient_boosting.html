@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy Function Approximation: A Gradient Boosting Machine · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link active" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Classic ML / gradient_boosting</div>
+<header class="paper-header">
+  <h1>Greedy Function Approximation: A Gradient Boosting Machine</h1>
+  <div class="authors">Jerome H. Friedman</div>
+  <div class="paper-meta">
+    <b>2001</b> · Annals of Statistics
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">gradient-boosting</span><span class="chip">ensemble</span><span class="chip">functional-gradient-descent</span><span class="chip">gbm</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Framed boosting as gradient descent in function space, enabling general loss functions</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/01_classic_ml/gradient_boosting/GBM.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">6</span>class RegressionStump:
+<span class="ln">7</span>    &quot;&quot;&quot;A decision stump (depth-1 tree) for regression&quot;&quot;&quot;
+<span class="ln">8</span>    def __init__(self):
+<span class="ln">9</span>        self.feature_idx = None
+<span class="ln">10</span>        self.threshold = None
+<span class="ln">11</span>        self.left_val = None   # Mean value for samples &lt;= threshold
+<span class="ln">12</span>        self.right_val = None  # Mean value for samples &gt; threshold
+<span class="ln">13</span>
+<span class="ln">14</span>    def fit(self, X, y):
+<span class="ln">15</span>        best_mse = float(&#x27;inf&#x27;)
+<span class="ln">16</span>        n_features = X.shape[1]
+<span class="ln">17</span>
+<span class="ln">18</span>        # Find the best split across all features
+<span class="ln">19</span>        for feature_idx in range(n_features):
+<span class="ln">20</span>            thresholds = np.unique(X[:, feature_idx])
+<span class="ln">21</span>            for threshold in thresholds:
+<span class="ln">22</span>                # Split data based on current feature and threshold
+<span class="ln">23</span>                left_mask = X[:, feature_idx] &lt;= threshold
+<span class="ln">24</span>                right_mask = ~left_mask
+<span class="ln">25</span>                
+<span class="ln">26</span>                if np.sum(left_mask) == 0 or np.sum(right_mask) == 0:
+<span class="ln">27</span>                    continue  # Skip invalid splits
+<span class="ln">28</span>                
+<span class="ln">29</span>                # Calculate mean values for both sides
+<span class="ln">30</span>                left_mean = np.mean(y[left_mask])
+<span class="ln">31</span>                right_mean = np.mean(y[right_mask])
+<span class="ln">32</span>                
+<span class="ln">33</span>                # Calculate MSE for this split
+<span class="ln">34</span>                mse = (np.sum((y[left_mask] - left_mean)**2) +
+<span class="ln">35</span>                       np.sum((y[right_mask] - right_mean)**2)) / len(y)
+<span class="ln">36</span>                
+<span class="ln">37</span>                # Update best split if current is better
+<span class="ln">38</span>                if mse &lt; best_mse:
+<span class="ln">39</span>                    best_mse = mse
+<span class="ln">40</span>                    self.feature_idx = feature_idx
+<span class="ln">41</span>                    self.threshold = threshold
+<span class="ln">42</span>                    self.left_val = left_mean
+<span class="ln">43</span>                    self.right_val = right_mean
+<span class="ln">44</span>
+<span class="ln">45</span>    def predict(self, X):
+<span class="ln">46</span>        &quot;&quot;&quot;Predict values based on learned split&quot;&quot;&quot;
+<span class="ln">47</span>        predictions = np.zeros(X.shape[0])
+<span class="ln">48</span>        left_mask = X[:, self.feature_idx] &lt;= self.threshold
+<span class="ln">49</span>        predictions[left_mask] = self.left_val
+<span class="ln">50</span>        predictions[~left_mask] = self.right_val
+<span class="ln">51</span>        return predictions</div><div class="annot-expl"><h3>RegressionStump<span class="annot-kind">class</span></h3><p>A decision stump (depth-1 tree) for regression</p><ul class="comment-list"><li>Find the best split across all features</li><li>Split data based on current feature and threshold</li><li>Calculate mean values for both sides</li><li>Calculate MSE for this split</li><li>Update best split if current is better</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">8</span>    def __init__(self):
+<span class="ln">9</span>        self.feature_idx = None
+<span class="ln">10</span>        self.threshold = None
+<span class="ln">11</span>        self.left_val = None   # Mean value for samples &lt;= threshold
+<span class="ln">12</span>        self.right_val = None  # Mean value for samples &gt; threshold</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>    def fit(self, X, y):
+<span class="ln">15</span>        best_mse = float(&#x27;inf&#x27;)
+<span class="ln">16</span>        n_features = X.shape[1]
+<span class="ln">17</span>
+<span class="ln">18</span>        # Find the best split across all features
+<span class="ln">19</span>        for feature_idx in range(n_features):
+<span class="ln">20</span>            thresholds = np.unique(X[:, feature_idx])
+<span class="ln">21</span>            for threshold in thresholds:
+<span class="ln">22</span>                # Split data based on current feature and threshold
+<span class="ln">23</span>                left_mask = X[:, feature_idx] &lt;= threshold
+<span class="ln">24</span>                right_mask = ~left_mask
+<span class="ln">25</span>                
+<span class="ln">26</span>                if np.sum(left_mask) == 0 or np.sum(right_mask) == 0:
+<span class="ln">27</span>                    continue  # Skip invalid splits
+<span class="ln">28</span>                
+<span class="ln">29</span>                # Calculate mean values for both sides
+<span class="ln">30</span>                left_mean = np.mean(y[left_mask])
+<span class="ln">31</span>                right_mean = np.mean(y[right_mask])
+<span class="ln">32</span>                
+<span class="ln">33</span>                # Calculate MSE for this split
+<span class="ln">34</span>                mse = (np.sum((y[left_mask] - left_mean)**2) +
+<span class="ln">35</span>                       np.sum((y[right_mask] - right_mean)**2)) / len(y)
+<span class="ln">36</span>                
+<span class="ln">37</span>                # Update best split if current is better
+<span class="ln">38</span>                if mse &lt; best_mse:
+<span class="ln">39</span>                    best_mse = mse
+<span class="ln">40</span>                    self.feature_idx = feature_idx
+<span class="ln">41</span>                    self.threshold = threshold
+<span class="ln">42</span>                    self.left_val = left_mean
+<span class="ln">43</span>                    self.right_val = right_mean</div><div class="annot-expl"><h3>fit<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Find the best split across all features</li><li>Split data based on current feature and threshold</li><li>Calculate mean values for both sides</li><li>Calculate MSE for this split</li><li>Update best split if current is better</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">45</span>    def predict(self, X):
+<span class="ln">46</span>        &quot;&quot;&quot;Predict values based on learned split&quot;&quot;&quot;
+<span class="ln">47</span>        predictions = np.zeros(X.shape[0])
+<span class="ln">48</span>        left_mask = X[:, self.feature_idx] &lt;= self.threshold
+<span class="ln">49</span>        predictions[left_mask] = self.left_val
+<span class="ln">50</span>        predictions[~left_mask] = self.right_val
+<span class="ln">51</span>        return predictions</div><div class="annot-expl"><h3>predict<span class="annot-kind">method</span></h3><p>Predict values based on learned split</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">53</span>class GradientBoostingRegressor:
+<span class="ln">54</span>    &quot;&quot;&quot;Gradient Boosting Machine for regression&quot;&quot;&quot;
+<span class="ln">55</span>    def __init__(self, n_estimators=100, learning_rate=0.1):
+<span class="ln">56</span>        self.n_estimators = n_estimators
+<span class="ln">57</span>        self.learning_rate = learning_rate
+<span class="ln">58</span>        self.trees = []
+<span class="ln">59</span>        self.initial_pred = None
+<span class="ln">60</span>
+<span class="ln">61</span>    def fit(self, X, y):
+<span class="ln">62</span>        # Initial prediction (mean of target)
+<span class="ln">63</span>        self.initial_pred = np.mean(y)
+<span class="ln">64</span>        current_pred = np.full(y.shape, self.initial_pred)
+<span class="ln">65</span>        
+<span class="ln">66</span>        for _ in range(self.n_estimators):
+<span class="ln">67</span>            # Compute pseudo-residuals (negative gradient for MSE)
+<span class="ln">68</span>            residuals = y - current_pred
+<span class="ln">69</span>            
+<span class="ln">70</span>            # Fit a decision stump to residuals
+<span class="ln">71</span>            tree = RegressionStump()
+<span class="ln">72</span>            tree.fit(X, residuals)
+<span class="ln">73</span>            
+<span class="ln">74</span>            # Update predictions with scaled tree output
+<span class="ln">75</span>            current_pred += self.learning_rate * tree.predict(X)
+<span class="ln">76</span>            
+<span class="ln">77</span>            # Store the tree
+<span class="ln">78</span>            self.trees.append(tree)
+<span class="ln">79</span>
+<span class="ln">80</span>    def predict(self, X):
+<span class="ln">81</span>        &quot;&quot;&quot;Make predictions by summing all tree predictions&quot;&quot;&quot;
+<span class="ln">82</span>        y_pred = np.full(X.shape[0], self.initial_pred)
+<span class="ln">83</span>        for tree in self.trees:
+<span class="ln">84</span>            y_pred += self.learning_rate * tree.predict(X)
+<span class="ln">85</span>        return y_pred</div><div class="annot-expl"><h3>GradientBoostingRegressor<span class="annot-kind">class</span></h3><p>Gradient Boosting Machine for regression</p><ul class="comment-list"><li>Initial prediction (mean of target)</li><li>Compute pseudo-residuals (negative gradient for MSE)</li><li>Fit a decision stump to residuals</li><li>Update predictions with scaled tree output</li><li>Store the tree</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">55</span>    def __init__(self, n_estimators=100, learning_rate=0.1):
+<span class="ln">56</span>        self.n_estimators = n_estimators
+<span class="ln">57</span>        self.learning_rate = learning_rate
+<span class="ln">58</span>        self.trees = []
+<span class="ln">59</span>        self.initial_pred = None</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">61</span>    def fit(self, X, y):
+<span class="ln">62</span>        # Initial prediction (mean of target)
+<span class="ln">63</span>        self.initial_pred = np.mean(y)
+<span class="ln">64</span>        current_pred = np.full(y.shape, self.initial_pred)
+<span class="ln">65</span>        
+<span class="ln">66</span>        for _ in range(self.n_estimators):
+<span class="ln">67</span>            # Compute pseudo-residuals (negative gradient for MSE)
+<span class="ln">68</span>            residuals = y - current_pred
+<span class="ln">69</span>            
+<span class="ln">70</span>            # Fit a decision stump to residuals
+<span class="ln">71</span>            tree = RegressionStump()
+<span class="ln">72</span>            tree.fit(X, residuals)
+<span class="ln">73</span>            
+<span class="ln">74</span>            # Update predictions with scaled tree output
+<span class="ln">75</span>            current_pred += self.learning_rate * tree.predict(X)
+<span class="ln">76</span>            
+<span class="ln">77</span>            # Store the tree
+<span class="ln">78</span>            self.trees.append(tree)</div><div class="annot-expl"><h3>fit<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Initial prediction (mean of target)</li><li>Compute pseudo-residuals (negative gradient for MSE)</li><li>Fit a decision stump to residuals</li><li>Update predictions with scaled tree output</li><li>Store the tree</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">80</span>    def predict(self, X):
+<span class="ln">81</span>        &quot;&quot;&quot;Make predictions by summing all tree predictions&quot;&quot;&quot;
+<span class="ln">82</span>        y_pred = np.full(X.shape[0], self.initial_pred)
+<span class="ln">83</span>        for tree in self.trees:
+<span class="ln">84</span>            y_pred += self.learning_rate * tree.predict(X)
+<span class="ln">85</span>        return y_pred</div><div class="annot-expl"><h3>predict<span class="annot-kind">method</span></h3><p>Make predictions by summing all tree predictions</p></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>01_classic_ml/gradient_boosting</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

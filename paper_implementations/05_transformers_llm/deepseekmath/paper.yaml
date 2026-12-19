@@ -1,0 +1,18 @@
+paper:
+  title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+  authors: ["Zhihong Shao", "Peiyi Wang", "Qihao Zhu", "Runxin Xu", "Junxiao Song", "Xiao Bi", "Haowei Zhang", "Mingchuan Zhang", "Y.K. Li", "Y. Wu", "Daya Guo"]
+  year: 2024
+  venue: "arXiv preprint"
+  arxiv: "2402.03300"
+  doi: ""
+  pivotal_shift: "7B math-specialised LLM reaching 51.7% on MATH; introduces GRPO (Group Relative Policy Optimization) — critic-free RL that became the backbone of DeepSeek-R1 and modern LLM reasoning"
+  keywords: [deepseekmath, grpo, group-relative-policy-optimization, mathematical-reasoning, rlvr, rl-post-training]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

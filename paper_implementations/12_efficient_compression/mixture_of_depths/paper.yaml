@@ -1,0 +1,18 @@
+paper:
+  title: "Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models"
+  authors: ["David Raposo", "Sam Ritter", "Blake Richards", "Timothy Lillicrap", "Jack Rae", "Adam Santoro"]
+  year: 2024
+  venue: "arXiv preprint"
+  arxiv: "2404.02258"
+  doi: ""
+  pivotal_shift: "Dynamic compute allocation via learned router; each token chooses to skip or use a transformer block; ~50% FLOPs reduction with no quality loss"
+  keywords: [mixture-of-depths, dynamic-compute, conditional-compute, efficient-transformer, routing]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

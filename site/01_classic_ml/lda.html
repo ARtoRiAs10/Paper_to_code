@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent Dirichlet Allocation · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link active" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Classic ML / lda</div>
+<header class="paper-header">
+  <h1>Latent Dirichlet Allocation</h1>
+  <div class="authors">David M. Blei, Andrew Y. Ng, Michael I. Jordan</div>
+  <div class="paper-meta">
+    <b>2003</b> · Journal of Machine Learning Research
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">lda</span><span class="chip">topic-modeling</span><span class="chip">generative-model</span><span class="chip">variational-inference</span><span class="chip">nlp</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Generative probabilistic model for topic discovery in document collections</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/01_classic_ml/lda/lda.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">4</span>class LDA:
+<span class="ln">5</span>    def __init__(self, num_topics, num_words, alpha=0.1, beta=0.1):
+<span class="ln">6</span>        self.num_topics = num_topics
+<span class="ln">7</span>        self.num_words = num_words
+<span class="ln">8</span>        self.alpha = alpha
+<span class="ln">9</span>        self.beta = beta
+<span class="ln">10</span>        self.topic_word = dirichlet_sample([self.beta] * self.num_words, self.num_topics)
+<span class="ln">11</span>        self.doc_topic = None
+<span class="ln">12</span>
+<span class="ln">13</span>    def fit(self, documents, max_iter=100):
+<span class="ln">14</span>        num_docs = len(documents)
+<span class="ln">15</span>        self.doc_topic = dirichlet_sample([self.alpha] * self.num_topics, num_docs)
+<span class="ln">16</span>        
+<span class="ln">17</span>        for iteration in range(max_iter):
+<span class="ln">18</span>            print(f&quot;Iteration {iteration + 1}/{max_iter}&quot;)
+<span class="ln">19</span>            for doc_id, doc in enumerate(documents):
+<span class="ln">20</span>                for word_id, word in enumerate(doc):
+<span class="ln">21</span>                    # Compute topic probabilities for the word
+<span class="ln">22</span>                    topic_probs = self.topic_word[:, word_id] * self.doc_topic[doc_id, :]
+<span class="ln">23</span>                    topic_probs = softmax(topic_probs)
+<span class="ln">24</span>                    
+<span class="ln">25</span>                    # Sample a topic
+<span class="ln">26</span>                    topic = np.argmax(np.random.multinomial(1, topic_probs))
+<span class="ln">27</span>                    
+<span class="ln">28</span>                    # Update counts
+<span class="ln">29</span>                    self.topic_word[topic, word_id] += 1
+<span class="ln">30</span>                    self.doc_topic[doc_id, topic] += 1
+<span class="ln">31</span>
+<span class="ln">32</span>    def get_topics(self, top_n=10):
+<span class="ln">33</span>        topics = []
+<span class="ln">34</span>        for topic_idx in range(self.num_topics):
+<span class="ln">35</span>            top_words = np.argsort(self.topic_word[topic_idx, :])[-top_n:]
+<span class="ln">36</span>            topics.append(top_words)
+<span class="ln">37</span>        return topics</div><div class="annot-expl"><h3>LDA<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Compute topic probabilities for the word</li><li>Sample a topic</li><li>Update counts</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">5</span>    def __init__(self, num_topics, num_words, alpha=0.1, beta=0.1):
+<span class="ln">6</span>        self.num_topics = num_topics
+<span class="ln">7</span>        self.num_words = num_words
+<span class="ln">8</span>        self.alpha = alpha
+<span class="ln">9</span>        self.beta = beta
+<span class="ln">10</span>        self.topic_word = dirichlet_sample([self.beta] * self.num_words, self.num_topics)
+<span class="ln">11</span>        self.doc_topic = None</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">13</span>    def fit(self, documents, max_iter=100):
+<span class="ln">14</span>        num_docs = len(documents)
+<span class="ln">15</span>        self.doc_topic = dirichlet_sample([self.alpha] * self.num_topics, num_docs)
+<span class="ln">16</span>        
+<span class="ln">17</span>        for iteration in range(max_iter):
+<span class="ln">18</span>            print(f&quot;Iteration {iteration + 1}/{max_iter}&quot;)
+<span class="ln">19</span>            for doc_id, doc in enumerate(documents):
+<span class="ln">20</span>                for word_id, word in enumerate(doc):
+<span class="ln">21</span>                    # Compute topic probabilities for the word
+<span class="ln">22</span>                    topic_probs = self.topic_word[:, word_id] * self.doc_topic[doc_id, :]
+<span class="ln">23</span>                    topic_probs = softmax(topic_probs)
+<span class="ln">24</span>                    
+<span class="ln">25</span>                    # Sample a topic
+<span class="ln">26</span>                    topic = np.argmax(np.random.multinomial(1, topic_probs))
+<span class="ln">27</span>                    
+<span class="ln">28</span>                    # Update counts
+<span class="ln">29</span>                    self.topic_word[topic, word_id] += 1
+<span class="ln">30</span>                    self.doc_topic[doc_id, topic] += 1</div><div class="annot-expl"><h3>fit<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Compute topic probabilities for the word</li><li>Sample a topic</li><li>Update counts</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">32</span>    def get_topics(self, top_n=10):
+<span class="ln">33</span>        topics = []
+<span class="ln">34</span>        for topic_idx in range(self.num_topics):
+<span class="ln">35</span>            top_words = np.argsort(self.topic_word[topic_idx, :])[-top_n:]
+<span class="ln">36</span>            topics.append(top_words)
+<span class="ln">37</span>        return topics</div><div class="annot-expl"><h3>get_topics<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>01_classic_ml/lda</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

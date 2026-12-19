@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitNet: Scaling 1-bit Transformers for Large Language Models · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link active" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Efficient AI / Compression / bitnet</div>
+<header class="paper-header">
+  <h1>BitNet: Scaling 1-bit Transformers for Large Language Models</h1>
+  <div class="authors">Hongyu Wang, Shuming Ma, Li Dong, Shaohan Huang, Huaijie Wang, Lingxiao Ma et al.</div>
+  <div class="paper-meta">
+    <b>2023</b> · arXiv preprint · <a href="https://arxiv.org/abs/2310.11453" target="_blank">arXiv:2310.11453</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">bitnet</span><span class="chip">quantization</span><span class="chip">1-bit</span><span class="chip">ternary</span><span class="chip">low-precision</span><span class="chip">efficient-llm</span><span class="chip">bitlinear</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">1-bit weights (ternary -1/0/1 for b1.58); BitLinear layer replaces nn.Linear; matches FP16 quality at scale with 8-9x memory savings</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">1-bit / ternary weight quantization</div><div class="math">$$\tilde{W}=\mathrm{sign}(W)\;\;(\text{b1.58: }\mathrm{clip}(W/\bar{\alpha},-1,1)\text{ rounded})$$</div></div><div class="eq"><div class="eq-title">8-bit activation quantization</div><div class="math">$$\tilde{x}=\mathrm{round}(x\cdot 127/\mathrm{absmax}(x))$$</div></div><div class="eq"><div class="eq-title">BitLinear forward</div><div class="math">$$y=\frac{\|\alpha\|}{\|\beta\|}\cdot \tilde{x}\tilde{W}^\top$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/12_efficient_compression/bitnet/bitnet.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>BitNet: Scaling 1-bit Transformers for Large Language Models</p>
+<p>Implementation based on: https://arxiv.org/abs/2310.11453</p>
+<p>and BitNet b1.58: https://arxiv.org/abs/2402.17764</p>
+
+<p>Key innovations:</p>
+<ul><li>BitLinear: replaces nn.Linear with 1-bit (or ternary 1.58-bit) weights</li>
+<li>Weight quantization: W_q = sign(W) (1-bit) or round-to-ternary {-1,0,1} (1.58-bit)</li>
+<li>Activations quantized to 8-bit per token (absmax quantization)</li>
+<li>RMSNorm before quantization + learnable scaling</li>
+<li>Matches FP16 transformer quality at scale (3B+)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">23</span>class BitNetConfig:
+<span class="ln">24</span>    dim: int = 256
+<span class="ln">25</span>    n_layers: int = 4
+<span class="ln">26</span>    n_heads: int = 8
+<span class="ln">27</span>    vocab_size: int = 1000
+<span class="ln">28</span>    max_seq_len: int = 512
+<span class="ln">29</span>    dropout: float = 0.0
+<span class="ln">30</span>    # BitNet
+<span class="ln">31</span>    bits: float = 1.58          # 1.0 for 1-bit, 1.58 for ternary
+<span class="ln">32</span>    quantize_activations: bool = True
+<span class="ln">33</span>    @property
+<span class="ln">34</span>    def head_dim(self):
+<span class="ln">35</span>        return self.dim // self.n_heads</div><div class="annot-expl"><h3>BitNetConfig<span class="annot-kind">class</span></h3><ul class="comment-list"><li>BitNet</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">34</span>    def head_dim(self):
+<span class="ln">35</span>        return self.dim // self.n_heads</div><div class="annot-expl"><h3>head_dim<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">42</span>class BitLinear(nn.Linear):
+<span class="ln">43</span>    &quot;&quot;&quot;
+<span class="ln">44</span>    BitLinear layer: replaces nn.Linear with low-bit weights.
+<span class="ln">45</span>
+<span class="ln">46</span>    Forward:
+<span class="ln">47</span>      1. Quantize activation x to 8-bit (per-token absmax)
+<span class="ln">48</span>      2. Weight quantized to {-1, 0, 1} (ternary) or {-1, 1} (1-bit)
+<span class="ln">49</span>      3. Compute y = x_q @ W_q^T
+<span class="ln">50</span>      4. Scale by per-weight-group scaling factor
+<span class="ln">51</span>    &quot;&quot;&quot;
+<span class="ln">52</span>
+<span class="ln">53</span>    def __init__(self, in_features, out_features, bias=False, bits=1.58, quantize_activations=True):
+<span class="ln">54</span>        super().__init__(in_features, out_features, bias=bias)
+<span class="ln">55</span>        self.bits = bits
+<span class="ln">56</span>        self.quantize_activations = quantize_activations
+<span class="ln">57</span>        self.register_buffer(&quot;weight_scale&quot;, torch.ones(1))
+<span class="ln">58</span>        self.register_buffer(&quot;act_scale&quot;, torch.ones(1))
+<span class="ln">59</span>
+<span class="ln">60</span>    def quantize_weights(self, weight: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">61</span>        if self.bits &lt;= 1.0:
+<span class="ln">62</span>            # 1-bit: sign
+<span class="ln">63</span>            return torch.sign(weight)
+<span class="ln">64</span>        else:
+<span class="ln">65</span>            # 1.58-bit: ternary via round(w / absmean)
+<span class="ln">66</span>            absmean = weight.abs().mean().clamp(min=1e-5)
+<span class="ln">67</span>            return torch.clamp(weight / absmean, min=-1.0, max=1.0).round()
+<span class="ln">68</span>
+<span class="ln">69</span>    def quantize_activations_fn(self, x: torch.Tensor):
+<span class="ln">70</span>        &quot;&quot;&quot;Per-token absmax 8-bit quantization.&quot;&quot;&quot;
+<span class="ln">71</span>        absmax = x.abs().amax(dim=-1, keepdim=True).clamp(min=1e-5)
+<span class="ln">72</span>        scale = absmax / 127.0
+<span class="ln">73</span>        x_q = torch.clamp((x / scale).round(), min=-128, max=127)
+<span class="ln">74</span>        return x_q, scale
+<span class="ln">75</span>
+<span class="ln">76</span>    def forward(self, x):
+<span class="ln">77</span>        # Quantize weights
+<span class="ln">78</span>        w_q = self.quantize_weights(self.weight)
+<span class="ln">79</span>        # Compute weight absmean scale
+<span class="ln">80</span>        absmean = self.weight.abs().mean().clamp(min=1e-5)
+<span class="ln">81</span>
+<span class="ln">82</span>        if self.quantize_activations:
+<span class="ln">83</span>            x_q, act_scale = self.quantize_activations_fn(x)
+<span class="ln">84</span>            out = F.linear(x_q, w_q) * (act_scale * absmean)
+<span class="ln">85</span>        else:
+<span class="ln">86</span>            out = F.linear(x, w_q) * absmean
+<span class="ln">87</span>        if self.bias is not None:
+<span class="ln">88</span>            out = out + self.bias
+<span class="ln">89</span>        return out</div><div class="annot-expl"><h3>BitLinear<span class="annot-kind">class</span></h3><p>BitLinear layer: replaces nn.Linear with low-bit weights.</p>
+
+<p>Forward:</p>
+<p>  1. Quantize activation x to 8-bit (per-token absmax)</p>
+<p>  2. Weight quantized to {-1, 0, 1} (ternary) or {-1, 1} (1-bit)</p>
+<p>  3. Compute y = x_q @ W_q^T</p>
+<p>  4. Scale by per-weight-group scaling factor</p><ul class="comment-list"><li>1-bit: sign</li><li>1.58-bit: ternary via round(w / absmean)</li><li>Quantize weights</li><li>Compute weight absmean scale</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">53</span>    def __init__(self, in_features, out_features, bias=False, bits=1.58, quantize_activations=True):
+<span class="ln">54</span>        super().__init__(in_features, out_features, bias=bias)
+<span class="ln">55</span>        self.bits = bits
+<span class="ln">56</span>        self.quantize_activations = quantize_activations
+<span class="ln">57</span>        self.register_buffer(&quot;weight_scale&quot;, torch.ones(1))
+<span class="ln">58</span>        self.register_buffer(&quot;act_scale&quot;, torch.ones(1))</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">60</span>    def quantize_weights(self, weight: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">61</span>        if self.bits &lt;= 1.0:
+<span class="ln">62</span>            # 1-bit: sign
+<span class="ln">63</span>            return torch.sign(weight)
+<span class="ln">64</span>        else:
+<span class="ln">65</span>            # 1.58-bit: ternary via round(w / absmean)
+<span class="ln">66</span>            absmean = weight.abs().mean().clamp(min=1e-5)
+<span class="ln">67</span>            return torch.clamp(weight / absmean, min=-1.0, max=1.0).round()</div><div class="annot-expl"><h3>quantize_weights<span class="annot-kind">method</span></h3><ul class="comment-list"><li>1-bit: sign</li><li>1.58-bit: ternary via round(w / absmean)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">69</span>    def quantize_activations_fn(self, x: torch.Tensor):
+<span class="ln">70</span>        &quot;&quot;&quot;Per-token absmax 8-bit quantization.&quot;&quot;&quot;
+<span class="ln">71</span>        absmax = x.abs().amax(dim=-1, keepdim=True).clamp(min=1e-5)
+<span class="ln">72</span>        scale = absmax / 127.0
+<span class="ln">73</span>        x_q = torch.clamp((x / scale).round(), min=-128, max=127)
+<span class="ln">74</span>        return x_q, scale</div><div class="annot-expl"><h3>quantize_activations_fn<span class="annot-kind">method</span></h3><p>Per-token absmax 8-bit quantization.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">76</span>    def forward(self, x):
+<span class="ln">77</span>        # Quantize weights
+<span class="ln">78</span>        w_q = self.quantize_weights(self.weight)
+<span class="ln">79</span>        # Compute weight absmean scale
+<span class="ln">80</span>        absmean = self.weight.abs().mean().clamp(min=1e-5)
+<span class="ln">81</span>
+<span class="ln">82</span>        if self.quantize_activations:
+<span class="ln">83</span>            x_q, act_scale = self.quantize_activations_fn(x)
+<span class="ln">84</span>            out = F.linear(x_q, w_q) * (act_scale * absmean)
+<span class="ln">85</span>        else:
+<span class="ln">86</span>            out = F.linear(x, w_q) * absmean
+<span class="ln">87</span>        if self.bias is not None:
+<span class="ln">88</span>            out = out + self.bias
+<span class="ln">89</span>        return out</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Quantize weights</li><li>Compute weight absmean scale</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">96</span>class RMSNorm(nn.Module):
+<span class="ln">97</span>    def __init__(self, dim, eps=1e-5):
+<span class="ln">98</span>        super().__init__()
+<span class="ln">99</span>        self.eps = eps
+<span class="ln">100</span>        self.weight = nn.Parameter(torch.ones(dim))
+<span class="ln">101</span>
+<span class="ln">102</span>    def forward(self, x):
+<span class="ln">103</span>        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight</div><div class="annot-expl"><h3>RMSNorm<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">97</span>    def __init__(self, dim, eps=1e-5):
+<span class="ln">98</span>        super().__init__()
+<span class="ln">99</span>        self.eps = eps
+<span class="ln">100</span>        self.weight = nn.Parameter(torch.ones(dim))</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">102</span>    def forward(self, x):
+<span class="ln">103</span>        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">110</span>class BitNetBlock(nn.Module):
+<span class="ln">111</span>    def __init__(self, config: BitNetConfig):
+<span class="ln">112</span>        super().__init__()
+<span class="ln">113</span>        self.config = config
+<span class="ln">114</span>        self.attention_norm = RMSNorm(config.dim)
+<span class="ln">115</span>        self.ffn_norm = RMSNorm(config.dim)
+<span class="ln">116</span>
+<span class="ln">117</span>        # BitLinear attention projections
+<span class="ln">118</span>        self.wq = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">119</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">120</span>        self.wk = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">121</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">122</span>        self.wv = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">123</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">124</span>        self.wo = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">125</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">126</span>
+<span class="ln">127</span>        # FFN with BitLinear
+<span class="ln">128</span>        hidden = int(config.dim * 4 * 2 / 3)
+<span class="ln">129</span>        hidden = ((hidden + 255) // 256) * 256
+<span class="ln">130</span>        self.ffn_w1 = BitLinear(config.dim, hidden, bits=config.bits,
+<span class="ln">131</span>                                quantize_activations=config.quantize_activations)
+<span class="ln">132</span>        self.ffn_w2 = BitLinear(config.dim, hidden, bits=config.bits,
+<span class="ln">133</span>                                quantize_activations=config.quantize_activations)
+<span class="ln">134</span>        self.ffn_w3 = BitLinear(hidden, config.dim, bits=config.bits,
+<span class="ln">135</span>                                quantize_activations=config.quantize_activations)
+<span class="ln">136</span>
+<span class="ln">137</span>    def forward(self, x, causal_mask=None):
+<span class="ln">138</span>        B, L, D = x.shape
+<span class="ln">139</span>        H = self.config.n_heads
+<span class="ln">140</span>        head_dim = D // H
+<span class="ln">141</span>
+<span class="ln">142</span>        # Attention
+<span class="ln">143</span>        h = self.attention_norm(x)
+<span class="ln">144</span>        q = self.wq(h).view(B, L, H, head_dim).transpose(1, 2)
+<span class="ln">145</span>        k = self.wk(h).view(B, L, H, head_dim).transpose(1, 2)
+<span class="ln">146</span>        v = self.wv(h).view(B, L, H, head_dim).transpose(1, 2)
+<span class="ln">147</span>        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(head_dim)
+<span class="ln">148</span>        if causal_mask is not None:
+<span class="ln">149</span>            scores = scores.masked_fill(causal_mask, -float(&quot;inf&quot;))
+<span class="ln">150</span>        attn = F.softmax(scores, dim=-1)
+<span class="ln">151</span>        out = torch.matmul(attn, v).transpose(1, 2).contiguous().view(B, L, D)
+<span class="ln">152</span>        x = x + self.wo(out)
+<span class="ln">153</span>
+<span class="ln">154</span>        # FFN (SwiGLU)
+<span class="ln">155</span>        h = self.ffn_norm(x)
+<span class="ln">156</span>        ffn = self.ffn_w3(F.silu(self.ffn_w1(h)) * self.ffn_w2(h))
+<span class="ln">157</span>        x = x + ffn
+<span class="ln">158</span>        return x</div><div class="annot-expl"><h3>BitNetBlock<span class="annot-kind">class</span></h3><ul class="comment-list"><li>BitLinear attention projections</li><li>FFN with BitLinear</li><li>Attention</li><li>FFN (SwiGLU)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">111</span>    def __init__(self, config: BitNetConfig):
+<span class="ln">112</span>        super().__init__()
+<span class="ln">113</span>        self.config = config
+<span class="ln">114</span>        self.attention_norm = RMSNorm(config.dim)
+<span class="ln">115</span>        self.ffn_norm = RMSNorm(config.dim)
+<span class="ln">116</span>
+<span class="ln">117</span>        # BitLinear attention projections
+<span class="ln">118</span>        self.wq = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">119</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">120</span>        self.wk = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">121</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">122</span>        self.wv = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">123</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">124</span>        self.wo = BitLinear(config.dim, config.dim, bits=config.bits,
+<span class="ln">125</span>                            quantize_activations=config.quantize_activations)
+<span class="ln">126</span>
+<span class="ln">127</span>        # FFN with BitLinear
+<span class="ln">128</span>        hidden = int(config.dim * 4 * 2 / 3)
+<span class="ln">129</span>        hidden = ((hidden + 255) // 256) * 256
+<span class="ln">130</span>        self.ffn_w1 = BitLinear(config.dim, hidden, bits=config.bits,
+<span class="ln">131</span>                                quantize_activations=config.quantize_activations)
+<span class="ln">132</span>        self.ffn_w2 = BitLinear(config.dim, hidden, bits=config.bits,
+<span class="ln">133</span>                                quantize_activations=config.quantize_activations)
+<span class="ln">134</span>        self.ffn_w3 = BitLinear(hidden, config.dim, bits=config.bits,
+<span class="ln">135</span>                                quantize_activations=config.quantize_activations)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>BitLinear attention projections</li><li>FFN with BitLinear</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">137</span>    def forward(self, x, causal_mask=None):
+<span class="ln">138</span>        B, L, D = x.shape
+<span class="ln">139</span>        H = self.config.n_heads
+<span class="ln">140</span>        head_dim = D // H
+<span class="ln">141</span>
+<span class="ln">142</span>        # Attention
+<span class="ln">143</span>        h = self.attention_norm(x)
+<span class="ln">144</span>        q = self.wq(h).view(B, L, H, head_dim).transpose(1, 2)
+<span class="ln">145</span>        k = self.wk(h).view(B, L, H, head_dim).transpose(1, 2)
+<span class="ln">146</span>        v = self.wv(h).view(B, L, H, head_dim).transpose(1, 2)
+<span class="ln">147</span>        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(head_dim)
+<span class="ln">148</span>        if causal_mask is not None:
+<span class="ln">149</span>            scores = scores.masked_fill(causal_mask, -float(&quot;inf&quot;))
+<span class="ln">150</span>        attn = F.softmax(scores, dim=-1)
+<span class="ln">151</span>        out = torch.matmul(attn, v).transpose(1, 2).contiguous().view(B, L, D)
+<span class="ln">152</span>        x = x + self.wo(out)
+<span class="ln">153</span>
+<span class="ln">154</span>        # FFN (SwiGLU)
+<span class="ln">155</span>        h = self.ffn_norm(x)
+<span class="ln">156</span>        ffn = self.ffn_w3(F.silu(self.ffn_w1(h)) * self.ffn_w2(h))
+<span class="ln">157</span>        x = x + ffn
+<span class="ln">158</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Attention</li><li>FFN (SwiGLU)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">165</span>class BitNet(nn.Module):
+<span class="ln">166</span>    def __init__(self, config: BitNetConfig):
+<span class="ln">167</span>        super().__init__()
+<span class="ln">168</span>        self.config = config
+<span class="ln">169</span>        self.embedding = nn.Embedding(config.vocab_size, config.dim)
+<span class="ln">170</span>        self.layers = nn.ModuleList([BitNetBlock(config) for _ in range(config.n_layers)])
+<span class="ln">171</span>        self.norm = RMSNorm(config.dim)
+<span class="ln">172</span>        self.lm_head = nn.Linear(config.dim, config.vocab_size, bias=False)
+<span class="ln">173</span>        self.lm_head.weight = self.embedding.weight
+<span class="ln">174</span>        self.apply(self._init_weights)
+<span class="ln">175</span>
+<span class="ln">176</span>    def _init_weights(self, m):
+<span class="ln">177</span>        if isinstance(m, nn.Linear):
+<span class="ln">178</span>            nn.init.normal_(m.weight, mean=0.0, std=0.02)
+<span class="ln">179</span>            if m.bias is not None:
+<span class="ln">180</span>                nn.init.zeros_(m.bias)
+<span class="ln">181</span>        elif isinstance(m, nn.Embedding):
+<span class="ln">182</span>            nn.init.normal_(m.weight, mean=0.0, std=0.02)
+<span class="ln">183</span>
+<span class="ln">184</span>    def forward(self, input_ids, targets=None):
+<span class="ln">185</span>        B, L = input_ids.shape
+<span class="ln">186</span>        x = self.embedding(input_ids)
+<span class="ln">187</span>        causal_mask = torch.triu(
+<span class="ln">188</span>            torch.ones(L, L, device=input_ids.device, dtype=torch.bool), diagonal=1
+<span class="ln">189</span>        )
+<span class="ln">190</span>        for layer in self.layers:
+<span class="ln">191</span>            x = layer(x, causal_mask=causal_mask)
+<span class="ln">192</span>        x = self.norm(x)
+<span class="ln">193</span>        logits = self.lm_head(x)
+<span class="ln">194</span>        loss = None
+<span class="ln">195</span>        if targets is not None:
+<span class="ln">196</span>            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1),
+<span class="ln">197</span>                                   ignore_index=-1)
+<span class="ln">198</span>        return logits, loss
+<span class="ln">199</span>
+<span class="ln">200</span>    def get_num_params(self):
+<span class="ln">201</span>        return sum(p.numel() for p in self.parameters())</div><div class="annot-expl"><h3>BitNet<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">166</span>    def __init__(self, config: BitNetConfig):
+<span class="ln">167</span>        super().__init__()
+<span class="ln">168</span>        self.config = config
+<span class="ln">169</span>        self.embedding = nn.Embedding(config.vocab_size, config.dim)
+<span class="ln">170</span>        self.layers = nn.ModuleList([BitNetBlock(config) for _ in range(config.n_layers)])
+<span class="ln">171</span>        self.norm = RMSNorm(config.dim)
+<span class="ln">172</span>        self.lm_head = nn.Linear(config.dim, config.vocab_size, bias=False)
+<span class="ln">173</span>        self.lm_head.weight = self.embedding.weight
+<span class="ln">174</span>        self.apply(self._init_weights)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">176</span>    def _init_weights(self, m):
+<span class="ln">177</span>        if isinstance(m, nn.Linear):
+<span class="ln">178</span>            nn.init.normal_(m.weight, mean=0.0, std=0.02)
+<span class="ln">179</span>            if m.bias is not None:
+<span class="ln">180</span>                nn.init.zeros_(m.bias)
+<span class="ln">181</span>        elif isinstance(m, nn.Embedding):
+<span class="ln">182</span>            nn.init.normal_(m.weight, mean=0.0, std=0.02)</div><div class="annot-expl"><h3>_init_weights<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">184</span>    def forward(self, input_ids, targets=None):
+<span class="ln">185</span>        B, L = input_ids.shape
+<span class="ln">186</span>        x = self.embedding(input_ids)
+<span class="ln">187</span>        causal_mask = torch.triu(
+<span class="ln">188</span>            torch.ones(L, L, device=input_ids.device, dtype=torch.bool), diagonal=1
+<span class="ln">189</span>        )
+<span class="ln">190</span>        for layer in self.layers:
+<span class="ln">191</span>            x = layer(x, causal_mask=causal_mask)
+<span class="ln">192</span>        x = self.norm(x)
+<span class="ln">193</span>        logits = self.lm_head(x)
+<span class="ln">194</span>        loss = None
+<span class="ln">195</span>        if targets is not None:
+<span class="ln">196</span>            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1),
+<span class="ln">197</span>                                   ignore_index=-1)
+<span class="ln">198</span>        return logits, loss</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">200</span>    def get_num_params(self):
+<span class="ln">201</span>        return sum(p.numel() for p in self.parameters())</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>652,928</td>
+      <td>652,928</td>
+      <td>4.63 ms</td>
+      <td>4.59 ms</td>
+      <td>432 samples/s</td>
+      <td>tokens(2,32)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>BitNet: Scaling 1-bit Transformers for Large Language Models</h2>
+
+<p>Implementation of <strong>BitNet</strong> (arXiv:2310.11453) and <strong>BitNet b1.58</strong> (arXiv:2402.17764).</p>
+
+<h3>Key ideas</h3>
+<ul><li><strong>BitLinear</strong> replaces <code>nn.Linear</code>: weights quantized to 1-bit <code>{-1, 1}</code> or</li>
+</ul><p>  ternary <code>{-1, 0, 1}</code> (1.58-bit).</p>
+<ul><li>Activations are quantized to 8-bit per token (absmax scaling).</li>
+<li>RMSNorm before quantization removes outlier scale issues.</li>
+<li>At scale matches FP16 transformers with 8–9× lower memory.</li>
+</ul>
+<h3>Equations</h3>
+<ul><li>1-bit: <code>W_q = sign(W)</code></li>
+<li>1.58-bit: <code>W_q = clip(W / absmean(W), -1, 1).round()</code></li>
+<li>Forward: <code>y = (|W|_mean) * (x_q @ W_q^T)</code> with per-token activation scale.</li>
+</ul>
+<h3>Usage</h3>
+<pre class='md-code'><code>import torch
+from bitnet import BitNet, BitNetConfig
+
+cfg = BitNetConfig(dim=128, n_layers=2, n_heads=4, vocab_size=1000, bits=1.58)
+model = BitNet(cfg)
+x = torch.randint(0, 1000, (2, 32))
+logits, loss = model(x, targets=x)</code></pre>
+
+<h3>Tests</h3>
+<pre class='md-code'><code>pytest test_bitnet.py -v</code></pre></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>12_efficient_compression/bitnet</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

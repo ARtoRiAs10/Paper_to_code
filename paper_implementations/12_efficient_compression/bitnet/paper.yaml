@@ -1,0 +1,18 @@
+paper:
+  title: "BitNet: Scaling 1-bit Transformers for Large Language Models"
+  authors: ["Hongyu Wang", "Shuming Ma", "Li Dong", "Shaohan Huang", "Huaijie Wang", "Lingxiao Ma", "Furu Wei"]
+  year: 2023
+  venue: "arXiv preprint"
+  arxiv: "2310.11453"
+  doi: ""
+  pivotal_shift: "1-bit weights (ternary -1/0/1 for b1.58); BitLinear layer replaces nn.Linear; matches FP16 quality at scale with 8-9x memory savings"
+  keywords: [bitnet, quantization, 1-bit, ternary, low-precision, efficient-llm, bitlinear]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

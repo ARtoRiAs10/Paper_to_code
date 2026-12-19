@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRA: Low-Rank Adaptation of Large Language Models · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link active" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Efficient AI / Compression / lora</div>
+<header class="paper-header">
+  <h1>LoRA: Low-Rank Adaptation of Large Language Models</h1>
+  <div class="authors">Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang et al.</div>
+  <div class="paper-meta">
+    <b>2021</b> · ICLR 2022 · <a href="https://arxiv.org/abs/2106.09685" target="_blank">arXiv:2106.09685</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">lora</span><span class="chip">low-rank-adaptation</span><span class="chip">parameter-efficient-finetuning</span><span class="chip">peft</span><span class="chip">transfer-learning</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Parameter-efficient fine-tuning via low-rank decomposition; reduces trainable params by 10000x; enables efficient adaptation of massive models</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">LoRA weight update</div><div class="math">$$W = W_0 + \Delta W = W_0 + BA,\quad B\in\mathbb{R}^{d\times r},\; A\in\mathbb{R}^{r\times k},\; r\ll\min(d,k)$$</div></div><div class="eq"><div class="eq-title">Forward pass</div><div class="math">$$h = W_0 x + \frac{\alpha}{r}BAx$$</div></div><div class="eq"><div class="eq-title">Parameter reduction</div><div class="math">$$|BA| = r(d+k) \ll dk$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/12_efficient_compression/lora/lora.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>LoRA: Low-Rank Adaptation of Large Language Models</p>
+<p>Implementation based on: https://arxiv.org/abs/2106.09685</p>
+
+<p>Key innovations:</p>
+<ul><li>Freeze pre-trained weights, inject trainable low-rank matrices</li>
+<li>W = W_0 + BA where B (d x r), A (r x d), r &lt;&lt; d</li>
+<li>Reduces trainable parameters by 10,000x for large models</li>
+<li>No inference latency (merge weights after training)</li>
+<li>Works with any transformer architecture</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">21</span>class LoRAConfig:
+<span class="ln">22</span>    &quot;&quot;&quot;Configuration for LoRA adaptation.&quot;&quot;&quot;
+<span class="ln">23</span>    # LoRA hyperparameters
+<span class="ln">24</span>    r: int = 8                    # Rank of low-rank matrices
+<span class="ln">25</span>    alpha: float = 16.0           # Scaling factor (alpha/r)
+<span class="ln">26</span>    dropout: float = 0.0          # Dropout on LoRA layers
+<span class="ln">27</span>    
+<span class="ln">28</span>    # Target modules to apply LoRA
+<span class="ln">29</span>    target_modules: List[str] = field(default_factory=lambda: [
+<span class="ln">30</span>        &quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;,  # Attention
+<span class="ln">31</span>        &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;       # FFN (for LLaMA-style)
+<span class="ln">32</span>    ])
+<span class="ln">33</span>    
+<span class="ln">34</span>    # Bias training
+<span class="ln">35</span>    bias: str = &quot;none&quot;            # &quot;none&quot;, &quot;all&quot;, &quot;lora_only&quot;
+<span class="ln">36</span>    
+<span class="ln">37</span>    # Initialization
+<span class="ln">38</span>    init_method: str = &quot;gaussian&quot;  # &quot;gaussian&quot;, &quot;loftq&quot;
+<span class="ln">39</span>    
+<span class="ln">40</span>    @property
+<span class="ln">41</span>    def scaling(self) -&gt; float:
+<span class="ln">42</span>        if self.r == 0:
+<span class="ln">43</span>            return 0.0
+<span class="ln">44</span>        return self.alpha / self.r</div><div class="annot-expl"><h3>LoRAConfig<span class="annot-kind">class</span></h3><p>Configuration for LoRA adaptation.</p><ul class="comment-list"><li>LoRA hyperparameters</li><li>Target modules to apply LoRA</li><li>Bias training</li><li>Initialization</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">41</span>    def scaling(self) -&gt; float:
+<span class="ln">42</span>        if self.r == 0:
+<span class="ln">43</span>            return 0.0
+<span class="ln">44</span>        return self.alpha / self.r</div><div class="annot-expl"><h3>scaling<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">51</span>class LoRALinear(nn.Module):
+<span class="ln">52</span>    &quot;&quot;&quot;
+<span class="ln">53</span>    Linear layer with LoRA adaptation.
+<span class="ln">54</span>    
+<span class="ln">55</span>    Forward: x @ W_0^T + scale * (x @ A^T @ B^T)
+<span class="ln">56</span>    where W_0 is frozen, A and B are trainable.
+<span class="ln">57</span>    &quot;&quot;&quot;
+<span class="ln">58</span>    
+<span class="ln">59</span>    def __init__(
+<span class="ln">60</span>        self,
+<span class="ln">61</span>        in_features: int,
+<span class="ln">62</span>        out_features: int,
+<span class="ln">63</span>        config: LoRAConfig,
+<span class="ln">64</span>        bias: bool = False,
+<span class="ln">65</span>    ):
+<span class="ln">66</span>        super().__init__()
+<span class="ln">67</span>        self.in_features = in_features
+<span class="ln">68</span>        self.out_features = out_features
+<span class="ln">69</span>        self.config = config
+<span class="ln">70</span>        self.r = config.r
+<span class="ln">71</span>        self.scaling = config.scaling
+<span class="ln">72</span>        
+<span class="ln">73</span>        # Frozen pre-trained weight
+<span class="ln">74</span>        self.weight = nn.Parameter(torch.empty(out_features, in_features), requires_grad=False)
+<span class="ln">75</span>        if bias:
+<span class="ln">76</span>            self.bias = nn.Parameter(torch.zeros(out_features), requires_grad=False)
+<span class="ln">77</span>        else:
+<span class="ln">78</span>            self.register_parameter(&quot;bias&quot;, None)
+<span class="ln">79</span>        
+<span class="ln">80</span>        # LoRA parameters (trainable)
+<span class="ln">81</span>        if self.r &gt; 0:
+<span class="ln">82</span>            self.lora_A = nn.Parameter(torch.empty(self.r, in_features))
+<span class="ln">83</span>            self.lora_B = nn.Parameter(torch.empty(out_features, self.r))
+<span class="ln">84</span>            self.lora_dropout = nn.Dropout(config.dropout)
+<span class="ln">85</span>        else:
+<span class="ln">86</span>            self.register_parameter(&quot;lora_A&quot;, None)
+<span class="ln">87</span>            self.register_parameter(&quot;lora_B&quot;, None)
+<span class="ln">88</span>            self.lora_dropout = nn.Identity()
+<span class="ln">89</span>        
+<span class="ln">90</span>        self.reset_parameters()
+<span class="ln">91</span>    
+<span class="ln">92</span>    def reset_parameters(self):
+<span class="ln">93</span>        # Initialize base weight (will be loaded from pre-trained)
+<span class="ln">94</span>        nn.init.kaiming_uniform_(self.weight, a=5**0.5)
+<span class="ln">95</span>        
+<span class="ln">96</span>        if self.r &gt; 0:
+<span class="ln">97</span>            if self.config.init_method == &quot;gaussian&quot;:
+<span class="ln">98</span>                nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">99</span>                nn.init.zeros_(self.lora_B)
+<span class="ln">100</span>            elif self.config.init_method == &quot;loftq&quot;:
+<span class="ln">101</span>                # LoftQ initialization would go here
+<span class="ln">102</span>                nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">103</span>                nn.init.zeros_(self.lora_B)
+<span class="ln">104</span>    
+<span class="ln">105</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">106</span>        # Base forward (frozen)
+<span class="ln">107</span>        result = F.linear(x, self.weight, self.bias)
+<span class="ln">108</span>        
+<span class="ln">109</span>        # LoRA forward (trainable)
+<span class="ln">110</span>        if self.r &gt; 0:
+<span class="ln">111</span>            # x: (..., in_features) -&gt; (..., r) -&gt; (..., out_features)
+<span class="ln">112</span>            lora_x = self.lora_dropout(x)
+<span class="ln">113</span>            lora_x = F.linear(lora_x, self.lora_A)  # (..., r)
+<span class="ln">114</span>            lora_x = F.linear(lora_x, self.lora_B)  # (..., out_features)
+<span class="ln">115</span>            result = result + lora_x * self.scaling
+<span class="ln">116</span>        
+<span class="ln">117</span>        return result
+<span class="ln">118</span>    
+<span class="ln">119</span>    def merge_weights(self):
+<span class="ln">120</span>        &quot;&quot;&quot;Merge LoRA weights into base weight for inference.&quot;&quot;&quot;
+<span class="ln">121</span>        if self.r &gt; 0:
+<span class="ln">122</span>            with torch.no_grad():
+<span class="ln">123</span>                # W_merged = W_0 + scaling * B @ A
+<span class="ln">124</span>                self.weight.data += (self.lora_B @ self.lora_A) * self.scaling
+<span class="ln">125</span>            # Freeze LoRA params
+<span class="ln">126</span>            self.lora_A.requires_grad = False
+<span class="ln">127</span>            self.lora_B.requires_grad = False
+<span class="ln">128</span>    
+<span class="ln">129</span>    def unmerge_weights(self):
+<span class="ln">130</span>        &quot;&quot;&quot;Unmerge LoRA weights (restore base weight).&quot;&quot;&quot;
+<span class="ln">131</span>        if self.r &gt; 0:
+<span class="ln">132</span>            with torch.no_grad():
+<span class="ln">133</span>                self.weight.data -= (self.lora_B @ self.lora_A) * self.scaling
+<span class="ln">134</span>            self.lora_A.requires_grad = True
+<span class="ln">135</span>            self.lora_B.requires_grad = True
+<span class="ln">136</span>    
+<span class="ln">137</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">138</span>        &quot;&quot;&quot;Count trainable parameters in this layer.&quot;&quot;&quot;
+<span class="ln">139</span>        if self.r &gt; 0:
+<span class="ln">140</span>            return self.lora_A.numel() + self.lora_B.numel()
+<span class="ln">141</span>        return 0</div><div class="annot-expl"><h3>LoRALinear<span class="annot-kind">class</span></h3><p>Linear layer with LoRA adaptation.</p>
+
+<p>Forward: x @ W_0^T + scale * (x @ A^T @ B^T)</p>
+<p>where W_0 is frozen, A and B are trainable.</p><ul class="comment-list"><li>Frozen pre-trained weight</li><li>LoRA parameters (trainable)</li><li>Initialize base weight (will be loaded from pre-trained)</li><li>LoftQ initialization would go here</li><li>Base forward (frozen)</li><li>LoRA forward (trainable)</li><li>x: (..., in_features) -&gt; (..., r) -&gt; (..., out_features)</li><li>W_merged = W_0 + scaling * B @ A</li><li>Freeze LoRA params</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">59</span>    def __init__(
+<span class="ln">60</span>        self,
+<span class="ln">61</span>        in_features: int,
+<span class="ln">62</span>        out_features: int,
+<span class="ln">63</span>        config: LoRAConfig,
+<span class="ln">64</span>        bias: bool = False,
+<span class="ln">65</span>    ):
+<span class="ln">66</span>        super().__init__()
+<span class="ln">67</span>        self.in_features = in_features
+<span class="ln">68</span>        self.out_features = out_features
+<span class="ln">69</span>        self.config = config
+<span class="ln">70</span>        self.r = config.r
+<span class="ln">71</span>        self.scaling = config.scaling
+<span class="ln">72</span>        
+<span class="ln">73</span>        # Frozen pre-trained weight
+<span class="ln">74</span>        self.weight = nn.Parameter(torch.empty(out_features, in_features), requires_grad=False)
+<span class="ln">75</span>        if bias:
+<span class="ln">76</span>            self.bias = nn.Parameter(torch.zeros(out_features), requires_grad=False)
+<span class="ln">77</span>        else:
+<span class="ln">78</span>            self.register_parameter(&quot;bias&quot;, None)
+<span class="ln">79</span>        
+<span class="ln">80</span>        # LoRA parameters (trainable)
+<span class="ln">81</span>        if self.r &gt; 0:
+<span class="ln">82</span>            self.lora_A = nn.Parameter(torch.empty(self.r, in_features))
+<span class="ln">83</span>            self.lora_B = nn.Parameter(torch.empty(out_features, self.r))
+<span class="ln">84</span>            self.lora_dropout = nn.Dropout(config.dropout)
+<span class="ln">85</span>        else:
+<span class="ln">86</span>            self.register_parameter(&quot;lora_A&quot;, None)
+<span class="ln">87</span>            self.register_parameter(&quot;lora_B&quot;, None)
+<span class="ln">88</span>            self.lora_dropout = nn.Identity()
+<span class="ln">89</span>        
+<span class="ln">90</span>        self.reset_parameters()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Frozen pre-trained weight</li><li>LoRA parameters (trainable)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">92</span>    def reset_parameters(self):
+<span class="ln">93</span>        # Initialize base weight (will be loaded from pre-trained)
+<span class="ln">94</span>        nn.init.kaiming_uniform_(self.weight, a=5**0.5)
+<span class="ln">95</span>        
+<span class="ln">96</span>        if self.r &gt; 0:
+<span class="ln">97</span>            if self.config.init_method == &quot;gaussian&quot;:
+<span class="ln">98</span>                nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">99</span>                nn.init.zeros_(self.lora_B)
+<span class="ln">100</span>            elif self.config.init_method == &quot;loftq&quot;:
+<span class="ln">101</span>                # LoftQ initialization would go here
+<span class="ln">102</span>                nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">103</span>                nn.init.zeros_(self.lora_B)</div><div class="annot-expl"><h3>reset_parameters<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Initialize base weight (will be loaded from pre-trained)</li><li>LoftQ initialization would go here</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">105</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">106</span>        # Base forward (frozen)
+<span class="ln">107</span>        result = F.linear(x, self.weight, self.bias)
+<span class="ln">108</span>        
+<span class="ln">109</span>        # LoRA forward (trainable)
+<span class="ln">110</span>        if self.r &gt; 0:
+<span class="ln">111</span>            # x: (..., in_features) -&gt; (..., r) -&gt; (..., out_features)
+<span class="ln">112</span>            lora_x = self.lora_dropout(x)
+<span class="ln">113</span>            lora_x = F.linear(lora_x, self.lora_A)  # (..., r)
+<span class="ln">114</span>            lora_x = F.linear(lora_x, self.lora_B)  # (..., out_features)
+<span class="ln">115</span>            result = result + lora_x * self.scaling
+<span class="ln">116</span>        
+<span class="ln">117</span>        return result</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Base forward (frozen)</li><li>LoRA forward (trainable)</li><li>x: (..., in_features) -&gt; (..., r) -&gt; (..., out_features)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">119</span>    def merge_weights(self):
+<span class="ln">120</span>        &quot;&quot;&quot;Merge LoRA weights into base weight for inference.&quot;&quot;&quot;
+<span class="ln">121</span>        if self.r &gt; 0:
+<span class="ln">122</span>            with torch.no_grad():
+<span class="ln">123</span>                # W_merged = W_0 + scaling * B @ A
+<span class="ln">124</span>                self.weight.data += (self.lora_B @ self.lora_A) * self.scaling
+<span class="ln">125</span>            # Freeze LoRA params
+<span class="ln">126</span>            self.lora_A.requires_grad = False
+<span class="ln">127</span>            self.lora_B.requires_grad = False</div><div class="annot-expl"><h3>merge_weights<span class="annot-kind">method</span></h3><p>Merge LoRA weights into base weight for inference.</p><ul class="comment-list"><li>W_merged = W_0 + scaling * B @ A</li><li>Freeze LoRA params</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">129</span>    def unmerge_weights(self):
+<span class="ln">130</span>        &quot;&quot;&quot;Unmerge LoRA weights (restore base weight).&quot;&quot;&quot;
+<span class="ln">131</span>        if self.r &gt; 0:
+<span class="ln">132</span>            with torch.no_grad():
+<span class="ln">133</span>                self.weight.data -= (self.lora_B @ self.lora_A) * self.scaling
+<span class="ln">134</span>            self.lora_A.requires_grad = True
+<span class="ln">135</span>            self.lora_B.requires_grad = True</div><div class="annot-expl"><h3>unmerge_weights<span class="annot-kind">method</span></h3><p>Unmerge LoRA weights (restore base weight).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">137</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">138</span>        &quot;&quot;&quot;Count trainable parameters in this layer.&quot;&quot;&quot;
+<span class="ln">139</span>        if self.r &gt; 0:
+<span class="ln">140</span>            return self.lora_A.numel() + self.lora_B.numel()
+<span class="ln">141</span>        return 0</div><div class="annot-expl"><h3>get_trainable_params<span class="annot-kind">method</span></h3><p>Count trainable parameters in this layer.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">148</span>class LoRAModel(nn.Module):
+<span class="ln">149</span>    &quot;&quot;&quot;
+<span class="ln">150</span>    Wrapper to apply LoRA to a pre-trained model.
+<span class="ln">151</span>    
+<span class="ln">152</span>    Usage:
+<span class="ln">153</span>        model = AutoModelForCausalLM.from_pretrained(&quot;meta-llama/Llama-2-7b-hf&quot;)
+<span class="ln">154</span>        lora_model = LoRAModel(model, LoRAConfig(r=8, alpha=16))
+<span class="ln">155</span>        # Train lora_model
+<span class="ln">156</span>        lora_model.merge_weights()  # For inference
+<span class="ln">157</span>    &quot;&quot;&quot;
+<span class="ln">158</span>    
+<span class="ln">159</span>    def __init__(
+<span class="ln">160</span>        self,
+<span class="ln">161</span>        base_model: nn.Module,
+<span class="ln">162</span>        config: LoRAConfig,
+<span class="ln">163</span>    ):
+<span class="ln">164</span>        super().__init__()
+<span class="ln">165</span>        self.base_model = base_model
+<span class="ln">166</span>        self.config = config
+<span class="ln">167</span>        self.target_modules = config.target_modules
+<span class="ln">168</span>        
+<span class="ln">169</span>        # Replace target modules with LoRA versions
+<span class="ln">170</span>        self._replace_modules()
+<span class="ln">171</span>        
+<span class="ln">172</span>        # Handle bias training
+<span class="ln">173</span>        self._setup_bias_training()
+<span class="ln">174</span>    
+<span class="ln">175</span>    def _replace_modules(self):
+<span class="ln">176</span>        &quot;&quot;&quot;Replace target linear layers with LoRA versions.&quot;&quot;&quot;
+<span class="ln">177</span>        for name, module in self.base_model.named_modules():
+<span class="ln">178</span>            if self._is_target_module(name):
+<span class="ln">179</span>                parent = self._get_parent_module(name)
+<span class="ln">180</span>                child_name = name.split(&quot;.&quot;)[-1]
+<span class="ln">181</span>                
+<span class="ln">182</span>                if isinstance(module, nn.Linear):
+<span class="ln">183</span>                    lora_layer = LoRALinear(
+<span class="ln">184</span>                        module.in_features,
+<span class="ln">185</span>                        module.out_features,
+<span class="ln">186</span>                        self.config,
+<span class="ln">187</span>                        bias=module.bias is not None,
+<span class="ln">188</span>                    )
+<span class="ln">189</span>                    # Copy base weight
+<span class="ln">190</span>                    lora_layer.weight.data = module.weight.data.clone()
+<span class="ln">191</span>                    if module.bias is not None:
+<span class="ln">192</span>                        lora_layer.bias.data = module.bias.data.clone()
+<span class="ln">193</span>                    
+<span class="ln">194</span>                    setattr(parent, child_name, lora_layer)
+<span class="ln">195</span>    
+<span class="ln">196</span>    def _is_target_module(self, name: str) -&gt; bool:
+<span class="ln">197</span>        &quot;&quot;&quot;Check if module name matches target patterns.&quot;&quot;&quot;
+<span class="ln">198</span>        for target in self.target_modules:
+<span class="ln">199</span>            if target in name:
+<span class="ln">200</span>                return True
+<span class="ln">201</span>        return False
+<span class="ln">202</span>    
+<span class="ln">203</span>    def _get_parent_module(self, name: str) -&gt; nn.Module:
+<span class="ln">204</span>        &quot;&quot;&quot;Get parent module of a named submodule.&quot;&quot;&quot;
+<span class="ln">205</span>        parts = name.split(&quot;.&quot;)
+<span class="ln">206</span>        parent = self.base_model
+<span class="ln">207</span>        for part in parts[:-1]:
+<span class="ln">208</span>            parent = getattr(parent, part)
+<span class="ln">209</span>        return parent
+<span class="ln">210</span>    
+<span class="ln">211</span>    def _setup_bias_training(self):
+<span class="ln">212</span>        &quot;&quot;&quot;Configure bias parameter training based on config.&quot;&quot;&quot;
+<span class="ln">213</span>        if self.config.bias == &quot;none&quot;:
+<span class="ln">214</span>            # Freeze all biases
+<span class="ln">215</span>            for name, param in self.base_model.named_parameters():
+<span class="ln">216</span>                if &quot;bias&quot; in name:
+<span class="ln">217</span>                    param.requires_grad = False
+<span class="ln">218</span>        elif self.config.bias == &quot;all&quot;:
+<span class="ln">219</span>            # Train all biases
+<span class="ln">220</span>            for name, param in self.base_model.named_parameters():
+<span class="ln">221</span>                if &quot;bias&quot; in name:
+<span class="ln">222</span>                    param.requires_grad = True
+<span class="ln">223</span>        elif self.config.bias == &quot;lora_only&quot;:
+<span class="ln">224</span>            # Only train LoRA biases (if any)
+<span class="ln">225</span>            pass  # LoRALinear doesn&#x27;t have separate bias by default
+<span class="ln">226</span>    
+<span class="ln">227</span>    def forward(self, *args, **kwargs):
+<span class="ln">228</span>        return self.base_model(*args, **kwargs)
+<span class="ln">229</span>    
+<span class="ln">230</span>    def merge_weights(self):
+<span class="ln">231</span>        &quot;&quot;&quot;Merge all LoRA weights for inference.&quot;&quot;&quot;
+<span class="ln">232</span>        for module in self.base_model.modules():
+<span class="ln">233</span>            if isinstance(module, LoRALinear):
+<span class="ln">234</span>                module.merge_weights()
+<span class="ln">235</span>    
+<span class="ln">236</span>    def unmerge_weights(self):
+<span class="ln">237</span>        &quot;&quot;&quot;Unmerge all LoRA weights.&quot;&quot;&quot;
+<span class="ln">238</span>        for module in self.base_model.modules():
+<span class="ln">239</span>            if isinstance(module, LoRALinear):
+<span class="ln">240</span>                module.unmerge_weights()
+<span class="ln">241</span>    
+<span class="ln">242</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">243</span>        &quot;&quot;&quot;Count total trainable parameters.&quot;&quot;&quot;
+<span class="ln">244</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">245</span>    
+<span class="ln">246</span>    def get_lora_params(self) -&gt; int:
+<span class="ln">247</span>        &quot;&quot;&quot;Count LoRA-specific trainable parameters.&quot;&quot;&quot;
+<span class="ln">248</span>        total = 0
+<span class="ln">249</span>        for module in self.base_model.modules():
+<span class="ln">250</span>            if isinstance(module, LoRALinear):
+<span class="ln">251</span>                total += module.get_trainable_params()
+<span class="ln">252</span>        return total
+<span class="ln">253</span>    
+<span class="ln">254</span>    def print_trainable_params(self):
+<span class="ln">255</span>        &quot;&quot;&quot;Print trainable parameter statistics.&quot;&quot;&quot;
+<span class="ln">256</span>        total_params = sum(p.numel() for p in self.parameters())
+<span class="ln">257</span>        trainable_params = self.get_trainable_params()
+<span class="ln">258</span>        lora_params = self.get_lora_params()
+<span class="ln">259</span>        
+<span class="ln">260</span>        print(f&quot;Total params: {total_params:,}&quot;)
+<span class="ln">261</span>        print(f&quot;Trainable params: {trainable_params:,}&quot;)
+<span class="ln">262</span>        print(f&quot;LoRA params: {lora_params:,}&quot;)
+<span class="ln">263</span>        print(f&quot;Trainable %: {100 * trainable_params / total_params:.4f}%&quot;)</div><div class="annot-expl"><h3>LoRAModel<span class="annot-kind">class</span></h3><p>Wrapper to apply LoRA to a pre-trained model.</p>
+
+<p>Usage:</p>
+<p>    model = AutoModelForCausalLM.from_pretrained(&quot;meta-llama/Llama-2-7b-hf&quot;)</p>
+<p>    lora_model = LoRAModel(model, LoRAConfig(r=8, alpha=16))</p>
+<p>    # Train lora_model</p>
+<p>    lora_model.merge_weights()  # For inference</p><ul class="comment-list"><li>Train lora_model</li><li>Replace target modules with LoRA versions</li><li>Handle bias training</li><li>Copy base weight</li><li>Freeze all biases</li><li>Train all biases</li><li>Only train LoRA biases (if any)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">159</span>    def __init__(
+<span class="ln">160</span>        self,
+<span class="ln">161</span>        base_model: nn.Module,
+<span class="ln">162</span>        config: LoRAConfig,
+<span class="ln">163</span>    ):
+<span class="ln">164</span>        super().__init__()
+<span class="ln">165</span>        self.base_model = base_model
+<span class="ln">166</span>        self.config = config
+<span class="ln">167</span>        self.target_modules = config.target_modules
+<span class="ln">168</span>        
+<span class="ln">169</span>        # Replace target modules with LoRA versions
+<span class="ln">170</span>        self._replace_modules()
+<span class="ln">171</span>        
+<span class="ln">172</span>        # Handle bias training
+<span class="ln">173</span>        self._setup_bias_training()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Replace target modules with LoRA versions</li><li>Handle bias training</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">175</span>    def _replace_modules(self):
+<span class="ln">176</span>        &quot;&quot;&quot;Replace target linear layers with LoRA versions.&quot;&quot;&quot;
+<span class="ln">177</span>        for name, module in self.base_model.named_modules():
+<span class="ln">178</span>            if self._is_target_module(name):
+<span class="ln">179</span>                parent = self._get_parent_module(name)
+<span class="ln">180</span>                child_name = name.split(&quot;.&quot;)[-1]
+<span class="ln">181</span>                
+<span class="ln">182</span>                if isinstance(module, nn.Linear):
+<span class="ln">183</span>                    lora_layer = LoRALinear(
+<span class="ln">184</span>                        module.in_features,
+<span class="ln">185</span>                        module.out_features,
+<span class="ln">186</span>                        self.config,
+<span class="ln">187</span>                        bias=module.bias is not None,
+<span class="ln">188</span>                    )
+<span class="ln">189</span>                    # Copy base weight
+<span class="ln">190</span>                    lora_layer.weight.data = module.weight.data.clone()
+<span class="ln">191</span>                    if module.bias is not None:
+<span class="ln">192</span>                        lora_layer.bias.data = module.bias.data.clone()
+<span class="ln">193</span>                    
+<span class="ln">194</span>                    setattr(parent, child_name, lora_layer)</div><div class="annot-expl"><h3>_replace_modules<span class="annot-kind">method</span></h3><p>Replace target linear layers with LoRA versions.</p><ul class="comment-list"><li>Copy base weight</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">196</span>    def _is_target_module(self, name: str) -&gt; bool:
+<span class="ln">197</span>        &quot;&quot;&quot;Check if module name matches target patterns.&quot;&quot;&quot;
+<span class="ln">198</span>        for target in self.target_modules:
+<span class="ln">199</span>            if target in name:
+<span class="ln">200</span>                return True
+<span class="ln">201</span>        return False</div><div class="annot-expl"><h3>_is_target_module<span class="annot-kind">method</span></h3><p>Check if module name matches target patterns.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">203</span>    def _get_parent_module(self, name: str) -&gt; nn.Module:
+<span class="ln">204</span>        &quot;&quot;&quot;Get parent module of a named submodule.&quot;&quot;&quot;
+<span class="ln">205</span>        parts = name.split(&quot;.&quot;)
+<span class="ln">206</span>        parent = self.base_model
+<span class="ln">207</span>        for part in parts[:-1]:
+<span class="ln">208</span>            parent = getattr(parent, part)
+<span class="ln">209</span>        return parent</div><div class="annot-expl"><h3>_get_parent_module<span class="annot-kind">method</span></h3><p>Get parent module of a named submodule.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">211</span>    def _setup_bias_training(self):
+<span class="ln">212</span>        &quot;&quot;&quot;Configure bias parameter training based on config.&quot;&quot;&quot;
+<span class="ln">213</span>        if self.config.bias == &quot;none&quot;:
+<span class="ln">214</span>            # Freeze all biases
+<span class="ln">215</span>            for name, param in self.base_model.named_parameters():
+<span class="ln">216</span>                if &quot;bias&quot; in name:
+<span class="ln">217</span>                    param.requires_grad = False
+<span class="ln">218</span>        elif self.config.bias == &quot;all&quot;:
+<span class="ln">219</span>            # Train all biases
+<span class="ln">220</span>            for name, param in self.base_model.named_parameters():
+<span class="ln">221</span>                if &quot;bias&quot; in name:
+<span class="ln">222</span>                    param.requires_grad = True
+<span class="ln">223</span>        elif self.config.bias == &quot;lora_only&quot;:
+<span class="ln">224</span>            # Only train LoRA biases (if any)
+<span class="ln">225</span>            pass  # LoRALinear doesn&#x27;t have separate bias by default</div><div class="annot-expl"><h3>_setup_bias_training<span class="annot-kind">method</span></h3><p>Configure bias parameter training based on config.</p><ul class="comment-list"><li>Freeze all biases</li><li>Train all biases</li><li>Only train LoRA biases (if any)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">227</span>    def forward(self, *args, **kwargs):
+<span class="ln">228</span>        return self.base_model(*args, **kwargs)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">230</span>    def merge_weights(self):
+<span class="ln">231</span>        &quot;&quot;&quot;Merge all LoRA weights for inference.&quot;&quot;&quot;
+<span class="ln">232</span>        for module in self.base_model.modules():
+<span class="ln">233</span>            if isinstance(module, LoRALinear):
+<span class="ln">234</span>                module.merge_weights()</div><div class="annot-expl"><h3>merge_weights<span class="annot-kind">method</span></h3><p>Merge all LoRA weights for inference.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">236</span>    def unmerge_weights(self):
+<span class="ln">237</span>        &quot;&quot;&quot;Unmerge all LoRA weights.&quot;&quot;&quot;
+<span class="ln">238</span>        for module in self.base_model.modules():
+<span class="ln">239</span>            if isinstance(module, LoRALinear):
+<span class="ln">240</span>                module.unmerge_weights()</div><div class="annot-expl"><h3>unmerge_weights<span class="annot-kind">method</span></h3><p>Unmerge all LoRA weights.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">242</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">243</span>        &quot;&quot;&quot;Count total trainable parameters.&quot;&quot;&quot;
+<span class="ln">244</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)</div><div class="annot-expl"><h3>get_trainable_params<span class="annot-kind">method</span></h3><p>Count total trainable parameters.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">246</span>    def get_lora_params(self) -&gt; int:
+<span class="ln">247</span>        &quot;&quot;&quot;Count LoRA-specific trainable parameters.&quot;&quot;&quot;
+<span class="ln">248</span>        total = 0
+<span class="ln">249</span>        for module in self.base_model.modules():
+<span class="ln">250</span>            if isinstance(module, LoRALinear):
+<span class="ln">251</span>                total += module.get_trainable_params()
+<span class="ln">252</span>        return total</div><div class="annot-expl"><h3>get_lora_params<span class="annot-kind">method</span></h3><p>Count LoRA-specific trainable parameters.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">254</span>    def print_trainable_params(self):
+<span class="ln">255</span>        &quot;&quot;&quot;Print trainable parameter statistics.&quot;&quot;&quot;
+<span class="ln">256</span>        total_params = sum(p.numel() for p in self.parameters())
+<span class="ln">257</span>        trainable_params = self.get_trainable_params()
+<span class="ln">258</span>        lora_params = self.get_lora_params()
+<span class="ln">259</span>        
+<span class="ln">260</span>        print(f&quot;Total params: {total_params:,}&quot;)
+<span class="ln">261</span>        print(f&quot;Trainable params: {trainable_params:,}&quot;)
+<span class="ln">262</span>        print(f&quot;LoRA params: {lora_params:,}&quot;)
+<span class="ln">263</span>        print(f&quot;Trainable %: {100 * trainable_params / total_params:.4f}%&quot;)</div><div class="annot-expl"><h3>print_trainable_params<span class="annot-kind">method</span></h3><p>Print trainable parameter statistics.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">270</span>def get_lora_config(model_name: str, r: int = 8, alpha: float = 16.0) -&gt; LoRAConfig:
+<span class="ln">271</span>    &quot;&quot;&quot;Get LoRA config for specific model architecture.&quot;&quot;&quot;
+<span class="ln">272</span>    configs = {
+<span class="ln">273</span>        &quot;llama&quot;: LoRAConfig(
+<span class="ln">274</span>            r=r, alpha=alpha,
+<span class="ln">275</span>            target_modules=[&quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;, &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;]
+<span class="ln">276</span>        ),
+<span class="ln">277</span>        &quot;mistral&quot;: LoRAConfig(
+<span class="ln">278</span>            r=r, alpha=alpha,
+<span class="ln">279</span>            target_modules=[&quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;, &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;]
+<span class="ln">280</span>        ),
+<span class="ln">281</span>        &quot;mixtral&quot;: LoRAConfig(
+<span class="ln">282</span>            r=r, alpha=alpha,
+<span class="ln">283</span>            target_modules=[&quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;, &quot;w1&quot;, &quot;w2&quot;, &quot;w3&quot;]  # MoE experts
+<span class="ln">284</span>        ),
+<span class="ln">285</span>        &quot;gpt2&quot;: LoRAConfig(
+<span class="ln">286</span>            r=r, alpha=alpha,
+<span class="ln">287</span>            target_modules=[&quot;c_attn&quot;, &quot;c_proj&quot;, &quot;c_fc&quot;, &quot;c_proj&quot;]
+<span class="ln">288</span>        ),
+<span class="ln">289</span>        &quot;bert&quot;: LoRAConfig(
+<span class="ln">290</span>            r=r, alpha=alpha,
+<span class="ln">291</span>            target_modules=[&quot;query&quot;, &quot;key&quot;, &quot;value&quot;, &quot;dense&quot;]
+<span class="ln">292</span>        ),
+<span class="ln">293</span>        &quot;vit&quot;: LoRAConfig(
+<span class="ln">294</span>            r=r, alpha=alpha,
+<span class="ln">295</span>            target_modules=[&quot;qkv&quot;, &quot;proj&quot;, &quot;fc1&quot;, &quot;fc2&quot;]
+<span class="ln">296</span>        ),
+<span class="ln">297</span>    }
+<span class="ln">298</span>    
+<span class="ln">299</span>    model_name = model_name.lower()
+<span class="ln">300</span>    for key in configs:
+<span class="ln">301</span>        if key in model_name:
+<span class="ln">302</span>            return configs[key]
+<span class="ln">303</span>    
+<span class="ln">304</span>    # Default: attention + ffn
+<span class="ln">305</span>    return LoRAConfig(
+<span class="ln">306</span>        r=r, alpha=alpha,
+<span class="ln">307</span>        target_modules=[&quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;, &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;]
+<span class="ln">308</span>    )</div><div class="annot-expl"><h3>get_lora_config<span class="annot-kind">function</span></h3><p>Get LoRA config for specific model architecture.</p><ul class="comment-list"><li>Default: attention + ffn</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">315</span>def apply_lora(
+<span class="ln">316</span>    model: nn.Module,
+<span class="ln">317</span>    r: int = 8,
+<span class="ln">318</span>    alpha: float = 16.0,
+<span class="ln">319</span>    target_modules: Optional[List[str]] = None,
+<span class="ln">320</span>    dropout: float = 0.0,
+<span class="ln">321</span>    bias: str = &quot;none&quot;,
+<span class="ln">322</span>) -&gt; LoRAModel:
+<span class="ln">323</span>    &quot;&quot;&quot;Apply LoRA to a model with default config.&quot;&quot;&quot;
+<span class="ln">324</span>    # If no target_modules specified, try to infer from model
+<span class="ln">325</span>    if target_modules is None:
+<span class="ln">326</span>        # Find all Linear layer names
+<span class="ln">327</span>        target_modules = []
+<span class="ln">328</span>        for name, module in model.named_modules():
+<span class="ln">329</span>            if isinstance(module, nn.Linear):
+<span class="ln">330</span>                target_modules.append(name)
+<span class="ln">331</span>    
+<span class="ln">332</span>    config = LoRAConfig(
+<span class="ln">333</span>        r=r,
+<span class="ln">334</span>        alpha=alpha,
+<span class="ln">335</span>        target_modules=target_modules,
+<span class="ln">336</span>        dropout=dropout,
+<span class="ln">337</span>        bias=bias,
+<span class="ln">338</span>    )
+<span class="ln">339</span>    return LoRAModel(model, config)</div><div class="annot-expl"><h3>apply_lora<span class="annot-kind">function</span></h3><p>Apply LoRA to a model with default config.</p><ul class="comment-list"><li>If no target_modules specified, try to infer from model</li><li>Find all Linear layer names</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">342</span>def save_lora_weights(model: LoRAModel, path: str):
+<span class="ln">343</span>    &quot;&quot;&quot;Save only LoRA weights (not base model).&quot;&quot;&quot;
+<span class="ln">344</span>    lora_state_dict = {}
+<span class="ln">345</span>    for name, param in model.named_parameters():
+<span class="ln">346</span>        if &quot;lora_&quot; in name and param.requires_grad:
+<span class="ln">347</span>            # Strip &#x27;base_model.&#x27; prefix if present
+<span class="ln">348</span>            save_name = name.replace(&quot;base_model.&quot;, &quot;&quot;)
+<span class="ln">349</span>            lora_state_dict[save_name] = param.data
+<span class="ln">350</span>    torch.save(lora_state_dict, path)</div><div class="annot-expl"><h3>save_lora_weights<span class="annot-kind">function</span></h3><p>Save only LoRA weights (not base model).</p><ul class="comment-list"><li>Strip &#x27;base_model.&#x27; prefix if present</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">353</span>def load_lora_weights(model: LoRAModel, path: str, strict: bool = False):
+<span class="ln">354</span>    &quot;&quot;&quot;Load LoRA weights into model.&quot;&quot;&quot;
+<span class="ln">355</span>    lora_state_dict = torch.load(path, map_location=&quot;cpu&quot;)
+<span class="ln">356</span>    # Add &#x27;base_model.&#x27; prefix if needed
+<span class="ln">357</span>    model_state_dict = model.state_dict()
+<span class="ln">358</span>    filtered_state_dict = {}
+<span class="ln">359</span>    for name, param in lora_state_dict.items():
+<span class="ln">360</span>        # Try with base_model prefix
+<span class="ln">361</span>        prefixed_name = f&quot;base_model.{name}&quot;
+<span class="ln">362</span>        if prefixed_name in model_state_dict:
+<span class="ln">363</span>            filtered_state_dict[prefixed_name] = param
+<span class="ln">364</span>        elif name in model_state_dict:
+<span class="ln">365</span>            filtered_state_dict[name] = param
+<span class="ln">366</span>    model.load_state_dict(filtered_state_dict, strict=strict)</div><div class="annot-expl"><h3>load_lora_weights<span class="annot-kind">function</span></h3><p>Load LoRA weights into model.</p><ul class="comment-list"><li>Add &#x27;base_model.&#x27; prefix if needed</li><li>Try with base_model prefix</li></ul></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>68,992</td>
+      <td>3,072</td>
+      <td>0.18 ms</td>
+      <td>0.18 ms</td>
+      <td>10878 samples/s</td>
+      <td>x(2,10,128)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>LoRA: Low-Rank Adaptation of Large Language Models</h2>
+
+<p>Implementation of <strong>LoRA</strong> from the paper:</p>
+<p>&gt; <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a> (Hu et al., 2021)</p>
+
+<h3>Key Features</h3>
+
+<ul><li><strong>Parameter-efficient fine-tuning</strong>: Freeze pre-trained weights, train only low-rank matrices</li>
+<li><strong>Massive parameter reduction</strong>: 10,000x fewer trainable parameters (e.g., 0.01% for GPT-3 175B)</li>
+<li><strong>No inference latency</strong>: Merge LoRA weights into base model after training</li>
+<li><strong>Universal</strong>: Works with any transformer architecture (LLaMA, BERT, GPT, ViT, etc.)</li>
+<li><strong>Multiple rank/config options</strong>: Flexible r (rank) and alpha (scaling) hyperparameters</li>
+</ul>
+<h3>Architecture</h3>
+
+<pre class='md-code'><code>LoRA Linear Layer:
+┌─────────────────────────────────────┐
+│  Input x                            │
+└──────────────┬──────────────────────┘
+               ▼
+        ┌──────────────┐
+        │ Base Weight  │ (frozen)
+        │ W₀ ∈ ℝ^(d×d) │
+        └──────┬───────┘
+               ▼
+        ┌──────────────┐
+        │    x @ W₀^T  │
+        └──────┬───────┘
+               │
+               ▼
+        ┌──────────────┐     ┌──────────────┐
+        │  LoRA Path   │     │              │
+        │  (trainable) │     │              │
+        │              │     │              │
+        │  x @ A^T     │     │              │
+        │  (..., r)    │     │              │
+        │      │       │     │              │
+        │      ▼       │     │              │
+        │  @ B^T       │     │              │
+        │  (..., d)    │     │              │
+        │      │       │     │              │
+        │      ▼       │     │              │
+        │  × scaling   │     │              │
+        │  (α/r)       │     │              │
+        └──────┬───────┘     │              │
+               │            │              │
+               ▼            │              │
+        ┌──────────────┐    │              │
+        │    ADD       │◄───┘              │
+        └──────┬───────┘                   │
+               ▼                            │
+        ┌──────────────┐                   │
+        │   Output     │                   │
+        └──────────────┘                   │</code></pre>
+
+<h3>Quick Start</h3>
+
+<pre class='md-code'><code>import torch
+import torch.nn as nn
+from lora import LoRAConfig, LoRAModel, apply_lora, get_lora_config
+
+# Create a model (e.g., LLaMA-style)
+class MyModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.attention = nn.ModuleDict({
+            &quot;q_proj&quot;: nn.Linear(4096, 4096),
+            &quot;k_proj&quot;: nn.Linear(4096, 4096),
+            &quot;v_proj&quot;: nn.Linear(4096, 4096),
+            &quot;o_proj&quot;: nn.Linear(4096, 4096),
+        })
+        self.ffn = nn.ModuleDict({
+            &quot;gate_proj&quot;: nn.Linear(4096, 11008),
+            &quot;up_proj&quot;: nn.Linear(4096, 11008),
+            &quot;down_proj&quot;: nn.Linear(11008, 4096),
+        })
+    
+    def forward(self, x):
+        # ... forward pass
+        pass
+
+model = MyModel()
+
+# Apply LoRA with default config for LLaMA
+config = get_lora_config(&quot;llama&quot;, r=8, alpha=16)
+lora_model = LoRAModel(model, config)
+
+print(f&quot;Trainable params: {lora_model.get_trainable_params():,}&quot;)
+# Trainable params: ~4.2M (vs 7B total = 0.06%)
+
+# Train
+optimizer = torch.optim.AdamW(lora_model.parameters(), lr=1e-4)
+for batch in dataloader:
+    loss = lora_model(batch).loss
+    loss.backward()
+    optimizer.step()
+
+# Merge weights for inference (no latency!)
+lora_model.merge_weights()
+
+# Save only LoRA weights (small checkpoint)
+from lora import save_lora_weights
+save_lora_weights(lora_model, &quot;lora_adapter.pt&quot;)  # ~16 MB vs 13 GB</code></pre>
+
+<h3>Files</h3>
+
+<table class='md-table'><tr><td>File</td><td>Description</td></tr>
+<tr><td><code>lora.py</code></td><td>Main implementation (LoRALinear, LoRAModel, utilities)</td></tr>
+<tr><td><code>test_lora.py</code></td><td>19 unit &amp; integration tests</td></tr>
+<tr><td><code>paper.yaml</code></td><td>Paper metadata</td></tr>
+<tr><td><code>config.py</code></td><td>Training configurations</td></tr>
+<tr><td><code>train.py</code></td><td>Training script</td></tr>
+<tr><td><code>eval.py</code></td><td>Evaluation script</td></tr>
+<tr><td><code>inference.py</code></td><td>Inference utilities</td></tr>
+<tr><td><code>benchmark.py</code></td><td>Benchmarking</td></tr>
+<tr><td><code>examples/</code></td><td>Example scripts</td></tr>
+</table>
+<h3>Running Tests</h3>
+
+<pre class='md-code'><code>cd paper_implementations/12_efficient_compression/lora
+pytest test_lora.py -v</code></pre>
+
+<h3>Configuration</h3>
+
+<pre class='md-code'><code>@dataclass
+class LoRAConfig:
+    r: int = 8                    # Rank of low-rank matrices
+    alpha: float = 16.0           # Scaling factor (alpha/r)
+    dropout: float = 0.0          # Dropout on LoRA layers
+    target_modules: List[str] = [ # Modules to apply LoRA
+        &quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;,
+        &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;
+    ]
+    bias: str = &quot;none&quot;            # &quot;none&quot;, &quot;all&quot;, &quot;lora_only&quot;
+    init_method: str = &quot;gaussian&quot; # &quot;gaussian&quot;, &quot;loftq&quot;</code></pre>
+
+<h3>Preset Configurations</h3>
+
+<pre class='md-code'><code># LLaMA / Mistral / Mixtral
+get_lora_config(&quot;llama&quot;, r=8, alpha=16)
+# target_modules: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+
+# GPT-2
+get_lora_config(&quot;gpt2&quot;, r=8, alpha=16)
+# target_modules: c_attn, c_proj, c_fc
+
+# BERT
+get_lora_config(&quot;bert&quot;, r=8, alpha=16)
+# target_modules: query, key, value, dense
+
+# ViT
+get_lora_config(&quot;vit&quot;, r=8, alpha=16)
+# target_modules: qkv, proj, fc1, fc2</code></pre>
+
+<h3>Key Methods</h3>
+
+<table class='md-table'><tr><td>Method</td><td>Description</td></tr>
+<tr><td><code>LoRAModel(base_model, config)</code></td><td>Wrap model with LoRA</td></tr>
+<tr><td><code>apply_lora(model, r, alpha)</code></td><td>Quick apply with auto target detection</td></tr>
+<tr><td><code>model.merge_weights()</code></td><td>Merge LoRA into base weights (inference)</td></tr>
+<tr><td><code>model.unmerge_weights()</code></td><td>Restore base weights (resume training)</td></tr>
+<tr><td><code>save_lora_weights(model, path)</code></td><td>Save only LoRA params</td></tr>
+<tr><td><code>load_lora_weights(model, path)</code></td><td>Load LoRA params</td></tr>
+<tr><td><code>model.get_trainable_params()</code></td><td>Count trainable parameters</td></tr>
+<tr><td><code>model.print_trainable_params()</code></td><td>Print parameter statistics</td></tr>
+</table>
+<h3>Parameter Efficiency Example</h3>
+
+<table class='md-table'><tr><td>Model</td><td>Total Params</td><td>LoRA Params (r=8)</td><td>Trainable %</td></tr>
+<tr><td>LLaMA 7B</td><td>6.7B</td><td>4.2M</td><td>0.06%</td></tr>
+<tr><td>LLaMA 13B</td><td>13B</td><td>5.6M</td><td>0.04%</td></tr>
+<tr><td>LLaMA 70B</td><td>70B</td><td>12M</td><td>0.02%</td></tr>
+<tr><td>GPT-3 175B</td><td>175B</td><td>18M</td><td>0.01%</td></tr>
+</table>
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@article{hu2021lora,
+  title={LoRA: Low-Rank Adaptation of Large Language Models},
+  author={Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  journal={arXiv preprint arXiv:2106.09685},
+  year={2021}
+}</code></pre>
+
+<h3>License</h3>
+
+<p>MIT (this implementation)</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>12_efficient_compression/lora</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

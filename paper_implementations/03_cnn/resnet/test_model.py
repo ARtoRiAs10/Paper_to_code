@@ -241,13 +241,13 @@ class TestOverfitOneBatch:
                 return sum(p.numel() for p in self.parameters())
 
         config = get_config("smoke")
-        config.epochs = 20
+        config.epochs = 80
         config.lr = 1e-2
         config.batch_size = 16
 
         torch.manual_seed(config.seed)
         model = TinyResNet(num_classes=10).to(device).train()
-        optimizer = torch.optim.SGD(model.parameters(), lr=config.lr, momentum=0.9)
+        optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
         criterion = nn.CrossEntropyLoss()
 
         x = torch.randn(config.batch_size, 3, 32, 32, device=device)

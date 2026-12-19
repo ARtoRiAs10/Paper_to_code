@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link active" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Efficient AI / Compression / flash_attention_2</div>
+<header class="paper-header">
+  <h1>FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</h1>
+  <div class="authors">Tri Dao</div>
+  <div class="paper-meta">
+    <b>2023</b> · ICLR 2024 · <a href="https://arxiv.org/abs/2307.08691" target="_blank">arXiv:2307.08691</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">flash-attention</span><span class="chip">io-aware</span><span class="chip">tiling</span><span class="chip">online-softmax</span><span class="chip">efficient-attention</span><span class="chip">gpu-kernel</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">IO-aware attention with 2x speedup and better parallelism; tiling + online softmax avoids materializing N×N attention matrix</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Tiled attention with online softmax</div><div class="math">$$m_i^{(j)}=\max\big(m_i^{(j-1)},\max_k S_{ik}\big)$$</div></div><div class="eq"><div class="eq-title">Online output update</div><div class="math">$$O_i^{(j)}=e^{m_i^{(j-1)}-m_i^{(j)}}O_i^{(j-1)}+e^{S_{ij}-m_i^{(j)}}V_j$$</div></div><div class="eq"><div class="eq-title">Memory complexity</div><div class="math">$$O(N\cdot B_{block}) \text{ instead of } O(N^2)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/12_efficient_compression/flash_attention_2/flash_attention_2.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</p>
+<p>Implementation based on: https://arxiv.org/abs/2307.08691</p>
+
+<p>Key innovations:</p>
+<ul><li>IO-aware attention: minimizes HBM reads/writes via tiling</li>
+<li>Online softmax: computes softmax incrementally without full materialization</li>
+<li>Better parallelism: parallelizes over batch and heads</li>
+<li>~2x speedup over FlashAttention-1, ~10x over standard attention</li>
+<li>Exact attention (not approximate)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">24</span>class OnlineSoftmax:
+<span class="ln">25</span>    &quot;&quot;&quot;
+<span class="ln">26</span>    Online softmax for tiled attention computation.
+<span class="ln">27</span>    
+<span class="ln">28</span>    Maintains running max (m) and running sum (l) across tiles,
+<span class="ln">29</span>    allowing exact softmax computation in a single pass.
+<span class="ln">30</span>    &quot;&quot;&quot;
+<span class="ln">31</span>    
+<span class="ln">32</span>    def __init__(self, initial_value: float = -float(&quot;inf&quot;)):
+<span class="ln">33</span>        self.m = None           # Running max
+<span class="ln">34</span>        self.l = 0.0            # Running sum of exp(x - m)
+<span class="ln">35</span>    
+<span class="ln">36</span>    def update(self, values: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">37</span>        &quot;&quot;&quot;
+<span class="ln">38</span>        Update running softmax with new values.
+<span class="ln">39</span>        
+<span class="ln">40</span>        Args:
+<span class="ln">41</span>            values: (..., tile_size) new attention scores
+<span class="ln">42</span>        Returns:
+<span class="ln">43</span>            Scaling factors for previous values
+<span class="ln">44</span>        &quot;&quot;&quot;
+<span class="ln">45</span>        tile_max = values.max(dim=-1, keepdim=True).values
+<span class="ln">46</span>        if self.m is None:
+<span class="ln">47</span>            self.m = tile_max
+<span class="ln">48</span>            self.l = torch.exp(values - self.m).sum(dim=-1, keepdim=True)
+<span class="ln">49</span>            scale = torch.ones_like(tile_max)
+<span class="ln">50</span>        else:
+<span class="ln">51</span>            new_m = torch.maximum(self.m, tile_max)
+<span class="ln">52</span>            scale = torch.exp(self.m - new_m)
+<span class="ln">53</span>            self.l = self.l * scale + torch.exp(values - new_m).sum(dim=-1, keepdim=True)
+<span class="ln">54</span>            self.m = new_m
+<span class="ln">55</span>        return scale</div><div class="annot-expl"><h3>OnlineSoftmax<span class="annot-kind">class</span></h3><p>Online softmax for tiled attention computation.</p>
+
+<p>Maintains running max (m) and running sum (l) across tiles,</p>
+<p>allowing exact softmax computation in a single pass.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">32</span>    def __init__(self, initial_value: float = -float(&quot;inf&quot;)):
+<span class="ln">33</span>        self.m = None           # Running max
+<span class="ln">34</span>        self.l = 0.0            # Running sum of exp(x - m)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">36</span>    def update(self, values: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">37</span>        &quot;&quot;&quot;
+<span class="ln">38</span>        Update running softmax with new values.
+<span class="ln">39</span>        
+<span class="ln">40</span>        Args:
+<span class="ln">41</span>            values: (..., tile_size) new attention scores
+<span class="ln">42</span>        Returns:
+<span class="ln">43</span>            Scaling factors for previous values
+<span class="ln">44</span>        &quot;&quot;&quot;
+<span class="ln">45</span>        tile_max = values.max(dim=-1, keepdim=True).values
+<span class="ln">46</span>        if self.m is None:
+<span class="ln">47</span>            self.m = tile_max
+<span class="ln">48</span>            self.l = torch.exp(values - self.m).sum(dim=-1, keepdim=True)
+<span class="ln">49</span>            scale = torch.ones_like(tile_max)
+<span class="ln">50</span>        else:
+<span class="ln">51</span>            new_m = torch.maximum(self.m, tile_max)
+<span class="ln">52</span>            scale = torch.exp(self.m - new_m)
+<span class="ln">53</span>            self.l = self.l * scale + torch.exp(values - new_m).sum(dim=-1, keepdim=True)
+<span class="ln">54</span>            self.m = new_m
+<span class="ln">55</span>        return scale</div><div class="annot-expl"><h3>update<span class="annot-kind">method</span></h3><p>Update running softmax with new values.</p>
+
+<p>Args:</p>
+<p>    values: (..., tile_size) new attention scores</p>
+<p>Returns:</p>
+<p>    Scaling factors for previous values</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">62</span>def flash_attention_2(
+<span class="ln">63</span>    query: torch.Tensor,    # (B, H, L, D)
+<span class="ln">64</span>    key: torch.Tensor,      # (B, H, S, D)
+<span class="ln">65</span>    value: torch.Tensor,    # (B, H, S, D)
+<span class="ln">66</span>    causal: bool = True,
+<span class="ln">67</span>    scale: Optional[float] = None,
+<span class="ln">68</span>    block_size_q: int = 64,
+<span class="ln">69</span>    block_size_k: int = 64,
+<span class="ln">70</span>    dropout: float = 0.0,
+<span class="ln">71</span>    training: bool = False,
+<span class="ln">72</span>) -&gt; torch.Tensor:
+<span class="ln">73</span>    &quot;&quot;&quot;
+<span class="ln">74</span>    FlashAttention-2 forward pass (PyTorch implementation of the tiling algorithm).
+<span class="ln">75</span>    
+<span class="ln">76</span>    The key insight: instead of materializing the full (L x S) attention matrix,
+<span class="ln">77</span>    we process Q in tiles (block_size_q) and K/V in tiles (block_size_k),
+<span class="ln">78</span>    maintaining running softmax statistics (m, l, O).
+<span class="ln">79</span>    
+<span class="ln">80</span>    This reduces memory from O(L²) to O(L * block_size).
+<span class="ln">81</span>    
+<span class="ln">82</span>    Args:
+<span class="ln">83</span>        query: (B, H, L, D)
+<span class="ln">84</span>        key: (B, H, S, D)
+<span class="ln">85</span>        value: (B, H, S, D)
+<span class="ln">86</span>        causal: whether to apply causal mask
+<span class="ln">87</span>        scale: scale factor (default: 1/sqrt(D))
+<span class="ln">88</span>        block_size_q: Q tile size
+<span class="ln">89</span>        block_size_k: K/V tile size
+<span class="ln">90</span>        dropout: attention dropout rate
+<span class="ln">91</span>        training: whether in training mode
+<span class="ln">92</span>    Returns:
+<span class="ln">93</span>        output: (B, H, L, D)
+<span class="ln">94</span>    &quot;&quot;&quot;
+<span class="ln">95</span>    B, H, L, D = query.shape
+<span class="ln">96</span>    S = key.shape[2]
+<span class="ln">97</span>    
+<span class="ln">98</span>    if scale is None:
+<span class="ln">99</span>        scale = 1.0 / math.sqrt(D)
+<span class="ln">100</span>    
+<span class="ln">101</span>    # Output accumulator
+<span class="ln">102</span>    output = torch.zeros_like(query)
+<span class="ln">103</span>    
+<span class="ln">104</span>    # Process in Q blocks
+<span class="ln">105</span>    for i in range(0, L, block_size_q):
+<span class="ln">106</span>        q_block = query[:, :, i:i+block_size_q, :]  # (B, H, Bq, D)
+<span class="ln">107</span>        Bq = q_block.shape[2]
+<span class="ln">108</span>        
+<span class="ln">109</span>        # Running softmax stats for this Q block
+<span class="ln">110</span>        m = torch.full((B, H, Bq, 1), -float(&quot;inf&quot;), device=query.device, dtype=query.dtype)
+<span class="ln">111</span>        l = torch.zeros((B, H, Bq, 1), device=query.device, dtype=query.dtype)
+<span class="ln">112</span>        O = torch.zeros((B, H, Bq, D), device=query.device, dtype=query.dtype)
+<span class="ln">113</span>        
+<span class="ln">114</span>        # Process in K/V blocks
+<span class="ln">115</span>        for j in range(0, S, block_size_k):
+<span class="ln">116</span>            k_block = key[:, :, j:j+block_size_k, :]
+<span class="ln">117</span>            v_block = value[:, :, j:j+block_size_k, :]
+<span class="ln">118</span>            Bk = k_block.shape[2]
+<span class="ln">119</span>            
+<span class="ln">120</span>            # Compute attention scores for this tile
+<span class="ln">121</span>            # S_ij = Q_i @ K_j^T / sqrt(D)
+<span class="ln">122</span>            scores = torch.matmul(q_block, k_block.transpose(-2, -1)) * scale  # (B, H, Bq, Bk)
+<span class="ln">123</span>            
+<span class="ln">124</span>            # Apply causal mask if needed
+<span class="ln">125</span>            if causal:
+<span class="ln">126</span>                # Mask positions where q_pos &lt; k_pos
+<span class="ln">127</span>                q_pos = torch.arange(i, i + Bq, device=query.device).unsqueeze(1)
+<span class="ln">128</span>                k_pos = torch.arange(j, j + Bk, device=query.device).unsqueeze(0)
+<span class="ln">129</span>                mask = q_pos &gt;= k_pos
+<span class="ln">130</span>                scores = scores.masked_fill(~mask.unsqueeze(0).unsqueeze(0), -float(&quot;inf&quot;))
+<span class="ln">131</span>            
+<span class="ln">132</span>            # Online softmax update
+<span class="ln">133</span>            tile_max = scores.max(dim=-1, keepdim=True).values
+<span class="ln">134</span>            new_m = torch.maximum(m, tile_max)
+<span class="ln">135</span>            
+<span class="ln">136</span>            # Rescale factors
+<span class="ln">137</span>            exp_diff = torch.exp(m - new_m)  # Rescale previous O and l
+<span class="ln">138</span>            exp_scores = torch.exp(scores - new_m)  # (B, H, Bq, Bk)
+<span class="ln">139</span>            
+<span class="ln">140</span>            # Update statistics
+<span class="ln">141</span>            l = l * exp_diff + exp_scores.sum(dim=-1, keepdim=True)
+<span class="ln">142</span>            m = new_m
+<span class="ln">143</span>            
+<span class="ln">144</span>            # Update output: O = O * exp(m_old - m_new) + exp(scores - m_new) @ V
+<span class="ln">145</span>            O = O * exp_diff + torch.matmul(exp_scores, v_block)
+<span class="ln">146</span>        
+<span class="ln">147</span>        # Normalize output
+<span class="ln">148</span>        O = O / l
+<span class="ln">149</span>        
+<span class="ln">150</span>        # Store in output tensor
+<span class="ln">151</span>        output[:, :, i:i+block_size_q, :] = O
+<span class="ln">152</span>    
+<span class="ln">153</span>    return output</div><div class="annot-expl"><h3>flash_attention_2<span class="annot-kind">function</span></h3><p>FlashAttention-2 forward pass (PyTorch implementation of the tiling algorithm).</p>
+
+<p>The key insight: instead of materializing the full (L x S) attention matrix,</p>
+<p>we process Q in tiles (block_size_q) and K/V in tiles (block_size_k),</p>
+<p>maintaining running softmax statistics (m, l, O).</p>
+
+<p>This reduces memory from O(L²) to O(L * block_size).</p>
+
+<p>Args:</p>
+<p>    query: (B, H, L, D)</p>
+<p>    key: (B, H, S, D)</p>
+<p>    value: (B, H, S, D)</p>
+<p>    causal: whether to apply causal mask</p>
+<p>    scale: scale factor (default: 1/sqrt(D))</p>
+<p>    block_size_q: Q tile size</p>
+<p>    block_size_k: K/V tile size</p>
+<p>    dropout: attention dropout rate</p>
+<p>    training: whether in training mode</p>
+<p>Returns:</p>
+<p>    output: (B, H, L, D)</p><ul class="comment-list"><li>Output accumulator</li><li>Process in Q blocks</li><li>Running softmax stats for this Q block</li><li>Process in K/V blocks</li><li>Compute attention scores for this tile</li><li>S_ij = Q_i @ K_j^T / sqrt(D)</li><li>Apply causal mask if needed</li><li>Mask positions where q_pos &lt; k_pos</li><li>Online softmax update</li><li>Rescale factors</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">160</span>class FlashAttention2(nn.Module):
+<span class="ln">161</span>    &quot;&quot;&quot;
+<span class="ln">162</span>    Multi-head attention using FlashAttention-2 algorithm.
+<span class="ln">163</span>    &quot;&quot;&quot;
+<span class="ln">164</span>    
+<span class="ln">165</span>    def __init__(
+<span class="ln">166</span>        self,
+<span class="ln">167</span>        d_model: int,
+<span class="ln">168</span>        n_heads: int,
+<span class="ln">169</span>        dropout: float = 0.0,
+<span class="ln">170</span>        block_size_q: int = 64,
+<span class="ln">171</span>        block_size_k: int = 64,
+<span class="ln">172</span>    ):
+<span class="ln">173</span>        super().__init__()
+<span class="ln">174</span>        assert d_model % n_heads == 0, &quot;d_model must be divisible by n_heads&quot;
+<span class="ln">175</span>        
+<span class="ln">176</span>        self.d_model = d_model
+<span class="ln">177</span>        self.n_heads = n_heads
+<span class="ln">178</span>        self.head_dim = d_model // n_heads
+<span class="ln">179</span>        self.dropout = dropout
+<span class="ln">180</span>        self.block_size_q = block_size_q
+<span class="ln">181</span>        self.block_size_k = block_size_k
+<span class="ln">182</span>        
+<span class="ln">183</span>        self.wq = nn.Linear(d_model, d_model)
+<span class="ln">184</span>        self.wk = nn.Linear(d_model, d_model)
+<span class="ln">185</span>        self.wv = nn.Linear(d_model, d_model)
+<span class="ln">186</span>        self.wo = nn.Linear(d_model, d_model)
+<span class="ln">187</span>    
+<span class="ln">188</span>    def forward(
+<span class="ln">189</span>        self,
+<span class="ln">190</span>        query: torch.Tensor,    # (B, L, D)
+<span class="ln">191</span>        key: torch.Tensor,      # (B, S, D)
+<span class="ln">192</span>        value: torch.Tensor,    # (B, S, D)
+<span class="ln">193</span>        causal: bool = True,
+<span class="ln">194</span>    ) -&gt; torch.Tensor:
+<span class="ln">195</span>        B, L, _ = query.shape
+<span class="ln">196</span>        S = key.shape[1]
+<span class="ln">197</span>        
+<span class="ln">198</span>        # Project to Q, K, V
+<span class="ln">199</span>        Q = self.wq(query).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">200</span>        K = self.wk(key).view(B, S, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">201</span>        V = self.wv(value).view(B, S, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">202</span>        
+<span class="ln">203</span>        # FlashAttention
+<span class="ln">204</span>        out = flash_attention_2(
+<span class="ln">205</span>            Q, K, V,
+<span class="ln">206</span>            causal=causal,
+<span class="ln">207</span>            block_size_q=self.block_size_q,
+<span class="ln">208</span>            block_size_k=self.block_size_k,
+<span class="ln">209</span>            dropout=self.dropout,
+<span class="ln">210</span>            training=self.training,
+<span class="ln">211</span>        )
+<span class="ln">212</span>        
+<span class="ln">213</span>        # Combine heads and project
+<span class="ln">214</span>        out = out.transpose(1, 2).contiguous().view(B, L, self.d_model)
+<span class="ln">215</span>        return self.wo(out)</div><div class="annot-expl"><h3>FlashAttention2<span class="annot-kind">class</span></h3><p>Multi-head attention using FlashAttention-2 algorithm.</p><ul class="comment-list"><li>Project to Q, K, V</li><li>FlashAttention</li><li>Combine heads and project</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">165</span>    def __init__(
+<span class="ln">166</span>        self,
+<span class="ln">167</span>        d_model: int,
+<span class="ln">168</span>        n_heads: int,
+<span class="ln">169</span>        dropout: float = 0.0,
+<span class="ln">170</span>        block_size_q: int = 64,
+<span class="ln">171</span>        block_size_k: int = 64,
+<span class="ln">172</span>    ):
+<span class="ln">173</span>        super().__init__()
+<span class="ln">174</span>        assert d_model % n_heads == 0, &quot;d_model must be divisible by n_heads&quot;
+<span class="ln">175</span>        
+<span class="ln">176</span>        self.d_model = d_model
+<span class="ln">177</span>        self.n_heads = n_heads
+<span class="ln">178</span>        self.head_dim = d_model // n_heads
+<span class="ln">179</span>        self.dropout = dropout
+<span class="ln">180</span>        self.block_size_q = block_size_q
+<span class="ln">181</span>        self.block_size_k = block_size_k
+<span class="ln">182</span>        
+<span class="ln">183</span>        self.wq = nn.Linear(d_model, d_model)
+<span class="ln">184</span>        self.wk = nn.Linear(d_model, d_model)
+<span class="ln">185</span>        self.wv = nn.Linear(d_model, d_model)
+<span class="ln">186</span>        self.wo = nn.Linear(d_model, d_model)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">188</span>    def forward(
+<span class="ln">189</span>        self,
+<span class="ln">190</span>        query: torch.Tensor,    # (B, L, D)
+<span class="ln">191</span>        key: torch.Tensor,      # (B, S, D)
+<span class="ln">192</span>        value: torch.Tensor,    # (B, S, D)
+<span class="ln">193</span>        causal: bool = True,
+<span class="ln">194</span>    ) -&gt; torch.Tensor:
+<span class="ln">195</span>        B, L, _ = query.shape
+<span class="ln">196</span>        S = key.shape[1]
+<span class="ln">197</span>        
+<span class="ln">198</span>        # Project to Q, K, V
+<span class="ln">199</span>        Q = self.wq(query).view(B, L, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">200</span>        K = self.wk(key).view(B, S, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">201</span>        V = self.wv(value).view(B, S, self.n_heads, self.head_dim).transpose(1, 2)
+<span class="ln">202</span>        
+<span class="ln">203</span>        # FlashAttention
+<span class="ln">204</span>        out = flash_attention_2(
+<span class="ln">205</span>            Q, K, V,
+<span class="ln">206</span>            causal=causal,
+<span class="ln">207</span>            block_size_q=self.block_size_q,
+<span class="ln">208</span>            block_size_k=self.block_size_k,
+<span class="ln">209</span>            dropout=self.dropout,
+<span class="ln">210</span>            training=self.training,
+<span class="ln">211</span>        )
+<span class="ln">212</span>        
+<span class="ln">213</span>        # Combine heads and project
+<span class="ln">214</span>        out = out.transpose(1, 2).contiguous().view(B, L, self.d_model)
+<span class="ln">215</span>        return self.wo(out)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Project to Q, K, V</li><li>FlashAttention</li><li>Combine heads and project</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">222</span>def verify_flash_attention(
+<span class="ln">223</span>    B: int = 2,
+<span class="ln">224</span>    H: int = 4,
+<span class="ln">225</span>    L: int = 128,
+<span class="ln">226</span>    D: int = 64,
+<span class="ln">227</span>    causal: bool = True,
+<span class="ln">228</span>    block_size_q: int = 32,
+<span class="ln">229</span>    block_size_k: int = 32,
+<span class="ln">230</span>) -&gt; Tuple[torch.Tensor, torch.Tensor, float]:
+<span class="ln">231</span>    &quot;&quot;&quot;
+<span class="ln">232</span>    Verify FlashAttention-2 against standard attention.
+<span class="ln">233</span>    
+<span class="ln">234</span>    Returns:
+<span class="ln">235</span>        flash_out: FlashAttention output
+<span class="ln">236</span>        ref_out: Standard attention output
+<span class="ln">237</span>        max_diff: Maximum absolute difference
+<span class="ln">238</span>    &quot;&quot;&quot;
+<span class="ln">239</span>    torch.manual_seed(42)
+<span class="ln">240</span>    Q = torch.randn(B, H, L, D)
+<span class="ln">241</span>    K = torch.randn(B, H, L, D)
+<span class="ln">242</span>    V = torch.randn(B, H, L, D)
+<span class="ln">243</span>    
+<span class="ln">244</span>    scale = 1.0 / math.sqrt(D)
+<span class="ln">245</span>    
+<span class="ln">246</span>    # Standard attention
+<span class="ln">247</span>    scores = torch.matmul(Q, K.transpose(-2, -1)) * scale
+<span class="ln">248</span>    if causal:
+<span class="ln">249</span>        mask = torch.tril(torch.ones(L, L, dtype=torch.bool))
+<span class="ln">250</span>        scores = scores.masked_fill(~mask, -float(&quot;inf&quot;))
+<span class="ln">251</span>    attn_weights = F.softmax(scores, dim=-1)
+<span class="ln">252</span>    ref_out = torch.matmul(attn_weights, V)
+<span class="ln">253</span>    
+<span class="ln">254</span>    # FlashAttention-2
+<span class="ln">255</span>    flash_out = flash_attention_2(
+<span class="ln">256</span>        Q, K, V, causal=causal, scale=scale,
+<span class="ln">257</span>        block_size_q=block_size_q, block_size_k=block_size_k
+<span class="ln">258</span>    )
+<span class="ln">259</span>    
+<span class="ln">260</span>    max_diff = (flash_out - ref_out).abs().max().item()
+<span class="ln">261</span>    return flash_out, ref_out, max_diff</div><div class="annot-expl"><h3>verify_flash_attention<span class="annot-kind">function</span></h3><p>Verify FlashAttention-2 against standard attention.</p>
+
+<p>Returns:</p>
+<p>    flash_out: FlashAttention output</p>
+<p>    ref_out: Standard attention output</p>
+<p>    max_diff: Maximum absolute difference</p><ul class="comment-list"><li>Standard attention</li><li>FlashAttention-2</li></ul></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>66,048</td>
+      <td>66,048</td>
+      <td>0.58 ms</td>
+      <td>0.57 ms</td>
+      <td>3456 samples/s</td>
+      <td>q,k,v (2,32,128)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</h2>
+
+<p>Implementation of <strong>FlashAttention-2</strong> from the paper:</p>
+<p>&gt; <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a> (Dao, 2023)</p>
+
+<h3>Key Features</h3>
+
+<ul><li><strong>Tiled attention</strong>: Processes Q, K, V in blocks to avoid materializing the full N×N attention matrix</li>
+<li><strong>Online softmax</strong>: Computes exact softmax incrementally across tiles (no approximation)</li>
+<li><strong>O(N) memory</strong>: Memory scales linearly with sequence length instead of quadratically</li>
+<li><strong>Exact attention</strong>: Mathematically identical to standard attention</li>
+<li><strong>Better parallelism</strong>: Improved work partitioning for GPU efficiency</li>
+</ul>
+<h3>Algorithm</h3>
+
+<pre class='md-code'><code>Standard Attention (O(N²) memory):
+  S = Q @ K^T           # N×N matrix (HUGE!)
+  P = softmax(S)
+  O = P @ V
+
+FlashAttention-2 (O(N) memory, tiled):
+  for each Q block Q_i:
+    m = -inf, l = 0, O = 0
+    for each K/V block (K_j, V_j):
+      S_ij = Q_i @ K_j^T / sqrt(d)
+      # Online softmax update:
+      m_new = max(m, max(S_ij))
+      O = O * exp(m - m_new) + exp(S_ij - m_new) @ V_j
+      l = l * exp(m - m_new) + sum(exp(S_ij - m_new))
+      m = m_new
+    O_i = O / l</code></pre>
+
+<h3>Quick Start</h3>
+
+<pre class='md-code'><code>import torch
+from flash_attention_2 import flash_attention_2, FlashAttention2
+
+# Direct function
+Q = torch.randn(2, 4, 128, 64)  # (B, H, L, D)
+K = torch.randn(2, 4, 128, 64)
+V = torch.randn(2, 4, 128, 64)
+
+out = flash_attention_2(Q, K, V, causal=True)
+
+# Module
+attn = FlashAttention2(d_model=256, n_heads=8)
+q = torch.randn(2, 64, 256)  # (B, L, D)
+k = torch.randn(2, 64, 256)
+v = torch.randn(2, 64, 256)
+out = attn(q, k, v)</code></pre>
+
+<h3>Files</h3>
+
+<table class='md-table'><tr><td>File</td><td>Description</td></tr>
+<tr><td><code>flash_attention_2.py</code></td><td>Core implementation (tiled attention + online softmax)</td></tr>
+<tr><td><code>test_flash_attention_2.py</code></td><td>13 tests (correctness, block sizes, gradients)</td></tr>
+<tr><td><code>paper.yaml</code></td><td>Paper metadata</td></tr>
+<tr><td><code>README.md</code></td><td>This documentation</td></tr>
+</table>
+<h3>Running Tests</h3>
+
+<pre class='md-code'><code>cd paper_implementations/12_efficient_compression/flash_attention_2
+pytest test_flash_attention_2.py -v</code></pre>
+
+<h3>Verification</h3>
+
+<p>The implementation is verified against standard attention:</p>
+
+<pre class='md-code'><code>from flash_attention_2 import verify_flash_attention
+
+flash_out, ref_out, max_diff = verify_flash_attention(
+    B=2, H=4, L=128, D=64, causal=True,
+    block_size_q=32, block_size_k=32
+)
+# max_diff &lt; 1e-5 ✓ (mathematically identical)</code></pre>
+
+<h3>Performance Notes</h3>
+
+<p>This PyTorch implementation demonstrates the FlashAttention-2 algorithm (tiling + online softmax) for educational purposes. For production speedups, the actual paper uses custom CUDA kernels (available in <code>flash-attn</code> package).</p>
+
+<p>The key algorithmic benefits demonstrated here:</p>
+<p>1. Memory reduced from O(N²) to O(N × block_size)</p>
+<p>2. Exact computation (verified against standard attention)</p>
+<p>3. Works with arbitrary block sizes</p>
+
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@inproceedings{dao2023flashattention2,
+  title={FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning},
+  author={Dao, Tri},
+  booktitle={International Conference on Learning Representations},
+  year={2024}
+}</code></pre>
+
+<h3>License</h3>
+
+<p>MIT (this implementation)</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>12_efficient_compression/flash_attention_2</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

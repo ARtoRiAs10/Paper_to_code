@@ -1,0 +1,18 @@
+paper:
+  title: "LoRA: Low-Rank Adaptation of Large Language Models"
+  authors: ["Edward J. Hu", "Yelong Shen", "Phillip Wallis", "Zeyuan Allen-Zhu", "Yuanzhi Li", "Shean Wang", "Lu Wang", "Weizhu Chen"]
+  year: 2021
+  venue: "ICLR 2022"
+  arxiv: "2106.09685"
+  doi: ""
+  pivotal_shift: "Parameter-efficient fine-tuning via low-rank decomposition; reduces trainable params by 10000x; enables efficient adaptation of massive models"
+  keywords: [lora, low-rank-adaptation, parameter-efficient-finetuning, peft, transfer-learning]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

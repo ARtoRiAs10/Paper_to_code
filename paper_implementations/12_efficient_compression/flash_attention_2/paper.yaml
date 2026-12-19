@@ -1,0 +1,18 @@
+paper:
+  title: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning"
+  authors: ["Tri Dao"]
+  year: 2023
+  venue: "ICLR 2024"
+  arxiv: "2307.08691"
+  doi: ""
+  pivotal_shift: "IO-aware attention with 2x speedup and better parallelism; tiling + online softmax avoids materializing N×N attention matrix"
+  keywords: [flash-attention, io-aware, tiling, online-softmax, efficient-attention, gpu-kernel]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+
+license: "MIT"

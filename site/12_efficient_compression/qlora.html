@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QLoRA: Efficient Finetuning of Quantized LLMs · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link active" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Efficient AI / Compression / qlora</div>
+<header class="paper-header">
+  <h1>QLoRA: Efficient Finetuning of Quantized LLMs</h1>
+  <div class="authors">Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, Luke Zettlemoyer</div>
+  <div class="paper-meta">
+    <b>2023</b> · ICML 2023 · <a href="https://arxiv.org/abs/2305.14314" target="_blank">arXiv:2305.14314</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">qlora</span><span class="chip">quantization</span><span class="chip">4-bit</span><span class="chip">nf4</span><span class="chip">double-quantization</span><span class="chip">paged-optimizer</span><span class="chip">parameter-efficient-finetuning</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">4-bit quantization + LoRA enables finetuning 65B models on single GPU; NF4 data type + double quantization; paged optimizers</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">NF4 quantization</div><div class="math">$$w_{q}=\arg\min_{v\in\mathcal{Q}_{NF4}} |w-v|,\quad \mathcal{Q}_{NF4}=\{16\text{ quantile levels}\}$$</div></div><div class="eq"><div class="eq-title">Double quantization</div><div class="math">$$y^{FP16}=W^{NF4}\cdot \mathrm{absmax}(W),\quad \mathrm{absmax}^{FP8}=\mathrm{quant}(\mathrm{absmax})$$</div></div><div class="eq"><div class="eq-title">QLoRA forward</div><div class="math">$$h = \mathrm{dequant}(W^{NF4})x + \frac{\alpha}{r}BAx$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/12_efficient_compression/qlora/qlora.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>QLoRA: Efficient Finetuning of Quantized LLMs</p>
+<p>Implementation based on: https://arxiv.org/abs/2305.14314</p>
+
+<p>Key innovations:</p>
+<ul><li>4-bit NormalFloat (NF4) quantization for pre-trained weights</li>
+<li>Double quantization (quantize quantization constants)</li>
+<li>Paged optimizers for memory efficiency</li>
+<li>LoRA adapters on top of frozen 4-bit weights</li>
+<li>Enables finetuning 65B models on single 48GB GPU</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">34</span>def quantize_nf4(
+<span class="ln">35</span>    weight: torch.Tensor,
+<span class="ln">36</span>    block_size: int = 64,
+<span class="ln">37</span>) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+<span class="ln">38</span>    &quot;&quot;&quot;
+<span class="ln">39</span>    Quantize weight to 4-bit NF4.
+<span class="ln">40</span>    
+<span class="ln">41</span>    Args:
+<span class="ln">42</span>        weight: (..., out_features, in_features) or any shape
+<span class="ln">43</span>        block_size: Block size for quantization (default 64)
+<span class="ln">44</span>    
+<span class="ln">45</span>    Returns:
+<span class="ln">46</span>        quantized: uint8 tensor (2 values per byte)
+<span class="ln">47</span>        absmax: scaling factors per block
+<span class="ln">48</span>    &quot;&quot;&quot;
+<span class="ln">49</span>    original_shape = weight.shape
+<span class="ln">50</span>    weight = weight.reshape(-1, block_size)
+<span class="ln">51</span>    
+<span class="ln">52</span>    # Compute absmax per block
+<span class="ln">53</span>    absmax = weight.abs().max(dim=-1, keepdim=True).values  # (num_blocks, 1)
+<span class="ln">54</span>    
+<span class="ln">55</span>    # Normalize to [-1, 1]
+<span class="ln">56</span>    weight_normalized = weight / (absmax + 1e-8)
+<span class="ln">57</span>    
+<span class="ln">58</span>    # Quantize to NF4 values
+<span class="ln">59</span>    # Find closest NF4 value for each element
+<span class="ln">60</span>    diff = weight_normalized.unsqueeze(-1) - NF4_VALUES.to(weight.device)  # (num_blocks, block_size, 16)
+<span class="ln">61</span>    quantized_indices = diff.abs().argmin(dim=-1)  # (num_blocks, block_size)
+<span class="ln">62</span>    
+<span class="ln">63</span>    # Pack 2 4-bit values per byte
+<span class="ln">64</span>    quantized_packed = quantized_indices[:, ::2] | (quantized_indices[:, 1::2] &lt;&lt; 4)
+<span class="ln">65</span>    quantized_packed = quantized_packed.to(torch.uint8)
+<span class="ln">66</span>    
+<span class="ln">67</span>    return quantized_packed, absmax.squeeze(-1)</div><div class="annot-expl"><h3>quantize_nf4<span class="annot-kind">function</span></h3><p>Quantize weight to 4-bit NF4.</p>
+
+<p>Args:</p>
+<p>    weight: (..., out_features, in_features) or any shape</p>
+<p>    block_size: Block size for quantization (default 64)</p>
+
+<p>Returns:</p>
+<p>    quantized: uint8 tensor (2 values per byte)</p>
+<p>    absmax: scaling factors per block</p><ul class="comment-list"><li>Compute absmax per block</li><li>Normalize to [-1, 1]</li><li>Quantize to NF4 values</li><li>Find closest NF4 value for each element</li><li>Pack 2 4-bit values per byte</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">70</span>def dequantize_nf4(
+<span class="ln">71</span>    quantized: torch.Tensor,
+<span class="ln">72</span>    absmax: torch.Tensor,
+<span class="ln">73</span>    block_size: int = 64,
+<span class="ln">74</span>    output_shape: Optional[Tuple[int, ...]] = None,
+<span class="ln">75</span>) -&gt; torch.Tensor:
+<span class="ln">76</span>    &quot;&quot;&quot;
+<span class="ln">77</span>    Dequantize NF4 to float.
+<span class="ln">78</span>    
+<span class="ln">79</span>    Args:
+<span class="ln">80</span>        quantized: Packed uint8 tensor (num_blocks, block_size // 2)
+<span class="ln">81</span>        absmax: Scaling factors (num_blocks,)
+<span class="ln">82</span>        block_size: Block size used during quantization
+<span class="ln">83</span>        output_shape: Original shape to restore
+<span class="ln">84</span>    
+<span class="ln">85</span>    Returns:
+<span class="ln">86</span>        Dequantized weight tensor
+<span class="ln">87</span>    &quot;&quot;&quot;
+<span class="ln">88</span>    device = quantized.device
+<span class="ln">89</span>    
+<span class="ln">90</span>    # Unpack 4-bit values
+<span class="ln">91</span>    low = quantized &amp; 0x0F
+<span class="ln">92</span>    high = (quantized &gt;&gt; 4) &amp; 0x0F
+<span class="ln">93</span>    
+<span class="ln">94</span>    # Interleave
+<span class="ln">95</span>    indices = torch.empty(quantized.shape[0], block_size, dtype=torch.long, device=device)
+<span class="ln">96</span>    indices[:, ::2] = low
+<span class="ln">97</span>    indices[:, 1::2] = high
+<span class="ln">98</span>    
+<span class="ln">99</span>    # Lookup NF4 values
+<span class="ln">100</span>    nf4_vals = NF4_VALUES.to(device)
+<span class="ln">101</span>    dequantized = nf4_vals[indices]  # (num_blocks, block_size)
+<span class="ln">102</span>    
+<span class="ln">103</span>    # Scale by absmax
+<span class="ln">104</span>    dequantized = dequantized * absmax.unsqueeze(-1)
+<span class="ln">105</span>    
+<span class="ln">106</span>    # Restore shape
+<span class="ln">107</span>    if output_shape is not None:
+<span class="ln">108</span>        dequantized = dequantized.reshape(output_shape)
+<span class="ln">109</span>    
+<span class="ln">110</span>    return dequantized</div><div class="annot-expl"><h3>dequantize_nf4<span class="annot-kind">function</span></h3><p>Dequantize NF4 to float.</p>
+
+<p>Args:</p>
+<p>    quantized: Packed uint8 tensor (num_blocks, block_size // 2)</p>
+<p>    absmax: Scaling factors (num_blocks,)</p>
+<p>    block_size: Block size used during quantization</p>
+<p>    output_shape: Original shape to restore</p>
+
+<p>Returns:</p>
+<p>    Dequantized weight tensor</p><ul class="comment-list"><li>Unpack 4-bit values</li><li>Interleave</li><li>Lookup NF4 values</li><li>Scale by absmax</li><li>Restore shape</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">113</span>def double_quantize(
+<span class="ln">114</span>    absmax: torch.Tensor,
+<span class="ln">115</span>    block_size: int = 256,
+<span class="ln">116</span>) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+<span class="ln">117</span>    &quot;&quot;&quot;
+<span class="ln">118</span>    Double quantization: quantize the absmax values themselves.
+<span class="ln">119</span>    
+<span class="ln">120</span>    Args:
+<span class="ln">121</span>        absmax: (num_blocks,) scaling factors
+<span class="ln">122</span>        block_size: Block size for double quantization
+<span class="ln">123</span>    
+<span class="ln">124</span>    Returns:
+<span class="ln">125</span>        quantized_absmax: uint8 quantized absmax
+<span class="ln">126</span>        absmax_absmax: Second-level absmax
+<span class="ln">127</span>    &quot;&quot;&quot;
+<span class="ln">128</span>    # Pad to multiple of block_size
+<span class="ln">129</span>    num_blocks = absmax.shape[0]
+<span class="ln">130</span>    pad_size = (block_size - num_blocks % block_size) % block_size
+<span class="ln">131</span>    if pad_size &gt; 0:
+<span class="ln">132</span>        absmax = torch.cat([absmax, torch.zeros(pad_size, device=absmax.device, dtype=absmax.dtype)])
+<span class="ln">133</span>    
+<span class="ln">134</span>    absmax = absmax.reshape(-1, block_size)
+<span class="ln">135</span>    absmax_absmax = absmax.abs().max(dim=-1, keepdim=True).values
+<span class="ln">136</span>    absmax_normalized = absmax / (absmax_absmax + 1e-8)
+<span class="ln">137</span>    
+<span class="ln">138</span>    # Use 8-bit quantization for absmax (256 values)
+<span class="ln">139</span>    quantized = (absmax_normalized * 255).round().clamp(0, 255).to(torch.uint8)
+<span class="ln">140</span>    
+<span class="ln">141</span>    return quantized.flatten(), absmax_absmax.squeeze(-1)</div><div class="annot-expl"><h3>double_quantize<span class="annot-kind">function</span></h3><p>Double quantization: quantize the absmax values themselves.</p>
+
+<p>Args:</p>
+<p>    absmax: (num_blocks,) scaling factors</p>
+<p>    block_size: Block size for double quantization</p>
+
+<p>Returns:</p>
+<p>    quantized_absmax: uint8 quantized absmax</p>
+<p>    absmax_absmax: Second-level absmax</p><ul class="comment-list"><li>Pad to multiple of block_size</li><li>Use 8-bit quantization for absmax (256 values)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">144</span>def double_dequantize(
+<span class="ln">145</span>    quantized_absmax: torch.Tensor,
+<span class="ln">146</span>    absmax_absmax: torch.Tensor,
+<span class="ln">147</span>    block_size: int = 256,
+<span class="ln">148</span>    original_size: Optional[int] = None,
+<span class="ln">149</span>) -&gt; torch.Tensor:
+<span class="ln">150</span>    &quot;&quot;&quot;Dequantize double-quantized absmax.&quot;&quot;&quot;
+<span class="ln">151</span>    device = quantized_absmax.device
+<span class="ln">152</span>    quantized_absmax = quantized_absmax.reshape(-1, block_size)
+<span class="ln">153</span>    dequantized = quantized_absmax.float() / 255.0
+<span class="ln">154</span>    dequantized = dequantized * absmax_absmax.unsqueeze(-1).to(device)
+<span class="ln">155</span>    dequantized = dequantized.flatten()
+<span class="ln">156</span>    if original_size is not None:
+<span class="ln">157</span>        dequantized = dequantized[:original_size]
+<span class="ln">158</span>    return dequantized</div><div class="annot-expl"><h3>double_dequantize<span class="annot-kind">function</span></h3><p>Dequantize double-quantized absmax.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">166</span>class QLoRAConfig:
+<span class="ln">167</span>    &quot;&quot;&quot;Configuration for QLoRA.&quot;&quot;&quot;
+<span class="ln">168</span>    # LoRA params
+<span class="ln">169</span>    r: int = 8
+<span class="ln">170</span>    alpha: float = 16.0
+<span class="ln">171</span>    dropout: float = 0.0
+<span class="ln">172</span>    target_modules: List[str] = field(default_factory=lambda: [
+<span class="ln">173</span>        &quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;,
+<span class="ln">174</span>        &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;
+<span class="ln">175</span>    ])
+<span class="ln">176</span>    
+<span class="ln">177</span>    # Quantization params
+<span class="ln">178</span>    bits: int = 4
+<span class="ln">179</span>    block_size: int = 64
+<span class="ln">180</span>    double_quant: bool = True
+<span class="ln">181</span>    double_quant_block_size: int = 256
+<span class="ln">182</span>    quant_type: str = &quot;nf4&quot;  # &quot;nf4&quot; or &quot;fp4&quot;
+<span class="ln">183</span>    
+<span class="ln">184</span>    @property
+<span class="ln">185</span>    def scaling(self) -&gt; float:
+<span class="ln">186</span>        return self.alpha / self.r if self.r &gt; 0 else 0.0</div><div class="annot-expl"><h3>QLoRAConfig<span class="annot-kind">class</span></h3><p>Configuration for QLoRA.</p><ul class="comment-list"><li>LoRA params</li><li>Quantization params</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">185</span>    def scaling(self) -&gt; float:
+<span class="ln">186</span>        return self.alpha / self.r if self.r &gt; 0 else 0.0</div><div class="annot-expl"><h3>scaling<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">189</span>class QLoRALinear(nn.Module):
+<span class="ln">190</span>    &quot;&quot;&quot;
+<span class="ln">191</span>    Linear layer with 4-bit quantized base weight + LoRA adapter.
+<span class="ln">192</span>    
+<span class="ln">193</span>    Forward: dequantize(W_4bit) @ x^T + scaling * (x @ A^T @ B^T)
+<span class="ln">194</span>    &quot;&quot;&quot;
+<span class="ln">195</span>    
+<span class="ln">196</span>    def __init__(
+<span class="ln">197</span>        self,
+<span class="ln">198</span>        in_features: int,
+<span class="ln">199</span>        out_features: int,
+<span class="ln">200</span>        config: QLoRAConfig,
+<span class="ln">201</span>        bias: bool = False,
+<span class="ln">202</span>    ):
+<span class="ln">203</span>        super().__init__()
+<span class="ln">204</span>        self.in_features = in_features
+<span class="ln">205</span>        self.out_features = out_features
+<span class="ln">206</span>        self.config = config
+<span class="ln">207</span>        self.block_size = config.block_size
+<span class="ln">208</span>        self.double_quant = config.double_quant
+<span class="ln">209</span>        
+<span class="ln">210</span>        # Quantized weight (stored as uint8)
+<span class="ln">211</span>        num_blocks = (out_features * in_features + self.block_size - 1) // self.block_size
+<span class="ln">212</span>        self.register_buffer(&quot;weight_quantized&quot;, torch.zeros(num_blocks, self.block_size // 2, dtype=torch.uint8))
+<span class="ln">213</span>        self.register_buffer(&quot;weight_absmax&quot;, torch.zeros(num_blocks, dtype=torch.float32))
+<span class="ln">214</span>        
+<span class="ln">215</span>        if config.double_quant:
+<span class="ln">216</span>            num_dq_blocks = (num_blocks + config.double_quant_block_size - 1) // config.double_quant_block_size
+<span class="ln">217</span>            self.register_buffer(&quot;weight_absmax_quantized&quot;, torch.zeros(num_dq_blocks * config.double_quant_block_size // 2, dtype=torch.uint8))
+<span class="ln">218</span>            self.register_buffer(&quot;weight_absmax_absmax&quot;, torch.zeros(num_dq_blocks, dtype=torch.float32))
+<span class="ln">219</span>        
+<span class="ln">220</span>        # LoRA parameters
+<span class="ln">221</span>        if config.r &gt; 0:
+<span class="ln">222</span>            self.lora_A = nn.Parameter(torch.empty(config.r, in_features))
+<span class="ln">223</span>            self.lora_B = nn.Parameter(torch.empty(out_features, config.r))
+<span class="ln">224</span>            self.lora_dropout = nn.Dropout(config.dropout)
+<span class="ln">225</span>        else:
+<span class="ln">226</span>            self.register_parameter(&quot;lora_A&quot;, None)
+<span class="ln">227</span>            self.register_parameter(&quot;lora_B&quot;, None)
+<span class="ln">228</span>            self.lora_dropout = nn.Identity()
+<span class="ln">229</span>        
+<span class="ln">230</span>        if bias:
+<span class="ln">231</span>            self.bias = nn.Parameter(torch.zeros(out_features))
+<span class="ln">232</span>        else:
+<span class="ln">233</span>            self.register_parameter(&quot;bias&quot;, None)
+<span class="ln">234</span>        
+<span class="ln">235</span>        self.reset_parameters()
+<span class="ln">236</span>    
+<span class="ln">237</span>    def reset_parameters(self):
+<span class="ln">238</span>        if self.config.r &gt; 0:
+<span class="ln">239</span>            nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">240</span>            nn.init.zeros_(self.lora_B)
+<span class="ln">241</span>    
+<span class="ln">242</span>    def quantize_weight(self, weight: torch.Tensor):
+<span class="ln">243</span>        &quot;&quot;&quot;Quantize a full-precision weight tensor to 4-bit NF4.&quot;&quot;&quot;
+<span class="ln">244</span>        quantized, absmax = quantize_nf4(weight, self.block_size)
+<span class="ln">245</span>        
+<span class="ln">246</span>        self.weight_quantized.data = quantized
+<span class="ln">247</span>        self.weight_absmax.data = absmax
+<span class="ln">248</span>        
+<span class="ln">249</span>        if self.config.double_quant:
+<span class="ln">250</span>            dq_quantized, dq_absmax = double_quantize(absmax, self.config.double_quant_block_size)
+<span class="ln">251</span>            self.weight_absmax_quantized.data = dq_quantized
+<span class="ln">252</span>            self.weight_absmax_absmax.data = dq_absmax
+<span class="ln">253</span>    
+<span class="ln">254</span>    def get_dequantized_weight(self) -&gt; torch.Tensor:
+<span class="ln">255</span>        &quot;&quot;&quot;Get dequantized weight for forward pass.&quot;&quot;&quot;
+<span class="ln">256</span>        absmax = self.weight_absmax
+<span class="ln">257</span>        
+<span class="ln">258</span>        if self.config.double_quant:
+<span class="ln">259</span>            # Dequantize absmax first
+<span class="ln">260</span>            absmax = double_dequantize(
+<span class="ln">261</span>                self.weight_absmax_quantized,
+<span class="ln">262</span>                self.weight_absmax_absmax,
+<span class="ln">263</span>                self.config.double_quant_block_size,
+<span class="ln">264</span>            )
+<span class="ln">265</span>            # Trim to original size
+<span class="ln">266</span>            absmax = absmax[:self.weight_absmax.shape[0]]
+<span class="ln">267</span>        
+<span class="ln">268</span>        weight = dequantize_nf4(
+<span class="ln">269</span>            self.weight_quantized,
+<span class="ln">270</span>            absmax,
+<span class="ln">271</span>            self.block_size,
+<span class="ln">272</span>            output_shape=(self.out_features, self.in_features)
+<span class="ln">273</span>        )
+<span class="ln">274</span>        return weight
+<span class="ln">275</span>    
+<span class="ln">276</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">277</span>        # Dequantize weight on-the-fly
+<span class="ln">278</span>        weight = self.get_dequantized_weight()
+<span class="ln">279</span>        
+<span class="ln">280</span>        # Base forward
+<span class="ln">281</span>        result = F.linear(x, weight, self.bias)
+<span class="ln">282</span>        
+<span class="ln">283</span>        # LoRA forward
+<span class="ln">284</span>        if self.config.r &gt; 0:
+<span class="ln">285</span>            lora_x = self.lora_dropout(x)
+<span class="ln">286</span>            lora_x = F.linear(lora_x, self.lora_A)
+<span class="ln">287</span>            lora_x = F.linear(lora_x, self.lora_B)
+<span class="ln">288</span>            result = result + lora_x * self.config.scaling
+<span class="ln">289</span>        
+<span class="ln">290</span>        return result
+<span class="ln">291</span>    
+<span class="ln">292</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">293</span>        if self.config.r &gt; 0:
+<span class="ln">294</span>            return self.lora_A.numel() + self.lora_B.numel()
+<span class="ln">295</span>        return 0</div><div class="annot-expl"><h3>QLoRALinear<span class="annot-kind">class</span></h3><p>Linear layer with 4-bit quantized base weight + LoRA adapter.</p>
+
+<p>Forward: dequantize(W_4bit) @ x^T + scaling * (x @ A^T @ B^T)</p><ul class="comment-list"><li>Quantized weight (stored as uint8)</li><li>LoRA parameters</li><li>Dequantize absmax first</li><li>Trim to original size</li><li>Dequantize weight on-the-fly</li><li>Base forward</li><li>LoRA forward</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">196</span>    def __init__(
+<span class="ln">197</span>        self,
+<span class="ln">198</span>        in_features: int,
+<span class="ln">199</span>        out_features: int,
+<span class="ln">200</span>        config: QLoRAConfig,
+<span class="ln">201</span>        bias: bool = False,
+<span class="ln">202</span>    ):
+<span class="ln">203</span>        super().__init__()
+<span class="ln">204</span>        self.in_features = in_features
+<span class="ln">205</span>        self.out_features = out_features
+<span class="ln">206</span>        self.config = config
+<span class="ln">207</span>        self.block_size = config.block_size
+<span class="ln">208</span>        self.double_quant = config.double_quant
+<span class="ln">209</span>        
+<span class="ln">210</span>        # Quantized weight (stored as uint8)
+<span class="ln">211</span>        num_blocks = (out_features * in_features + self.block_size - 1) // self.block_size
+<span class="ln">212</span>        self.register_buffer(&quot;weight_quantized&quot;, torch.zeros(num_blocks, self.block_size // 2, dtype=torch.uint8))
+<span class="ln">213</span>        self.register_buffer(&quot;weight_absmax&quot;, torch.zeros(num_blocks, dtype=torch.float32))
+<span class="ln">214</span>        
+<span class="ln">215</span>        if config.double_quant:
+<span class="ln">216</span>            num_dq_blocks = (num_blocks + config.double_quant_block_size - 1) // config.double_quant_block_size
+<span class="ln">217</span>            self.register_buffer(&quot;weight_absmax_quantized&quot;, torch.zeros(num_dq_blocks * config.double_quant_block_size // 2, dtype=torch.uint8))
+<span class="ln">218</span>            self.register_buffer(&quot;weight_absmax_absmax&quot;, torch.zeros(num_dq_blocks, dtype=torch.float32))
+<span class="ln">219</span>        
+<span class="ln">220</span>        # LoRA parameters
+<span class="ln">221</span>        if config.r &gt; 0:
+<span class="ln">222</span>            self.lora_A = nn.Parameter(torch.empty(config.r, in_features))
+<span class="ln">223</span>            self.lora_B = nn.Parameter(torch.empty(out_features, config.r))
+<span class="ln">224</span>            self.lora_dropout = nn.Dropout(config.dropout)
+<span class="ln">225</span>        else:
+<span class="ln">226</span>            self.register_parameter(&quot;lora_A&quot;, None)
+<span class="ln">227</span>            self.register_parameter(&quot;lora_B&quot;, None)
+<span class="ln">228</span>            self.lora_dropout = nn.Identity()
+<span class="ln">229</span>        
+<span class="ln">230</span>        if bias:
+<span class="ln">231</span>            self.bias = nn.Parameter(torch.zeros(out_features))
+<span class="ln">232</span>        else:
+<span class="ln">233</span>            self.register_parameter(&quot;bias&quot;, None)
+<span class="ln">234</span>        
+<span class="ln">235</span>        self.reset_parameters()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Quantized weight (stored as uint8)</li><li>LoRA parameters</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">237</span>    def reset_parameters(self):
+<span class="ln">238</span>        if self.config.r &gt; 0:
+<span class="ln">239</span>            nn.init.normal_(self.lora_A, mean=0.0, std=0.02)
+<span class="ln">240</span>            nn.init.zeros_(self.lora_B)</div><div class="annot-expl"><h3>reset_parameters<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">242</span>    def quantize_weight(self, weight: torch.Tensor):
+<span class="ln">243</span>        &quot;&quot;&quot;Quantize a full-precision weight tensor to 4-bit NF4.&quot;&quot;&quot;
+<span class="ln">244</span>        quantized, absmax = quantize_nf4(weight, self.block_size)
+<span class="ln">245</span>        
+<span class="ln">246</span>        self.weight_quantized.data = quantized
+<span class="ln">247</span>        self.weight_absmax.data = absmax
+<span class="ln">248</span>        
+<span class="ln">249</span>        if self.config.double_quant:
+<span class="ln">250</span>            dq_quantized, dq_absmax = double_quantize(absmax, self.config.double_quant_block_size)
+<span class="ln">251</span>            self.weight_absmax_quantized.data = dq_quantized
+<span class="ln">252</span>            self.weight_absmax_absmax.data = dq_absmax</div><div class="annot-expl"><h3>quantize_weight<span class="annot-kind">method</span></h3><p>Quantize a full-precision weight tensor to 4-bit NF4.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">254</span>    def get_dequantized_weight(self) -&gt; torch.Tensor:
+<span class="ln">255</span>        &quot;&quot;&quot;Get dequantized weight for forward pass.&quot;&quot;&quot;
+<span class="ln">256</span>        absmax = self.weight_absmax
+<span class="ln">257</span>        
+<span class="ln">258</span>        if self.config.double_quant:
+<span class="ln">259</span>            # Dequantize absmax first
+<span class="ln">260</span>            absmax = double_dequantize(
+<span class="ln">261</span>                self.weight_absmax_quantized,
+<span class="ln">262</span>                self.weight_absmax_absmax,
+<span class="ln">263</span>                self.config.double_quant_block_size,
+<span class="ln">264</span>            )
+<span class="ln">265</span>            # Trim to original size
+<span class="ln">266</span>            absmax = absmax[:self.weight_absmax.shape[0]]
+<span class="ln">267</span>        
+<span class="ln">268</span>        weight = dequantize_nf4(
+<span class="ln">269</span>            self.weight_quantized,
+<span class="ln">270</span>            absmax,
+<span class="ln">271</span>            self.block_size,
+<span class="ln">272</span>            output_shape=(self.out_features, self.in_features)
+<span class="ln">273</span>        )
+<span class="ln">274</span>        return weight</div><div class="annot-expl"><h3>get_dequantized_weight<span class="annot-kind">method</span></h3><p>Get dequantized weight for forward pass.</p><ul class="comment-list"><li>Dequantize absmax first</li><li>Trim to original size</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">276</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">277</span>        # Dequantize weight on-the-fly
+<span class="ln">278</span>        weight = self.get_dequantized_weight()
+<span class="ln">279</span>        
+<span class="ln">280</span>        # Base forward
+<span class="ln">281</span>        result = F.linear(x, weight, self.bias)
+<span class="ln">282</span>        
+<span class="ln">283</span>        # LoRA forward
+<span class="ln">284</span>        if self.config.r &gt; 0:
+<span class="ln">285</span>            lora_x = self.lora_dropout(x)
+<span class="ln">286</span>            lora_x = F.linear(lora_x, self.lora_A)
+<span class="ln">287</span>            lora_x = F.linear(lora_x, self.lora_B)
+<span class="ln">288</span>            result = result + lora_x * self.config.scaling
+<span class="ln">289</span>        
+<span class="ln">290</span>        return result</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Dequantize weight on-the-fly</li><li>Base forward</li><li>LoRA forward</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">292</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">293</span>        if self.config.r &gt; 0:
+<span class="ln">294</span>            return self.lora_A.numel() + self.lora_B.numel()
+<span class="ln">295</span>        return 0</div><div class="annot-expl"><h3>get_trainable_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">302</span>class QLoRAModel(nn.Module):
+<span class="ln">303</span>    &quot;&quot;&quot;Wrapper to apply QLoRA to a pre-trained model.&quot;&quot;&quot;
+<span class="ln">304</span>    
+<span class="ln">305</span>    def __init__(
+<span class="ln">306</span>        self,
+<span class="ln">307</span>        base_model: nn.Module,
+<span class="ln">308</span>        config: QLoRAConfig,
+<span class="ln">309</span>    ):
+<span class="ln">310</span>        super().__init__()
+<span class="ln">311</span>        self.base_model = base_model
+<span class="ln">312</span>        self.config = config
+<span class="ln">313</span>        self.target_modules = config.target_modules
+<span class="ln">314</span>        
+<span class="ln">315</span>        # Replace target modules with QLoRA versions
+<span class="ln">316</span>        self._replace_modules()
+<span class="ln">317</span>    
+<span class="ln">318</span>    def _replace_modules(self):
+<span class="ln">319</span>        for name, module in self.base_model.named_modules():
+<span class="ln">320</span>            if self._is_target_module(name):
+<span class="ln">321</span>                parent = self._get_parent_module(name)
+<span class="ln">322</span>                child_name = name.split(&quot;.&quot;)[-1]
+<span class="ln">323</span>                
+<span class="ln">324</span>                if isinstance(module, nn.Linear):
+<span class="ln">325</span>                    qlora_layer = QLoRALinear(
+<span class="ln">326</span>                        module.in_features,
+<span class="ln">327</span>                        module.out_features,
+<span class="ln">328</span>                        self.config,
+<span class="ln">329</span>                        bias=module.bias is not None,
+<span class="ln">330</span>                    )
+<span class="ln">331</span>                    # Quantize and store the base weight
+<span class="ln">332</span>                    qlora_layer.quantize_weight(module.weight.data.clone())
+<span class="ln">333</span>                    if module.bias is not None:
+<span class="ln">334</span>                        qlora_layer.bias.data = module.bias.data.clone()
+<span class="ln">335</span>                        # Freeze bias by default (LoRA bias=&quot;none&quot;)
+<span class="ln">336</span>                        qlora_layer.bias.requires_grad = False
+<span class="ln">337</span>                    
+<span class="ln">338</span>                    setattr(parent, child_name, qlora_layer)
+<span class="ln">339</span>    
+<span class="ln">340</span>    def _is_target_module(self, name: str) -&gt; bool:
+<span class="ln">341</span>        for target in self.target_modules:
+<span class="ln">342</span>            if target in name:
+<span class="ln">343</span>                return True
+<span class="ln">344</span>        return False
+<span class="ln">345</span>    
+<span class="ln">346</span>    def _get_parent_module(self, name: str) -&gt; nn.Module:
+<span class="ln">347</span>        parts = name.split(&quot;.&quot;)
+<span class="ln">348</span>        parent = self.base_model
+<span class="ln">349</span>        for part in parts[:-1]:
+<span class="ln">350</span>            parent = getattr(parent, part)
+<span class="ln">351</span>        return parent
+<span class="ln">352</span>    
+<span class="ln">353</span>    def forward(self, *args, **kwargs):
+<span class="ln">354</span>        return self.base_model(*args, **kwargs)
+<span class="ln">355</span>    
+<span class="ln">356</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">357</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">358</span>    
+<span class="ln">359</span>    def get_lora_params(self) -&gt; int:
+<span class="ln">360</span>        total = 0
+<span class="ln">361</span>        for module in self.base_model.modules():
+<span class="ln">362</span>            if isinstance(module, QLoRALinear):
+<span class="ln">363</span>                total += module.get_trainable_params()
+<span class="ln">364</span>        return total
+<span class="ln">365</span>    
+<span class="ln">366</span>    def print_trainable_params(self):
+<span class="ln">367</span>        total_params = sum(p.numel() for p in self.parameters())
+<span class="ln">368</span>        trainable_params = self.get_trainable_params()
+<span class="ln">369</span>        lora_params = self.get_lora_params()
+<span class="ln">370</span>        quantized_params = sum(
+<span class="ln">371</span>            m.weight_quantized.numel() 
+<span class="ln">372</span>            for m in self.base_model.modules() 
+<span class="ln">373</span>            if isinstance(m, QLoRALinear)
+<span class="ln">374</span>        )
+<span class="ln">375</span>        
+<span class="ln">376</span>        print(f&quot;Total params: {total_params:,}&quot;)
+<span class="ln">377</span>        print(f&quot;Trainable params: {trainable_params:,}&quot;)
+<span class="ln">378</span>        print(f&quot;LoRA params: {lora_params:,}&quot;)
+<span class="ln">379</span>        print(f&quot;Quantized params (4-bit): {quantized_params:,}&quot;)
+<span class="ln">380</span>        print(f&quot;Trainable %: {100 * trainable_params / total_params:.4f}%&quot;)
+<span class="ln">381</span>        print(f&quot;Memory savings: ~{100 * (1 - quantized_params / 4 / total_params):.1f}% vs FP32&quot;)</div><div class="annot-expl"><h3>QLoRAModel<span class="annot-kind">class</span></h3><p>Wrapper to apply QLoRA to a pre-trained model.</p><ul class="comment-list"><li>Replace target modules with QLoRA versions</li><li>Quantize and store the base weight</li><li>Freeze bias by default (LoRA bias=&quot;none&quot;)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">305</span>    def __init__(
+<span class="ln">306</span>        self,
+<span class="ln">307</span>        base_model: nn.Module,
+<span class="ln">308</span>        config: QLoRAConfig,
+<span class="ln">309</span>    ):
+<span class="ln">310</span>        super().__init__()
+<span class="ln">311</span>        self.base_model = base_model
+<span class="ln">312</span>        self.config = config
+<span class="ln">313</span>        self.target_modules = config.target_modules
+<span class="ln">314</span>        
+<span class="ln">315</span>        # Replace target modules with QLoRA versions
+<span class="ln">316</span>        self._replace_modules()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Replace target modules with QLoRA versions</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">318</span>    def _replace_modules(self):
+<span class="ln">319</span>        for name, module in self.base_model.named_modules():
+<span class="ln">320</span>            if self._is_target_module(name):
+<span class="ln">321</span>                parent = self._get_parent_module(name)
+<span class="ln">322</span>                child_name = name.split(&quot;.&quot;)[-1]
+<span class="ln">323</span>                
+<span class="ln">324</span>                if isinstance(module, nn.Linear):
+<span class="ln">325</span>                    qlora_layer = QLoRALinear(
+<span class="ln">326</span>                        module.in_features,
+<span class="ln">327</span>                        module.out_features,
+<span class="ln">328</span>                        self.config,
+<span class="ln">329</span>                        bias=module.bias is not None,
+<span class="ln">330</span>                    )
+<span class="ln">331</span>                    # Quantize and store the base weight
+<span class="ln">332</span>                    qlora_layer.quantize_weight(module.weight.data.clone())
+<span class="ln">333</span>                    if module.bias is not None:
+<span class="ln">334</span>                        qlora_layer.bias.data = module.bias.data.clone()
+<span class="ln">335</span>                        # Freeze bias by default (LoRA bias=&quot;none&quot;)
+<span class="ln">336</span>                        qlora_layer.bias.requires_grad = False
+<span class="ln">337</span>                    
+<span class="ln">338</span>                    setattr(parent, child_name, qlora_layer)</div><div class="annot-expl"><h3>_replace_modules<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Quantize and store the base weight</li><li>Freeze bias by default (LoRA bias=&quot;none&quot;)</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">340</span>    def _is_target_module(self, name: str) -&gt; bool:
+<span class="ln">341</span>        for target in self.target_modules:
+<span class="ln">342</span>            if target in name:
+<span class="ln">343</span>                return True
+<span class="ln">344</span>        return False</div><div class="annot-expl"><h3>_is_target_module<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">346</span>    def _get_parent_module(self, name: str) -&gt; nn.Module:
+<span class="ln">347</span>        parts = name.split(&quot;.&quot;)
+<span class="ln">348</span>        parent = self.base_model
+<span class="ln">349</span>        for part in parts[:-1]:
+<span class="ln">350</span>            parent = getattr(parent, part)
+<span class="ln">351</span>        return parent</div><div class="annot-expl"><h3>_get_parent_module<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">353</span>    def forward(self, *args, **kwargs):
+<span class="ln">354</span>        return self.base_model(*args, **kwargs)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">356</span>    def get_trainable_params(self) -&gt; int:
+<span class="ln">357</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)</div><div class="annot-expl"><h3>get_trainable_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">359</span>    def get_lora_params(self) -&gt; int:
+<span class="ln">360</span>        total = 0
+<span class="ln">361</span>        for module in self.base_model.modules():
+<span class="ln">362</span>            if isinstance(module, QLoRALinear):
+<span class="ln">363</span>                total += module.get_trainable_params()
+<span class="ln">364</span>        return total</div><div class="annot-expl"><h3>get_lora_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">366</span>    def print_trainable_params(self):
+<span class="ln">367</span>        total_params = sum(p.numel() for p in self.parameters())
+<span class="ln">368</span>        trainable_params = self.get_trainable_params()
+<span class="ln">369</span>        lora_params = self.get_lora_params()
+<span class="ln">370</span>        quantized_params = sum(
+<span class="ln">371</span>            m.weight_quantized.numel() 
+<span class="ln">372</span>            for m in self.base_model.modules() 
+<span class="ln">373</span>            if isinstance(m, QLoRALinear)
+<span class="ln">374</span>        )
+<span class="ln">375</span>        
+<span class="ln">376</span>        print(f&quot;Total params: {total_params:,}&quot;)
+<span class="ln">377</span>        print(f&quot;Trainable params: {trainable_params:,}&quot;)
+<span class="ln">378</span>        print(f&quot;LoRA params: {lora_params:,}&quot;)
+<span class="ln">379</span>        print(f&quot;Quantized params (4-bit): {quantized_params:,}&quot;)
+<span class="ln">380</span>        print(f&quot;Trainable %: {100 * trainable_params / total_params:.4f}%&quot;)
+<span class="ln">381</span>        print(f&quot;Memory savings: ~{100 * (1 - quantized_params / 4 / total_params):.1f}% vs FP32&quot;)</div><div class="annot-expl"><h3>print_trainable_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">388</span>class PagedAdamW(torch.optim.AdamW):
+<span class="ln">389</span>    &quot;&quot;&quot;
+<span class="ln">390</span>    Paged AdamW optimizer for QLoRA.
+<span class="ln">391</span>    
+<span class="ln">392</span>    Uses CPU offloading for optimizer states to reduce GPU memory.
+<span class="ln">393</span>    &quot;&quot;&quot;
+<span class="ln">394</span>    
+<span class="ln">395</span>    def __init__(
+<span class="ln">396</span>        self,
+<span class="ln">397</span>        params,
+<span class="ln">398</span>        lr: float = 1e-3,
+<span class="ln">399</span>        betas: Tuple[float, float] = (0.9, 0.999),
+<span class="ln">400</span>        eps: float = 1e-8,
+<span class="ln">401</span>        weight_decay: float = 0.01,
+<span class="ln">402</span>        page_size: int = 256 * 1024 * 1024,  # 256 MB pages
+<span class="ln">403</span>    ):
+<span class="ln">404</span>        super().__init__(params, lr=lr, betas=betas, eps=eps, weight_decay=weight_decay)
+<span class="ln">405</span>        self.page_size = page_size
+<span class="ln">406</span>        self._cpu_pages = {}
+<span class="ln">407</span>    
+<span class="ln">408</span>    def step(self, closure=None):
+<span class="ln">409</span>        # Move optimizer states to CPU if needed
+<span class="ln">410</span>        self._manage_memory()
+<span class="ln">411</span>        return super().step(closure)
+<span class="ln">412</span>    
+<span class="ln">413</span>    def _manage_memory(self):
+<span class="ln">414</span>        &quot;&quot;&quot;Offload optimizer states to CPU when GPU memory is low.&quot;&quot;&quot;
+<span class="ln">415</span>        if not torch.cuda.is_available():
+<span class="ln">416</span>            return
+<span class="ln">417</span>        
+<span class="ln">418</span>        for group in self.param_groups:
+<span class="ln">419</span>            for p in group[&#x27;params&#x27;]:
+<span class="ln">420</span>                if p.grad is None:
+<span class="ln">421</span>                    continue
+<span class="ln">422</span>                
+<span class="ln">423</span>                state = self.state[p]
+<span class="ln">424</span>                if len(state) == 0:
+<span class="ln">425</span>                    continue
+<span class="ln">426</span>                
+<span class="ln">427</span>                # Check if we should offload
+<span class="ln">428</span>                for key in [&#x27;exp_avg&#x27;, &#x27;exp_avg_sq&#x27;]:
+<span class="ln">429</span>                    if key in state:
+<span class="ln">430</span>                        tensor = state[key]
+<span class="ln">431</span>                        if tensor.is_cuda:
+<span class="ln">432</span>                            # Simple heuristic: offload if GPU memory &gt; 90%
+<span class="ln">433</span>                            allocated = torch.cuda.memory_allocated()
+<span class="ln">434</span>                            reserved = torch.cuda.memory_reserved()
+<span class="ln">435</span>                            if allocated / reserved &gt; 0.9:
+<span class="ln">436</span>                                self._offload_to_cpu(p, key)
+<span class="ln">437</span>    
+<span class="ln">438</span>    def _offload_to_cpu(self, param, key):
+<span class="ln">439</span>        state = self.state[param]
+<span class="ln">440</span>        if key in state and state[key].is_cuda:
+<span class="ln">441</span>            cpu_tensor = state[key].cpu()
+<span class="ln">442</span>            self._cpu_pages[id(param)] = {key: cpu_tensor}
+<span class="ln">443</span>            state[key] = cpu_tensor.pin_memory()</div><div class="annot-expl"><h3>PagedAdamW<span class="annot-kind">class</span></h3><p>Paged AdamW optimizer for QLoRA.</p>
+
+<p>Uses CPU offloading for optimizer states to reduce GPU memory.</p><ul class="comment-list"><li>Move optimizer states to CPU if needed</li><li>Check if we should offload</li><li>Simple heuristic: offload if GPU memory &gt; 90%</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">395</span>    def __init__(
+<span class="ln">396</span>        self,
+<span class="ln">397</span>        params,
+<span class="ln">398</span>        lr: float = 1e-3,
+<span class="ln">399</span>        betas: Tuple[float, float] = (0.9, 0.999),
+<span class="ln">400</span>        eps: float = 1e-8,
+<span class="ln">401</span>        weight_decay: float = 0.01,
+<span class="ln">402</span>        page_size: int = 256 * 1024 * 1024,  # 256 MB pages
+<span class="ln">403</span>    ):
+<span class="ln">404</span>        super().__init__(params, lr=lr, betas=betas, eps=eps, weight_decay=weight_decay)
+<span class="ln">405</span>        self.page_size = page_size
+<span class="ln">406</span>        self._cpu_pages = {}</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">408</span>    def step(self, closure=None):
+<span class="ln">409</span>        # Move optimizer states to CPU if needed
+<span class="ln">410</span>        self._manage_memory()
+<span class="ln">411</span>        return super().step(closure)</div><div class="annot-expl"><h3>step<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Move optimizer states to CPU if needed</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">413</span>    def _manage_memory(self):
+<span class="ln">414</span>        &quot;&quot;&quot;Offload optimizer states to CPU when GPU memory is low.&quot;&quot;&quot;
+<span class="ln">415</span>        if not torch.cuda.is_available():
+<span class="ln">416</span>            return
+<span class="ln">417</span>        
+<span class="ln">418</span>        for group in self.param_groups:
+<span class="ln">419</span>            for p in group[&#x27;params&#x27;]:
+<span class="ln">420</span>                if p.grad is None:
+<span class="ln">421</span>                    continue
+<span class="ln">422</span>                
+<span class="ln">423</span>                state = self.state[p]
+<span class="ln">424</span>                if len(state) == 0:
+<span class="ln">425</span>                    continue
+<span class="ln">426</span>                
+<span class="ln">427</span>                # Check if we should offload
+<span class="ln">428</span>                for key in [&#x27;exp_avg&#x27;, &#x27;exp_avg_sq&#x27;]:
+<span class="ln">429</span>                    if key in state:
+<span class="ln">430</span>                        tensor = state[key]
+<span class="ln">431</span>                        if tensor.is_cuda:
+<span class="ln">432</span>                            # Simple heuristic: offload if GPU memory &gt; 90%
+<span class="ln">433</span>                            allocated = torch.cuda.memory_allocated()
+<span class="ln">434</span>                            reserved = torch.cuda.memory_reserved()
+<span class="ln">435</span>                            if allocated / reserved &gt; 0.9:
+<span class="ln">436</span>                                self._offload_to_cpu(p, key)</div><div class="annot-expl"><h3>_manage_memory<span class="annot-kind">method</span></h3><p>Offload optimizer states to CPU when GPU memory is low.</p><ul class="comment-list"><li>Check if we should offload</li><li>Simple heuristic: offload if GPU memory &gt; 90%</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">438</span>    def _offload_to_cpu(self, param, key):
+<span class="ln">439</span>        state = self.state[param]
+<span class="ln">440</span>        if key in state and state[key].is_cuda:
+<span class="ln">441</span>            cpu_tensor = state[key].cpu()
+<span class="ln">442</span>            self._cpu_pages[id(param)] = {key: cpu_tensor}
+<span class="ln">443</span>            state[key] = cpu_tensor.pin_memory()</div><div class="annot-expl"><h3>_offload_to_cpu<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">450</span>def apply_qlora(
+<span class="ln">451</span>    model: nn.Module,
+<span class="ln">452</span>    r: int = 8,
+<span class="ln">453</span>    alpha: float = 16.0,
+<span class="ln">454</span>    target_modules: Optional[List[str]] = None,
+<span class="ln">455</span>    dropout: float = 0.0,
+<span class="ln">456</span>    bits: int = 4,
+<span class="ln">457</span>    block_size: int = 64,
+<span class="ln">458</span>    double_quant: bool = True,
+<span class="ln">459</span>) -&gt; QLoRAModel:
+<span class="ln">460</span>    &quot;&quot;&quot;Apply QLoRA to a model.&quot;&quot;&quot;
+<span class="ln">461</span>    config = QLoRAConfig(
+<span class="ln">462</span>        r=r,
+<span class="ln">463</span>        alpha=alpha,
+<span class="ln">464</span>        target_modules=target_modules or [
+<span class="ln">465</span>            &quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;,
+<span class="ln">466</span>            &quot;gate_proj&quot;, &quot;up_proj&quot;, &quot;down_proj&quot;
+<span class="ln">467</span>        ],
+<span class="ln">468</span>        dropout=dropout,
+<span class="ln">469</span>        bits=bits,
+<span class="ln">470</span>        block_size=block_size,
+<span class="ln">471</span>        double_quant=double_quant,
+<span class="ln">472</span>    )
+<span class="ln">473</span>    return QLoRAModel(model, config)</div><div class="annot-expl"><h3>apply_qlora<span class="annot-kind">function</span></h3><p>Apply QLoRA to a model.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">476</span>def save_qlora_weights(model: QLoRAModel, path: str):
+<span class="ln">477</span>    &quot;&quot;&quot;Save QLoRA weights (LoRA params + quantized weights metadata).&quot;&quot;&quot;
+<span class="ln">478</span>    state_dict = {}
+<span class="ln">479</span>    for name, param in model.named_parameters():
+<span class="ln">480</span>        if &quot;lora_&quot; in name and param.requires_grad:
+<span class="ln">481</span>            state_dict[name] = param.data
+<span class="ln">482</span>    
+<span class="ln">483</span>    # Also save quantized weight buffers
+<span class="ln">484</span>    for name, module in model.named_modules():
+<span class="ln">485</span>        if isinstance(module, QLoRALinear):
+<span class="ln">486</span>            base_name = name.replace(&quot;base_model.&quot;, &quot;&quot;)
+<span class="ln">487</span>            state_dict[f&quot;{base_name}.weight_quantized&quot;] = module.weight_quantized.data
+<span class="ln">488</span>            state_dict[f&quot;{base_name}.weight_absmax&quot;] = module.weight_absmax.data
+<span class="ln">489</span>            if module.config.double_quant:
+<span class="ln">490</span>                state_dict[f&quot;{base_name}.weight_absmax_quantized&quot;] = module.weight_absmax_quantized.data
+<span class="ln">491</span>                state_dict[f&quot;{base_name}.weight_absmax_absmax&quot;] = module.weight_absmax_absmax.data
+<span class="ln">492</span>    
+<span class="ln">493</span>    torch.save(state_dict, path)</div><div class="annot-expl"><h3>save_qlora_weights<span class="annot-kind">function</span></h3><p>Save QLoRA weights (LoRA params + quantized weights metadata).</p><ul class="comment-list"><li>Also save quantized weight buffers</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">496</span>def load_qlora_weights(model: QLoRAModel, path: str, strict: bool = False):
+<span class="ln">497</span>    &quot;&quot;&quot;Load QLoRA weights.&quot;&quot;&quot;
+<span class="ln">498</span>    state_dict = torch.load(path, map_location=&quot;cpu&quot;)
+<span class="ln">499</span>    model.load_state_dict(state_dict, strict=strict)</div><div class="annot-expl"><h3>load_qlora_weights<span class="annot-kind">function</span></h3><p>Load QLoRA weights.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>3,456</td>
+      <td>3,072</td>
+      <td>0.96 ms</td>
+      <td>0.91 ms</td>
+      <td>2089 samples/s</td>
+      <td>x(2,10,128)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>QLoRA: Efficient Finetuning of Quantized LLMs</h2>
+
+<p>Implementation of <strong>QLoRA</strong> from the paper:</p>
+<p>&gt; <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a> (Dettmers et al., 2023)</p>
+
+<h3>Key Features</h3>
+
+<ul><li><strong>4-bit NormalFloat (NF4)</strong>: Information-theoretically optimal 4-bit quantization for normally distributed weights</li>
+<li><strong>Double Quantization</strong>: Quantizes the quantization constants themselves (~0.4 bits/param savings)</li>
+<li><strong>Paged Optimizers</strong>: CPU offloading for optimizer states to handle memory spikes</li>
+<li><strong>LoRA on 4-bit weights</strong>: Trains only low-rank adapters on frozen quantized weights</li>
+<li><strong>Single GPU 65B</strong>: Enables finetuning 65B models on a single 48GB GPU</li>
+</ul>
+<h3>Architecture</h3>
+
+<pre class='md-code'><code>QLoRA = 4-bit Quantized Base + LoRA Adapters
+
+┌─────────────────────────────────────────┐
+│  Input x                                │
+└──────────────┬──────────────────────────┘
+               ▼
+┌──────────────────────────┐    ┌─────────────────┐
+│  4-bit NF4 Weight        │    │  LoRA Adapter   │
+│  (frozen, quantized)     │    │  (trainable)    │
+│  W_q = quantize(W₀)      │    │  x @ A^T @ B^T  │
+└──────────┬───────────────┘    └────────┬────────┘
+           │                             │
+           ▼                             ▼
+      dequantize (on-the-fly)      × scaling (α/r)
+           │                             │
+           └──────────┬──────────────────┘
+                      ▼
+                 ┌─────────┐
+                 │   ADD   │
+                 └────┬────┘
+                      ▼
+                 Output</code></pre>
+
+<h3>Quick Start</h3>
+
+<pre class='md-code'><code>import torch
+import torch.nn as nn
+from qlora import QLoRAConfig, QLoRAModel, apply_qlora
+
+# Create a model
+model = nn.Sequential(
+    nn.Linear(256, 512),
+    nn.ReLU(),
+    nn.Linear(512, 256),
+)
+
+# Apply QLoRA (4-bit quantization + LoRA)
+qlora_model = apply_qlora(
+    model,
+    r=4,           # LoRA rank
+    alpha=8,       # LoRA scaling
+    bits=4,        # 4-bit quantization
+    block_size=64, # NF4 block size
+    double_quant=True,
+)
+
+# Train only LoRA params
+optimizer = torch.optim.AdamW(
+    [p for p in qlora_model.parameters() if p.requires_grad],
+    lr=1e-4
+)
+
+x = torch.randn(2, 10, 256)
+out = qlora_model(x)
+
+# Save only LoRA + quantized weights
+from qlora import save_qlora_weights, load_qlora_weights
+save_qlora_weights(qlora_model, &quot;qlora_model.pt&quot;)</code></pre>
+
+<h3>Files</h3>
+
+<table class='md-table'><tr><td>File</td><td>Description</td></tr>
+<tr><td><code>qlora.py</code></td><td>Main implementation (NF4, double quant, QLoRALinear, QLoRAModel)</td></tr>
+<tr><td><code>test_qlora.py</code></td><td>15 unit &amp; integration tests</td></tr>
+<tr><td><code>paper.yaml</code></td><td>Paper metadata</td></tr>
+<tr><td><code>README.md</code></td><td>This documentation</td></tr>
+</table>
+<h3>Running Tests</h3>
+
+<pre class='md-code'><code>cd paper_implementations/12_efficient_compression/qlora
+pytest test_qlora.py -v</code></pre>
+
+<h3>Key Concepts</h3>
+
+<h4>NF4 Quantization</h4>
+<p>NormalFloat4 assumes weights are normally distributed (mean 0, std σ). Instead of uniform quantization, it uses 16 quantile values:</p>
+<pre class='md-code'><code>NF4_VALUES = [-1.0, -0.696, -0.525, -0.395, -0.284, -0.185, -0.091, 0.0,
+               0.080,  0.161,  0.246,  0.338,  0.441,  0.563,  0.723, 1.0]</code></pre>
+<p>Each value is stored in 4 bits, packed 2 per byte.</p>
+
+<h4>Double Quantization</h4>
+<p>Instead of storing FP32 absmax values (32 bits per 64 weights), QLoRA quantizes absmax to 8 bits, saving ~0.4 bits/parameter. For a 65B model, that&#x27;s ~3GB saved.</p>
+
+<h4>Memory Savings</h4>
+<table class='md-table'><tr><td>Model</td><td>FP16</td><td>QLoRA (4-bit)</td></tr>
+<tr><td>LLaMA 7B</td><td>13 GB</td><td>3.5 GB</td></tr>
+<tr><td>LLaMA 13B</td><td>26 GB</td><td>6.5 GB</td></tr>
+<tr><td>LLaMA 65B</td><td>130 GB</td><td>33 GB</td></tr>
+</table>
+<h3>Citation</h3>
+
+<pre class='md-code'><code>@inproceedings{dettmers2023qlora,
+  title={QLoRA: Efficient Finetuning of Quantized LLMs},
+  author={Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2023}
+}</code></pre>
+
+<h3>License</h3>
+
+<p>MIT (this implementation)</p></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>12_efficient_compression/qlora</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,3 +1,10 @@
+import torch
+import torch.nn as nn
+
+from config import BertConfig
+from embeddings import BertEmbeddings
+from encoder import BertEncoderLayer
+
 class BertModel(nn.Module):
     def __init__(self, config):
         super().__init__()
@@ -16,3 +23,16 @@ class BertModel(nn.Module):
             hidden_states = layer(hidden_states, attention_mask)
             
         return hidden_states
+
+def build_model(config=None):
+    """Factory for a small BERT model (smoke)."""
+    if config is None:
+        config = BertConfig(
+            vocab_size=1000,
+            hidden_size=128,
+            num_hidden_layers=2,
+            num_attention_heads=4,
+            intermediate_size=256,
+            max_position_embeddings=64,
+        )
+    return BertModel(config)

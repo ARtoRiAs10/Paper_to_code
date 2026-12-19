@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lack of A Priori Distinctions Between Learning Algorithms · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link active" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Theory &amp; Analysis / no_free_lunch</div>
+<header class="paper-header">
+  <h1>The Lack of A Priori Distinctions Between Learning Algorithms</h1>
+  <div class="authors">David H. Wolpert</div>
+  <div class="paper-meta">
+    <b>1996</b> · Neural Computation
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">no-free-lunch</span><span class="chip">optimization</span><span class="chip">meta-learning</span><span class="chip">algorithm-selection</span><span class="chip">theoretical-ml</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Proved the No Free Lunch theorems: no single ML algorithm is universally best across all problems</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/17_theory_analysis/no_free_lunch/main.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">1</span>
+<span class="ln">2</span>import pandas as pd
+<span class="ln">3</span>from algorithms.decision_tree import DecisionTree
+<span class="ln">4</span>from algorithms.knn import KNN
+<span class="ln">5</span>
+<span class="ln">6</span># Load datasets
+<span class="ln">7</span>X1 = pd.read_csv(&quot;data/dataset1.csv&quot;)
+<span class="ln">8</span>y1 = pd.read_csv(&quot;data/dataset1_labels.csv&quot;).squeeze()
+<span class="ln">9</span>X2 = pd.read_csv(&quot;data/dataset2.csv&quot;)
+<span class="ln">10</span>y2 = pd.read_csv(&quot;data/dataset2_labels.csv&quot;).squeeze()
+<span class="ln">11</span>
+<span class="ln">12</span># Initialize algorithms
+<span class="ln">13</span>dt = DecisionTree()
+<span class="ln">14</span>knn = KNN()
+<span class="ln">15</span>
+<span class="ln">16</span># Train and evaluate on dataset 1
+<span class="ln">17</span>dt.train(X1, y1)
+<span class="ln">18</span>knn.train(X1, y1)
+<span class="ln">19</span>dt_acc1 = dt.evaluate(X1, y1)
+<span class="ln">20</span>knn_acc1 = knn.evaluate(X1, y1)
+<span class="ln">21</span>
+<span class="ln">22</span># Train and evaluate on dataset 2
+<span class="ln">23</span>dt.train(X2, y2)
+<span class="ln">24</span>knn.train(X2, y2)
+<span class="ln">25</span>dt_acc2 = dt.evaluate(X2, y2)
+<span class="ln">26</span>knn_acc2 = knn.evaluate(X2, y2)
+<span class="ln">27</span>
+<span class="ln">28</span># Print results
+<span class="ln">29</span>print(&quot;Dataset 1 Results:&quot;)
+<span class="ln">30</span>print(f&quot;Decision Tree Accuracy: {dt_acc1:.2f}&quot;)
+<span class="ln">31</span>print(f&quot;KNN Accuracy: {knn_acc1:.2f}&quot;)
+<span class="ln">32</span>
+<span class="ln">33</span>print(&quot;\nDataset 2 Results:&quot;)
+<span class="ln">34</span>print(f&quot;Decision Tree Accuracy: {dt_acc2:.2f}&quot;)
+<span class="ln">35</span>print(f&quot;KNN Accuracy: {knn_acc2:.2f}&quot;)</div><div class="annot-expl"><h3>main.py<span class="annot-kind">code</span></h3><p>Implementation block.</p></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>17_theory_analysis/no_free_lunch</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

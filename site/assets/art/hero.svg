@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Paper to Code — isometric 3D neural network artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e1b"/>
+      <stop offset="0.55" stop-color="#12162b"/>
+      <stop offset="1" stop-color="#1a1338"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.2" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#7aa2ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7aa2ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.85" r="0.8">
+      <stop offset="0" stop-color="#9b7aff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#9b7aff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="block" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b5bff"/>
+      <stop offset="1" stop-color="#8f5bff"/>
+    </linearGradient>
+    <linearGradient id="block2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20c6a5"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="block3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7ab6"/>
+      <stop offset="1" stop-color="#9b7aff"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <pattern id="grid" width="46" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 26 L23 13 L46 26 L23 39 Z" fill="none" stroke="#2a2f49" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="420" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="22" fill="url(#glowA)"/>
+  <rect width="1200" height="420" rx="22" fill="url(#glowB)"/>
+  <!-- isometric floor -->
+  <g opacity="0.6">
+    <path d="M40 320 L520 120 L1160 300 L680 410 Z" fill="url(#grid)"/>
+  </g>
+
+  <!-- 3D back layer (faded) -->
+  <g opacity="0.35" filter="url(#soft)">
+    <path d="M330 150 L470 86 L610 150 L610 230 L470 294 L330 230 Z" fill="#3b5bff"/>
+    <path d="M560 110 L700 46 L840 110 L840 190 L700 254 L560 190 Z" fill="#9b7aff"/>
+  </g>
+
+  <!-- Torus-like orbit ring -->
+  <ellipse cx="610" cy="230" rx="430" ry="118" fill="none" stroke="#7aa2ff" stroke-width="2" opacity="0.25" transform="rotate(-7 610 230)"/>
+  <ellipse cx="610" cy="230" rx="360" ry="92" fill="none" stroke="#9b7aff" stroke-width="2" opacity="0.22" transform="rotate(9 610 230)"/>
+
+  <!-- glowing connections between stacked blocks -->
+  <g stroke-width="2.2" fill="none" opacity="0.85">
+    <path d="M280 232 C380 196, 430 176, 520 176" stroke="#7aa2ff"/>
+    <path d="M300 262 C400 236, 430 216, 520 216" stroke="#7aa2ff" opacity="0.7"/>
+    <path d="M300 292 C400 286, 450 256, 520 256" stroke="#9b7aff" opacity="0.6"/>
+    <path d="M680 176 C780 176, 820 196, 930 226" stroke="#ff7ab6" opacity="0.75"/>
+    <path d="M680 216 C780 216, 810 236, 930 256" stroke="#9b7aff" opacity="0.75"/>
+    <path d="M680 256 C780 256, 800 276, 930 286" stroke="#20c6a5" opacity="0.65"/>
+  </g>
+
+  <!-- Layer 1: three stacked neural blocks -->
+  <g filter="url(#shadow)">
+    <!-- bottom block -->
+    <path d="M360 232 L470 184 L580 232 L580 292 L470 340 L360 292 Z" fill="#1c2140" stroke="#3b5bff" stroke-width="1.6"/>
+    <path d="M360 232 L470 280 L580 232 L580 292 L470 340 L360 292 Z" fill="url(#block)" opacity="0.55"/>
+    <path d="M470 184 L580 232 L470 280 L360 232 Z" fill="#7aa2ff" opacity="0.35"/>
+    <!-- middle block offset up -->
+    <path d="M380 176 L490 128 L600 176 L600 236 L490 284 L380 236 Z" fill="#1c2140" stroke="#9b7aff" stroke-width="1.6"/>
+    <path d="M380 176 L490 224 L600 176 L600 236 L490 284 L380 236 Z" fill="url(#block2)" opacity="0.5"/>
+    <path d="M490 128 L600 176 L490 224 L380 176 Z" fill="#20c6a5" opacity="0.38"/>
+    <!-- top block -->
+    <path d="M400 120 L510 72 L620 120 L620 180 L510 228 L400 180 Z" fill="#1c2140" stroke="#ff7ab6" stroke-width="1.6"/>
+    <path d="M400 120 L510 168 L620 120 L620 180 L510 228 L400 180 Z" fill="url(#block3)" opacity="0.5"/>
+    <path d="M510 72 L620 120 L510 168 L400 120 Z" fill="#ff7ab6" opacity="0.35"/>
+  </g>
+
+  <!-- Layer 2: right-side stack (attention / MoE) -->
+  <g filter="url(#shadow)">
+    <path d="M730 190 L840 142 L950 190 L950 250 L840 298 L730 250 Z" fill="#1c2140" stroke="#3b82f6" stroke-width="1.6"/>
+    <path d="M730 190 L840 238 L950 190 L950 250 L840 298 L730 250 Z" fill="url(#block2)" opacity="0.45"/>
+    <path d="M840 142 L950 190 L840 238 L730 190 Z" fill="#7aa2ff" opacity="0.32"/>
+
+    <path d="M750 130 L860 82 L970 130 L970 190 L860 238 L750 190 Z" fill="#1c2140" stroke="#9b7aff" stroke-width="1.6"/>
+    <path d="M750 130 L860 178 L970 130 L970 190 L860 238 L750 190 Z" fill="url(#block)" opacity="0.45"/>
+    <path d="M860 82 L970 130 L860 178 L750 130 Z" fill="#9b7aff" opacity="0.35"/>
+  </g>
+
+  <!-- glowing nodes / parameters -->
+  <g>
+    <circle cx="280" cy="232" r="6" fill="#7aa2ff"/>
+    <circle cx="280" cy="232" r="14" fill="#7aa2ff" opacity="0.25"/>
+    <circle cx="280" cy="262" r="5" fill="#9b7aff"/>
+    <circle cx="280" cy="292" r="5" fill="#20c6a5"/>
+    <circle cx="980" cy="232" r="6" fill="#ff7ab6"/>
+    <circle cx="980" cy="232" r="14" fill="#ff7ab6" opacity="0.22"/>
+    <circle cx="980" cy="262" r="5" fill="#9b7aff"/>
+    <circle cx="980" cy="292" r="5" fill="#20c6a5"/>
+    <!-- floating particles -->
+    <circle cx="180" cy="120" r="2.5" fill="#7aa2ff" opacity="0.8"/>
+    <circle cx="240" cy="90" r="2" fill="#9b7aff" opacity="0.7"/>
+    <circle cx="1050" cy="110" r="2.5" fill="#ff7ab6" opacity="0.8"/>
+    <circle cx="1100" cy="160" r="2" fill="#20c6a5" opacity="0.7"/>
+    <circle cx="150" cy="330" r="2" fill="#7aa2ff" opacity="0.5"/>
+    <circle cx="1060" cy="350" r="2" fill="#9b7aff" opacity="0.5"/>
+  </g>
+
+  <!-- title mark -->
+  <g>
+    <rect x="64" y="54" width="46" height="46" rx="12" fill="#171a2b" stroke="#2a2f49"/>
+    <path d="M78 84 l8-9 6 5 10-12" fill="none" stroke="#5ccaa9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="102" cy="68" r="3.5" fill="#5ccaa9"/>
+    <text x="126" y="72" font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#e6e8f0">Paper to Code</text>
+    <text x="126" y="94" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" fill="#9aa3b8">Annotated implementations · papers → runnable code</text>
+  </g>
+</svg>

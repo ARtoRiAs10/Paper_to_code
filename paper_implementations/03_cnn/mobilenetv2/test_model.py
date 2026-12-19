@@ -16,7 +16,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 
 from config import get_config, Config
-from model import {{MODEL_CLASS}, build_model
+from model import MobileNetV2, build_model
 
 
 # ============================================================
@@ -29,7 +29,7 @@ def smoke_config() -> Config:
 
 
 @pytest.fixture(scope="module")
-def model(smoke_config: Config) -> Mobilenetv2:
+def model(smoke_config: Config) -> MobileNetV2:
     torch.manual_seed(smoke_config.seed)
     return build_model(smoke_config)
 
@@ -46,18 +46,18 @@ def device(smoke_config: Config) -> torch.device:
 class TestModelBasics:
     """Basic model structure tests."""
 
-    def test_model_instantiation(self, model: Mobilenetv2):
+    def test_model_instantiation(self, model: MobileNetV2):
         """Model can be instantiated without error."""
         assert model is not None
         assert isinstance(model, nn.Module)
 
-    def test_parameter_count(self, model: Mobilenetv2):
+    def test_parameter_count(self, model: MobileNetV2):
         """Model has reasonable parameter count (>0)."""
         n_params = model.get_num_params()
         assert n_params > 0, "Model should have parameters"
         print(f"Model parameters: {n_params:,}")
 
-    def test_model_on_cpu(self, model: Mobilenetv2):
+    def test_model_on_cpu(self, model: MobileNetV2):
         """Model parameters are on CPU by default."""
         for p in model.parameters():
             assert p.device.type == "cpu"
@@ -66,7 +66,7 @@ class TestModelBasics:
 class TestForwardPass:
     """Forward pass shape and dtype tests."""
 
-    def test_forward_shape(self, model: Mobilenetv2, smoke_config: Config, device: torch.device):
+    def test_forward_shape(self, model: MobileNetV2, smoke_config: Config, device: torch.device):
         """Forward pass produces expected output shape."""
         model = model.to(device)
         model.eval()
@@ -74,7 +74,7 @@ class TestForwardPass:
         # Create dummy input matching expected input shape
         # REPLACE: adjust input shape for your model
         batch_size = smoke_config.batch_size
-        x = torch.randn(batch_size, 10, device=device)
+        x = torch.randn(batch_size, 3, 32, 32, device=device)
 
         with torch.no_grad():
             y = model(x)
@@ -83,23 +83,23 @@ class TestForwardPass:
         assert y.shape[0] == batch_size, f"Batch dim mismatch: {y.shape[0]} != {batch_size}"
         assert y.dim() >= 1, "Output should have at least 1 dimension"
 
-    def test_forward_dtype(self, model: Mobilenetv2, smoke_config: Config, device: torch.device):
+    def test_forward_dtype(self, model: MobileNetV2, smoke_config: Config, device: torch.device):
         """Output dtype matches model dtype."""
         model = model.to(device)
         model.eval()
 
-        x = torch.randn(smoke_config.batch_size, 10, device=device, dtype=torch.float32)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device, dtype=torch.float32)
         with torch.no_grad():
             y = model(x)
 
         assert y.dtype == torch.float32
 
-    def test_forward_no_nan(self, model: Mobilenetv2, smoke_config: Config, device: torch.device):
+    def test_forward_no_nan(self, model: MobileNetV2, smoke_config: Config, device: torch.device):
         """Forward pass does not produce NaN."""
         model = model.to(device)
         model.eval()
 
-        x = torch.randn(smoke_config.batch_size, 10, device=device)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device)
         with torch.no_grad():
             y = model(x)
 
@@ -110,12 +110,12 @@ class TestForwardPass:
 class TestTrainingBasics:
     """Basic training capability tests."""
 
-    def test_backward_pass(self, model: Mobilenetv2, smoke_config: Config, device: torch.device):
+    def test_backward_pass(self, model: MobileNetV2, smoke_config: Config, device: torch.device):
         """Gradients flow correctly through the model."""
         model = model.to(device)
         model.train()
 
-        x = torch.randn(smoke_config.batch_size, 10, device=device, requires_grad=False)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device, requires_grad=False)
         target = torch.randint(0, 10, (smoke_config.batch_size,), device=device)
 
         output = model(x)
@@ -131,13 +131,13 @@ class TestTrainingBasics:
                 assert not torch.isinf(param.grad).any(), f"Inf gradient in {name}"
         assert has_grad, "No gradients computed"
 
-    def test_optimizer_step(self, model: Mobilenetv2, smoke_config: Config, device: torch.device):
+    def test_optimizer_step(self, model: MobileNetV2, smoke_config: Config, device: torch.device):
         """Optimizer step updates parameters."""
         model = model.to(device)
         model.train()
 
         optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
-        x = torch.randn(smoke_config.batch_size, 10, device=device)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device)
         target = torch.randint(0, 10, (smoke_config.batch_size,), device=device)
 
         # Capture initial params
@@ -168,7 +168,7 @@ class TestDeterminism:
         torch.manual_seed(smoke_config.seed)
         model_b = build_model(smoke_config).to(device).eval()
 
-        x = torch.randn(smoke_config.batch_size, 10, device=device)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device)
 
         with torch.no_grad():
             out_a = model_a(x)
@@ -186,16 +186,18 @@ class TestDeterminism:
         model_b = build_model(smoke_config).to(device).train()
         opt_b = torch.optim.AdamW(model_b.parameters(), lr=1e-3)
 
-        x = torch.randn(smoke_config.batch_size, 10, device=device)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device)
         target = torch.randint(0, 10, (smoke_config.batch_size,), device=device)
 
-        # Step A
+        # Step A (reseed so dropout masks match)
+        torch.manual_seed(1234)
         out_a = model_a(x)
         loss_a = nn.CrossEntropyLoss()(out_a, target)
         loss_a.backward()
         opt_a.step()
 
         # Step B
+        torch.manual_seed(1234)
         out_b = model_b(x)
         loss_b = nn.CrossEntropyLoss()(out_b, target)
         loss_b.backward()
@@ -220,7 +222,7 @@ class TestOverfitOneBatch:
         criterion = nn.CrossEntropyLoss()
 
         # Single fixed batch
-        x = torch.randn(config.batch_size, 10, device=device)
+        x = torch.randn(config.batch_size, 3, 32, 32, device=device)
         target = torch.randint(0, 10, (config.batch_size,), device=device)
 
         initial_loss = None
@@ -245,7 +247,7 @@ class TestOverfitOneBatch:
 class TestModelIO:
     """Checkpoint save/load tests."""
 
-    def test_save_load_checkpoint(self, model: Mobilenetv2, smoke_config: Config, device: torch.device, tmp_path):
+    def test_save_load_checkpoint(self, model: MobileNetV2, smoke_config: Config, device: torch.device, tmp_path):
         """Model can be saved and loaded identically."""
         model = model.to(device)
 
@@ -265,7 +267,7 @@ class TestModelIO:
         # Compare outputs
         model.eval()
         model2.eval()
-        x = torch.randn(smoke_config.batch_size, 10, device=device)
+        x = torch.randn(smoke_config.batch_size, 3, 32, 32, device=device)
         with torch.no_grad():
             out1 = model(x)
             out2 = model2(x)

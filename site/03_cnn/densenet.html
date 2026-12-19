@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Title · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link active" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / CNN Architectures / densenet</div>
+<header class="paper-header">
+  <h1>Paper Title</h1>
+  <div class="authors">Author One, Author Two</div>
+  <div class="paper-meta">
+    <b>2024</b> · Conference/Journal · <a href="https://arxiv.org/abs/xxxx.xxxxx" target="_blank">arXiv:xxxx.xxxxx</a>
+    · <span class="badge planned">planned</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">field</span><span class="chip">subfield</span><span class="chip">key-technique</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">One-sentence description of why this paper matters</div>
+</section>
+
+<section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">Dense connectivity</div><div class="math">$$x_l = H_l([x_0,x_1,\dots,x_{l-1}])$$</div></div><div class="eq"><div class="eq-title">Bottleneck-dense-transition</div><div class="math">$$H_l = \text{BN-ReLU-Conv}(3\!\times\!3)\circ\text{BN-ReLU-Conv}(1\!\times\!1)$$</div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/03_cnn/densenet/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Densely Connected Convolutional Networks — 2017</p>
+
+<p>Reference: arXiv:1608.06993</p>
+<p>Paper: &quot;Densely Connected Convolutional Networks&quot;</p>
+<p>Authors: Gao Huang, Zhuang Liu, Laurens van der Maaten, Kilian Q. Weinberger</p>
+<p>Venue: CVPR 2017</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">16</span>class _DenseLayer(nn.Module):
+<span class="ln">17</span>    &quot;&quot;&quot;DenseNet layer: BN -&gt; ReLU -&gt; 1x1 Conv -&gt; BN -&gt; ReLU -&gt; 3x3 Conv.&quot;&quot;&quot;
+<span class="ln">18</span>
+<span class="ln">19</span>    def __init__(
+<span class="ln">20</span>        self,
+<span class="ln">21</span>        num_input_features: int,
+<span class="ln">22</span>        growth_rate: int,
+<span class="ln">23</span>        bn_size: int,
+<span class="ln">24</span>        drop_rate: float,
+<span class="ln">25</span>        memory_efficient: bool = False,
+<span class="ln">26</span>    ):
+<span class="ln">27</span>        super().__init__()
+<span class="ln">28</span>        self.norm1 = nn.BatchNorm2d(num_input_features)
+<span class="ln">29</span>        self.relu1 = nn.ReLU(inplace=True)
+<span class="ln">30</span>        self.conv1 = nn.Conv2d(
+<span class="ln">31</span>            num_input_features, bn_size * growth_rate,
+<span class="ln">32</span>            kernel_size=1, stride=1, bias=False
+<span class="ln">33</span>        )
+<span class="ln">34</span>        self.norm2 = nn.BatchNorm2d(bn_size * growth_rate)
+<span class="ln">35</span>        self.relu2 = nn.ReLU(inplace=True)
+<span class="ln">36</span>        self.conv2 = nn.Conv2d(
+<span class="ln">37</span>            bn_size * growth_rate, growth_rate,
+<span class="ln">38</span>            kernel_size=3, stride=1, padding=1, bias=False
+<span class="ln">39</span>        )
+<span class="ln">40</span>        self.drop_rate = float(drop_rate)
+<span class="ln">41</span>        self.memory_efficient = memory_efficient
+<span class="ln">42</span>
+<span class="ln">43</span>    def forward(self, *prev_features):
+<span class="ln">44</span>        # Concatenate all previous features
+<span class="ln">45</span>        x = torch.cat(prev_features, 1)
+<span class="ln">46</span>
+<span class="ln">47</span>        # Bottleneck: 1x1 conv
+<span class="ln">48</span>        x = self.norm1(x)
+<span class="ln">49</span>        x = self.relu1(x)
+<span class="ln">50</span>        x = self.conv1(x)
+<span class="ln">51</span>
+<span class="ln">52</span>        # 3x3 conv
+<span class="ln">53</span>        x = self.norm2(x)
+<span class="ln">54</span>        x = self.relu2(x)
+<span class="ln">55</span>        x = self.conv2(x)
+<span class="ln">56</span>
+<span class="ln">57</span>        if self.drop_rate &gt; 0:
+<span class="ln">58</span>            x = nn.functional.dropout(x, p=self.drop_rate, training=self.training)
+<span class="ln">59</span>
+<span class="ln">60</span>        return x</div><div class="annot-expl"><h3>_DenseLayer<span class="annot-kind">class</span></h3><p>DenseNet layer: BN -&gt; ReLU -&gt; 1x1 Conv -&gt; BN -&gt; ReLU -&gt; 3x3 Conv.</p><ul class="comment-list"><li>Concatenate all previous features</li><li>Bottleneck: 1x1 conv</li><li>3x3 conv</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">19</span>    def __init__(
+<span class="ln">20</span>        self,
+<span class="ln">21</span>        num_input_features: int,
+<span class="ln">22</span>        growth_rate: int,
+<span class="ln">23</span>        bn_size: int,
+<span class="ln">24</span>        drop_rate: float,
+<span class="ln">25</span>        memory_efficient: bool = False,
+<span class="ln">26</span>    ):
+<span class="ln">27</span>        super().__init__()
+<span class="ln">28</span>        self.norm1 = nn.BatchNorm2d(num_input_features)
+<span class="ln">29</span>        self.relu1 = nn.ReLU(inplace=True)
+<span class="ln">30</span>        self.conv1 = nn.Conv2d(
+<span class="ln">31</span>            num_input_features, bn_size * growth_rate,
+<span class="ln">32</span>            kernel_size=1, stride=1, bias=False
+<span class="ln">33</span>        )
+<span class="ln">34</span>        self.norm2 = nn.BatchNorm2d(bn_size * growth_rate)
+<span class="ln">35</span>        self.relu2 = nn.ReLU(inplace=True)
+<span class="ln">36</span>        self.conv2 = nn.Conv2d(
+<span class="ln">37</span>            bn_size * growth_rate, growth_rate,
+<span class="ln">38</span>            kernel_size=3, stride=1, padding=1, bias=False
+<span class="ln">39</span>        )
+<span class="ln">40</span>        self.drop_rate = float(drop_rate)
+<span class="ln">41</span>        self.memory_efficient = memory_efficient</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">43</span>    def forward(self, *prev_features):
+<span class="ln">44</span>        # Concatenate all previous features
+<span class="ln">45</span>        x = torch.cat(prev_features, 1)
+<span class="ln">46</span>
+<span class="ln">47</span>        # Bottleneck: 1x1 conv
+<span class="ln">48</span>        x = self.norm1(x)
+<span class="ln">49</span>        x = self.relu1(x)
+<span class="ln">50</span>        x = self.conv1(x)
+<span class="ln">51</span>
+<span class="ln">52</span>        # 3x3 conv
+<span class="ln">53</span>        x = self.norm2(x)
+<span class="ln">54</span>        x = self.relu2(x)
+<span class="ln">55</span>        x = self.conv2(x)
+<span class="ln">56</span>
+<span class="ln">57</span>        if self.drop_rate &gt; 0:
+<span class="ln">58</span>            x = nn.functional.dropout(x, p=self.drop_rate, training=self.training)
+<span class="ln">59</span>
+<span class="ln">60</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Concatenate all previous features</li><li>Bottleneck: 1x1 conv</li><li>3x3 conv</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">63</span>class _DenseBlock(nn.ModuleDict):
+<span class="ln">64</span>    &quot;&quot;&quot;Dense Block: multiple dense layers.&quot;&quot;&quot;
+<span class="ln">65</span>
+<span class="ln">66</span>    def __init__(
+<span class="ln">67</span>        self,
+<span class="ln">68</span>        num_layers: int,
+<span class="ln">69</span>        num_input_features: int,
+<span class="ln">70</span>        growth_rate: int,
+<span class="ln">71</span>        bn_size: int,
+<span class="ln">72</span>        drop_rate: float,
+<span class="ln">73</span>        memory_efficient: bool = False,
+<span class="ln">74</span>    ):
+<span class="ln">75</span>        super().__init__()
+<span class="ln">76</span>        for i in range(num_layers):
+<span class="ln">77</span>            layer = _DenseLayer(
+<span class="ln">78</span>                num_input_features + i * growth_rate,
+<span class="ln">79</span>                growth_rate,
+<span class="ln">80</span>                bn_size,
+<span class="ln">81</span>                drop_rate,
+<span class="ln">82</span>                memory_efficient,
+<span class="ln">83</span>            )
+<span class="ln">84</span>            self.add_module(f&quot;denselayer{i + 1}&quot;, layer)
+<span class="ln">85</span>
+<span class="ln">86</span>    def forward(self, init_features: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">87</span>        features = [init_features]
+<span class="ln">88</span>        for layer in self.values():
+<span class="ln">89</span>            new_features = layer(*features)
+<span class="ln">90</span>            features.append(new_features)
+<span class="ln">91</span>        return torch.cat(features, 1)</div><div class="annot-expl"><h3>_DenseBlock<span class="annot-kind">class</span></h3><p>Dense Block: multiple dense layers.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">66</span>    def __init__(
+<span class="ln">67</span>        self,
+<span class="ln">68</span>        num_layers: int,
+<span class="ln">69</span>        num_input_features: int,
+<span class="ln">70</span>        growth_rate: int,
+<span class="ln">71</span>        bn_size: int,
+<span class="ln">72</span>        drop_rate: float,
+<span class="ln">73</span>        memory_efficient: bool = False,
+<span class="ln">74</span>    ):
+<span class="ln">75</span>        super().__init__()
+<span class="ln">76</span>        for i in range(num_layers):
+<span class="ln">77</span>            layer = _DenseLayer(
+<span class="ln">78</span>                num_input_features + i * growth_rate,
+<span class="ln">79</span>                growth_rate,
+<span class="ln">80</span>                bn_size,
+<span class="ln">81</span>                drop_rate,
+<span class="ln">82</span>                memory_efficient,
+<span class="ln">83</span>            )
+<span class="ln">84</span>            self.add_module(f&quot;denselayer{i + 1}&quot;, layer)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">86</span>    def forward(self, init_features: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">87</span>        features = [init_features]
+<span class="ln">88</span>        for layer in self.values():
+<span class="ln">89</span>            new_features = layer(*features)
+<span class="ln">90</span>            features.append(new_features)
+<span class="ln">91</span>        return torch.cat(features, 1)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">94</span>class _Transition(nn.Sequential):
+<span class="ln">95</span>    &quot;&quot;&quot;Transition layer between dense blocks: BN -&gt; ReLU -&gt; 1x1 Conv -&gt; 2x2 AvgPool.&quot;&quot;&quot;
+<span class="ln">96</span>
+<span class="ln">97</span>    def __init__(self, num_input_features: int, num_output_features: int):
+<span class="ln">98</span>        super().__init__()
+<span class="ln">99</span>        self.add_module(&quot;norm&quot;, nn.BatchNorm2d(num_input_features))
+<span class="ln">100</span>        self.add_module(&quot;relu&quot;, nn.ReLU(inplace=True))
+<span class="ln">101</span>        self.add_module(&quot;conv&quot;, nn.Conv2d(num_input_features, num_output_features, kernel_size=1, stride=1, bias=False))
+<span class="ln">102</span>        self.add_module(&quot;pool&quot;, nn.AvgPool2d(kernel_size=2, stride=2))</div><div class="annot-expl"><h3>_Transition<span class="annot-kind">class</span></h3><p>Transition layer between dense blocks: BN -&gt; ReLU -&gt; 1x1 Conv -&gt; 2x2 AvgPool.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">97</span>    def __init__(self, num_input_features: int, num_output_features: int):
+<span class="ln">98</span>        super().__init__()
+<span class="ln">99</span>        self.add_module(&quot;norm&quot;, nn.BatchNorm2d(num_input_features))
+<span class="ln">100</span>        self.add_module(&quot;relu&quot;, nn.ReLU(inplace=True))
+<span class="ln">101</span>        self.add_module(&quot;conv&quot;, nn.Conv2d(num_input_features, num_output_features, kernel_size=1, stride=1, bias=False))
+<span class="ln">102</span>        self.add_module(&quot;pool&quot;, nn.AvgPool2d(kernel_size=2, stride=2))</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">105</span>class DenseNet(nn.Module):
+<span class="ln">106</span>    &quot;&quot;&quot;
+<span class="ln">107</span>    DenseNet implementation.
+<span class="ln">108</span>
+<span class="ln">109</span>    Paper section mapping:
+<span class="ln">110</span>    - Section 3.1: Dense Connectivity -&gt; _DenseLayer, _DenseBlock (each layer connects to all subsequent)
+<span class="ln">111</span>    - Section 3.2: Composite Function -&gt; BN-ReLU-Conv(1x1)-BN-ReLU-Conv(3x3)
+<span class="ln">112</span>    - Section 3.3: Transition Layers -&gt; _Transition (reduce feature map size)
+<span class="ln">113</span>    - Section 3.4: Network Architecture -&gt; DenseNet class with 4 dense blocks
+<span class="ln">114</span>    - Section 4: Implementation Details -&gt; Weight initialization, dropout
+<span class="ln">115</span>
+<span class="ln">116</span>    Architecture configs (Table 1):
+<span class="ln">117</span>    - DenseNet-121: growth_rate=32, block_layers=[6, 12, 24, 16]
+<span class="ln">118</span>    - DenseNet-169: growth_rate=32, block_layers=[6, 12, 32, 32]
+<span class="ln">119</span>    - DenseNet-201: growth_rate=32, block_layers=[6, 12, 48, 32]
+<span class="ln">120</span>    - DenseNet-161: growth_rate=48, block_layers=[6, 12, 36, 24]
+<span class="ln">121</span>    &quot;&quot;&quot;
+<span class="ln">122</span>
+<span class="ln">123</span>    ARCH_CONFIGS = {
+<span class="ln">124</span>        &quot;densenet121&quot;: {&quot;growth_rate&quot;: 32, &quot;block_layers&quot;: [6, 12, 24, 16]},
+<span class="ln">125</span>        &quot;densenet169&quot;: {&quot;growth_rate&quot;: 32, &quot;block_layers&quot;: [6, 12, 32, 32]},
+<span class="ln">126</span>        &quot;densenet201&quot;: {&quot;growth_rate&quot;: 32, &quot;block_layers&quot;: [6, 12, 48, 32]},
+<span class="ln">127</span>        &quot;densenet161&quot;: {&quot;growth_rate&quot;: 48, &quot;block_layers&quot;: [6, 12, 36, 24]},
+<span class="ln">128</span>    }
+<span class="ln">129</span>
+<span class="ln">130</span>    def __init__(self, config: Config):
+<span class="ln">131</span>        super().__init__()
+<span class="ln">132</span>        self.config = config
+<span class="ln">133</span>
+<span class="ln">134</span>        arch = config.model_kwargs.get(&quot;arch&quot;, &quot;densenet121&quot;)
+<span class="ln">135</span>        num_classes = config.model_kwargs.get(&quot;num_classes&quot;, 1000)
+<span class="ln">136</span>        growth_rate = config.model_kwargs.get(&quot;growth_rate&quot;, 32)
+<span class="ln">137</span>        block_layers = config.model_kwargs.get(&quot;block_layers&quot;, [6, 12, 24, 16])
+<span class="ln">138</span>        num_init_features = config.model_kwargs.get(&quot;num_init_features&quot;, 64)
+<span class="ln">139</span>        bn_size = config.model_kwargs.get(&quot;bn_size&quot;, 4)
+<span class="ln">140</span>        drop_rate = config.model_kwargs.get(&quot;drop_rate&quot;, 0.0)
+<span class="ln">141</span>        memory_efficient = config.model_kwargs.get(&quot;memory_efficient&quot;, False)
+<span class="ln">142</span>
+<span class="ln">143</span>        if arch in self.ARCH_CONFIGS:
+<span class="ln">144</span>            growth_rate = self.ARCH_CONFIGS[arch][&quot;growth_rate&quot;]
+<span class="ln">145</span>            block_layers = self.ARCH_CONFIGS[arch][&quot;block_layers&quot;]
+<span class="ln">146</span>
+<span class="ln">147</span>        # ---- Initial convolution ----
+<span class="ln">148</span>        # Paper: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool (for ImageNet)
+<span class="ln">149</span>        # For CIFAR: 3x3 conv, stride 1, no maxpool
+<span class="ln">150</span>        if config.model_kwargs.get(&quot;cifar_stem&quot;, False):
+<span class="ln">151</span>            self.features = nn.Sequential(
+<span class="ln">152</span>                nn.Conv2d(3, num_init_features, kernel_size=3, stride=1, padding=1, bias=False),
+<span class="ln">153</span>                nn.BatchNorm2d(num_init_features),
+<span class="ln">154</span>                nn.ReLU(inplace=True),
+<span class="ln">155</span>            )
+<span class="ln">156</span>        else:
+<span class="ln">157</span>            self.features = nn.Sequential(
+<span class="ln">158</span>                nn.Conv2d(3, num_init_features, kernel_size=7, stride=2, padding=3, bias=False),
+<span class="ln">159</span>                nn.BatchNorm2d(num_init_features),
+<span class="ln">160</span>                nn.ReLU(inplace=True),
+<span class="ln">161</span>                nn.MaxPool2d(kernel_size=3, stride=2, padding=1),
+<span class="ln">162</span>            )
+<span class="ln">163</span>
+<span class="ln">164</span>        # ---- Dense Blocks ----
+<span class="ln">165</span>        num_features = num_init_features
+<span class="ln">166</span>        for i, num_layers in enumerate(block_layers):
+<span class="ln">167</span>            block = _DenseBlock(
+<span class="ln">168</span>                num_layers=num_layers,
+<span class="ln">169</span>                num_input_features=num_features,
+<span class="ln">170</span>                growth_rate=growth_rate,
+<span class="ln">171</span>                bn_size=bn_size,
+<span class="ln">172</span>                drop_rate=drop_rate,
+<span class="ln">173</span>            )
+<span class="ln">174</span>            self.features.add_module(f&quot;denseblock{i + 1}&quot;, block)
+<span class="ln">175</span>            num_features = num_features + num_layers * growth_rate
+<span class="ln">176</span>
+<span class="ln">177</span>            # Add transition layer (except after last block)
+<span class="ln">178</span>            if i != len(block_layers) - 1:
+<span class="ln">179</span>                trans = _Transition(num_input_features=num_features, num_output_features=num_features // 2)
+<span class="ln">180</span>                self.features.add_module(f&quot;transition{i + 1}&quot;, trans)
+<span class="ln">181</span>                num_features = num_features // 2
+<span class="ln">182</span>
+<span class="ln">183</span>        # Final batch norm
+<span class="ln">184</span>        self.features.add_module(&quot;norm5&quot;, nn.BatchNorm2d(num_features))
+<span class="ln">185</span>        self.features.add_module(&quot;relu5&quot;, nn.ReLU(inplace=True))
+<span class="ln">186</span>
+<span class="ln">187</span>        # Classifier
+<span class="ln">188</span>        self.classifier = nn.Linear(num_features, num_classes)
+<span class="ln">189</span>
+<span class="ln">190</span>        # Weight initialization
+<span class="ln">191</span>        for m in self.modules():
+<span class="ln">192</span>            if isinstance(m, nn.Conv2d):
+<span class="ln">193</span>                nn.init.kaiming_normal_(m.weight, mode=&quot;fan_out&quot;, nonlinearity=&quot;relu&quot;)
+<span class="ln">194</span>            elif isinstance(m, nn.BatchNorm2d):
+<span class="ln">195</span>                nn.init.constant_(m.weight, 1)
+<span class="ln">196</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">197</span>            elif isinstance(m, nn.Linear):
+<span class="ln">198</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">199</span>
+<span class="ln">200</span>        self.arch = arch
+<span class="ln">201</span>
+<span class="ln">202</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">203</span>        features = self.features(x)
+<span class="ln">204</span>        out = nn.functional.adaptive_avg_pool2d(features, (1, 1))
+<span class="ln">205</span>        out = torch.flatten(out, 1)
+<span class="ln">206</span>        out = self.classifier(out)
+<span class="ln">207</span>        return out
+<span class="ln">208</span>
+<span class="ln">209</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">210</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+<span class="ln">211</span>
+<span class="ln">212</span>    @classmethod
+<span class="ln">213</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;DenseNet&quot;:
+<span class="ln">214</span>        if config is None:
+<span class="ln">215</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">216</span>        model = cls(config)
+<span class="ln">217</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">218</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">219</span>        return model</div><div class="annot-expl"><h3>DenseNet<span class="annot-kind">class</span></h3><p>DenseNet implementation.</p>
+
+<p>Paper section mapping:</p>
+<ul><li>Section 3.1: Dense Connectivity -&gt; _DenseLayer, _DenseBlock (each layer connects to all subsequent)</li>
+<li>Section 3.2: Composite Function -&gt; BN-ReLU-Conv(1x1)-BN-ReLU-Conv(3x3)</li>
+<li>Section 3.3: Transition Layers -&gt; _Transition (reduce feature map size)</li>
+<li>Section 3.4: Network Architecture -&gt; DenseNet class with 4 dense blocks</li>
+<li>Section 4: Implementation Details -&gt; Weight initialization, dropout</li>
+</ul>
+<p>Architecture configs (Table 1):</p>
+<ul><li>DenseNet-121: growth_rate=32, block_layers=[6, 12, 24, 16]</li>
+<li>DenseNet-169: growth_rate=32, block_layers=[6, 12, 32, 32]</li>
+<li>DenseNet-201: growth_rate=32, block_layers=[6, 12, 48, 32]</li>
+<li>DenseNet-161: growth_rate=48, block_layers=[6, 12, 36, 24]</li></ul><ul class="comment-list"><li>---- Initial convolution ----</li><li>Paper: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool (for ImageNet)</li><li>For CIFAR: 3x3 conv, stride 1, no maxpool</li><li>---- Dense Blocks ----</li><li>Add transition layer (except after last block)</li><li>Final batch norm</li><li>Classifier</li><li>Weight initialization</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">130</span>    def __init__(self, config: Config):
+<span class="ln">131</span>        super().__init__()
+<span class="ln">132</span>        self.config = config
+<span class="ln">133</span>
+<span class="ln">134</span>        arch = config.model_kwargs.get(&quot;arch&quot;, &quot;densenet121&quot;)
+<span class="ln">135</span>        num_classes = config.model_kwargs.get(&quot;num_classes&quot;, 1000)
+<span class="ln">136</span>        growth_rate = config.model_kwargs.get(&quot;growth_rate&quot;, 32)
+<span class="ln">137</span>        block_layers = config.model_kwargs.get(&quot;block_layers&quot;, [6, 12, 24, 16])
+<span class="ln">138</span>        num_init_features = config.model_kwargs.get(&quot;num_init_features&quot;, 64)
+<span class="ln">139</span>        bn_size = config.model_kwargs.get(&quot;bn_size&quot;, 4)
+<span class="ln">140</span>        drop_rate = config.model_kwargs.get(&quot;drop_rate&quot;, 0.0)
+<span class="ln">141</span>        memory_efficient = config.model_kwargs.get(&quot;memory_efficient&quot;, False)
+<span class="ln">142</span>
+<span class="ln">143</span>        if arch in self.ARCH_CONFIGS:
+<span class="ln">144</span>            growth_rate = self.ARCH_CONFIGS[arch][&quot;growth_rate&quot;]
+<span class="ln">145</span>            block_layers = self.ARCH_CONFIGS[arch][&quot;block_layers&quot;]
+<span class="ln">146</span>
+<span class="ln">147</span>        # ---- Initial convolution ----
+<span class="ln">148</span>        # Paper: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool (for ImageNet)
+<span class="ln">149</span>        # For CIFAR: 3x3 conv, stride 1, no maxpool
+<span class="ln">150</span>        if config.model_kwargs.get(&quot;cifar_stem&quot;, False):
+<span class="ln">151</span>            self.features = nn.Sequential(
+<span class="ln">152</span>                nn.Conv2d(3, num_init_features, kernel_size=3, stride=1, padding=1, bias=False),
+<span class="ln">153</span>                nn.BatchNorm2d(num_init_features),
+<span class="ln">154</span>                nn.ReLU(inplace=True),
+<span class="ln">155</span>            )
+<span class="ln">156</span>        else:
+<span class="ln">157</span>            self.features = nn.Sequential(
+<span class="ln">158</span>                nn.Conv2d(3, num_init_features, kernel_size=7, stride=2, padding=3, bias=False),
+<span class="ln">159</span>                nn.BatchNorm2d(num_init_features),
+<span class="ln">160</span>                nn.ReLU(inplace=True),
+<span class="ln">161</span>                nn.MaxPool2d(kernel_size=3, stride=2, padding=1),
+<span class="ln">162</span>            )
+<span class="ln">163</span>
+<span class="ln">164</span>        # ---- Dense Blocks ----
+<span class="ln">165</span>        num_features = num_init_features
+<span class="ln">166</span>        for i, num_layers in enumerate(block_layers):
+<span class="ln">167</span>            block = _DenseBlock(
+<span class="ln">168</span>                num_layers=num_layers,
+<span class="ln">169</span>                num_input_features=num_features,
+<span class="ln">170</span>                growth_rate=growth_rate,
+<span class="ln">171</span>                bn_size=bn_size,
+<span class="ln">172</span>                drop_rate=drop_rate,
+<span class="ln">173</span>            )
+<span class="ln">174</span>            self.features.add_module(f&quot;denseblock{i + 1}&quot;, block)
+<span class="ln">175</span>            num_features = num_features + num_layers * growth_rate
+<span class="ln">176</span>
+<span class="ln">177</span>            # Add transition layer (except after last block)
+<span class="ln">178</span>            if i != len(block_layers) - 1:
+<span class="ln">179</span>                trans = _Transition(num_input_features=num_features, num_output_features=num_features // 2)
+<span class="ln">180</span>                self.features.add_module(f&quot;transition{i + 1}&quot;, trans)
+<span class="ln">181</span>                num_features = num_features // 2
+<span class="ln">182</span>
+<span class="ln">183</span>        # Final batch norm
+<span class="ln">184</span>        self.features.add_module(&quot;norm5&quot;, nn.BatchNorm2d(num_features))
+<span class="ln">185</span>        self.features.add_module(&quot;relu5&quot;, nn.ReLU(inplace=True))
+<span class="ln">186</span>
+<span class="ln">187</span>        # Classifier
+<span class="ln">188</span>        self.classifier = nn.Linear(num_features, num_classes)
+<span class="ln">189</span>
+<span class="ln">190</span>        # Weight initialization
+<span class="ln">191</span>        for m in self.modules():
+<span class="ln">192</span>            if isinstance(m, nn.Conv2d):
+<span class="ln">193</span>                nn.init.kaiming_normal_(m.weight, mode=&quot;fan_out&quot;, nonlinearity=&quot;relu&quot;)
+<span class="ln">194</span>            elif isinstance(m, nn.BatchNorm2d):
+<span class="ln">195</span>                nn.init.constant_(m.weight, 1)
+<span class="ln">196</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">197</span>            elif isinstance(m, nn.Linear):
+<span class="ln">198</span>                nn.init.constant_(m.bias, 0)
+<span class="ln">199</span>
+<span class="ln">200</span>        self.arch = arch</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><ul class="comment-list"><li>---- Initial convolution ----</li><li>Paper: 7x7 conv, 64, stride 2 -&gt; 3x3 maxpool (for ImageNet)</li><li>For CIFAR: 3x3 conv, stride 1, no maxpool</li><li>---- Dense Blocks ----</li><li>Add transition layer (except after last block)</li><li>Final batch norm</li><li>Classifier</li><li>Weight initialization</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">202</span>    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+<span class="ln">203</span>        features = self.features(x)
+<span class="ln">204</span>        out = nn.functional.adaptive_avg_pool2d(features, (1, 1))
+<span class="ln">205</span>        out = torch.flatten(out, 1)
+<span class="ln">206</span>        out = self.classifier(out)
+<span class="ln">207</span>        return out</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">209</span>    def get_num_params(self, non_embedding: bool = True) -&gt; int:
+<span class="ln">210</span>        return sum(p.numel() for p in self.parameters() if p.requires_grad)</div><div class="annot-expl"><h3>get_num_params<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">213</span>    def from_pretrained(cls, checkpoint_path: str, config: Config = None, strict: bool = True) -&gt; &quot;DenseNet&quot;:
+<span class="ln">214</span>        if config is None:
+<span class="ln">215</span>            config = get_config(&quot;smoke&quot;)
+<span class="ln">216</span>        model = cls(config)
+<span class="ln">217</span>        state_dict = torch.load(checkpoint_path, map_location=&quot;cpu&quot;, weights_only=True)
+<span class="ln">218</span>        model.load_state_dict(state_dict, strict=strict)
+<span class="ln">219</span>        return model</div><div class="annot-expl"><h3>from_pretrained<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">223</span>def DenseNet121(config: Config = None, **kwargs) -&gt; DenseNet:
+<span class="ln">224</span>    &quot;&quot;&quot;DenseNet-121 (growth_rate=32, block_layers=[6,12,24,16])&quot;&quot;&quot;
+<span class="ln">225</span>    if config is None:
+<span class="ln">226</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">227</span>    config.model_kwargs.update({&quot;arch&quot;: &quot;densenet121&quot;, **kwargs})
+<span class="ln">228</span>    return DenseNet(config)</div><div class="annot-expl"><h3>DenseNet121<span class="annot-kind">function</span></h3><p>DenseNet-121 (growth_rate=32, block_layers=[6,12,24,16])</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">231</span>def DenseNet169(config: Config = None, **kwargs) -&gt; DenseNet:
+<span class="ln">232</span>    &quot;&quot;&quot;DenseNet-169 (growth_rate=32, block_layers=[6,12,32,32])&quot;&quot;&quot;
+<span class="ln">233</span>    if config is None:
+<span class="ln">234</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">235</span>    config.model_kwargs.update({&quot;arch&quot;: &quot;densenet169&quot;, **kwargs})
+<span class="ln">236</span>    return DenseNet(config)</div><div class="annot-expl"><h3>DenseNet169<span class="annot-kind">function</span></h3><p>DenseNet-169 (growth_rate=32, block_layers=[6,12,32,32])</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">239</span>def DenseNet201(config: Config = None, **kwargs) -&gt; DenseNet:
+<span class="ln">240</span>    &quot;&quot;&quot;DenseNet-201 (growth_rate=32, block_layers=[6,12,48,32])&quot;&quot;&quot;
+<span class="ln">241</span>    if config is None:
+<span class="ln">242</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">243</span>    config.model_kwargs.update({&quot;arch&quot;: &quot;densenet201&quot;, **kwargs})
+<span class="ln">244</span>    return DenseNet(config)</div><div class="annot-expl"><h3>DenseNet201<span class="annot-kind">function</span></h3><p>DenseNet-201 (growth_rate=32, block_layers=[6,12,48,32])</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">247</span>def DenseNet161(config: Config = None, **kwargs) -&gt; DenseNet:
+<span class="ln">248</span>    &quot;&quot;&quot;DenseNet-161 (growth_rate=48, block_layers=[6,12,36,24])&quot;&quot;&quot;
+<span class="ln">249</span>    if config is None:
+<span class="ln">250</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">251</span>    config.model_kwargs.update({&quot;arch&quot;: &quot;densenet161&quot;, **kwargs})
+<span class="ln">252</span>    return DenseNet(config)</div><div class="annot-expl"><h3>DenseNet161<span class="annot-kind">function</span></h3><p>DenseNet-161 (growth_rate=48, block_layers=[6,12,36,24])</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">255</span>def build_model(config: Config = None) -&gt; DenseNet:
+<span class="ln">256</span>    &quot;&quot;&quot;Factory function - defaults to DenseNet-121.&quot;&quot;&quot;
+<span class="ln">257</span>    if config is None:
+<span class="ln">258</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">259</span>    return DenseNet(config)</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Factory function - defaults to DenseNet-121.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>6,956,426</td>
+      <td>6,956,426</td>
+      <td>980.03 ms</td>
+      <td>972.21 ms</td>
+      <td>33 samples/s</td>
+      <td>x(32, 3, 32, 32)</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Densely Connected Convolutional Networks</h2>
+
+<p>&gt; <strong>Paper:</strong> Densely Connected Convolutional Networks (2017)</p>
+<p>&gt; <strong>Authors:</strong> [&#x27;Gao Huang&#x27;, &#x27;Zhuang Liu&#x27;, &#x27;Laurens van der Maaten&#x27;, &#x27;Kilian Q. Weinberger&#x27;]</p>
+<p>&gt; <strong>Venue:</strong> CVPR</p>
+<p>&gt; <strong>arXiv:</strong> <a href="https://arxiv.org/abs/1608.06993">1608.06993</a></p>
+<p>&gt;</p>
+<p>&gt; <strong>Pivotal shift:</strong> Dense connectivity pattern where each layer connects to all subsequent layers; improved gradient flow and feature reuse</p>
+<p>&gt;</p>
+<p>&gt; <strong>Keywords:</strong> [&#x27;cnn&#x27;, &#x27;densenet&#x27;, &#x27;dense-connections&#x27;, &#x27;feature-reuse&#x27;, &#x27;imagenet&#x27;]</p>
+
+<p>---</p>
+
+<h3>📋 Overview</h3>
+
+<p>Implementation of Densely Connected Convolutional Networks (2017).</p>
+
+<h4>Key Contributions</h4>
+<ul><li>Contribution 1</li>
+<li>Contribution 2</li>
+<li>Contribution 3</li>
+</ul>
+<p>---</p>
+
+<h3>🚀 Quick Start</h3>
+
+<h4>Installation</h4>
+<pre class='md-code'><code># Core dependencies
+pip install -r requirements.txt
+
+# PyTorch (if needed)
+pip install -r ../../requirements-torch.txt</code></pre>
+
+<h4>Run Smoke Test (CPU, &lt; 1 min)</h4>
+<pre class='md-code'><code>python test_model.py
+# or
+python train.py --config smoke</code></pre>
+
+<h4>Train on Benchmark Dataset</h4>
+<pre class='md-code'><code># Example: CIFAR-10 for CNNs, WikiText-2 for LMs, Cora for GNNs
+python train.py --config paper</code></pre>
+
+<h4>Evaluate</h4>
+<pre class='md-code'><code>python eval.py --checkpoint checkpoints/best.pt</code></pre>
+
+<p>---</p>
+
+<h3>📊 Results</h3>
+
+<table class='md-table'><tr><td>Config</td><td>Dataset</td><td>Metric</td><td>Value</td><td>Paper Reported</td><td>Status</td></tr>
+<tr><td>smoke</td><td>synthetic</td><td>accuracy</td><td>—</td><td>—</td><td>✅ passes</td></tr>
+<tr><td>paper</td><td>TODO</td><td>accuracy</td><td>TBD</td><td>TBD</td><td>🔄 pending</td></tr>
+</table>
+<p>*Run <code>python benchmark.py</code> to populate.*</p>
+
+<p>---</p>
+
+<h3>🏗️ Architecture</h3>
+
+<p>TODO: Add architecture description.</p>
+
+<pre class='md-code'><code># Model structure (from model.py)</code></pre>
+<h2>Model diagram</h2>
+<pre class='md-code'><code></code></pre>
+
+<p>---</p>
+
+<h3>⚙️ Configuration</h3>
+
+<p>See <code>config.py</code> for all configs:</p>
+<ul><li><code>smoke</code>: Tiny model, 1 epoch, synthetic data — CI smoke test</li>
+<li><code>paper</code>: Full reproduction config — matches paper setup</li>
+</ul>
+<pre class='md-code'><code>from config import CONFIGS
+cfg = CONFIGS[&quot;paper&quot;]  # or &quot;smoke&quot;</code></pre>
+
+<p>---</p>
+
+<h3>🧪 Testing</h3>
+
+<pre class='md-code'><code># Unit tests (shapes, gradients, overfit-one-batch, determinism)
+pytest test_model.py -v
+
+# Or run directly
+python test_model.py</code></pre>
+
+<p>---</p>
+
+<h3>📈 Benchmarking</h3>
+
+<pre class='md-code'><code># Params, FLOPs, throughput, memory
+python benchmark.py --config paper</code></pre>
+
+<p>Results are saved to <code>benchmarks/results/03_cnn/densenet/</code>.</p>
+
+<p>---</p>
+
+<h3>📝 Citation</h3>
+
+<pre class='md-code'><code>@article{{SLUG}2017,
+  title={Densely Connected Convolutional Networks},
+  author={Huang, Gao and Liu, Zhuang and Maaten, Laurens van der and Weinberger, Kilian Q.},
+  journal={CVPR},
+  year={2017}
+}</code></pre>
+
+<p>---</p>
+
+<h3>📄 License</h3>
+
+<p>MIT — see <a href="../../../../LICENSE">LICENSE</a> for details.</p>
+
+<p>---</p>
+
+<h3>🔗 Links</h3>
+
+<ul><li>Original paper: https://arxiv.org/abs/1608.06993</li>
+<li>Official code (if any): N/A</li>
+<li>This implementation: <code>paper_implementations/03_cnn/densenet/</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>03_cnn/densenet</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

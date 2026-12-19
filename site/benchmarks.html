@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks · Paper to Code</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="index.html">🏠 Home</a>
+<a class="side-link" href="benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="hero">
+  <h1>Benchmarks</h1>
+  <p>Unified CPU benchmarks (2026-12-18 15:10:17, torch 2.16.0+cu132).
+     Latency is the mean forward-pass time over 10 runs in smoke config.</p>
+</div>
+<section class="section">
+  <h2>3D benchmark visualisation</h2>
+  <div class="art-grid">
+    <figure><img src="assets/art/benchmarks_3d.png" alt="3D benchmark scatter"><figcaption>3D model cloud: log params × log latency × log throughput.</figcaption></figure>
+    <figure><img src="assets/art/benchmarks_3d_bars.png" alt="3D latency bars"><figcaption>3D bars: mean smoke latency by field.</figcaption></figure>
+  </div>
+</section>
+<section class="section">
+  <h2>Measured models</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Paper</th><th>Params</th><th>Latency</th><th>Rel. latency</th><th>Throughput (samp/s)</th><th>Peak RSS</th><th>Input</th></tr>
+    <tr><td><a href="03_cnn/vgg.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">03_cnn/vgg</span></td><td>128.81M</td><td>356.94 ms</td><td><div class="bar" style="width:43px"></div></td><td>90</td><td>1994 MB</td><td>x(32, 3, 32, 32)</td></tr><tr><td><a href="03_cnn/resnet.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">03_cnn/resnet</span></td><td>11.17M</td><td>485.62 ms</td><td><div class="bar" style="width:59px"></div></td><td>66</td><td>1831 MB</td><td>x(32, 3, 32, 32)</td></tr><tr><td><a href="03_cnn/inception.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">03_cnn/inception</span></td><td>10.34M</td><td>77.67 ms</td><td><div class="bar" style="width:9px"></div></td><td>412</td><td>1831 MB</td><td>x(32, 3, 32, 32)</td></tr><tr><td><a href="03_cnn/densenet.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">03_cnn/densenet</span></td><td>6.96M</td><td>980.03 ms</td><td><div class="bar" style="width:120px"></div></td><td>33</td><td>1831 MB</td><td>x(32, 3, 32, 32)</td></tr><tr><td><a href="03_cnn/unet.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">03_cnn/unet</span></td><td>4.32M</td><td>26.17 ms</td><td><div class="bar" style="width:3px"></div></td><td>153</td><td>1831 MB</td><td>x(4, 3, 32, 32)</td></tr><tr><td><a href="03_cnn/mobilenetv2.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">03_cnn/mobilenetv2</span></td><td>2.24M</td><td>27.23 ms</td><td><div class="bar" style="width:3px"></div></td><td>1175</td><td>1831 MB</td><td>x(32, 3, 32, 32)</td></tr><tr><td><a href="05_transformers_llm/mixtral.html">Mixtral of Experts</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/mixtral</span></td><td>1.80M</td><td>6.34 ms</td><td><div class="bar" style="width:2px"></div></td><td>316</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="05_transformers_llm/transformer.html">Attention Is All You Need</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/transformer</span></td><td>1.12M</td><td>46.17 ms</td><td><div class="bar" style="width:5px"></div></td><td>346</td><td>1994 MB</td><td>src,tgt(16,64)</td></tr><tr><td><a href="05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/llama</span></td><td>0.65M</td><td>2.64 ms</td><td><div class="bar" style="width:2px"></div></td><td>756</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/bitnet</span></td><td>0.65M</td><td>4.63 ms</td><td><div class="bar" style="width:2px"></div></td><td>432</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/llama2</span></td><td>0.62M</td><td>2.50 ms</td><td><div class="bar" style="width:2px"></div></td><td>799</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="05_transformers_llm/mistral.html">Mistral 7B</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/mistral</span></td><td>0.62M</td><td>2.57 ms</td><td><div class="bar" style="width:2px"></div></td><td>778</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/mixture_of_depths</span></td><td>0.53M</td><td>2.27 ms</td><td><div class="bar" style="width:2px"></div></td><td>880</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/bert</span></td><td>0.40M</td><td>1.54 ms</td><td><div class="bar" style="width:2px"></div></td><td>1295</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/mamba</span></td><td>0.35M</td><td>6.33 ms</td><td><div class="bar" style="width:2px"></div></td><td>316</td><td>1994 MB</td><td>tokens(2,32)</td></tr><tr><td><a href="02_deep_learning_foundations/gru.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">02_deep_learning_foundations/gru</span></td><td>0.15M</td><td>6.77 ms</td><td><div class="bar" style="width:2px"></div></td><td>2362</td><td>548 MB</td><td>x(16, 10, 10)</td></tr><tr><td><a href="12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/dora</span></td><td>0.07M</td><td>0.33 ms</td><td><div class="bar" style="width:2px"></div></td><td>6086</td><td>1994 MB</td><td>x(2,10,128)</td></tr><tr><td><a href="12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/lora</span></td><td>0.07M</td><td>0.18 ms</td><td><div class="bar" style="width:2px"></div></td><td>10878</td><td>1994 MB</td><td>x(2,10,128)</td></tr><tr><td><a href="12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/flash_attention_2</span></td><td>0.07M</td><td>0.58 ms</td><td><div class="bar" style="width:2px"></div></td><td>3456</td><td>1994 MB</td><td>q,k,v (2,32,128)</td></tr><tr><td><a href="12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/ring_attention</span></td><td>0.07M</td><td>0.55 ms</td><td><div class="bar" style="width:2px"></div></td><td>3661</td><td>1994 MB</td><td>x(2,32,128)</td></tr><tr><td><a href="02_deep_learning_foundations/lstm.html">Paper Title</a><br><span style="color:var(--muted);font-size:11px">02_deep_learning_foundations/lstm</span></td><td>0.05M</td><td>4.51 ms</td><td><div class="bar" style="width:2px"></div></td><td>3544</td><td>548 MB</td><td>x(16, 10, 10)</td></tr><tr><td><a href="05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a><br><span style="color:var(--muted);font-size:11px">05_transformers_llm/deepseekmath</span></td><td>0.01M</td><td>0.33 ms</td><td><div class="bar" style="width:2px"></div></td><td>6069</td><td>1994 MB</td><td>tokens(2,6)</td></tr><tr><td><a href="12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a><br><span style="color:var(--muted);font-size:11px">12_efficient_compression/qlora</span></td><td>0.00M</td><td>0.96 ms</td><td><div class="bar" style="width:2px"></div></td><td>2089</td><td>1994 MB</td><td>x(2,10,128)</td></tr>
+  </table></div>
+</section>
+<section class="section">
+  <h2>Skipped / errors</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Paper</th><th>Status</th><th>Reason</th></tr>
+    <tr><td>01_classic_ml/adaboost</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>01_classic_ml/backpropagation</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>01_classic_ml/gradient_boosting</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>01_classic_ml/lda</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>01_classic_ml/perceptron</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>01_classic_ml/random_forest</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>01_classic_ml/svm</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>02_deep_learning_foundations/batchnorm</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>02_deep_learning_foundations/dropout</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>03_cnn/alexnet</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>03_cnn/lenet</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>07_generative_models/gan</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>08_self_supervised/word2vec</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>10_reinforcement_learning/policy_gradient/ppo</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>10_reinforcement_learning/policy_gradient/reinforce</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>10_reinforcement_learning/value_based/dqn</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>10_reinforcement_learning/value_based/q_learning</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>17_theory_analysis/bias_variance</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr><tr><td>17_theory_analysis/no_free_lunch</td><td>skipped</td><td>RuntimeError: no torch model entry point</td></tr>
+  </table></div>
+</section>
+
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

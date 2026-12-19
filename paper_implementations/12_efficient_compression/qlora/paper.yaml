@@ -1,0 +1,18 @@
+paper:
+  title: "QLoRA: Efficient Finetuning of Quantized LLMs"
+  authors: ["Tim Dettmers", "Artidoro Pagnoni", "Ari Holtzman", "Luke Zettlemoyer"]
+  year: 2023
+  venue: "ICML 2023"
+  arxiv: "2305.14314"
+  doi: ""
+  pivotal_shift: "4-bit quantization + LoRA enables finetuning 65B models on single GPU; NF4 data type + double quantization; paged optimizers"
+  keywords: [qlora, quantization, 4-bit, nf4, double-quantization, paged-optimizer, parameter-efficient-finetuning]
+
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 2
+  paper_reproduction: false
+
+license: "MIT"

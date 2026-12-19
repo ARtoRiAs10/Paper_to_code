@@ -9,6 +9,44 @@
 
 ---
 
+
+![Paper to Code hero](docs/art/hero.svg)
+
+---
+
+## 🌐 Annotated website, benchmarks & 3D art
+
+This repo ships a **static, labml.ai-style annotated documentation site** plus a
+**unified benchmark harness**:
+
+```bash
+# Build the static website into ./site
+python scripts/build_site.py
+
+# Run benchmarks for all torch implementations (CPU smoke config)
+python scripts/benchmark_all.py --runs 10 --write-md docs/BENCHMARKS.md
+
+# Generate 3D benchmark artwork (matplotlib 3D)
+python scripts/make_art.py
+```
+
+- **`site/index.html`** — searchable grid of all papers, with an interactive
+  **Three.js 3D neural-network hero** (falls back to `docs/art/hero.svg`).
+- **`site/<field>/<slug>.html`** — per-paper pages with metadata, pivotal shift,
+  rendered LaTeX key equations, **annotated code** (numbered source + docstring
+  explanation side-by-side), benchmark row, and README.
+- **`site/benchmarks.html`** — benchmark table + 3D visualisations
+  (`docs/art/benchmarks_3d.png`, `docs/art/benchmarks_3d_bars.png`).
+- **`docs/BENCHMARKS.md`** — generated markdown benchmark table (params,
+  latency, throughput, peak RSS).
+- **`docs/WEBSITE_AND_BENCHMARK_PLAN.md`** — repo audit, plan and conventions.
+
+Artwork lives in **`docs/art/`**: `hero.svg` (isometric 3D neural blocks),
+`logo.svg`, `benchmarks_3d.png` (3D model cloud) and `benchmarks_3d_bars.png`
+(3D latency bars).
+
+---
+
 ## 📖 Short description  
 
 **Paper to Code** is a curated collection of reproducible Python implementations of classic and modern machine‑learning research papers.  

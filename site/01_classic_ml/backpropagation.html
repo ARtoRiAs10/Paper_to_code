@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning representations by back-propagating errors · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link active" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Classic ML / backpropagation</div>
+<header class="paper-header">
+  <h1>Learning representations by back-propagating errors</h1>
+  <div class="authors">David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams</div>
+  <div class="paper-meta">
+    <b>1986</b> · Nature
+    · <span class="badge ok">complete</span>
+    · framework: numpy
+  </div>
+  <div class="chips"><span class="chip">backpropagation</span><span class="chip">neural-networks</span><span class="chip">gradient-descent</span><span class="chip">multilayer-perceptron</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Made training of multi-layer neural networks practical via backpropagation</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/01_classic_ml/backpropagation/implementation.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">4</span>def sigmoid(x):
+<span class="ln">5</span>    return 1 / (1 + np.exp(-x))</div><div class="annot-expl"><h3>sigmoid<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">7</span>def sigmoid_derivative(y):
+<span class="ln">8</span>    return y * (1 - y)</div><div class="annot-expl"><h3>sigmoid_derivative<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">11</span>def mse_loss(y_true, y_pred):
+<span class="ln">12</span>    return np.mean((y_true - y_pred) ** 2)</div><div class="annot-expl"><h3>mse_loss<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>def mse_derivative(y_true, y_pred):
+<span class="ln">15</span>    return 2 * (y_pred - y_true) / y_true.size</div><div class="annot-expl"><h3>mse_derivative<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">18</span>class Layer:
+<span class="ln">19</span>    def __init__(self, input_size, output_size, activation, activation_deriv):
+<span class="ln">20</span>        self.weights = np.random.randn(input_size, output_size) * 0.1
+<span class="ln">21</span>        self.bias = np.zeros(output_size)
+<span class="ln">22</span>        self.activation = activation
+<span class="ln">23</span>        self.activation_deriv = activation_deriv
+<span class="ln">24</span>        self.last_input = None
+<span class="ln">25</span>        self.last_activation = None
+<span class="ln">26</span>
+<span class="ln">27</span>    def forward(self, x):
+<span class="ln">28</span>        self.last_input = x
+<span class="ln">29</span>        z = np.dot(x, self.weights) + self.bias
+<span class="ln">30</span>        self.last_activation = self.activation(z)
+<span class="ln">31</span>        return self.last_activation
+<span class="ln">32</span>
+<span class="ln">33</span>    def backward(self, grad_output, learning_rate):
+<span class="ln">34</span>        delta = grad_output * self.activation_deriv(self.last_activation)
+<span class="ln">35</span>        grad_weights = np.dot(self.last_input.T, delta)
+<span class="ln">36</span>        grad_bias = np.sum(delta, axis=0)
+<span class="ln">37</span>        grad_input = np.dot(delta, self.weights.T)
+<span class="ln">38</span>        
+<span class="ln">39</span>        # Update parameters
+<span class="ln">40</span>        self.weights -= learning_rate * grad_weights
+<span class="ln">41</span>        self.bias -= learning_rate * grad_bias
+<span class="ln">42</span>        
+<span class="ln">43</span>        return grad_input</div><div class="annot-expl"><h3>Layer<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Update parameters</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">19</span>    def __init__(self, input_size, output_size, activation, activation_deriv):
+<span class="ln">20</span>        self.weights = np.random.randn(input_size, output_size) * 0.1
+<span class="ln">21</span>        self.bias = np.zeros(output_size)
+<span class="ln">22</span>        self.activation = activation
+<span class="ln">23</span>        self.activation_deriv = activation_deriv
+<span class="ln">24</span>        self.last_input = None
+<span class="ln">25</span>        self.last_activation = None</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">27</span>    def forward(self, x):
+<span class="ln">28</span>        self.last_input = x
+<span class="ln">29</span>        z = np.dot(x, self.weights) + self.bias
+<span class="ln">30</span>        self.last_activation = self.activation(z)
+<span class="ln">31</span>        return self.last_activation</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>    def backward(self, grad_output, learning_rate):
+<span class="ln">34</span>        delta = grad_output * self.activation_deriv(self.last_activation)
+<span class="ln">35</span>        grad_weights = np.dot(self.last_input.T, delta)
+<span class="ln">36</span>        grad_bias = np.sum(delta, axis=0)
+<span class="ln">37</span>        grad_input = np.dot(delta, self.weights.T)
+<span class="ln">38</span>        
+<span class="ln">39</span>        # Update parameters
+<span class="ln">40</span>        self.weights -= learning_rate * grad_weights
+<span class="ln">41</span>        self.bias -= learning_rate * grad_bias
+<span class="ln">42</span>        
+<span class="ln">43</span>        return grad_input</div><div class="annot-expl"><h3>backward<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Update parameters</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">45</span>class NeuralNetwork:
+<span class="ln">46</span>    def __init__(self, layers):
+<span class="ln">47</span>        self.layers = layers
+<span class="ln">48</span>
+<span class="ln">49</span>    def forward(self, x):
+<span class="ln">50</span>        for layer in self.layers:
+<span class="ln">51</span>            x = layer.forward(x)
+<span class="ln">52</span>        return x
+<span class="ln">53</span>
+<span class="ln">54</span>    def backward(self, grad, learning_rate):
+<span class="ln">55</span>        for layer in reversed(self.layers):
+<span class="ln">56</span>            grad = layer.backward(grad, learning_rate)
+<span class="ln">57</span>
+<span class="ln">58</span>    def train(self, X, y, learning_rate, epochs):
+<span class="ln">59</span>        for epoch in range(epochs):
+<span class="ln">60</span>            total_loss = 0
+<span class="ln">61</span>            for x_i, y_i in zip(X, y):
+<span class="ln">62</span>                x_i = x_i.reshape(1, -1)
+<span class="ln">63</span>                y_i = y_i.reshape(1, -1)
+<span class="ln">64</span>                
+<span class="ln">65</span>                # Forward pass
+<span class="ln">66</span>                output = self.forward(x_i)
+<span class="ln">67</span>                loss = mse_loss(y_i, output)
+<span class="ln">68</span>                total_loss += loss
+<span class="ln">69</span>                
+<span class="ln">70</span>                # Backward pass
+<span class="ln">71</span>                grad = mse_derivative(y_i, output)
+<span class="ln">72</span>                self.backward(grad, learning_rate)
+<span class="ln">73</span>            
+<span class="ln">74</span>            # Log training progress
+<span class="ln">75</span>            if epoch % 1000 == 0:
+<span class="ln">76</span>                avg_loss = total_loss / len(X)
+<span class="ln">77</span>                print(f&quot;Epoch {epoch}, Loss: {avg_loss:.6f}&quot;)</div><div class="annot-expl"><h3>NeuralNetwork<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Forward pass</li><li>Backward pass</li><li>Log training progress</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">46</span>    def __init__(self, layers):
+<span class="ln">47</span>        self.layers = layers</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">49</span>    def forward(self, x):
+<span class="ln">50</span>        for layer in self.layers:
+<span class="ln">51</span>            x = layer.forward(x)
+<span class="ln">52</span>        return x</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">54</span>    def backward(self, grad, learning_rate):
+<span class="ln">55</span>        for layer in reversed(self.layers):
+<span class="ln">56</span>            grad = layer.backward(grad, learning_rate)</div><div class="annot-expl"><h3>backward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">58</span>    def train(self, X, y, learning_rate, epochs):
+<span class="ln">59</span>        for epoch in range(epochs):
+<span class="ln">60</span>            total_loss = 0
+<span class="ln">61</span>            for x_i, y_i in zip(X, y):
+<span class="ln">62</span>                x_i = x_i.reshape(1, -1)
+<span class="ln">63</span>                y_i = y_i.reshape(1, -1)
+<span class="ln">64</span>                
+<span class="ln">65</span>                # Forward pass
+<span class="ln">66</span>                output = self.forward(x_i)
+<span class="ln">67</span>                loss = mse_loss(y_i, output)
+<span class="ln">68</span>                total_loss += loss
+<span class="ln">69</span>                
+<span class="ln">70</span>                # Backward pass
+<span class="ln">71</span>                grad = mse_derivative(y_i, output)
+<span class="ln">72</span>                self.backward(grad, learning_rate)
+<span class="ln">73</span>            
+<span class="ln">74</span>            # Log training progress
+<span class="ln">75</span>            if epoch % 1000 == 0:
+<span class="ln">76</span>                avg_loss = total_loss / len(X)
+<span class="ln">77</span>                print(f&quot;Epoch {epoch}, Loss: {avg_loss:.6f}&quot;)</div><div class="annot-expl"><h3>train<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Forward pass</li><li>Backward pass</li><li>Log training progress</li></ul></div></div></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>01_classic_ml/backpropagation</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
