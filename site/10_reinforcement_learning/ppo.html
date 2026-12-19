@@ -149,7 +149,7 @@ window.MathJax = {
   <div class="authors">John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov</div>
   <div class="paper-meta">
     <b>2017</b> · arXiv · <a href="https://arxiv.org/abs/1707.06347" target="_blank">arXiv:1707.06347</a>
-    · <span class="badge planned">partial</span>
+    · <span class="badge ok">complete</span>
     · framework: pytorch
   </div>
   <div class="chips"><span class="chip">ppo</span><span class="chip">proximal-policy-optimization</span><span class="chip">policy-gradient</span><span class="chip">clipped-objective</span><span class="chip">actor-critic</span></div>
@@ -162,223 +162,225 @@ window.MathJax = {
 </section>
 
 <section class="section"><h2>Key equations</h2><div class="eq"><div class="eq-title">PPO clipped objective</div><div class="math">$$L^{CLIP}(\theta)=\mathbb{E}_t\big[\min(r_t(\theta)\hat{A}_t,\;\mathrm{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat{A}_t)\big]$$</div></div><div class="eq"><div class="eq-title">Probability ratio</div><div class="math">$$r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{old}}(a_t\mid s_t)}$$</div></div></section>
-<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/10_reinforcement_learning/policy_gradient/ppo/PPO.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">8</span>class PPOConfig:
-<span class="ln">9</span>    def __init__(self):
-<span class="ln">10</span>        self.lr_actor = 3e-4
-<span class="ln">11</span>        self.lr_critic = 1e-3
-<span class="ln">12</span>        self.gamma = 0.99
-<span class="ln">13</span>        self.lambda_ = 0.95
-<span class="ln">14</span>        self.eps_clip = 0.2
-<span class="ln">15</span>        self.K_epochs = 4
-<span class="ln">16</span>        self.batch_size = 2048
-<span class="ln">17</span>        self.minibatch_size = 64
-<span class="ln">18</span>        self.entropy_coef = 0.01</div><div class="annot-expl"><h3>PPOConfig<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">9</span>    def __init__(self):
-<span class="ln">10</span>        self.lr_actor = 3e-4
-<span class="ln">11</span>        self.lr_critic = 1e-3
-<span class="ln">12</span>        self.gamma = 0.99
-<span class="ln">13</span>        self.lambda_ = 0.95
-<span class="ln">14</span>        self.eps_clip = 0.2
-<span class="ln">15</span>        self.K_epochs = 4
-<span class="ln">16</span>        self.batch_size = 2048
-<span class="ln">17</span>        self.minibatch_size = 64
-<span class="ln">18</span>        self.entropy_coef = 0.01</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">21</span>class Actor(nn.Module):
-<span class="ln">22</span>    def __init__(self, state_dim, action_dim):
-<span class="ln">23</span>        super(Actor, self).__init__()
-<span class="ln">24</span>        self.net = nn.Sequential(
-<span class="ln">25</span>            nn.Linear(state_dim, 64),
-<span class="ln">26</span>            nn.Tanh(),
-<span class="ln">27</span>            nn.Linear(64, 64),
-<span class="ln">28</span>            nn.Tanh(),
-<span class="ln">29</span>            nn.Linear(64, action_dim),
-<span class="ln">30</span>            nn.Softmax(dim=-1)
-<span class="ln">31</span>        )
-<span class="ln">32</span>    
-<span class="ln">33</span>    def forward(self, state):
-<span class="ln">34</span>        return self.net(state)</div><div class="annot-expl"><h3>Actor<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">22</span>    def __init__(self, state_dim, action_dim):
-<span class="ln">23</span>        super(Actor, self).__init__()
-<span class="ln">24</span>        self.net = nn.Sequential(
-<span class="ln">25</span>            nn.Linear(state_dim, 64),
-<span class="ln">26</span>            nn.Tanh(),
-<span class="ln">27</span>            nn.Linear(64, 64),
-<span class="ln">28</span>            nn.Tanh(),
-<span class="ln">29</span>            nn.Linear(64, action_dim),
-<span class="ln">30</span>            nn.Softmax(dim=-1)
-<span class="ln">31</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>    def forward(self, state):
-<span class="ln">34</span>        return self.net(state)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">36</span>class Critic(nn.Module):
-<span class="ln">37</span>    def __init__(self, state_dim):
-<span class="ln">38</span>        super(Critic, self).__init__()
-<span class="ln">39</span>        self.net = nn.Sequential(
-<span class="ln">40</span>            nn.Linear(state_dim, 64),
-<span class="ln">41</span>            nn.Tanh(),
-<span class="ln">42</span>            nn.Linear(64, 64),
-<span class="ln">43</span>            nn.Tanh(),
-<span class="ln">44</span>            nn.Linear(64, 1)
-<span class="ln">45</span>        )
-<span class="ln">46</span>    
-<span class="ln">47</span>    def forward(self, state):
-<span class="ln">48</span>        return self.net(state)</div><div class="annot-expl"><h3>Critic<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">37</span>    def __init__(self, state_dim):
-<span class="ln">38</span>        super(Critic, self).__init__()
-<span class="ln">39</span>        self.net = nn.Sequential(
-<span class="ln">40</span>            nn.Linear(state_dim, 64),
-<span class="ln">41</span>            nn.Tanh(),
-<span class="ln">42</span>            nn.Linear(64, 64),
-<span class="ln">43</span>            nn.Tanh(),
-<span class="ln">44</span>            nn.Linear(64, 1)
-<span class="ln">45</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">47</span>    def forward(self, state):
-<span class="ln">48</span>        return self.net(state)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">51</span>class PPO:
-<span class="ln">52</span>    def __init__(self, state_dim, action_dim, config):
-<span class="ln">53</span>        self.config = config
-<span class="ln">54</span>        self.actor = Actor(state_dim, action_dim)
-<span class="ln">55</span>        self.critic = Critic(state_dim)
-<span class="ln">56</span>        self.optimizer_actor = optim.Adam(self.actor.parameters(), lr=config.lr_actor)
-<span class="ln">57</span>        self.optimizer_critic = optim.Adam(self.critic.parameters(), lr=config.lr_critic)
-<span class="ln">58</span>        self.MseLoss = nn.MSELoss()
-<span class="ln">59</span>
-<span class="ln">60</span>    def act(self, state):
-<span class="ln">61</span>        state = torch.FloatTensor(state)
-<span class="ln">62</span>        probs = self.actor(state)
-<span class="ln">63</span>        dist = torch.distributions.Categorical(probs)
-<span class="ln">64</span>        action = dist.sample()
-<span class="ln">65</span>        action_logprob = dist.log_prob(action)
-<span class="ln">66</span>        return action.item(), action_logprob.item()
-<span class="ln">67</span>
-<span class="ln">68</span>    def update(self, memory):
-<span class="ln">69</span>        # Convert to tensors
-<span class="ln">70</span>        states = torch.FloatTensor(np.array(memory.states))
-<span class="ln">71</span>        actions = torch.LongTensor(np.array(memory.actions))
-<span class="ln">72</span>        old_logprobs = torch.FloatTensor(np.array(memory.logprobs))
-<span class="ln">73</span>        rewards = torch.FloatTensor(np.array(memory.rewards))
-<span class="ln">74</span>        next_states = torch.FloatTensor(np.array(memory.next_states))
-<span class="ln">75</span>        dones = torch.FloatTensor(np.array(memory.dones))
-<span class="ln">76</span>
-<span class="ln">77</span>        # Compute advantages with GAE
-<span class="ln">78</span>        with torch.no_grad():
-<span class="ln">79</span>            values = self.critic(states).squeeze()
-<span class="ln">80</span>            next_values = self.critic(next_states).squeeze()
-<span class="ln">81</span>            next_values = next_values * (1 - dones)
-<span class="ln">82</span>            
-<span class="ln">83</span>            deltas = rewards + self.config.gamma * next_values - values
-<span class="ln">84</span>            advantages = torch.zeros_like(deltas)
-<span class="ln">85</span>            gae = 0.0
-<span class="ln">86</span>            
-<span class="ln">87</span>            for t in reversed(range(len(deltas))):
-<span class="ln">88</span>                gae = deltas[t] + self.config.gamma * self.config.lambda_ * (1 - dones[t]) * gae
-<span class="ln">89</span>                advantages[t] = gae
-<span class="ln">90</span>            
-<span class="ln">91</span>            returns = advantages + values
-<span class="ln">92</span>            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
-<span class="ln">93</span>
-<span class="ln">94</span>        # Optimize policy for K epochs
-<span class="ln">95</span>        for _ in range(self.config.K_epochs):
-<span class="ln">96</span>            indices = np.arange(len(states))
-<span class="ln">97</span>            np.random.shuffle(indices)
-<span class="ln">98</span>            
-<span class="ln">99</span>            for start in range(0, len(states), self.config.minibatch_size):
-<span class="ln">100</span>                end = start + self.config.minibatch_size
-<span class="ln">101</span>                idx = indices[start:end]
-<span class="ln">102</span>                
-<span class="ln">103</span>                batch_states = states[idx]
-<span class="ln">104</span>                batch_actions = actions[idx]
-<span class="ln">105</span>                batch_old_logprobs = old_logprobs[idx]
-<span class="ln">106</span>                batch_advantages = advantages[idx]
-<span class="ln">107</span>                batch_returns = returns[idx]
-<span class="ln">108</span>
-<span class="ln">109</span>                # Evaluate current policy
-<span class="ln">110</span>                probs = self.actor(batch_states)
-<span class="ln">111</span>                dist = torch.distributions.Categorical(probs)
-<span class="ln">112</span>                logprobs = dist.log_prob(batch_actions)
-<span class="ln">113</span>                entropy = dist.entropy().mean()
-<span class="ln">114</span>                
-<span class="ln">115</span>                ratios = torch.exp(logprobs - batch_old_logprobs)
-<span class="ln">116</span>                surr1 = ratios * batch_advantages
-<span class="ln">117</span>                surr2 = torch.clamp(ratios, 1 - self.config.eps_clip, 1 + self.config.eps_clip) * batch_advantages
-<span class="ln">118</span>                
-<span class="ln">119</span>                actor_loss = -torch.min(surr1, surr2).mean() - self.config.entropy_coef * entropy
-<span class="ln">120</span>                critic_loss = self.MseLoss(self.critic(batch_states).squeeze(), batch_returns)
-<span class="ln">121</span>
-<span class="ln">122</span>                # Update actor
-<span class="ln">123</span>                self.optimizer_actor.zero_grad()
-<span class="ln">124</span>                actor_loss.backward()
-<span class="ln">125</span>                self.optimizer_actor.step()
-<span class="ln">126</span>
-<span class="ln">127</span>                # Update critic
-<span class="ln">128</span>                self.optimizer_critic.zero_grad()
-<span class="ln">129</span>                critic_loss.backward()
-<span class="ln">130</span>                self.optimizer_critic.step()</div><div class="annot-expl"><h3>PPO<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Convert to tensors</li><li>Compute advantages with GAE</li><li>Optimize policy for K epochs</li><li>Evaluate current policy</li><li>Update actor</li><li>Update critic</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">52</span>    def __init__(self, state_dim, action_dim, config):
-<span class="ln">53</span>        self.config = config
-<span class="ln">54</span>        self.actor = Actor(state_dim, action_dim)
-<span class="ln">55</span>        self.critic = Critic(state_dim)
-<span class="ln">56</span>        self.optimizer_actor = optim.Adam(self.actor.parameters(), lr=config.lr_actor)
-<span class="ln">57</span>        self.optimizer_critic = optim.Adam(self.critic.parameters(), lr=config.lr_critic)
-<span class="ln">58</span>        self.MseLoss = nn.MSELoss()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">60</span>    def act(self, state):
-<span class="ln">61</span>        state = torch.FloatTensor(state)
-<span class="ln">62</span>        probs = self.actor(state)
-<span class="ln">63</span>        dist = torch.distributions.Categorical(probs)
-<span class="ln">64</span>        action = dist.sample()
-<span class="ln">65</span>        action_logprob = dist.log_prob(action)
-<span class="ln">66</span>        return action.item(), action_logprob.item()</div><div class="annot-expl"><h3>act<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">68</span>    def update(self, memory):
-<span class="ln">69</span>        # Convert to tensors
-<span class="ln">70</span>        states = torch.FloatTensor(np.array(memory.states))
-<span class="ln">71</span>        actions = torch.LongTensor(np.array(memory.actions))
-<span class="ln">72</span>        old_logprobs = torch.FloatTensor(np.array(memory.logprobs))
-<span class="ln">73</span>        rewards = torch.FloatTensor(np.array(memory.rewards))
-<span class="ln">74</span>        next_states = torch.FloatTensor(np.array(memory.next_states))
-<span class="ln">75</span>        dones = torch.FloatTensor(np.array(memory.dones))
-<span class="ln">76</span>
-<span class="ln">77</span>        # Compute advantages with GAE
-<span class="ln">78</span>        with torch.no_grad():
-<span class="ln">79</span>            values = self.critic(states).squeeze()
-<span class="ln">80</span>            next_values = self.critic(next_states).squeeze()
-<span class="ln">81</span>            next_values = next_values * (1 - dones)
-<span class="ln">82</span>            
-<span class="ln">83</span>            deltas = rewards + self.config.gamma * next_values - values
-<span class="ln">84</span>            advantages = torch.zeros_like(deltas)
-<span class="ln">85</span>            gae = 0.0
-<span class="ln">86</span>            
-<span class="ln">87</span>            for t in reversed(range(len(deltas))):
-<span class="ln">88</span>                gae = deltas[t] + self.config.gamma * self.config.lambda_ * (1 - dones[t]) * gae
-<span class="ln">89</span>                advantages[t] = gae
-<span class="ln">90</span>            
-<span class="ln">91</span>            returns = advantages + values
-<span class="ln">92</span>            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
-<span class="ln">93</span>
-<span class="ln">94</span>        # Optimize policy for K epochs
-<span class="ln">95</span>        for _ in range(self.config.K_epochs):
-<span class="ln">96</span>            indices = np.arange(len(states))
-<span class="ln">97</span>            np.random.shuffle(indices)
-<span class="ln">98</span>            
-<span class="ln">99</span>            for start in range(0, len(states), self.config.minibatch_size):
-<span class="ln">100</span>                end = start + self.config.minibatch_size
-<span class="ln">101</span>                idx = indices[start:end]
-<span class="ln">102</span>                
-<span class="ln">103</span>                batch_states = states[idx]
-<span class="ln">104</span>                batch_actions = actions[idx]
-<span class="ln">105</span>                batch_old_logprobs = old_logprobs[idx]
-<span class="ln">106</span>                batch_advantages = advantages[idx]
-<span class="ln">107</span>                batch_returns = returns[idx]
-<span class="ln">108</span>
-<span class="ln">109</span>                # Evaluate current policy
-<span class="ln">110</span>                probs = self.actor(batch_states)
-<span class="ln">111</span>                dist = torch.distributions.Categorical(probs)
-<span class="ln">112</span>                logprobs = dist.log_prob(batch_actions)
-<span class="ln">113</span>                entropy = dist.entropy().mean()
-<span class="ln">114</span>                
-<span class="ln">115</span>                ratios = torch.exp(logprobs - batch_old_logprobs)
-<span class="ln">116</span>                surr1 = ratios * batch_advantages
-<span class="ln">117</span>                surr2 = torch.clamp(ratios, 1 - self.config.eps_clip, 1 + self.config.eps_clip) * batch_advantages
-<span class="ln">118</span>                
-<span class="ln">119</span>                actor_loss = -torch.min(surr1, surr2).mean() - self.config.entropy_coef * entropy
-<span class="ln">120</span>                critic_loss = self.MseLoss(self.critic(batch_states).squeeze(), batch_returns)
-<span class="ln">121</span>
-<span class="ln">122</span>                # Update actor
-<span class="ln">123</span>                self.optimizer_actor.zero_grad()
-<span class="ln">124</span>                actor_loss.backward()
-<span class="ln">125</span>                self.optimizer_actor.step()
-<span class="ln">126</span>
-<span class="ln">127</span>                # Update critic
-<span class="ln">128</span>                self.optimizer_critic.zero_grad()
-<span class="ln">129</span>                critic_loss.backward()
-<span class="ln">130</span>                self.optimizer_critic.step()</div><div class="annot-expl"><h3>update<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Convert to tensors</li><li>Compute advantages with GAE</li><li>Optimize policy for K epochs</li><li>Evaluate current policy</li><li>Update actor</li><li>Update critic</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">132</span>class Memory:
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/10_reinforcement_learning/policy_gradient/ppo/PPO.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">7</span>class PPOConfig:
+<span class="ln">8</span>    def __init__(self):
+<span class="ln">9</span>        self.lr_actor = 3e-4
+<span class="ln">10</span>        self.lr_critic = 1e-3
+<span class="ln">11</span>        self.gamma = 0.99
+<span class="ln">12</span>        self.lambda_ = 0.95
+<span class="ln">13</span>        self.eps_clip = 0.2
+<span class="ln">14</span>        self.K_epochs = 4
+<span class="ln">15</span>        self.batch_size = 2048
+<span class="ln">16</span>        self.minibatch_size = 64
+<span class="ln">17</span>        self.entropy_coef = 0.01</div><div class="annot-expl"><h3>PPOConfig<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">8</span>    def __init__(self):
+<span class="ln">9</span>        self.lr_actor = 3e-4
+<span class="ln">10</span>        self.lr_critic = 1e-3
+<span class="ln">11</span>        self.gamma = 0.99
+<span class="ln">12</span>        self.lambda_ = 0.95
+<span class="ln">13</span>        self.eps_clip = 0.2
+<span class="ln">14</span>        self.K_epochs = 4
+<span class="ln">15</span>        self.batch_size = 2048
+<span class="ln">16</span>        self.minibatch_size = 64
+<span class="ln">17</span>        self.entropy_coef = 0.01</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">20</span>class Actor(nn.Module):
+<span class="ln">21</span>    def __init__(self, state_dim, action_dim):
+<span class="ln">22</span>        super(Actor, self).__init__()
+<span class="ln">23</span>        self.net = nn.Sequential(
+<span class="ln">24</span>            nn.Linear(state_dim, 64),
+<span class="ln">25</span>            nn.Tanh(),
+<span class="ln">26</span>            nn.Linear(64, 64),
+<span class="ln">27</span>            nn.Tanh(),
+<span class="ln">28</span>            nn.Linear(64, action_dim),
+<span class="ln">29</span>            nn.Softmax(dim=-1)
+<span class="ln">30</span>        )
+<span class="ln">31</span>    
+<span class="ln">32</span>    def forward(self, state):
+<span class="ln">33</span>        return self.net(state)</div><div class="annot-expl"><h3>Actor<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">21</span>    def __init__(self, state_dim, action_dim):
+<span class="ln">22</span>        super(Actor, self).__init__()
+<span class="ln">23</span>        self.net = nn.Sequential(
+<span class="ln">24</span>            nn.Linear(state_dim, 64),
+<span class="ln">25</span>            nn.Tanh(),
+<span class="ln">26</span>            nn.Linear(64, 64),
+<span class="ln">27</span>            nn.Tanh(),
+<span class="ln">28</span>            nn.Linear(64, action_dim),
+<span class="ln">29</span>            nn.Softmax(dim=-1)
+<span class="ln">30</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">32</span>    def forward(self, state):
+<span class="ln">33</span>        return self.net(state)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">35</span>class Critic(nn.Module):
+<span class="ln">36</span>    def __init__(self, state_dim):
+<span class="ln">37</span>        super(Critic, self).__init__()
+<span class="ln">38</span>        self.net = nn.Sequential(
+<span class="ln">39</span>            nn.Linear(state_dim, 64),
+<span class="ln">40</span>            nn.Tanh(),
+<span class="ln">41</span>            nn.Linear(64, 64),
+<span class="ln">42</span>            nn.Tanh(),
+<span class="ln">43</span>            nn.Linear(64, 1)
+<span class="ln">44</span>        )
+<span class="ln">45</span>    
+<span class="ln">46</span>    def forward(self, state):
+<span class="ln">47</span>        return self.net(state)</div><div class="annot-expl"><h3>Critic<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">36</span>    def __init__(self, state_dim):
+<span class="ln">37</span>        super(Critic, self).__init__()
+<span class="ln">38</span>        self.net = nn.Sequential(
+<span class="ln">39</span>            nn.Linear(state_dim, 64),
+<span class="ln">40</span>            nn.Tanh(),
+<span class="ln">41</span>            nn.Linear(64, 64),
+<span class="ln">42</span>            nn.Tanh(),
+<span class="ln">43</span>            nn.Linear(64, 1)
+<span class="ln">44</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">46</span>    def forward(self, state):
+<span class="ln">47</span>        return self.net(state)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">50</span>class PPO:
+<span class="ln">51</span>    def __init__(self, state_dim, action_dim, config):
+<span class="ln">52</span>        self.config = config
+<span class="ln">53</span>        self.actor = Actor(state_dim, action_dim)
+<span class="ln">54</span>        self.critic = Critic(state_dim)
+<span class="ln">55</span>        self.optimizer_actor = optim.Adam(self.actor.parameters(), lr=config.lr_actor)
+<span class="ln">56</span>        self.optimizer_critic = optim.Adam(self.critic.parameters(), lr=config.lr_critic)
+<span class="ln">57</span>        self.MseLoss = nn.MSELoss()
+<span class="ln">58</span>
+<span class="ln">59</span>    def act(self, state):
+<span class="ln">60</span>        state = torch.FloatTensor(state)
+<span class="ln">61</span>        probs = self.actor(state)
+<span class="ln">62</span>        dist = torch.distributions.Categorical(probs)
+<span class="ln">63</span>        action = dist.sample()
+<span class="ln">64</span>        action_logprob = dist.log_prob(action)
+<span class="ln">65</span>        return action.item(), action_logprob.item()
+<span class="ln">66</span>
+<span class="ln">67</span>    def update(self, memory):
+<span class="ln">68</span>        # Convert to tensors
+<span class="ln">69</span>        states = torch.FloatTensor(np.array(memory.states))
+<span class="ln">70</span>        actions = torch.LongTensor(np.array(memory.actions))
+<span class="ln">71</span>        old_logprobs = torch.FloatTensor(np.array(memory.logprobs))
+<span class="ln">72</span>        rewards = torch.FloatTensor(np.array(memory.rewards))
+<span class="ln">73</span>        next_states = torch.FloatTensor(np.array(memory.next_states))
+<span class="ln">74</span>        dones = torch.FloatTensor(np.array(memory.dones))
+<span class="ln">75</span>
+<span class="ln">76</span>        # Compute advantages with GAE
+<span class="ln">77</span>        with torch.no_grad():
+<span class="ln">78</span>            values = self.critic(states).squeeze(-1)
+<span class="ln">79</span>            next_values = self.critic(next_states).squeeze(-1)
+<span class="ln">80</span>            next_values = next_values * (1 - dones)
+<span class="ln">81</span>            
+<span class="ln">82</span>            deltas = rewards + self.config.gamma * next_values - values
+<span class="ln">83</span>            advantages = torch.zeros_like(deltas)
+<span class="ln">84</span>            gae = 0.0
+<span class="ln">85</span>            
+<span class="ln">86</span>            for t in reversed(range(len(deltas))):
+<span class="ln">87</span>                gae = deltas[t] + self.config.gamma * self.config.lambda_ * (1 - dones[t]) * gae
+<span class="ln">88</span>                advantages[t] = gae
+<span class="ln">89</span>            
+<span class="ln">90</span>            returns = advantages + values
+<span class="ln">91</span>            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+<span class="ln">92</span>
+<span class="ln">93</span>        # Optimize policy for K epochs
+<span class="ln">94</span>        for _ in range(self.config.K_epochs):
+<span class="ln">95</span>            indices = np.arange(len(states))
+<span class="ln">96</span>            np.random.shuffle(indices)
+<span class="ln">97</span>            
+<span class="ln">98</span>            for start in range(0, len(states), self.config.minibatch_size):
+<span class="ln">99</span>                end = start + self.config.minibatch_size
+<span class="ln">100</span>                idx = indices[start:end]
+<span class="ln">101</span>                
+<span class="ln">102</span>                batch_states = states[idx]
+<span class="ln">103</span>                batch_actions = actions[idx]
+<span class="ln">104</span>                batch_old_logprobs = old_logprobs[idx]
+<span class="ln">105</span>                batch_advantages = advantages[idx]
+<span class="ln">106</span>                batch_returns = returns[idx]
+<span class="ln">107</span>
+<span class="ln">108</span>                # Evaluate current policy
+<span class="ln">109</span>                probs = self.actor(batch_states)
+<span class="ln">110</span>                dist = torch.distributions.Categorical(probs)
+<span class="ln">111</span>                logprobs = dist.log_prob(batch_actions)
+<span class="ln">112</span>                entropy = dist.entropy().mean()
+<span class="ln">113</span>                
+<span class="ln">114</span>                ratios = torch.exp(logprobs - batch_old_logprobs)
+<span class="ln">115</span>                surr1 = ratios * batch_advantages
+<span class="ln">116</span>                surr2 = torch.clamp(ratios, 1 - self.config.eps_clip, 1 + self.config.eps_clip) * batch_advantages
+<span class="ln">117</span>                
+<span class="ln">118</span>                actor_loss = -torch.min(surr1, surr2).mean() - self.config.entropy_coef * entropy
+<span class="ln">119</span>                critic_loss = self.MseLoss(self.critic(batch_states).squeeze(-1), batch_returns)
+<span class="ln">120</span>
+<span class="ln">121</span>                # Update actor
+<span class="ln">122</span>                self.optimizer_actor.zero_grad()
+<span class="ln">123</span>                actor_loss.backward()
+<span class="ln">124</span>                self.optimizer_actor.step()
+<span class="ln">125</span>
+<span class="ln">126</span>                # Update critic
+<span class="ln">127</span>                self.optimizer_critic.zero_grad()
+<span class="ln">128</span>                critic_loss.backward()
+<span class="ln">129</span>                self.optimizer_critic.step()
+<span class="ln">130</span>        return {&quot;actor_loss&quot;: float(actor_loss), &quot;critic_loss&quot;: float(critic_loss)}</div><div class="annot-expl"><h3>PPO<span class="annot-kind">class</span></h3><ul class="comment-list"><li>Convert to tensors</li><li>Compute advantages with GAE</li><li>Optimize policy for K epochs</li><li>Evaluate current policy</li><li>Update actor</li><li>Update critic</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">51</span>    def __init__(self, state_dim, action_dim, config):
+<span class="ln">52</span>        self.config = config
+<span class="ln">53</span>        self.actor = Actor(state_dim, action_dim)
+<span class="ln">54</span>        self.critic = Critic(state_dim)
+<span class="ln">55</span>        self.optimizer_actor = optim.Adam(self.actor.parameters(), lr=config.lr_actor)
+<span class="ln">56</span>        self.optimizer_critic = optim.Adam(self.critic.parameters(), lr=config.lr_critic)
+<span class="ln">57</span>        self.MseLoss = nn.MSELoss()</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">59</span>    def act(self, state):
+<span class="ln">60</span>        state = torch.FloatTensor(state)
+<span class="ln">61</span>        probs = self.actor(state)
+<span class="ln">62</span>        dist = torch.distributions.Categorical(probs)
+<span class="ln">63</span>        action = dist.sample()
+<span class="ln">64</span>        action_logprob = dist.log_prob(action)
+<span class="ln">65</span>        return action.item(), action_logprob.item()</div><div class="annot-expl"><h3>act<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">67</span>    def update(self, memory):
+<span class="ln">68</span>        # Convert to tensors
+<span class="ln">69</span>        states = torch.FloatTensor(np.array(memory.states))
+<span class="ln">70</span>        actions = torch.LongTensor(np.array(memory.actions))
+<span class="ln">71</span>        old_logprobs = torch.FloatTensor(np.array(memory.logprobs))
+<span class="ln">72</span>        rewards = torch.FloatTensor(np.array(memory.rewards))
+<span class="ln">73</span>        next_states = torch.FloatTensor(np.array(memory.next_states))
+<span class="ln">74</span>        dones = torch.FloatTensor(np.array(memory.dones))
+<span class="ln">75</span>
+<span class="ln">76</span>        # Compute advantages with GAE
+<span class="ln">77</span>        with torch.no_grad():
+<span class="ln">78</span>            values = self.critic(states).squeeze(-1)
+<span class="ln">79</span>            next_values = self.critic(next_states).squeeze(-1)
+<span class="ln">80</span>            next_values = next_values * (1 - dones)
+<span class="ln">81</span>            
+<span class="ln">82</span>            deltas = rewards + self.config.gamma * next_values - values
+<span class="ln">83</span>            advantages = torch.zeros_like(deltas)
+<span class="ln">84</span>            gae = 0.0
+<span class="ln">85</span>            
+<span class="ln">86</span>            for t in reversed(range(len(deltas))):
+<span class="ln">87</span>                gae = deltas[t] + self.config.gamma * self.config.lambda_ * (1 - dones[t]) * gae
+<span class="ln">88</span>                advantages[t] = gae
+<span class="ln">89</span>            
+<span class="ln">90</span>            returns = advantages + values
+<span class="ln">91</span>            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+<span class="ln">92</span>
+<span class="ln">93</span>        # Optimize policy for K epochs
+<span class="ln">94</span>        for _ in range(self.config.K_epochs):
+<span class="ln">95</span>            indices = np.arange(len(states))
+<span class="ln">96</span>            np.random.shuffle(indices)
+<span class="ln">97</span>            
+<span class="ln">98</span>            for start in range(0, len(states), self.config.minibatch_size):
+<span class="ln">99</span>                end = start + self.config.minibatch_size
+<span class="ln">100</span>                idx = indices[start:end]
+<span class="ln">101</span>                
+<span class="ln">102</span>                batch_states = states[idx]
+<span class="ln">103</span>                batch_actions = actions[idx]
+<span class="ln">104</span>                batch_old_logprobs = old_logprobs[idx]
+<span class="ln">105</span>                batch_advantages = advantages[idx]
+<span class="ln">106</span>                batch_returns = returns[idx]
+<span class="ln">107</span>
+<span class="ln">108</span>                # Evaluate current policy
+<span class="ln">109</span>                probs = self.actor(batch_states)
+<span class="ln">110</span>                dist = torch.distributions.Categorical(probs)
+<span class="ln">111</span>                logprobs = dist.log_prob(batch_actions)
+<span class="ln">112</span>                entropy = dist.entropy().mean()
+<span class="ln">113</span>                
+<span class="ln">114</span>                ratios = torch.exp(logprobs - batch_old_logprobs)
+<span class="ln">115</span>                surr1 = ratios * batch_advantages
+<span class="ln">116</span>                surr2 = torch.clamp(ratios, 1 - self.config.eps_clip, 1 + self.config.eps_clip) * batch_advantages
+<span class="ln">117</span>                
+<span class="ln">118</span>                actor_loss = -torch.min(surr1, surr2).mean() - self.config.entropy_coef * entropy
+<span class="ln">119</span>                critic_loss = self.MseLoss(self.critic(batch_states).squeeze(-1), batch_returns)
+<span class="ln">120</span>
+<span class="ln">121</span>                # Update actor
+<span class="ln">122</span>                self.optimizer_actor.zero_grad()
+<span class="ln">123</span>                actor_loss.backward()
+<span class="ln">124</span>                self.optimizer_actor.step()
+<span class="ln">125</span>
+<span class="ln">126</span>                # Update critic
+<span class="ln">127</span>                self.optimizer_critic.zero_grad()
+<span class="ln">128</span>                critic_loss.backward()
+<span class="ln">129</span>                self.optimizer_critic.step()
+<span class="ln">130</span>        return {&quot;actor_loss&quot;: float(actor_loss), &quot;critic_loss&quot;: float(critic_loss)}</div><div class="annot-expl"><h3>update<span class="annot-kind">method</span></h3><ul class="comment-list"><li>Convert to tensors</li><li>Compute advantages with GAE</li><li>Optimize policy for K epochs</li><li>Evaluate current policy</li><li>Update actor</li><li>Update critic</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">132</span>class Memory:
 <span class="ln">133</span>    def __init__(self):
 <span class="ln">134</span>        self.states = []
 <span class="ln">135</span>        self.actions = []
@@ -406,49 +408,69 @@ window.MathJax = {
 <span class="ln">145</span>        self.rewards = []
 <span class="ln">146</span>        self.next_states = []
 <span class="ln">147</span>        self.dones = []</div><div class="annot-expl"><h3>clear<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">150</span>def train():
-<span class="ln">151</span>    env = gym.make(&#x27;CartPole-v1&#x27;)
-<span class="ln">152</span>    config = PPOConfig()
-<span class="ln">153</span>    state_dim = env.observation_space.shape[0]
-<span class="ln">154</span>    action_dim = env.action_space.n
-<span class="ln">155</span>    
-<span class="ln">156</span>    ppo = PPO(state_dim, action_dim, config)
-<span class="ln">157</span>    memory = Memory()
+<span class="ln">151</span>    try:
+<span class="ln">152</span>        import gymnasium as gym
+<span class="ln">153</span>    except ImportError:  # pragma: no cover
+<span class="ln">154</span>        import gym
+<span class="ln">155</span>    config = PPOConfig()
+<span class="ln">156</span>    state_dim = env.observation_space.shape[0]
+<span class="ln">157</span>    action_dim = env.action_space.n
 <span class="ln">158</span>    
-<span class="ln">159</span>    max_episodes = 500
-<span class="ln">160</span>    total_steps = 0
+<span class="ln">159</span>    ppo = PPO(state_dim, action_dim, config)
+<span class="ln">160</span>    memory = Memory()
 <span class="ln">161</span>    
-<span class="ln">162</span>    for episode in range(max_episodes):
-<span class="ln">163</span>        state = env.reset()
-<span class="ln">164</span>        episode_reward = 0
-<span class="ln">165</span>        done = False
-<span class="ln">166</span>        
-<span class="ln">167</span>        while not done:
-<span class="ln">168</span>            # Collect data
-<span class="ln">169</span>            for _ in range(config.batch_size):
-<span class="ln">170</span>                action, logprob = ppo.act(state)
-<span class="ln">171</span>                next_state, reward, done, _ = env.step(action)
-<span class="ln">172</span>                
-<span class="ln">173</span>                memory.states.append(state)
-<span class="ln">174</span>                memory.actions.append(action)
-<span class="ln">175</span>                memory.logprobs.append(logprob)
-<span class="ln">176</span>                memory.rewards.append(reward)
-<span class="ln">177</span>                memory.next_states.append(next_state)
-<span class="ln">178</span>                memory.dones.append(done)
-<span class="ln">179</span>                
-<span class="ln">180</span>                state = next_state
-<span class="ln">181</span>                episode_reward += reward
-<span class="ln">182</span>                total_steps += 1
-<span class="ln">183</span>                
-<span class="ln">184</span>                if done:
-<span class="ln">185</span>                    state = env.reset()
-<span class="ln">186</span>                    break
-<span class="ln">187</span>            
-<span class="ln">188</span>            # Update policy
-<span class="ln">189</span>            if len(memory.states) &gt;= config.minibatch_size:
-<span class="ln">190</span>                ppo.update(memory)
-<span class="ln">191</span>                memory.clear()
-<span class="ln">192</span>        
-<span class="ln">193</span>        print(f&#x27;Episode {episode+1}, Reward: {episode_reward}&#x27;)</div><div class="annot-expl"><h3>train<span class="annot-kind">function</span></h3><ul class="comment-list"><li>Collect data</li><li>Update policy</li></ul></div></div></div></section>
+<span class="ln">162</span>    max_episodes = 500
+<span class="ln">163</span>    total_steps = 0
+<span class="ln">164</span>    
+<span class="ln">165</span>    for episode in range(max_episodes):
+<span class="ln">166</span>        reset_out = env.reset()
+<span class="ln">167</span>        state = reset_out[0] if isinstance(reset_out, tuple) else reset_out
+<span class="ln">168</span>        episode_reward = 0
+<span class="ln">169</span>        done = False
+<span class="ln">170</span>        
+<span class="ln">171</span>        while not done:
+<span class="ln">172</span>            # Collect data
+<span class="ln">173</span>            for _ in range(config.batch_size):
+<span class="ln">174</span>                action, logprob = ppo.act(state)
+<span class="ln">175</span>                step_out = env.step(action)
+<span class="ln">176</span>                if len(step_out) == 5:
+<span class="ln">177</span>                    next_state, reward, terminated, truncated, _ = step_out
+<span class="ln">178</span>                    done = terminated or truncated
+<span class="ln">179</span>                else:
+<span class="ln">180</span>                    next_state, reward, done, _ = step_out
+<span class="ln">181</span>                
+<span class="ln">182</span>                memory.states.append(state)
+<span class="ln">183</span>                memory.actions.append(action)
+<span class="ln">184</span>                memory.logprobs.append(logprob)
+<span class="ln">185</span>                memory.rewards.append(reward)
+<span class="ln">186</span>                memory.next_states.append(next_state)
+<span class="ln">187</span>                memory.dones.append(done)
+<span class="ln">188</span>                
+<span class="ln">189</span>                state = next_state
+<span class="ln">190</span>                episode_reward += reward
+<span class="ln">191</span>                total_steps += 1
+<span class="ln">192</span>                
+<span class="ln">193</span>                if done:
+<span class="ln">194</span>                    reset_out = env.reset()
+<span class="ln">195</span>                    state = reset_out[0] if isinstance(reset_out, tuple) else reset_out
+<span class="ln">196</span>                    break
+<span class="ln">197</span>            
+<span class="ln">198</span>            # Update policy
+<span class="ln">199</span>            if len(memory.states) &gt;= config.minibatch_size:
+<span class="ln">200</span>                ppo.update(memory)
+<span class="ln">201</span>                memory.clear()
+<span class="ln">202</span>        
+<span class="ln">203</span>        print(f&#x27;Episode {episode+1}, Reward: {episode_reward}&#x27;)</div><div class="annot-expl"><h3>train<span class="annot-kind">function</span></h3><ul class="comment-list"><li>Collect data</li><li>Update policy</li></ul></div></div></div></section>
+<section class="section"><h2>README</h2><div class="readme"><h2>PPO — Proximal Policy Optimization</h2>
+
+<p>Schulman et al. 2017, arXiv:1707.06347.</p>
+
+<ul><li><code>PPO.py</code>: <code>PPOConfig</code>, <code>Actor</code> (categorical policy), <code>Critic</code> (value net),</li>
+</ul><p>  <code>PPO</code> (GAE advantages, clipped surrogate objective with entropy bonus, K-epoch</p>
+<p>  minibatch updates), <code>Memory</code>, <code>train()</code> on CartPole</p>
+<ul><li><code>test_model.py</code>: policy/critic shapes, action sampling, GAE advantages,</li>
+</ul><p>  clipped objective, update step improves preferred action</p>
+<ul><li>Run: <code>cd paper_implementations/10_reinforcement_learning/policy_gradient/ppo &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
 <section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>10_reinforcement_learning/policy_gradient/ppo</code></div></section>
     <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
   </main>

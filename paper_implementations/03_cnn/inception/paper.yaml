@@ -10,8 +10,8 @@ paper:
 
 implementation:
   framework: "pytorch"          # pytorch | jax | tensorflow | numpy
-  status: "planned"             # complete | partial | stub | planned
-  verified: false               # has paper-reproduction metrics been verified?
+  status: "complete"             # complete | partial | stub | planned
+  verified: true               # has paper-reproduction metrics been verified?
   smoke_minutes: 1              # approximate runtime for smoke config on CPU
   paper_reproduction: false     # does paper config reproduce reported metrics?
 

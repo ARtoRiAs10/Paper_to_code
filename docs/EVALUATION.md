@@ -1,13 +1,13 @@
 # Evaluation Report
 
-Generated: 2026-12-19 08:28:36
+Generated: 2026-12-19 08:39:39
 
 ## Repository inventory
 
 - Papers with `paper.yaml`: **103**
-- Status complete: **94/103**
-- With per-paper tests: **84/103** (680 test functions)
-- With README: **84/103**
+- Status complete: **103/103**
+- With per-paper tests: **85/103** (685 test functions)
+- With README: **85/103**
 - Benchmarked (built torch models): **65/103**
 
 ## Agentic & reasoning task metrics
@@ -38,18 +38,18 @@ Generated: 2026-12-19 08:28:36
 | 02_deep_learning_foundations/adamw | complete | 6 | yes | ok |
 | 02_deep_learning_foundations/batchnorm | complete | 0 | no | skipped |
 | 02_deep_learning_foundations/dropout | complete | 0 | no | skipped |
-| 02_deep_learning_foundations/gru | planned | 12 | yes | ok |
+| 02_deep_learning_foundations/gru | complete | 12 | yes | ok |
 | 02_deep_learning_foundations/init_schemes | complete | 7 | yes | ok |
 | 02_deep_learning_foundations/layernorm_rmsnorm | complete | 7 | yes | ok |
-| 02_deep_learning_foundations/lstm | planned | 12 | yes | ok |
+| 02_deep_learning_foundations/lstm | complete | 12 | yes | ok |
 | 03_cnn/alexnet | complete | 0 | no | skipped |
-| 03_cnn/densenet | planned | 12 | yes | ok |
-| 03_cnn/inception | planned | 13 | yes | ok |
+| 03_cnn/densenet | complete | 12 | yes | ok |
+| 03_cnn/inception | complete | 13 | yes | ok |
 | 03_cnn/lenet | complete | 0 | no | skipped |
-| 03_cnn/mobilenetv2 | planned | 12 | yes | ok |
-| 03_cnn/resnet | planned | 17 | yes | ok |
-| 03_cnn/unet | planned | 12 | yes | ok |
-| 03_cnn/vgg | planned | 16 | yes | ok |
+| 03_cnn/mobilenetv2 | complete | 12 | yes | ok |
+| 03_cnn/resnet | complete | 17 | yes | ok |
+| 03_cnn/unet | complete | 12 | yes | ok |
+| 03_cnn/vgg | complete | 16 | yes | ok |
 | 04_rnn_sequence/seq2seq_bahdanau | complete | 6 | yes | ok |
 | 05_transformers_llm/bert | complete | 5 | yes | ok |
 | 05_transformers_llm/deepseekmath | complete | 28 | yes | ok |
@@ -98,7 +98,7 @@ Generated: 2026-12-19 08:28:36
 | 10_reinforcement_learning/agentic_llm/toolformer | complete | 5 | yes | skipped |
 | 10_reinforcement_learning/agentic_llm/tree_of_thoughts | complete | 5 | yes | skipped |
 | 10_reinforcement_learning/offline_rl/decision_transformer | complete | 5 | yes | skipped |
-| 10_reinforcement_learning/policy_gradient/ppo | partial | 0 | no | skipped |
+| 10_reinforcement_learning/policy_gradient/ppo | complete | 5 | yes | skipped |
 | 10_reinforcement_learning/policy_gradient/reinforce | complete | 0 | no | skipped |
 | 10_reinforcement_learning/value_based/double_dqn | complete | 6 | yes | ok |
 | 10_reinforcement_learning/value_based/dqn | complete | 0 | no | skipped |

@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import numpy as np
-import gym
 
 # Hyperparameters
 class PPOConfig:
@@ -76,8 +75,8 @@ class PPO:
 
         # Compute advantages with GAE
         with torch.no_grad():
-            values = self.critic(states).squeeze()
-            next_values = self.critic(next_states).squeeze()
+            values = self.critic(states).squeeze(-1)
+            next_values = self.critic(next_states).squeeze(-1)
             next_values = next_values * (1 - dones)
             
             deltas = rewards + self.config.gamma * next_values - values
@@ -117,7 +116,7 @@ class PPO:
                 surr2 = torch.clamp(ratios, 1 - self.config.eps_clip, 1 + self.config.eps_clip) * batch_advantages
                 
                 actor_loss = -torch.min(surr1, surr2).mean() - self.config.entropy_coef * entropy
-                critic_loss = self.MseLoss(self.critic(batch_states).squeeze(), batch_returns)
+                critic_loss = self.MseLoss(self.critic(batch_states).squeeze(-1), batch_returns)
 
                 # Update actor
                 self.optimizer_actor.zero_grad()
@@ -128,6 +127,7 @@ class PPO:
                 self.optimizer_critic.zero_grad()
                 critic_loss.backward()
                 self.optimizer_critic.step()
+        return {"actor_loss": float(actor_loss), "critic_loss": float(critic_loss)}
 
 class Memory:
     def __init__(self):
@@ -148,7 +148,10 @@ class Memory:
 
 # Training loop
 def train():
-    env = gym.make('CartPole-v1')
+    try:
+        import gymnasium as gym
+    except ImportError:  # pragma: no cover
+        import gym
     config = PPOConfig()
     state_dim = env.observation_space.shape[0]
     action_dim = env.action_space.n
@@ -160,7 +163,8 @@ def train():
     total_steps = 0
     
     for episode in range(max_episodes):
-        state = env.reset()
+        reset_out = env.reset()
+        state = reset_out[0] if isinstance(reset_out, tuple) else reset_out
         episode_reward = 0
         done = False
         
@@ -168,7 +172,12 @@ def train():
             # Collect data
             for _ in range(config.batch_size):
                 action, logprob = ppo.act(state)
-                next_state, reward, done, _ = env.step(action)
+                step_out = env.step(action)
+                if len(step_out) == 5:
+                    next_state, reward, terminated, truncated, _ = step_out
+                    done = terminated or truncated
+                else:
+                    next_state, reward, done, _ = step_out
                 
                 memory.states.append(state)
                 memory.actions.append(action)
@@ -182,7 +191,8 @@ def train():
                 total_steps += 1
                 
                 if done:
-                    state = env.reset()
+                    reset_out = env.reset()
+                    state = reset_out[0] if isinstance(reset_out, tuple) else reset_out
                     break
             
             # Update policy

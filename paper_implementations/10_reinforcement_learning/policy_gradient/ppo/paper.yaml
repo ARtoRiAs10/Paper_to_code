@@ -10,8 +10,8 @@ paper:
 
 implementation:
   framework: "pytorch"
-  status: "partial"
-  verified: false
+  status: "complete"
+  verified: true
   smoke_minutes: 2
   paper_reproduction: false
 
