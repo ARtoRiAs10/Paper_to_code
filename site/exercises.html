@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Lab · Paper to Code</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="assets/exercises.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="index.html">🏠 Home</a>
+<a class="side-link" href="benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="hero">
+  <h1>Agentic Lab</h1>
+  <p>Practice the algorithms behind agentic and aligned LLMs: 8 runnable
+     exercises (stub → solution → tests) using deterministic mock tools.
+     Source lives in <code>next_steps/exercises/agentic/</code>.</p>
+  <img src="assets/art/agentic_lab.svg" alt="Agentic lab loop" style="width:100%;border-radius:14px;border:1px solid var(--border);margin:12px 0">
+  <div class="hero-cta">
+    <a href="roadmap.html">🗺️ Roadmap</a>
+    <a href="benchmarks.html">📊 Benchmarks</a>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Learning path — 8 exercises</h2>
+  <div class="ex-grid"><a class="ex-card" href="exercises/01_cot_self_consistency.html"><div class="ex-meta">Exercise 01 · arXiv:2201.11903 / 2203.11171</div><h3>Chain-of-Thought + Self-Consistency</h3><div class="ex-meta">Wei et al. 2022 · Wang et al. 2022</div><p>Elicit reasoning, extract answers, majority vote</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/02_react.html"><div class="ex-meta">Exercise 02 · arXiv:2210.03629</div><h3>ReAct</h3><div class="ex-meta">Yao et al. 2022</div><p>Thought → Action → Observation loop with tools</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/03_tree_of_thoughts.html"><div class="ex-meta">Exercise 03 · arXiv:2305.10601</div><h3>Tree-of-Thoughts</h3><div class="ex-meta">Yao et al. 2023</div><p>Beam search over thought states with scoring</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/04_reflexion.html"><div class="ex-meta">Exercise 04 · arXiv:2303.11366</div><h3>Reflexion</h3><div class="ex-meta">Shinn et al. 2023</div><p>Verbal self-reflection across trials</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/05_toolformer.html"><div class="ex-meta">Exercise 05 · arXiv:2302.04761</div><h3>Toolformer</h3><div class="ex-meta">Schick et al. 2023</div><p>Self-supervised annotation of useful API calls</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/06_rag.html"><div class="ex-meta">Exercise 06 · arXiv:2005.11401</div><h3>RAG</h3><div class="ex-meta">Lewis et al. 2020</div><p>TF-IDF retrieval + extractive reader</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/07_dpo.html"><div class="ex-meta">Exercise 07 · arXiv:2305.18290</div><h3>DPO</h3><div class="ex-meta">Rafailov et al. 2023</div><p>Closed-form preference optimisation loss</p><span class="ex-step">starter + solution + tests</span></a><a class="ex-card" href="exercises/08_grpo.html"><div class="ex-meta">Exercise 08 · arXiv:2402.03300</div><h3>GRPO</h3><div class="ex-meta">DeepSeekMath 2024</div><p>Group-relative advantages + clipped objective</p><span class="ex-step">starter + solution + tests</span></a></div>
+</section>
+
+<section class="section">
+  <h2>How to use an exercise</h2>
+  <div class="readme">
+    <p>Each folder has <code>README.md</code>, <code>exercise.py</code> (your TODO
+       starter), <code>solution.py</code> (reference) and <code>test_exercise.py</code>.</p>
+    <pre class="md-code"><code>cd next_steps/exercises/agentic/02_react
+pytest test_exercise.py -v                           # reference solution
+EXERCISE_IMPL=exercise pytest test_exercise.py -v    # your implementation
+python next_steps/exercises/agentic/run_all.py       # all 8 solutions
+python next_steps/exercises/agentic/run_all.py --check-student</code></pre>
+    <p>Evaluate the reference solutions with
+       <code>python next_steps/evaluation/eval_harness.py</code>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Interactive labs (run in your browser)</h2>
+  <div class="lab-grid">
+    <div class="lab-card">
+      <h3>01 · CoT + Self-Consistency</h3>
+      <p class="lab-desc">Sample 5 reasoning traces with one noisy seed and take the majority vote.</p>
+      <button class="lab-btn" onclick="cotSample()">Sample 5</button>
+      <div class="lab-out" id="cot-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>02 · ReAct loop</h3>
+      <p class="lab-desc">Step through Thought → Action → Observation for
+         <em>What is 3 + 4 multiplied by 5?</em></p>
+      <button class="lab-btn" onclick="reactStep()">Run step</button>
+      <button class="lab-btn ghost" onclick="reactReset()">Reset</button>
+      <div class="lab-out" id="react-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>03 · Tree-of-Thoughts beam search</h3>
+      <p class="lab-desc">5×5 grid from (0,0) to (2,2); compare beam widths.</p>
+      <button class="lab-btn" onclick="runTot(1)">beam 1</button>
+      <button class="lab-btn" onclick="runTot(2)">beam 2</button>
+      <button class="lab-btn" onclick="runTot(4)">beam 4</button>
+      <div class="tot-grid" id="tot-grid"></div>
+      <div class="lab-out" id="tot-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>04 · Reflexion</h3>
+      <p class="lab-desc">Guess the secret number with verbal reflection memory.</p>
+      <button class="lab-btn" onclick="reflStep()">Run trial</button>
+      <button class="lab-btn ghost" onclick="reflReset()">Reset</button>
+      <div class="lab-out" id="refl-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>05 · GRPO group advantages</h3>
+      <p class="lab-desc">Enter rewards of a group (comma separated); see A<sub>i</sub> = (r<sub>i</sub>−μ)/σ.</p>
+      <div class="lab-row"><label>rewards <input id="grpo-rewards" value="1,0,0,1" style="width:140px"></label></div>
+      <button class="lab-btn" onclick="calcGrpo()">Compute</button>
+      <div class="lab-out" id="grpo-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>06 · DPO loss</h3>
+      <p class="lab-desc">Closed-form preference loss and reward margin.</p>
+      <div class="lab-row">
+        <label>logp chosen <input id="dpo-lc" value="-0.5"></label>
+        <label>logp rejected <input id="dpo-lr" value="-1.0"></label>
+      </div>
+      <div class="lab-row">
+        <label>ref chosen <input id="dpo-rc" value="-0.8"></label>
+        <label>ref rejected <input id="dpo-rr" value="-0.6"></label>
+        <label>beta <input id="dpo-beta" value="0.1"></label>
+      </div>
+      <button class="lab-btn" onclick="calcDpo()">Compute</button>
+      <div class="lab-out" id="dpo-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>07 · RAG mini retriever</h3>
+      <p class="lab-desc">TF-IDF cosine retrieval over 5 documents + extractive answer.</p>
+      <div class="lab-row"><label>question <input id="rag-q" style="width:260px" value="What is the capital of France?"></label></div>
+      <button class="lab-btn" onclick="calcRag()">Retrieve</button>
+      <div class="lab-out" id="rag-out"></div>
+    </div>
+  </div>
+</section>
+
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

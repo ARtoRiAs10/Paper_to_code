@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRPO · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    <div class="topnav"><a href="../exercises.html">Agentic Lab</a> / 08_grpo</div>
+
+<header class="paper-header">
+  <h1>GRPO</h1>
+  <div class="paper-meta">DeepSeekMath 2024 · <a href="https://arxiv.org/abs/2402.03300" target="_blank">arXiv:2402.03300</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+
+<section class="section"><h2>Exercise instructions</h2><div class="readme"><h2>Exercise 08 — GRPO (Group Relative Policy Optimisation)</h2>
+
+<p><strong>Paper:</strong> DeepSeekMath (arXiv:2402.03300, §4.1) — see also</p>
+<p><code>paper_implementations/05_transformers_llm/deepseekmath/</code></p>
+
+<h3>Idea</h3>
+<p>Remove the value network (critic): for a prompt, sample a <strong>group</strong> of <code>G</code></p>
+<p>completions, score each with a verifiable reward <code>r_i</code>, and normalise within</p>
+<p>the group:</p>
+
+<pre class='md-code'><code>A_i = (r_i - mean(r_1..r_G)) / (std(r_1..r_G) + eps)
+
+surrogate = min(ratio*A, clip(ratio, 1-eps, 1+eps)*A),  ratio = pi_theta/pi_old
+KL_k3     = pi_ref/pi_theta - log(pi_ref/pi_theta) - 1
+loss      = -mean_i( mean_t(surrogate - beta*KL_k3) )</code></pre>
+
+<h3>Your task</h3>
+<p>Implement in <code>exercise.py</code>:</p>
+<ul><li><code>compute_group_advantages(rewards, group_size=None, unbiased=True, eps=1e-8)</code></li>
+<li><code>grpo_surrogate(logp, old_logp, advantages, clip_eps=0.2)</code></li>
+<li>`grpo_loss(logp, old_logp, ref_logp, advantages, clip_eps=0.2,</li>
+</ul><p>  kl_coef=0.0, mask=None, return_stats=False)`</p>
+<p>  - per-response normalisation: average over tokens then over responses</p>
+<p>  - <code>return_stats</code> adds <code>loss</code>, <code>kl</code>, <code>ratio_mean</code>, <code>clip_fraction</code></p>
+
+<h3>Hints</h3>
+<ul><li>Group mean over last dim; std with <code>unbiased=True</code>; <code>+ eps</code> for stability.</li>
+<li>Clipping: <code>torch.minimum(ratio*A, clamp(ratio, 1-eps, 1+eps)*A)</code>.</li>
+<li>When <code>ref_logp == logp</code>, KL = 0; when policy differs, KL &gt; 0.</li>
+<li>Masked (prompt) tokens must not contribute to the loss.</li>
+</ul>
+<h3>Compare with the full implementation</h3>
+<p><code>paper_implementations/05_transformers_llm/deepseekmath/deepseekmath.py</code></p>
+<p>includes the trainer, toy arithmetic reward and a tested end-to-end loop.</p>
+
+<h3>Run</h3>
+<pre class='md-code'><code>cd next_steps/exercises/agentic/08_grpo
+pytest test_exercise.py -v
+EXERCISE_IMPL=exercise pytest test_exercise.py -v</code></pre></div></section>
+<section class="section"><h2>Reference solution</h2><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Reference solution — 08 GRPO (Group Relative Policy Optimisation).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">10</span>def compute_group_advantages(
+<span class="ln">11</span>    rewards: torch.Tensor,
+<span class="ln">12</span>    group_size: Optional[int] = None,
+<span class="ln">13</span>    unbiased: bool = True,
+<span class="ln">14</span>    eps: float = 1e-8,
+<span class="ln">15</span>) -&gt; torch.Tensor:
+<span class="ln">16</span>    &quot;&quot;&quot;Group-relative advantage: (r - mean_group) / (std_group + eps).&quot;&quot;&quot;
+<span class="ln">17</span>    if rewards.dim() == 1:
+<span class="ln">18</span>        if group_size is None:
+<span class="ln">19</span>            raise ValueError(&quot;group_size required for 1D rewards&quot;)
+<span class="ln">20</span>        r = rewards.view(-1, group_size)
+<span class="ln">21</span>        shape = rewards.shape
+<span class="ln">22</span>    elif rewards.dim() == 2:
+<span class="ln">23</span>        r = rewards
+<span class="ln">24</span>        shape = rewards.shape
+<span class="ln">25</span>    else:
+<span class="ln">26</span>        raise ValueError(&quot;rewards must be 1D or 2D&quot;)
+<span class="ln">27</span>
+<span class="ln">28</span>    mean = r.mean(dim=-1, keepdim=True)
+<span class="ln">29</span>    centered = r - mean
+<span class="ln">30</span>    std = r.std(dim=-1, keepdim=True, unbiased=unbiased) if r.shape[-1] &gt; 1 else torch.ones_like(mean)
+<span class="ln">31</span>    return (centered / (std + eps)).view(shape)</div><div class="annot-expl"><h3>compute_group_advantages<span class="annot-kind">function</span></h3><p>Group-relative advantage: (r - mean_group) / (std_group + eps).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">34</span>def grpo_surrogate(
+<span class="ln">35</span>    logp: torch.Tensor,
+<span class="ln">36</span>    old_logp: torch.Tensor,
+<span class="ln">37</span>    advantages: torch.Tensor,
+<span class="ln">38</span>    clip_eps: float = 0.2,
+<span class="ln">39</span>) -&gt; torch.Tensor:
+<span class="ln">40</span>    &quot;&quot;&quot;Per-token clipped surrogate: min(ratio*A, clip(ratio,1±eps)*A).&quot;&quot;&quot;
+<span class="ln">41</span>    if advantages.dim() == 1:
+<span class="ln">42</span>        advantages = advantages.unsqueeze(-1).expand_as(logp)
+<span class="ln">43</span>    ratio = torch.exp(logp - old_logp)
+<span class="ln">44</span>    surr1 = ratio * advantages
+<span class="ln">45</span>    surr2 = torch.clamp(ratio, 1.0 - clip_eps, 1.0 + clip_eps) * advantages
+<span class="ln">46</span>    return torch.minimum(surr1, surr2)</div><div class="annot-expl"><h3>grpo_surrogate<span class="annot-kind">function</span></h3><p>Per-token clipped surrogate: min(ratio*A, clip(ratio,1±eps)*A).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">49</span>def grpo_loss(
+<span class="ln">50</span>    logp: torch.Tensor,
+<span class="ln">51</span>    old_logp: torch.Tensor,
+<span class="ln">52</span>    ref_logp: torch.Tensor,
+<span class="ln">53</span>    advantages: torch.Tensor,
+<span class="ln">54</span>    clip_eps: float = 0.2,
+<span class="ln">55</span>    kl_coef: float = 0.0,
+<span class="ln">56</span>    mask: Optional[torch.Tensor] = None,
+<span class="ln">57</span>    return_stats: bool = False,
+<span class="ln">58</span>):
+<span class="ln">59</span>    &quot;&quot;&quot;GRPO loss = -mean(surrogate - beta * KL_k3) over response tokens.&quot;&quot;&quot;
+<span class="ln">60</span>    if mask is None:
+<span class="ln">61</span>        mask = torch.ones_like(logp)
+<span class="ln">62</span>    surrogate = grpo_surrogate(logp, old_logp, advantages, clip_eps)
+<span class="ln">63</span>    log_ref_ratio = ref_logp - logp
+<span class="ln">64</span>    kl = torch.clamp(torch.exp(log_ref_ratio) - log_ref_ratio - 1.0, min=0.0)
+<span class="ln">65</span>    per_token = surrogate - kl_coef * kl
+<span class="ln">66</span>    token_counts = mask.sum(dim=-1).clamp(min=1.0)
+<span class="ln">67</span>    per_response = (per_token * mask).sum(dim=-1) / token_counts
+<span class="ln">68</span>    loss = -per_response.mean()
+<span class="ln">69</span>    if not return_stats:
+<span class="ln">70</span>        return loss
+<span class="ln">71</span>    ratio = torch.exp(logp - old_logp)
+<span class="ln">72</span>    valid = mask &gt; 0
+<span class="ln">73</span>    stats = {
+<span class="ln">74</span>        &quot;loss&quot;: loss.detach().item(),
+<span class="ln">75</span>        &quot;kl&quot;: kl[valid].mean().detach().item() if valid.any() else kl.mean().detach().item(),
+<span class="ln">76</span>        &quot;ratio_mean&quot;: ratio[valid].mean().detach().item() if valid.any() else ratio.mean().detach().item(),
+<span class="ln">77</span>        &quot;clip_fraction&quot;: ((ratio[valid] - 1.0).abs() &gt; clip_eps).float().mean().detach().item() if valid.any() else 0.0,
+<span class="ln">78</span>    }
+<span class="ln">79</span>    return loss, stats</div><div class="annot-expl"><h3>grpo_loss<span class="annot-kind">function</span></h3><p>GRPO loss = -mean(surrogate - beta * KL_k3) over response tokens.</p></div></div></div></section>
+<section class="section"><h2>Files</h2><div class="shift"><code>next_steps/exercises/agentic/08_grpo/</code> — README.md · exercise.py · solution.py · test_exercise.py</div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

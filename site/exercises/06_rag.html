@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    <div class="topnav"><a href="../exercises.html">Agentic Lab</a> / 06_rag</div>
+
+<header class="paper-header">
+  <h1>RAG</h1>
+  <div class="paper-meta">Lewis et al. 2020 · <a href="https://arxiv.org/abs/2005.11401" target="_blank">arXiv:2005.11401</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+
+<section class="section"><h2>Exercise instructions</h2><div class="readme"><h2>Exercise 06 — Retrieval-Augmented Generation (RAG)</h2>
+
+<p><strong>Paper:</strong> Lewis et al. 2020, *Retrieval-Augmented Generation for Knowledge-</p>
+<p>Intensive NLP Tasks* (arXiv:2005.11401)</p>
+
+<h3>Idea</h3>
+<pre class='md-code'><code>question -&gt; retriever (TF-IDF cosine over docs) -&gt; top-k contexts
+         -&gt; reader(question, contexts) -&gt; answer</code></pre>
+
+<h3>Your task</h3>
+<p>Implement in <code>exercise.py</code>:</p>
+<ul><li><code>tokenize(text)</code> → lowercase <code>[a-z0-9]+</code> tokens</li>
+<li><code>SimpleRetriever(docs)</code>:</li>
+</ul><p>  - compute IDF <code>log((1+N)/(1+df)) + 1</code>, TF-IDF vectors (L2-normalised)</p>
+<p>  - <code>retrieve(query, k=2)</code> → <code>[(doc_idx, cosine_score)]</code>, sorted desc</p>
+<ul><li><code>MockReader.answer(question, contexts)</code>:</li>
+</ul><p>  - pick context with most overlapping tokens</p>
+<p>  - extract the phrase after <code>is/are/was/at</code> (regex <code>(?:is|are|was|at)\s+([^.]+)</code>)</p>
+<p>  - <code>&quot;I don&#x27;t know&quot;</code> when contexts are empty</p>
+<ul><li><code>RAGPipeline.query(question)</code> → dict with <code>question</code>, <code>answer</code>,</li>
+</ul><p>  <code>retrieved_indices</code>, <code>scores</code>, <code>contexts</code></p>
+
+<h3>Hints</h3>
+<ul><li>Score is dot product of L2-normalised TF-IDF vectors (cosine similarity).</li>
+<li>Sort by <code>(-score, index)</code> for deterministic ties.</li>
+<li>Empty query → <code>[]</code>; <code>k=1</code> returns one doc.</li>
+</ul>
+<h3>Extend</h3>
+<p>Swap TF-IDF for BM25, or add a reranker; measure <strong>hit-rate@k</strong> for k=1,2,3.</p>
+
+<h3>Run</h3>
+<pre class='md-code'><code>cd next_steps/exercises/agentic/06_rag
+pytest test_exercise.py -v
+EXERCISE_IMPL=exercise pytest test_exercise.py -v</code></pre></div></section>
+<section class="section"><h2>Reference solution</h2><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Reference solution — 06 Retrieval-Augmented Generation (RAG).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">10</span>def tokenize(text: str) -&gt; List[str]:
+<span class="ln">11</span>    return re.findall(r&quot;[a-z0-9]+&quot;, text.lower())</div><div class="annot-expl"><h3>tokenize<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>class SimpleRetriever:
+<span class="ln">15</span>    &quot;&quot;&quot;TF-IDF cosine retriever (pure Python, no deps).&quot;&quot;&quot;
+<span class="ln">16</span>
+<span class="ln">17</span>    def __init__(self, docs: List[str]):
+<span class="ln">18</span>        self.docs = list(docs)
+<span class="ln">19</span>        self.doc_tokens = [tokenize(d) for d in self.docs]
+<span class="ln">20</span>        self.vocab = sorted({tok for toks in self.doc_tokens for tok in toks})
+<span class="ln">21</span>        self.idf: Dict[str, float] = {}
+<span class="ln">22</span>        n = max(len(self.docs), 1)
+<span class="ln">23</span>        df = Counter()
+<span class="ln">24</span>        for toks in self.doc_tokens:
+<span class="ln">25</span>            df.update(set(toks))
+<span class="ln">26</span>        for tok in self.vocab:
+<span class="ln">27</span>            self.idf[tok] = math.log((1 + n) / (1 + df[tok])) + 1.0
+<span class="ln">28</span>        self.vectors = [self._vectorize(toks) for toks in self.doc_tokens]
+<span class="ln">29</span>
+<span class="ln">30</span>    def _vectorize(self, tokens: List[str]) -&gt; Dict[str, float]:
+<span class="ln">31</span>        tf = Counter(tokens)
+<span class="ln">32</span>        vec = {tok: cnt * self.idf[tok] for tok, cnt in tf.items() if tok in self.idf}
+<span class="ln">33</span>        norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+<span class="ln">34</span>        return {tok: v / norm for tok, v in vec.items()}
+<span class="ln">35</span>
+<span class="ln">36</span>    def retrieve(self, query: str, k: int = 2) -&gt; List[Tuple[int, float]]:
+<span class="ln">37</span>        q_vec = self._vectorize(tokenize(query))
+<span class="ln">38</span>        if not q_vec:
+<span class="ln">39</span>            return []
+<span class="ln">40</span>        scored = []
+<span class="ln">41</span>        for idx, d_vec in enumerate(self.vectors):
+<span class="ln">42</span>            score = sum(q_vec[t] * d_vec.get(t, 0.0) for t in q_vec)
+<span class="ln">43</span>            scored.append((idx, score))
+<span class="ln">44</span>        scored.sort(key=lambda t: (-t[1], t[0]))
+<span class="ln">45</span>        return scored[:k]</div><div class="annot-expl"><h3>SimpleRetriever<span class="annot-kind">class</span></h3><p>TF-IDF cosine retriever (pure Python, no deps).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">17</span>    def __init__(self, docs: List[str]):
+<span class="ln">18</span>        self.docs = list(docs)
+<span class="ln">19</span>        self.doc_tokens = [tokenize(d) for d in self.docs]
+<span class="ln">20</span>        self.vocab = sorted({tok for toks in self.doc_tokens for tok in toks})
+<span class="ln">21</span>        self.idf: Dict[str, float] = {}
+<span class="ln">22</span>        n = max(len(self.docs), 1)
+<span class="ln">23</span>        df = Counter()
+<span class="ln">24</span>        for toks in self.doc_tokens:
+<span class="ln">25</span>            df.update(set(toks))
+<span class="ln">26</span>        for tok in self.vocab:
+<span class="ln">27</span>            self.idf[tok] = math.log((1 + n) / (1 + df[tok])) + 1.0
+<span class="ln">28</span>        self.vectors = [self._vectorize(toks) for toks in self.doc_tokens]</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">30</span>    def _vectorize(self, tokens: List[str]) -&gt; Dict[str, float]:
+<span class="ln">31</span>        tf = Counter(tokens)
+<span class="ln">32</span>        vec = {tok: cnt * self.idf[tok] for tok, cnt in tf.items() if tok in self.idf}
+<span class="ln">33</span>        norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+<span class="ln">34</span>        return {tok: v / norm for tok, v in vec.items()}</div><div class="annot-expl"><h3>_vectorize<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">36</span>    def retrieve(self, query: str, k: int = 2) -&gt; List[Tuple[int, float]]:
+<span class="ln">37</span>        q_vec = self._vectorize(tokenize(query))
+<span class="ln">38</span>        if not q_vec:
+<span class="ln">39</span>            return []
+<span class="ln">40</span>        scored = []
+<span class="ln">41</span>        for idx, d_vec in enumerate(self.vectors):
+<span class="ln">42</span>            score = sum(q_vec[t] * d_vec.get(t, 0.0) for t in q_vec)
+<span class="ln">43</span>            scored.append((idx, score))
+<span class="ln">44</span>        scored.sort(key=lambda t: (-t[1], t[0]))
+<span class="ln">45</span>        return scored[:k]</div><div class="annot-expl"><h3>retrieve<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">48</span>class MockReader:
+<span class="ln">49</span>    &quot;&quot;&quot;Extractive reader: return the fact phrase from the best context.&quot;&quot;&quot;
+<span class="ln">50</span>
+<span class="ln">51</span>    def answer(self, question: str, contexts: List[str]) -&gt; str:
+<span class="ln">52</span>        if not contexts:
+<span class="ln">53</span>            return &quot;I don&#x27;t know&quot;
+<span class="ln">54</span>        q_toks = set(tokenize(question))
+<span class="ln">55</span>        best_doc = max(contexts, key=lambda d: len(q_toks &amp; set(tokenize(d))))
+<span class="ln">56</span>        m = re.search(r&quot;(?:is|are|was|at)\s+([^.]+)&quot;, best_doc)
+<span class="ln">57</span>        if m:
+<span class="ln">58</span>            return m.group(1).strip()
+<span class="ln">59</span>        return best_doc.strip().split(&quot;.&quot;)[0]</div><div class="annot-expl"><h3>MockReader<span class="annot-kind">class</span></h3><p>Extractive reader: return the fact phrase from the best context.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">51</span>    def answer(self, question: str, contexts: List[str]) -&gt; str:
+<span class="ln">52</span>        if not contexts:
+<span class="ln">53</span>            return &quot;I don&#x27;t know&quot;
+<span class="ln">54</span>        q_toks = set(tokenize(question))
+<span class="ln">55</span>        best_doc = max(contexts, key=lambda d: len(q_toks &amp; set(tokenize(d))))
+<span class="ln">56</span>        m = re.search(r&quot;(?:is|are|was|at)\s+([^.]+)&quot;, best_doc)
+<span class="ln">57</span>        if m:
+<span class="ln">58</span>            return m.group(1).strip()
+<span class="ln">59</span>        return best_doc.strip().split(&quot;.&quot;)[0]</div><div class="annot-expl"><h3>answer<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">62</span>class RAGPipeline:
+<span class="ln">63</span>    &quot;&quot;&quot;Retrieve top-k documents, then read an answer from them.&quot;&quot;&quot;
+<span class="ln">64</span>
+<span class="ln">65</span>    def __init__(self, retriever: SimpleRetriever, reader: MockReader, k: int = 2):
+<span class="ln">66</span>        self.retriever = retriever
+<span class="ln">67</span>        self.reader = reader
+<span class="ln">68</span>        self.k = k
+<span class="ln">69</span>
+<span class="ln">70</span>    def query(self, question: str) -&gt; Dict:
+<span class="ln">71</span>        retrieved = self.retriever.retrieve(question, k=self.k)
+<span class="ln">72</span>        contexts = [self.retriever.docs[idx] for idx, _ in retrieved]
+<span class="ln">73</span>        answer = self.reader.answer(question, contexts)
+<span class="ln">74</span>        return {
+<span class="ln">75</span>            &quot;question&quot;: question,
+<span class="ln">76</span>            &quot;answer&quot;: answer,
+<span class="ln">77</span>            &quot;retrieved_indices&quot;: [idx for idx, _ in retrieved],
+<span class="ln">78</span>            &quot;scores&quot;: [score for _, score in retrieved],
+<span class="ln">79</span>            &quot;contexts&quot;: contexts,
+<span class="ln">80</span>        }</div><div class="annot-expl"><h3>RAGPipeline<span class="annot-kind">class</span></h3><p>Retrieve top-k documents, then read an answer from them.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">65</span>    def __init__(self, retriever: SimpleRetriever, reader: MockReader, k: int = 2):
+<span class="ln">66</span>        self.retriever = retriever
+<span class="ln">67</span>        self.reader = reader
+<span class="ln">68</span>        self.k = k</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">70</span>    def query(self, question: str) -&gt; Dict:
+<span class="ln">71</span>        retrieved = self.retriever.retrieve(question, k=self.k)
+<span class="ln">72</span>        contexts = [self.retriever.docs[idx] for idx, _ in retrieved]
+<span class="ln">73</span>        answer = self.reader.answer(question, contexts)
+<span class="ln">74</span>        return {
+<span class="ln">75</span>            &quot;question&quot;: question,
+<span class="ln">76</span>            &quot;answer&quot;: answer,
+<span class="ln">77</span>            &quot;retrieved_indices&quot;: [idx for idx, _ in retrieved],
+<span class="ln">78</span>            &quot;scores&quot;: [score for _, score in retrieved],
+<span class="ln">79</span>            &quot;contexts&quot;: contexts,
+<span class="ln">80</span>        }</div><div class="annot-expl"><h3>query<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div></div></section>
+<section class="section"><h2>Files</h2><div class="shift"><code>next_steps/exercises/agentic/06_rag/</code> — README.md · exercise.py · solution.py · test_exercise.py</div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

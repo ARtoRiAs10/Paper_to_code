@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReAct · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    <div class="topnav"><a href="../exercises.html">Agentic Lab</a> / 02_react</div>
+
+<header class="paper-header">
+  <h1>ReAct</h1>
+  <div class="paper-meta">Yao et al. 2022 · <a href="https://arxiv.org/abs/2210.03629" target="_blank">arXiv:2210.03629</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+
+<section class="section"><h2>Exercise instructions</h2><div class="readme"><h2>Exercise 02 — ReAct (Reason + Act)</h2>
+
+<p><strong>Paper:</strong> Yao et al. 2022, *ReAct: Synergizing Reasoning and Acting in Language</p>
+<p>Models* (arXiv:2210.03629)</p>
+
+<h3>Idea</h3>
+<p>The model alternates:</p>
+<pre class='md-code'><code>Thought: I should search for the capital of France.
+Action: search[capital of France]
+Observation: Paris
+Thought: I have the result.
+Final Answer: Paris</code></pre>
+
+<h3>Your task</h3>
+<p>Implement in <code>exercise.py</code>:</p>
+<ul><li><code>parse_action(text)</code> → <code>(tool, arg)</code> from <code>Action: tool[arg]</code></li>
+<li><code>parse_final_answer(text)</code> → string or <code>None</code></li>
+<li><code>ReActAgent.run(question)</code> → loop until <code>final_answer</code>, executing tools and</li>
+</ul><p>  appending observations to the scratchpad. Return</p>
+<p>  <code>{&#x27;answer&#x27;, &#x27;success&#x27;, &#x27;steps&#x27;, &#x27;trajectory&#x27;}</code>; stop after <code>max_steps</code>.</p>
+
+<h3>Hints</h3>
+<ul><li><code>MockReActLLM.next_step(question, scratchpad)</code> returns a dict:</li>
+</ul><p>  <code>{&#x27;thought&#x27;, &#x27;action&#x27;, &#x27;action_input&#x27;, &#x27;final_answer&#x27;}</code>.</p>
+<ul><li>Read <code>Observation:</code> lines from the scratchpad (the mock uses them for step 2).</li>
+<li>On unknown tool / tool exception, record an error string as the observation.</li>
+<li>Trajectory entry keys: `step, thought, action, action_input, observation,</li>
+</ul><p>  final_answer`.</p>
+
+<h3>Run</h3>
+<pre class='md-code'><code>cd next_steps/exercises/agentic/02_react
+pytest test_exercise.py -v
+EXERCISE_IMPL=exercise pytest test_exercise.py -v</code></pre></div></section>
+<section class="section"><h2>Reference solution</h2><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Reference solution — 02 ReAct (Reason + Act).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">8</span>def parse_action(text: str) -&gt; Tuple[Optional[str], Optional[str]]:
+<span class="ln">9</span>    &quot;&quot;&quot;Parse ``Action: tool[arg]`` -&gt; (tool, arg); else (None, None).&quot;&quot;&quot;
+<span class="ln">10</span>    m = re.search(r&quot;Action:\s*([A-Za-z_]\w*)\s*\[(.*?)\]&quot;, text)
+<span class="ln">11</span>    if not m:
+<span class="ln">12</span>        return None, None
+<span class="ln">13</span>    return m.group(1), m.group(2).strip()</div><div class="annot-expl"><h3>parse_action<span class="annot-kind">function</span></h3><p>Parse `<code>Action: tool[arg]</code>` -&gt; (tool, arg); else (None, None).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">16</span>def parse_final_answer(text: str) -&gt; Optional[str]:
+<span class="ln">17</span>    &quot;&quot;&quot;Parse ``Final Answer: ...`` -&gt; string; else None.&quot;&quot;&quot;
+<span class="ln">18</span>    m = re.search(r&quot;Final Answer:\s*(.+)&quot;, text, re.I)
+<span class="ln">19</span>    return m.group(1).strip() if m else None</div><div class="annot-expl"><h3>parse_final_answer<span class="annot-kind">function</span></h3><p>Parse `<code>Final Answer: ...</code>` -&gt; string; else None.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">22</span>class ReActAgent:
+<span class="ln">23</span>    &quot;&quot;&quot;Interleaves Thought -&gt; Action -&gt; Observation until a Final Answer.&quot;&quot;&quot;
+<span class="ln">24</span>
+<span class="ln">25</span>    def __init__(self, llm, tools: Dict[str, callable], max_steps: int = 5):
+<span class="ln">26</span>        self.llm = llm
+<span class="ln">27</span>        self.tools = tools
+<span class="ln">28</span>        self.max_steps = max_steps
+<span class="ln">29</span>
+<span class="ln">30</span>    def run(self, question: str) -&gt; Dict:
+<span class="ln">31</span>        scratchpad = &quot;&quot;
+<span class="ln">32</span>        trajectory: List[Dict] = []
+<span class="ln">33</span>        for step in range(self.max_steps):
+<span class="ln">34</span>            out = self.llm.next_step(question, scratchpad)
+<span class="ln">35</span>            thought = out.get(&quot;thought&quot;, &quot;&quot;)
+<span class="ln">36</span>            action = out.get(&quot;action&quot;)
+<span class="ln">37</span>            action_input = out.get(&quot;action_input&quot;)
+<span class="ln">38</span>            final_answer = out.get(&quot;final_answer&quot;)
+<span class="ln">39</span>
+<span class="ln">40</span>            if final_answer is not None:
+<span class="ln">41</span>                trajectory.append({
+<span class="ln">42</span>                    &quot;step&quot;: step, &quot;thought&quot;: thought, &quot;action&quot;: None,
+<span class="ln">43</span>                    &quot;action_input&quot;: None, &quot;observation&quot;: None,
+<span class="ln">44</span>                    &quot;final_answer&quot;: final_answer,
+<span class="ln">45</span>                })
+<span class="ln">46</span>                return {&quot;answer&quot;: final_answer, &quot;success&quot;: True,
+<span class="ln">47</span>                        &quot;steps&quot;: step + 1, &quot;trajectory&quot;: trajectory}
+<span class="ln">48</span>
+<span class="ln">49</span>            if action is None or action not in self.tools:
+<span class="ln">50</span>                obs = f&quot;Error: unknown tool {action!r}&quot;
+<span class="ln">51</span>            else:
+<span class="ln">52</span>                try:
+<span class="ln">53</span>                    obs = str(self.tools[action](action_input))
+<span class="ln">54</span>                except Exception as e:  # noqa: BLE001
+<span class="ln">55</span>                    obs = f&quot;Error: {type(e).__name__}: {e}&quot;
+<span class="ln">56</span>
+<span class="ln">57</span>            trajectory.append({
+<span class="ln">58</span>                &quot;step&quot;: step, &quot;thought&quot;: thought, &quot;action&quot;: action,
+<span class="ln">59</span>                &quot;action_input&quot;: action_input, &quot;observation&quot;: obs,
+<span class="ln">60</span>                &quot;final_answer&quot;: None,
+<span class="ln">61</span>            })
+<span class="ln">62</span>            scratchpad += (
+<span class="ln">63</span>                f&quot;Thought: {thought}\n&quot;
+<span class="ln">64</span>                f&quot;Action: {action}[{action_input}]\n&quot;
+<span class="ln">65</span>                f&quot;Observation: {obs}\n&quot;
+<span class="ln">66</span>            )
+<span class="ln">67</span>
+<span class="ln">68</span>        return {&quot;answer&quot;: None, &quot;success&quot;: False, &quot;steps&quot;: self.max_steps,
+<span class="ln">69</span>                &quot;trajectory&quot;: trajectory, &quot;error&quot;: &quot;max_steps exceeded&quot;}</div><div class="annot-expl"><h3>ReActAgent<span class="annot-kind">class</span></h3><p>Interleaves Thought -&gt; Action -&gt; Observation until a Final Answer.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">25</span>    def __init__(self, llm, tools: Dict[str, callable], max_steps: int = 5):
+<span class="ln">26</span>        self.llm = llm
+<span class="ln">27</span>        self.tools = tools
+<span class="ln">28</span>        self.max_steps = max_steps</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">30</span>    def run(self, question: str) -&gt; Dict:
+<span class="ln">31</span>        scratchpad = &quot;&quot;
+<span class="ln">32</span>        trajectory: List[Dict] = []
+<span class="ln">33</span>        for step in range(self.max_steps):
+<span class="ln">34</span>            out = self.llm.next_step(question, scratchpad)
+<span class="ln">35</span>            thought = out.get(&quot;thought&quot;, &quot;&quot;)
+<span class="ln">36</span>            action = out.get(&quot;action&quot;)
+<span class="ln">37</span>            action_input = out.get(&quot;action_input&quot;)
+<span class="ln">38</span>            final_answer = out.get(&quot;final_answer&quot;)
+<span class="ln">39</span>
+<span class="ln">40</span>            if final_answer is not None:
+<span class="ln">41</span>                trajectory.append({
+<span class="ln">42</span>                    &quot;step&quot;: step, &quot;thought&quot;: thought, &quot;action&quot;: None,
+<span class="ln">43</span>                    &quot;action_input&quot;: None, &quot;observation&quot;: None,
+<span class="ln">44</span>                    &quot;final_answer&quot;: final_answer,
+<span class="ln">45</span>                })
+<span class="ln">46</span>                return {&quot;answer&quot;: final_answer, &quot;success&quot;: True,
+<span class="ln">47</span>                        &quot;steps&quot;: step + 1, &quot;trajectory&quot;: trajectory}
+<span class="ln">48</span>
+<span class="ln">49</span>            if action is None or action not in self.tools:
+<span class="ln">50</span>                obs = f&quot;Error: unknown tool {action!r}&quot;
+<span class="ln">51</span>            else:
+<span class="ln">52</span>                try:
+<span class="ln">53</span>                    obs = str(self.tools[action](action_input))
+<span class="ln">54</span>                except Exception as e:  # noqa: BLE001
+<span class="ln">55</span>                    obs = f&quot;Error: {type(e).__name__}: {e}&quot;
+<span class="ln">56</span>
+<span class="ln">57</span>            trajectory.append({
+<span class="ln">58</span>                &quot;step&quot;: step, &quot;thought&quot;: thought, &quot;action&quot;: action,
+<span class="ln">59</span>                &quot;action_input&quot;: action_input, &quot;observation&quot;: obs,
+<span class="ln">60</span>                &quot;final_answer&quot;: None,
+<span class="ln">61</span>            })
+<span class="ln">62</span>            scratchpad += (
+<span class="ln">63</span>                f&quot;Thought: {thought}\n&quot;
+<span class="ln">64</span>                f&quot;Action: {action}[{action_input}]\n&quot;
+<span class="ln">65</span>                f&quot;Observation: {obs}\n&quot;
+<span class="ln">66</span>            )
+<span class="ln">67</span>
+<span class="ln">68</span>        return {&quot;answer&quot;: None, &quot;success&quot;: False, &quot;steps&quot;: self.max_steps,
+<span class="ln">69</span>                &quot;trajectory&quot;: trajectory, &quot;error&quot;: &quot;max_steps exceeded&quot;}</div><div class="annot-expl"><h3>run<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div></div></section>
+<section class="section"><h2>Files</h2><div class="shift"><code>next_steps/exercises/agentic/02_react/</code> — README.md · exercise.py · solution.py · test_exercise.py</div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

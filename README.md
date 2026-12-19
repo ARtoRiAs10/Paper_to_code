@@ -45,6 +45,38 @@ Artwork lives in **`docs/art/`**: `hero.svg` (isometric 3D neural blocks),
 `logo.svg`, `benchmarks_3d.png` (3D model cloud) and `benchmarks_3d_bars.png`
 (3D latency bars).
 
+### 🗺️ Next Steps & 🧪 Agentic Lab
+
+A separate [`next_steps/`](next_steps/) folder holds the forward roadmap and
+hands-on practice material (mirrored on the website as **Roadmap** and
+**Agentic Lab** pages):
+
+- **`next_steps/01_evaluation_plan.md`** — unified evaluation harness design
+- **`next_steps/02_agentic_llm_plan.md`** — ReAct, Reflexion, ToT, Toolformer,
+  RAG, DPO, KTO, RLHF roadmap
+- **`next_steps/03_vision_multimodal_plan.md`** — ViT, CLIP, LLaVA, DDPM, GNN, adversarial next papers
+- **`next_steps/04_engineering_plan.md`** — CI, coverage, reproducibility, site upgrades
+- **`next_steps/05_exercises_agentic.md`** — learning guide + rubric
+- **`next_steps/exercises/agentic/`** — **8 runnable exercises** (CoT+Self-Consistency,
+  ReAct, Tree-of-Thoughts, Reflexion, Toolformer, RAG, DPO, GRPO) with
+  `README.md`, TODO `exercise.py`, reference `solution.py`, and tests using a
+  deterministic mock LLM (CPU only, no API keys)
+- **`next_steps/evaluation/eval_harness.py`** — starter task evaluator for the
+  agentic exercises + DeepSeekMath GRPO
+
+```bash
+# practice exercises
+python next_steps/exercises/agentic/run_all.py
+python next_steps/exercises/agentic/run_all.py --check-student
+# starter evaluation metrics
+python next_steps/evaluation/eval_harness.py
+```
+
+The website has **`site/roadmap.html`** (rendered roadmap) and
+**`site/exercises.html`** (learning path, per-exercise annotated solution pages
+and 7 interactive JS labs: CoT voting, ReAct loop, ToT beam search, Reflexion,
+GRPO advantages, DPO loss, RAG retrieval).
+
 ---
 
 ## 📖 Short description  

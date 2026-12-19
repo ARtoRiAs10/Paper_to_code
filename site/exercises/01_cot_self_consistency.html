@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain-of-Thought + Self-Consistency · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    <div class="topnav"><a href="../exercises.html">Agentic Lab</a> / 01_cot_self_consistency</div>
+
+<header class="paper-header">
+  <h1>Chain-of-Thought + Self-Consistency</h1>
+  <div class="paper-meta">Wei et al. 2022 · Wang et al. 2022 · <a href="https://arxiv.org/abs/2201.11903" target="_blank">arXiv:2201.11903 / 2203.11171</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+
+<section class="section"><h2>Exercise instructions</h2><div class="readme"><h2>Exercise 01 — Chain-of-Thought + Self-Consistency</h2>
+
+<p><strong>Papers:</strong> Wei et al. 2022 (CoT, arXiv:2201.11903) · Wang et al. 2022</p>
+<p>(Self-Consistency, arXiv:2203.11171)</p>
+
+<h3>Idea</h3>
+<p>1. <strong>CoT</strong>: prompt the model to &quot;think step by step&quot; before giving the answer.</p>
+<p>2. <strong>Self-Consistency</strong>: sample <code>k</code> diverse reasoning traces, extract each final</p>
+<p>   answer, and take a <strong>majority vote</strong> (instead of greedy decoding).</p>
+
+<h3>Your task</h3>
+<p>Implement (see <code>exercise.py</code>):</p>
+<ul><li><code>build_cot_prompt(question)</code></li>
+<li><code>extract_answer(text)</code></li>
+<li><code>majority_vote(answers)</code></li>
+<li><code>solve_with_consistency(question, llm, k=5)</code></li>
+</ul>
+<h3>Hints</h3>
+<ul><li><code>MockLLM.generate(prompt, seed=i, temperature=1.0)</code> simulates sampling; with</li>
+</ul><p>  <code>seed % 4 == 3</code> the mock produces a deliberately noisy answer, so <code>k=5</code></p>
+<p>  gives 4 correct / 1 wrong — majority vote recovers the right answer.</p>
+<ul><li>Ties in <code>majority_vote</code>: break lexicographically (sorted) for determinism.</li>
+<li>Parse <code>Answer: X</code> / <code>Final Answer: X</code> / <code>#### X</code>; fall back to last number.</li>
+</ul>
+<h3>Run</h3>
+<pre class='md-code'><code>cd next_steps/exercises/agentic/01_cot_self_consistency
+pytest test_exercise.py -v                       # reference solution
+EXERCISE_IMPL=exercise pytest test_exercise.py -v  # your implementation</code></pre></div></section>
+<section class="section"><h2>Reference solution</h2><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Reference solution — 01 Chain-of-Thought + Self-Consistency.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">9</span>def build_cot_prompt(question: str) -&gt; str:
+<span class="ln">10</span>    &quot;&quot;&quot;Append a chain-of-thought elicitation cue to a question.&quot;&quot;&quot;
+<span class="ln">11</span>    return f&quot;Question: {question.strip()}\nLet&#x27;s think step by step.\nAnswer:&quot;</div><div class="annot-expl"><h3>build_cot_prompt<span class="annot-kind">function</span></h3><p>Append a chain-of-thought elicitation cue to a question.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>def extract_answer(text: str) -&gt; str:
+<span class="ln">15</span>    &quot;&quot;&quot;Extract the final answer from a reasoning trace.
+<span class="ln">16</span>
+<span class="ln">17</span>    Priority: &#x27;Answer: X&#x27; / &#x27;Final Answer: X&#x27; -&gt; &#x27;#### X&#x27; -&gt; last number.
+<span class="ln">18</span>    &quot;&quot;&quot;
+<span class="ln">19</span>    for pat in (r&quot;Final Answer:\s*(.+)&quot;, r&quot;Answer:\s*(.+)&quot;, r&quot;####\s*(.+)&quot;):
+<span class="ln">20</span>        m = re.search(pat, text, re.I)
+<span class="ln">21</span>        if m:
+<span class="ln">22</span>            return m.group(1).strip().splitlines()[0].strip().rstrip(&quot;.&quot;)
+<span class="ln">23</span>    nums = re.findall(r&quot;-?\d+(?:\.\d+)?&quot;, text)
+<span class="ln">24</span>    return nums[-1] if nums else &quot;&quot;</div><div class="annot-expl"><h3>extract_answer<span class="annot-kind">function</span></h3><p>Extract the final answer from a reasoning trace.</p>
+
+<p>Priority: &#x27;Answer: X&#x27; / &#x27;Final Answer: X&#x27; -&gt; &#x27;#### X&#x27; -&gt; last number.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">27</span>def majority_vote(answers: List[str]):
+<span class="ln">28</span>    &quot;&quot;&quot;Return (answer, counts) where answer is the most frequent string.
+<span class="ln">29</span>
+<span class="ln">30</span>    Ties are broken deterministically by sorted value (lexicographic).
+<span class="ln">31</span>    &quot;&quot;&quot;
+<span class="ln">32</span>    votes = [a for a in answers if a is not None and str(a).strip() != &quot;&quot;]
+<span class="ln">33</span>    if not votes:
+<span class="ln">34</span>        return None, {}
+<span class="ln">35</span>    normalized = [str(a).strip().lower() for a in votes]
+<span class="ln">36</span>    counts = Counter(normalized)
+<span class="ln">37</span>    best_count = max(counts.values())
+<span class="ln">38</span>    tied = sorted(k for k, v in counts.items() if v == best_count)
+<span class="ln">39</span>    return tied[0], dict(counts)</div><div class="annot-expl"><h3>majority_vote<span class="annot-kind">function</span></h3><p>Return (answer, counts) where answer is the most frequent string.</p>
+
+<p>Ties are broken deterministically by sorted value (lexicographic).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">42</span>def solve_with_consistency(question: str, llm, k: int = 5) -&gt; Dict:
+<span class="ln">43</span>    &quot;&quot;&quot;Sample k CoT traces, extract answers, take majority vote.&quot;&quot;&quot;
+<span class="ln">44</span>    prompt = build_cot_prompt(question)
+<span class="ln">45</span>    traces = []
+<span class="ln">46</span>    answers = []
+<span class="ln">47</span>    for seed in range(k):
+<span class="ln">48</span>        trace = llm.generate(prompt, seed=seed, temperature=1.0)
+<span class="ln">49</span>        traces.append(trace)
+<span class="ln">50</span>        answers.append(extract_answer(trace))
+<span class="ln">51</span>    answer, counts = majority_vote(answers)
+<span class="ln">52</span>    return {
+<span class="ln">53</span>        &quot;question&quot;: question,
+<span class="ln">54</span>        &quot;answer&quot;: answer,
+<span class="ln">55</span>        &quot;answers&quot;: answers,
+<span class="ln">56</span>        &quot;counts&quot;: counts,
+<span class="ln">57</span>        &quot;traces&quot;: traces,
+<span class="ln">58</span>        &quot;k&quot;: k,
+<span class="ln">59</span>    }</div><div class="annot-expl"><h3>solve_with_consistency<span class="annot-kind">function</span></h3><p>Sample k CoT traces, extract answers, take majority vote.</p></div></div></div></section>
+<section class="section"><h2>Files</h2><div class="shift"><code>next_steps/exercises/agentic/01_cot_self_consistency/</code> — README.md · exercise.py · solution.py · test_exercise.py</div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

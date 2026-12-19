@@ -1,0 +1,68 @@
+{
+  "generated": "2026-12-18 15:39:51",
+  "results": [
+    {
+      "paper": "01_cot_self_consistency",
+      "task": "toy-arithmetic",
+      "metric": "accuracy",
+      "value": 1.0,
+      "details": "3/3"
+    },
+    {
+      "paper": "02_react",
+      "task": "toy-tools",
+      "metric": "success_rate",
+      "value": 1.0,
+      "details": "3/3, avg_steps=2.3"
+    },
+    {
+      "paper": "03_tree_of_thoughts",
+      "task": "toy-grid",
+      "metric": "success_rate",
+      "value": 1.0,
+      "details": "path_len=4, nodes=23"
+    },
+    {
+      "paper": "04_reflexion",
+      "task": "toy-number-guess",
+      "metric": "trials_to_success",
+      "value": 3,
+      "details": "reflexion_success=True, baseline_success=False"
+    },
+    {
+      "paper": "05_toolformer",
+      "task": "toy-annotation",
+      "metric": "helpful_call_rate",
+      "value": 1.0,
+      "details": "helpful=2, kept=2"
+    },
+    {
+      "paper": "06_rag",
+      "task": "toy-retrieval",
+      "metric": "hit_rate@2",
+      "value": 1.0,
+      "details": "4/4"
+    },
+    {
+      "paper": "07_dpo",
+      "task": "toy-preference",
+      "metric": "reward_margin",
+      "value": 2.173,
+      "details": "initial=0.000"
+    },
+    {
+      "paper": "08_grpo",
+      "task": "toy-advantage-normalisation",
+      "metric": "normalised",
+      "value": 1.0,
+      "details": "mean0=True, std1=True"
+    },
+    {
+      "paper": "05_transformers_llm/deepseekmath",
+      "task": "toy-arithmetic-rl",
+      "metric": "final_reward",
+      "value": 0.719,
+      "details": "initial=0.031"
+    }
+  ]
+}

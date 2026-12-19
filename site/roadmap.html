@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Paper to Code</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="index.html">🏠 Home</a>
+<a class="side-link" href="benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    
+<div class="hero">
+  <h1>Next Steps Roadmap</h1>
+  <p>Evaluation harness, agentic LLM track, vision/multimodal expansion and
+     engineering upgrades planned in the <code>next_steps/</code> folder.</p>
+  <img src="assets/art/hero.svg" alt="Paper to Code artwork" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-top:12px">
+</div>
+<section class="section">
+  <h2>On this page</h2>
+  <div class="hero-cta"><a href="#doc-0">Next Steps — Roadmap, Evaluation &amp; Agentic Exercises</a><a href="#doc-1">Sprint A — Evaluation Harness</a><a href="#doc-2">Sprint B — Agentic LLM &amp; Alignment Roadmap</a><a href="#doc-3">Sprint C — Fill the Biggest Empty Fields</a><a href="#doc-4">Sprint D — Engineering &amp; Quality</a><a href="#doc-5">Sprint B — Agentic Exercises: Learn by Building</a></div>
+</section>
+<section class="section" id="doc-0"><h2>Next Steps — Roadmap, Evaluation &amp; Agentic Exercises</h2><div class="readme"><p>This folder holds the <strong>forward plan</strong> for Paper to Code: what to build next,</p>
+<p>how to evaluate it, and hands-on <strong>agentic LLM exercises</strong> to practise and</p>
+<p>understand the algorithms.</p>
+
+<p>It is mirrored on the website:</p>
+<ul><li><code>site/roadmap.html</code> — this roadmap, rendered</li>
+<li><code>site/exercises.html</code> — agentic learning path + interactive 3D/JS labs</li>
+</ul>
+<p>---</p>
+
+<h3>Contents</h3>
+
+<table class='md-table'><tr><td>Path</td><td>What it is</td></tr>
+<tr><td><a href="01_evaluation_plan.md"><code>01_evaluation_plan.md</code></a></td><td>Unified evaluation harness design (task metrics per paper)</td></tr>
+<tr><td><a href="02_agentic_llm_plan.md"><code>02_agentic_llm_plan.md</code></a></td><td>Agentic LLM + alignment paper roadmap (ReAct, Reflexion, ToT, Toolformer, RAG, DPO, KTO, RLHF)</td></tr>
+<tr><td><a href="03_vision_multimodal_plan.md"><code>03_vision_multimodal_plan.md</code></a></td><td>Vision / multimodal / generative / GNN / adversarial next papers</td></tr>
+<tr><td><a href="04_engineering_plan.md"><code>04_engineering_plan.md</code></a></td><td>CI, coverage, reproducibility, website upgrades</td></tr>
+<tr><td><a href="05_exercises_agentic.md"><code>05_exercises_agentic.md</code></a></td><td>Agentic exercises learning guide + rubric</td></tr>
+<tr><td><a href="exercises/agentic/"><code>exercises/agentic/</code></a></td><td>Runnable exercises (starter + reference solution + tests)</td></tr>
+<tr><td><a href="evaluation/eval_harness.py"><code>evaluation/eval_harness.py</code></a></td><td>Starter task-evaluation harness (metrics → JSON/Markdown)</td></tr>
+<tr><td><a href="art/"><code>art/</code></a></td><td>Roadmap / agent-loop artwork (also copied to the site)</td></tr>
+</table>
+<h3>Quick start</h3>
+
+<pre class='md-code'><code>python next_steps/exercises/agentic/run_all.py
+
+cd next_steps/exercises/agentic &amp;&amp; python -m pytest -q
+
+python next_steps/exercises/agentic/run_all.py --check-student
+
+python next_steps/evaluation/eval_harness.py
+
+python scripts/build_site.py</code></pre>
+
+<h3>Learning path (agentic)</h3>
+
+<p>1. <strong>Chain-of-Thought + Self-Consistency</strong> → <code>01_cot_self_consistency/</code></p>
+<p>2. <strong>ReAct</strong> (reason + act + observe) → <code>02_react/</code></p>
+<p>3. <strong>Tree-of-Thoughts</strong> (search over thoughts) → <code>03_tree_of_thoughts/</code></p>
+<p>4. <strong>Reflexion</strong> (verbal self-reflection across trials) → <code>04_reflexion/</code></p>
+<p>5. <strong>Toolformer</strong> (self-supervised tool annotation) → <code>05_toolformer/</code></p>
+<p>6. <strong>RAG</strong> (retrieval-augmented generation) → <code>06_rag/</code></p>
+<p>7. <strong>DPO</strong> (direct preference optimisation) → <code>07_dpo/</code></p>
+<p>8. <strong>GRPO</strong> (group relative policy optimisation) → <code>08_grpo/</code></p>
+
+<p>Every exercise ships with <code>README.md</code>, a TODO <code>exercise.py</code>, a reference</p>
+<p><code>solution.py</code>, and <code>test_exercise.py</code> (tests for the reference solution).</p>
+<p>No API keys or GPUs are needed — everything uses a deterministic mock LLM and</p>
+<p>toy environments.</p></div></section><section class="section" id="doc-1"><h2>Sprint A — Evaluation Harness</h2><div class="readme"><p><strong>Goal:</strong> every paper reports a <strong>task metric</strong>, not just &quot;forward pass works&quot;.</p>
+
+<p>Currently the repo has:</p>
+<ul><li><code>benchmarks/results/summary.json</code> — params / latency / throughput (speed)</li>
+<li><code>test_*.py</code> — shape / determinism / overfit unit tests (correctness)</li>
+</ul>
+<p>Missing: a consistent <strong>quality</strong> metric per paper. This sprint adds it.</p>
+
+<h3>1. <code>scripts/evaluate_all.py</code> (target)</h3>
+
+<pre class='md-code'><code>python scripts/evaluate_all.py --all --write-md docs/EVALUATION.md
+python scripts/evaluate_all.py --paper 05_transformers_llm/deepseekmath</code></pre>
+
+<p>Writes:</p>
+<ul><li><code>benchmarks/results/eval_summary.json</code></li>
+<li><code>docs/EVALUATION.md</code></li>
+<li>feeds <code>site/</code> evaluation tables</li>
+</ul>
+<p>Per-family metrics:</p>
+
+<table class='md-table'><tr><td>Family</td><td>Task</td><td>Metric</td></tr>
+<tr><td>Classic ML</td><td>synthetic dataset</td><td>accuracy / F1</td></tr>
+<tr><td>CNN (ResNet/VGG/…/UNet)</td><td>tiny CIFAR / synthetic seg</td><td>accuracy / IoU</td></tr>
+<tr><td>GRU / LSTM</td><td>copy / sequence task</td><td>token accuracy</td></tr>
+<tr><td>Transformer</td><td>toy seq2seq</td><td>token accuracy, overfit gap</td></tr>
+<tr><td>LLMs (LLaMA/Mistral/Mixtral/Mamba/DeepSeekMath)</td><td>tiny fixed corpus</td><td>perplexity, generation sanity</td></tr>
+<tr><td>LoRA / QLoRA / DoRA / BitNet</td><td>adaptation / quantisation</td><td>trainable %, quant error, Δ vs base</td></tr>
+<tr><td>FlashAttention-2 / Ring Attention</td><td>reference attention</td><td>max abs diff vs standard</td></tr>
+<tr><td>Mixture-of-Depths</td><td>routing budget</td><td>active fraction == capacity</td></tr>
+<tr><td>RL (DQN/PPO/REINFORCE)</td><td>CartPole / gridworld</td><td>return, success rate</td></tr>
+<tr><td>DeepSeekMath GRPO</td><td>toy arithmetic</td><td>mean reward, pass@1</td></tr>
+<tr><td>Agentic (ReAct/ToT/Reflexion/RAG)</td><td>toy tools</td><td>success rate, steps, hit-rate, pass@k</td></tr>
+</table>
+<h3>2. Per-paper <code>eval.py</code> contract</h3>
+
+<pre class='md-code'><code>def run_eval(config) -&gt; dict:
+    &quot;&quot;&quot;Return {&quot;task&quot;: str, &quot;metrics&quot;: {...}, &quot;baseline&quot;: float, &quot;passed&quot;: bool}.&quot;&quot;&quot;</code></pre>
+
+<p>Add to each <code>paper.yaml</code>:</p>
+
+<pre class='md-code'><code>evaluation:
+  task: &quot;toy-arithmetic&quot;
+  metric: &quot;accuracy&quot;
+  baseline: 0.25
+  expected: &quot;&gt;= 0.90&quot;</code></pre>
+
+<h3>3. <code>docs/EVALUATION.md</code></h3>
+
+<p>Generated report: one row per paper (task, metric, value, baseline, status),</p>
+<p>grouped by field, with date / commit / device / seed.</p>
+
+<h3>4. <code>scripts/eval_agentic.py</code></h3>
+
+<p>Runs the exercises in <code>next_steps/exercises/agentic/</code> and reports:</p>
+<ul><li>CoT + self-consistency accuracy</li>
+<li>ReAct success rate and avg steps</li>
+<li>ToT nodes expanded / optimal path found</li>
+<li>Reflexion trial improvement (trial 1 vs final)</li>
+<li>Toolformer valid tool-call rate</li>
+<li>RAG retrieval hit-rate@k</li>
+<li>DPO preference accuracy / margin</li>
+<li>GRPO mean reward</li>
+</ul>
+<h3>5. Definition of Done</h3>
+
+<ul><li>[ ] <code>scripts/evaluate_all.py</code> runs on CPU in &lt; 2 min</li>
+<li>[ ] every implemented paper has an entry in <code>eval_summary.json</code></li>
+<li>[ ] <code>docs/EVALUATION.md</code> generated and linked from README + site</li>
+<li>[ ] site has an <strong>Evaluation</strong> page rendering the metrics table</li>
+<li>[ ] CI runs the evaluator nightly</li></ul></div></section><section class="section" id="doc-2"><h2>Sprint B — Agentic LLM &amp; Alignment Roadmap</h2><div class="readme"><p>Target folder: <code>paper_implementations/10_reinforcement_learning/agentic_llm/</code></p>
+<p>(and alignment papers in <code>05_transformers_llm/</code> or <code>agentic_llm/</code>).</p>
+
+<p>Design rule: <strong>CPU-runnable with mock tools/deterministic toy environments</strong>;</p>
+<p>no API keys required. Optional LLM backend adapter for real models.</p>
+
+<h3>Agentic papers</h3>
+
+<table class='md-table'><tr><td>Paper</td><td>arXiv</td><td>Folder</td><td>Core idea</td><td>Eval</td></tr>
+<tr><td>Chain-of-Thought + Self-Consistency</td><td>2201.11903, 2203.11171</td><td><code>agentic_llm/cot_self_consistency</code></td><td>sample reasoning chains, majority vote</td><td>exact-match accuracy</td></tr>
+<tr><td>ReAct</td><td>2210.03629</td><td><code>agentic_llm/react</code></td><td>interleave Thought / Action / Observation</td><td>success rate, steps</td></tr>
+<tr><td>Tree-of-Thoughts</td><td>2305.10601</td><td><code>agentic_llm/tree_of_thoughts</code></td><td>search over thought states (BFS/DFS)</td><td>path found, nodes expanded</td></tr>
+<tr><td>Reflexion</td><td>2303.11366</td><td><code>agentic_llm/reflexion</code></td><td>verbal self-reflection across trials</td><td>trial-to-trial gain</td></tr>
+<tr><td>Toolformer</td><td>2302.04761</td><td><code>agentic_llm/toolformer</code></td><td>self-supervised tool-call annotation</td><td>valid-call rate</td></tr>
+<tr><td>RAG</td><td>2005.11401</td><td><code>agentic_llm/rag</code></td><td>retriever + reader</td><td>hit-rate@k, answer acc</td></tr>
+<tr><td>LATS / AutoGPT / multi-agent</td><td>2310.04406</td><td><code>agentic_llm/multi_agent</code></td><td>planner–executor loops</td><td>task completion</td></tr>
+</table>
+<h3>Alignment / RL post-training</h3>
+
+<table class='md-table'><tr><td>Paper</td><td>arXiv</td><td>Folder</td><td>Core idea</td><td>Eval</td></tr>
+<tr><td>DPO</td><td>2305.18290</td><td><code>agentic_llm/dpo</code></td><td>closed-form preference loss</td><td>preference accuracy, margin</td></tr>
+<tr><td>KTO</td><td>2402.01306</td><td><code>agentic_llm/kto</code></td><td>Kahneman–Tversky utility for binary feedback</td><td>win rate</td></tr>
+<tr><td>RLHF / Constitutional AI</td><td>2212.08073</td><td><code>agentic_llm/rlhf</code></td><td>reward model + RL / AI feedback</td><td>reward score</td></tr>
+<tr><td>GRPO</td><td>2402.03300</td><td>already in <code>05_transformers_llm/deepseekmath</code></td><td>group-relative policy optimisation</td><td>mean reward, pass@1</td></tr>
+</table>
+<h3>Standard paper folder layout</h3>
+
+<pre class='md-code'><code>react/
+├── paper.yaml
+├── README.md
+├── config.py
+├── model.py            # the algorithm / agent loop
+├── tools.py            # mock deterministic tools
+├── train.py            # optional (offline RL / DPO / GRPO)
+├── eval.py             # task metrics
+├── inference.py        # single example demo
+├── test_model.py
+├── benchmark.py
+└── examples/</code></pre>
+
+<h3>Agent evaluation metrics</h3>
+
+<ul><li><strong>success rate</strong> — tasks solved / total</li>
+<li><strong>tool-call accuracy</strong> — valid tool name, parseable args, executable</li>
+<li><strong>steps-to-solution</strong> — number of thought/action iterations</li>
+<li><strong>pass@k</strong> — success in at least one of k samples</li>
+<li><strong>reflection gain</strong> — score(trial N) − score(trial 0)</li>
+<li><strong>retrieval hit-rate@k</strong> — gold document in top-k</li>
+<li><strong>preference margin</strong> — logp(chosen) − logp(rejected)</li>
+</ul>
+<h3>Definition of Done</h3>
+
+<ul><li>[ ] each agentic paper has paper.yaml, algorithm, mock tools/env, tests, eval</li>
+<li>[ ] toy tasks deterministic and CPU-only (&lt; 10 s each)</li>
+<li>[ ] eval metrics surfaced in <code>eval_summary.json</code> and on the website</li>
+<li>[ ] exercises in <code>next_steps/exercises/agentic/</code> stay in sync as</li>
+</ul><p>      pedagogical references</p></div></section><section class="section" id="doc-3"><h2>Sprint C — Fill the Biggest Empty Fields</h2><div class="readme"><p>Prioritised by impact × effort. Every new paper follows <code>_template/</code> and</p>
+<p>includes <code>paper.yaml</code>, model, tests, eval, README.</p>
+
+<h3><code>06_vision_transformers</code> (empty)</h3>
+
+<table class='md-table'><tr><td>Paper</td><td>Year</td><td>arXiv</td><td>Priority</td></tr>
+<tr><td>ViT — An Image is Worth 16×16 Words</td><td>2020</td><td>2010.11929</td><td>P0</td></tr>
+<tr><td>DeiT — Training data-efficient image transformers</td><td>2020</td><td>2012.12877</td><td>P1</td></tr>
+<tr><td>Swin Transformer</td><td>2021</td><td>2103.14030</td><td>P0</td></tr>
+<tr><td>MAE — Masked Autoencoders</td><td>2021</td><td>2111.06377</td><td>P1</td></tr>
+<tr><td>DINOv2</td><td>2024</td><td>2304.07193</td><td>P1</td></tr>
+</table>
+<h3><code>13_multimodal</code> (empty)</h3>
+
+<table class='md-table'><tr><td>Paper</td><td>Year</td><td>arXiv</td><td>Priority</td></tr>
+<tr><td>CLIP</td><td>2021</td><td>2103.00020</td><td>P0</td></tr>
+<tr><td>LLaVA — Visual Instruction Tuning</td><td>2023</td><td>2304.08485</td><td>P0</td></tr>
+<tr><td>SAM — Segment Anything</td><td>2023</td><td>2304.02643</td><td>P1</td></tr>
+<tr><td>BLIP-2</td><td>2023</td><td>2301.12597</td><td>P1</td></tr>
+<tr><td>SigLIP</td><td>2023</td><td>2303.15343</td><td>P1</td></tr>
+</table>
+<h3><code>08_self_supervised</code> (1 paper)</h3>
+
+<p>SimCLR (2002.05709), MoCo (1911.05722), BYOL (2006.07733),</p>
+<p>DINO (2104.14294), MAE (2111.06377).</p>
+
+<h3><code>07_generative_models</code> (1 paper)</h3>
+
+<p>VAE (1312.6114), <strong>DDPM</strong> (2006.11239), DDIM (2010.02502),</p>
+<p>Latent Diffusion / SD (2112.10752), DiT (2212.09748),</p>
+<p>Flow Matching (2210.02747), Consistency Models (2303.01469).</p>
+
+<h3><code>09_graph_neural_networks</code> (empty)</h3>
+
+<p><strong>GCN</strong> (1609.02907), <strong>GAT</strong> (1710.10903), GraphSAGE (1706.02216),</p>
+<p>GIN (1810.00826), Graphormer (2106.05234), TGN (2006.10637).</p>
+
+<h3><code>11_adversarial_robustness</code> (empty)</h3>
+
+<p><strong>FGSM</strong> (1412.6572), <strong>PGD</strong> (1706.06083), TRADES (1901.08573),</p>
+<p>C&amp;W (1608.04644), AutoAttack (2003.01690), randomized smoothing (1902.02918).</p>
+
+<h3><code>04_rnn_sequence</code> (empty)</h3>
+
+<p>Seq2Seq (1409.3215), Bahdanau attention (1409.0473),</p>
+<p>RWKV (2305.13048), RetNet (2307.09288), xLSTM (2405.04517).</p>
+
+<h3><code>14_speech_audio</code>, <code>15_time_series</code>, <code>16_rl_trading</code></h3>
+
+<p>Whisper (2212.04356), wav2vec 2.0 (2006.11477), WaveNet (1609.03499);</p>
+<p>N-BEATS (1905.10437), PatchTST (2211.14730), Informer (2012.07436);</p>
+<p>FinRL / PPO-SAC trading agents + backtester.</p>
+
+<h3>Definition of Done</h3>
+
+<ul><li>[ ] ViT and CLIP implemented + benchmarked (highest impact)</li>
+<li>[ ] DDPM + Flow Matching implemented</li>
+<li>[ ] GCN + GAT implemented</li>
+<li>[ ] FGSM + PGD implemented</li>
+<li>[ ] each gets a site page, eval metric, and 3D benchmark entry</li></ul></div></section><section class="section" id="doc-4"><h2>Sprint D — Engineering &amp; Quality</h2><div class="readme"><h3>1. CI / quality gates</h3>
+
+<ul><li>[ ] <code>.github/workflows/ci.yml</code>: lint + unit tests + all per-paper tests + smoke</li>
+<li>[ ] nightly workflow: <code>benchmark_all.py</code> + <code>evaluate_all.py</code></li>
+<li>[ ] coverage ≥ 90 % (currently per-paper tests are run per folder)</li>
+<li>[ ] fix remaining <code>_template</code> placeholders in legacy scripts</li>
+<li>[ ] remove <code>ml_research_paper/</code> legacy shims once imports are migrated</li>
+</ul>
+<h3>2. Website upgrades (<code>scripts/build_site.py</code>)</h3>
+
+<ul><li>[x] labml.ai-style annotated pages, LaTeX equations, benchmark page, 3D art</li>
+<li>[x] Roadmap page (<code>site/roadmap.html</code>) from <code>next_steps/*.md</code></li>
+<li>[x] Agentic Lab page (<code>site/exercises.html</code>) with interactive JS demos</li>
+<li>[ ] full-text search JSON index (<code>site/search.json</code>)</li>
+<li>[ ] filter by status / year / field on homepage</li>
+<li>[ ] Evaluation page from <code>eval_summary.json</code></li>
+<li>[ ] optional GitHub Pages deploy action</li>
+</ul>
+<h3>3. Reproducibility</h3>
+
+<ul><li>[ ] <code>scripts/verify_reproducibility.py</code> reads eval metrics and compares to</li>
+</ul><p>      values in <code>paper.yaml</code></p>
+<ul><li>[ ] <code>paper_reproduction: true</code> only after an eval matches reported numbers</li>
+<li>[ ] log commit hash, seed, device in <code>BENCHMARKS.md</code> and <code>EVALUATION.md</code></li>
+</ul>
+<h3>4. Real datasets (CPU-sized)</h3>
+
+<table class='md-table'><tr><td>Family</td><td>Dataset</td></tr>
+<tr><td>CNN</td><td>CIFAR-10 / CIFAR-100 subset</td></tr>
+<tr><td>LLM</td><td>tinyshakespeare / WikiText-2 subset</td></tr>
+<tr><td>GNN</td><td>Cora / CiteSeer</td></tr>
+<tr><td>RL</td><td>CartPole / gridworld</td></tr>
+<tr><td>Agentic</td><td>toy tool tasks (no download)</td></tr>
+</table>
+<h3>5. Documentation</h3>
+
+<ul><li>[ ] update <code>plan.md</code> tracker for every completed paper</li>
+<li>[ ] <code>docs/CONTRIBUTING.md</code> mentions <code>next_steps/</code> and exercises</li>
+<li>[ ] per-sprint changelog in <code>next_steps/</code></li>
+</ul>
+<h3>Definition of Done</h3>
+
+<ul><li>[ ] <code>make ci</code> green on every PR</li>
+<li>[ ] nightly benchmark + eval artifacts committed</li>
+<li>[ ] site builds from clean checkout with one command</li></ul></div></section><section class="section" id="doc-5"><h2>Sprint B — Agentic Exercises: Learn by Building</h2><div class="readme"><p>Hands-on exercises in <code>next_steps/exercises/agentic/</code>. Each folder contains:</p>
+
+<ul><li><code>README.md</code> — the idea, paper reference, your task, hints, run commands</li>
+<li><code>exercise.py</code> — <strong>your starting point</strong> (functions raise <code>NotImplementedError</code>)</li>
+<li><code>solution.py</code> — reference implementation (read after trying!)</li>
+<li><code>test_exercise.py</code> — tests; by default they run against <code>solution.py</code>.</li>
+</ul><p>  To test <strong>your</strong> solver: <code>EXERCISE_IMPL=exercise pytest test_exercise.py -v</code></p>
+
+<p>Everything uses <code>mock_llm.py</code> (safe calculator, mock search, deterministic</p>
+<p>noisy mock LLM) — <strong>CPU only, no API keys</strong>.</p>
+
+<h3>Why these exercises</h3>
+
+<p>Modern agentic LLM systems are built from a small set of composable ideas:</p>
+
+<table class='md-table'><tr><td>Exercise</td><td>Paper</td><td>Idea you will implement</td></tr>
+<tr><td>01 CoT + Self-Consistency</td><td>Wei et al. 2022; Wang et al. 2022</td><td>elicit reasoning, sample, majority vote</td></tr>
+<tr><td>02 ReAct</td><td>Yao et al. 2022</td><td>interleave Thought → Action → Observation</td></tr>
+<tr><td>03 Tree-of-Thoughts</td><td>Yao et al. 2023</td><td>search over thoughts with beam/BFS + scoring</td></tr>
+<tr><td>04 Reflexion</td><td>Shinn et al. 2023</td><td>verbal self-reflection improves later trials</td></tr>
+<tr><td>05 Toolformer</td><td>Schick et al. 2023</td><td>propose tool calls, keep those that reduce loss</td></tr>
+<tr><td>06 RAG</td><td>Lewis et al. 2020</td><td>retrieve top-k docs, condition the reader</td></tr>
+<tr><td>07 DPO</td><td>Rafailov et al. 2023</td><td>closed-form preference loss (no reward model)</td></tr>
+<tr><td>08 GRPO</td><td>DeepSeekMath 2024</td><td>group-relative advantages + clipped objective</td></tr>
+</table>
+<h3>Suggested learning workflow</h3>
+
+<p>1. Read the exercise <code>README.md</code> and the paper&#x27;s key section.</p>
+<p>2. Open <code>exercise.py</code>, read the docstrings/hints, try implementing.</p>
+<p>3. Run <code>EXERCISE_IMPL=exercise pytest test_exercise.py</code> until green.</p>
+<p>4. Compare with <code>solution.py</code>; note differences in edge cases.</p>
+<p>5. Run <code>python next_steps/exercises/agentic/run_all.py</code> to see all solutions</p>
+<p>   execute end-to-end, and <code>--check-student</code> to check your stubs.</p>
+
+<h3>Rubric (self-assessment)</h3>
+
+<ul><li>⭐ <strong>Understand</strong>: can explain in 3 sentences when to use the method</li>
+<li>⭐⭐ <strong>Implement</strong>: passes all tests with your own code</li>
+<li>⭐⭐⭐ <strong>Extend</strong>: change the mock LLM / tool / task and still solve it</li>
+<li>⭐⭐⭐⭐ <strong>Evaluate</strong>: write a metric and compare two variants</li>
+</ul><p>  (e.g., beam=1 vs beam=4 for ToT; k=1 vs k=5 for self-consistency)</p>
+
+<h3>Interactive demos</h3>
+
+<p><code>site/exercises.html</code> (built by <code>scripts/build_site.py</code>) includes browser-side</p>
+<p>labs for CoT voting, the ReAct loop, GRPO advantages and DPO loss so you can</p>
+<p>visualise the mechanics without running Python.</p></div></section>
+
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

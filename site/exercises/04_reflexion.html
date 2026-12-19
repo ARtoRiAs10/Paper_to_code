@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflexion · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    <div class="topnav"><a href="../exercises.html">Agentic Lab</a> / 04_reflexion</div>
+
+<header class="paper-header">
+  <h1>Reflexion</h1>
+  <div class="paper-meta">Shinn et al. 2023 · <a href="https://arxiv.org/abs/2303.11366" target="_blank">arXiv:2303.11366</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+
+<section class="section"><h2>Exercise instructions</h2><div class="readme"><h2>Exercise 04 — Reflexion</h2>
+
+<p><strong>Paper:</strong> Shinn et al. 2023, *Reflexion: Language Agents with Verbal</p>
+<p>Reinforcement Learning* (arXiv:2303.11366)</p>
+
+<h3>Idea</h3>
+<p>Instead of updating weights, the agent keeps a <strong>verbal memory of mistakes</strong>:</p>
+<pre class='md-code'><code>trial 1: guess 1 -&gt; &quot;too low&quot;   -&gt; reflect: &quot;guess 1 was too low, try higher&quot;
+trial 2: guess 3 -&gt; &quot;too low&quot;   -&gt; reflect: &quot;guess 3 was too low, try higher&quot;
+trial 3: guess 4 -&gt; &quot;correct&quot;   -&gt; success</code></pre>
+<p>The baseline without reflections repeats the same mistake.</p>
+
+<h3>Your task</h3>
+<p>Implement in <code>exercise.py</code>:</p>
+<ul><li><code>run_reflexion(env, llm, max_trials=4)</code> — loop trials, call</li>
+</ul><p>  <code>llm.act(reflections)</code>, <code>env.step(guess)</code>, and on failure append</p>
+<p>  <code>llm.reflect(guess, feedback, False)</code> to the reflection list.</p>
+<p>  Return <code>{&#x27;success&#x27;, &#x27;num_trials&#x27;, &#x27;trials&#x27;, &#x27;reflections&#x27;}</code>.</p>
+<ul><li><code>run_no_reflection(env, llm, max_trials=4)</code> — same loop but always call</li>
+</ul><p>  <code>llm.act([])</code>; the baseline.</p>
+
+<h3>Hints</h3>
+<ul><li><code>MockReflexiveLLM</code> starts at <code>low</code>, then binary-searches using the last</li>
+</ul><p>  reflection&#x27;s &quot;higher&quot;/&quot;lower&quot; words.</p>
+<ul><li>Stop immediately when <code>env.step</code> returns <code>done=True</code>.</li>
+<li>Record trials as <code>{&#x27;trial&#x27;, &#x27;guess&#x27;, &#x27;feedback&#x27;, &#x27;done&#x27;}</code>.</li>
+</ul>
+<h3>Run</h3>
+<pre class='md-code'><code>cd next_steps/exercises/agentic/04_reflexion
+pytest test_exercise.py -v
+EXERCISE_IMPL=exercise pytest test_exercise.py -v</code></pre></div></section>
+<section class="section"><h2>Reference solution</h2><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Reference solution — 04 Reflexion.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">7</span>class NumberGuessEnv:
+<span class="ln">8</span>    &quot;&quot;&quot;Toy environment: guess a secret integer in [low, high].&quot;&quot;&quot;
+<span class="ln">9</span>
+<span class="ln">10</span>    def __init__(self, secret: int = 4, low: int = 1, high: int = 5):
+<span class="ln">11</span>        self.secret = secret
+<span class="ln">12</span>        self.low = low
+<span class="ln">13</span>        self.high = high
+<span class="ln">14</span>
+<span class="ln">15</span>    def reset(self):
+<span class="ln">16</span>        return &quot;Guess a number in [%d, %d].&quot; % (self.low, self.high)
+<span class="ln">17</span>
+<span class="ln">18</span>    def step(self, guess: int):
+<span class="ln">19</span>        if guess == self.secret:
+<span class="ln">20</span>            return &quot;correct&quot;, True
+<span class="ln">21</span>        if guess &lt; self.secret:
+<span class="ln">22</span>            return &quot;too low (guess higher)&quot;, False
+<span class="ln">23</span>        return &quot;too high (guess lower)&quot;, False</div><div class="annot-expl"><h3>NumberGuessEnv<span class="annot-kind">class</span></h3><p>Toy environment: guess a secret integer in [low, high].</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">10</span>    def __init__(self, secret: int = 4, low: int = 1, high: int = 5):
+<span class="ln">11</span>        self.secret = secret
+<span class="ln">12</span>        self.low = low
+<span class="ln">13</span>        self.high = high</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">15</span>    def reset(self):
+<span class="ln">16</span>        return &quot;Guess a number in [%d, %d].&quot; % (self.low, self.high)</div><div class="annot-expl"><h3>reset<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">18</span>    def step(self, guess: int):
+<span class="ln">19</span>        if guess == self.secret:
+<span class="ln">20</span>            return &quot;correct&quot;, True
+<span class="ln">21</span>        if guess &lt; self.secret:
+<span class="ln">22</span>            return &quot;too low (guess higher)&quot;, False
+<span class="ln">23</span>        return &quot;too high (guess lower)&quot;, False</div><div class="annot-expl"><h3>step<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">26</span>def run_reflexion(env: NumberGuessEnv, llm, max_trials: int = 4) -&gt; Dict:
+<span class="ln">27</span>    &quot;&quot;&quot;Run trials while accumulating verbal reflections in memory.&quot;&quot;&quot;
+<span class="ln">28</span>    env.reset()
+<span class="ln">29</span>    reflections: List[str] = []
+<span class="ln">30</span>    trials: List[Dict] = []
+<span class="ln">31</span>
+<span class="ln">32</span>    for trial in range(max_trials):
+<span class="ln">33</span>        guess = int(llm.act(reflections))
+<span class="ln">34</span>        feedback, done = env.step(guess)
+<span class="ln">35</span>        trials.append({
+<span class="ln">36</span>            &quot;trial&quot;: trial,
+<span class="ln">37</span>            &quot;guess&quot;: guess,
+<span class="ln">38</span>            &quot;feedback&quot;: feedback,
+<span class="ln">39</span>            &quot;done&quot;: bool(done),
+<span class="ln">40</span>        })
+<span class="ln">41</span>        if done:
+<span class="ln">42</span>            return {&quot;success&quot;: True, &quot;num_trials&quot;: trial + 1,
+<span class="ln">43</span>                    &quot;trials&quot;: trials, &quot;reflections&quot;: reflections}
+<span class="ln">44</span>        reflection = llm.reflect(str(guess), feedback, False)
+<span class="ln">45</span>        reflections.append(reflection)
+<span class="ln">46</span>
+<span class="ln">47</span>    return {&quot;success&quot;: False, &quot;num_trials&quot;: max_trials,
+<span class="ln">48</span>            &quot;trials&quot;: trials, &quot;reflections&quot;: reflections}</div><div class="annot-expl"><h3>run_reflexion<span class="annot-kind">function</span></h3><p>Run trials while accumulating verbal reflections in memory.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">51</span>def run_no_reflection(env: NumberGuessEnv, llm, max_trials: int = 4) -&gt; Dict:
+<span class="ln">52</span>    &quot;&quot;&quot;Baseline: same agent but memory is always empty (no reflections).&quot;&quot;&quot;
+<span class="ln">53</span>    env.reset()
+<span class="ln">54</span>    trials: List[Dict] = []
+<span class="ln">55</span>    for trial in range(max_trials):
+<span class="ln">56</span>        guess = int(llm.act([]))
+<span class="ln">57</span>        feedback, done = env.step(guess)
+<span class="ln">58</span>        trials.append({&quot;trial&quot;: trial, &quot;guess&quot;: guess,
+<span class="ln">59</span>                       &quot;feedback&quot;: feedback, &quot;done&quot;: bool(done)})
+<span class="ln">60</span>        if done:
+<span class="ln">61</span>            return {&quot;success&quot;: True, &quot;num_trials&quot;: trial + 1, &quot;trials&quot;: trials}
+<span class="ln">62</span>    return {&quot;success&quot;: False, &quot;num_trials&quot;: max_trials, &quot;trials&quot;: trials}</div><div class="annot-expl"><h3>run_no_reflection<span class="annot-kind">function</span></h3><p>Baseline: same agent but memory is always empty (no reflections).</p></div></div></div></section>
+<section class="section"><h2>Files</h2><div class="shift"><code>next_steps/exercises/agentic/04_reflexion/</code> — README.md · exercise.py · solution.py · test_exercise.py</div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

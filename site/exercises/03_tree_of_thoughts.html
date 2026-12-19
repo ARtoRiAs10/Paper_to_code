@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree-of-Thoughts · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a></aside>
+  <main class="main">
+    <div class="topnav"><a href="../exercises.html">Agentic Lab</a> / 03_tree_of_thoughts</div>
+
+<header class="paper-header">
+  <h1>Tree-of-Thoughts</h1>
+  <div class="paper-meta">Yao et al. 2023 · <a href="https://arxiv.org/abs/2305.10601" target="_blank">arXiv:2305.10601</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+
+<section class="section"><h2>Exercise instructions</h2><div class="readme"><h2>Exercise 03 — Tree-of-Thoughts (ToT)</h2>
+
+<p><strong>Paper:</strong> Yao et al. 2023, *Tree of Thoughts: Deliberate Problem Solving with</p>
+<p>Large Language Models* (arXiv:2305.10601)</p>
+
+<h3>Idea</h3>
+<p>Instead of one linear reasoning chain, explore a <strong>tree of thought states</strong>:</p>
+<ul><li><code>propose_fn(state)</code> → candidate next thoughts</li>
+<li><code>score_fn(state, goal)</code> → how promising a thought is</li>
+<li>keep the top <code>beam_width</code> states at each depth, expand up to <code>max_depth</code></li>
+</ul>
+<h3>Your task</h3>
+<p>Implement in <code>exercise.py</code>:</p>
+<ul><li><code>beam_search(start, goal, propose_fn, score_fn, beam_width=2, max_depth=6)</code></li>
+</ul><p>  returning <code>{&#x27;path&#x27;, &#x27;nodes_expanded&#x27;, &#x27;success&#x27;, &#x27;depth&#x27;}</code></p>
+<ul><li><code>tot_search(llm, start, goal, beam_width, max_depth)</code> using</li>
+</ul><p>  <code>llm.propose_thoughts(state)</code> and <code>llm.score_thought(state, goal)</code></p>
+
+<p>The toy problem is a 2-D grid: states are <code>(x, y)</code> tuples, <code>propose_fn</code> returns</p>
+<p>neighbors (<code>grid_neighbors</code>), <code>score_fn</code> is negative Manhattan distance.</p>
+
+<h3>Hints</h3>
+<ul><li>Return immediately when a candidate equals <code>goal</code>.</li>
+<li>Deduplicate states within a depth to avoid expanding the same thought twice.</li>
+<li>Sort candidates by <code>(-score, path)</code> for deterministic tie-breaking.</li>
+<li><code>nodes_expanded</code> counts every candidate state generated.</li>
+<li><code>beam_width=1</code> is greedy search; wider beams explore more.</li>
+</ul>
+<h3>Extend</h3>
+<p>Try a real ToT puzzle (e.g., 24-game) or compare beam widths 1/2/4 on</p>
+<p><code>nodes_expanded</code> vs success.</p>
+
+<h3>Run</h3>
+<pre class='md-code'><code>cd next_steps/exercises/agentic/03_tree_of_thoughts
+pytest test_exercise.py -v
+EXERCISE_IMPL=exercise pytest test_exercise.py -v</code></pre></div></section>
+<section class="section"><h2>Reference solution</h2><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Reference solution — 03 Tree-of-Thoughts.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">7</span>def grid_neighbors(state: Tuple[int, int], size: int = 5) -&gt; List[Tuple[int, int]]:
+<span class="ln">8</span>    &quot;&quot;&quot;Deterministic predecessor list for a 2-D grid (up, down, left, right).&quot;&quot;&quot;
+<span class="ln">9</span>    x, y = state
+<span class="ln">10</span>    cand = [(x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)]
+<span class="ln">11</span>    return [(a, b) for a, b in cand if 0 &lt;= a &lt; size and 0 &lt;= b &lt; size]</div><div class="annot-expl"><h3>grid_neighbors<span class="annot-kind">function</span></h3><p>Deterministic predecessor list for a 2-D grid (up, down, left, right).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">14</span>def manhattan(state: Tuple[int, int], goal: Tuple[int, int]) -&gt; float:
+<span class="ln">15</span>    &quot;&quot;&quot;Score usable by beam search: higher is better.&quot;&quot;&quot;
+<span class="ln">16</span>    return -(abs(state[0] - goal[0]) + abs(state[1] - goal[1]))</div><div class="annot-expl"><h3>manhattan<span class="annot-kind">function</span></h3><p>Score usable by beam search: higher is better.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">19</span>def reconstruct_path(parent: Dict, state) -&gt; List:
+<span class="ln">20</span>    path = [state]
+<span class="ln">21</span>    while parent.get(state) is not None:
+<span class="ln">22</span>        state = parent[state]
+<span class="ln">23</span>        path.append(state)
+<span class="ln">24</span>    return list(reversed(path))</div><div class="annot-expl"><h3>reconstruct_path<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">27</span>def beam_search(
+<span class="ln">28</span>    start,
+<span class="ln">29</span>    goal,
+<span class="ln">30</span>    propose_fn: Callable[[object], List],
+<span class="ln">31</span>    score_fn: Callable[[object, object], float],
+<span class="ln">32</span>    beam_width: int = 2,
+<span class="ln">33</span>    max_depth: int = 6,
+<span class="ln">34</span>) -&gt; Dict:
+<span class="ln">35</span>    &quot;&quot;&quot;Tree-of-Thoughts beam search over thought states.
+<span class="ln">36</span>
+<span class="ln">37</span>    Returns {&#x27;path&#x27;, &#x27;nodes_expanded&#x27;, &#x27;success&#x27;, &#x27;depth&#x27;}.
+<span class="ln">38</span>    &quot;&quot;&quot;
+<span class="ln">39</span>    beam: List[List] = [[start]]
+<span class="ln">40</span>    best_path = [start]
+<span class="ln">41</span>    nodes_expanded = 0
+<span class="ln">42</span>    for depth in range(max_depth):
+<span class="ln">43</span>        candidates: List[Tuple[float, List]] = []
+<span class="ln">44</span>        seen = set()
+<span class="ln">45</span>        for path in beam:
+<span class="ln">46</span>            for nxt in propose_fn(path[-1]):
+<span class="ln">47</span>                nodes_expanded += 1
+<span class="ln">48</span>                if nxt in seen:
+<span class="ln">49</span>                    continue
+<span class="ln">50</span>                seen.add(nxt)
+<span class="ln">51</span>                cand_path = path + [nxt]
+<span class="ln">52</span>                candidates.append((score_fn(nxt, goal), cand_path))
+<span class="ln">53</span>        if not candidates:
+<span class="ln">54</span>            break
+<span class="ln">55</span>        # Goal check: prefer exact goal regardless of score
+<span class="ln">56</span>        for score, path in candidates:
+<span class="ln">57</span>            if path[-1] == goal:
+<span class="ln">58</span>                return {&quot;path&quot;: path, &quot;nodes_expanded&quot;: nodes_expanded,
+<span class="ln">59</span>                        &quot;success&quot;: True, &quot;depth&quot;: depth + 1}
+<span class="ln">60</span>        candidates.sort(key=lambda t: (-t[0], t[1]))
+<span class="ln">61</span>        beam = [p for _, p in candidates[:beam_width]]
+<span class="ln">62</span>        best_path = beam[0]
+<span class="ln">63</span>    success = bool(best_path) and best_path[-1] == goal
+<span class="ln">64</span>    return {&quot;path&quot;: best_path, &quot;nodes_expanded&quot;: nodes_expanded,
+<span class="ln">65</span>            &quot;success&quot;: success, &quot;depth&quot;: len(best_path) - 1}</div><div class="annot-expl"><h3>beam_search<span class="annot-kind">function</span></h3><p>Tree-of-Thoughts beam search over thought states.</p>
+
+<p>Returns {&#x27;path&#x27;, &#x27;nodes_expanded&#x27;, &#x27;success&#x27;, &#x27;depth&#x27;}.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">68</span>def tot_search(llm, start, goal, beam_width: int = 2, max_depth: int = 6) -&gt; Dict:
+<span class="ln">69</span>    &quot;&quot;&quot;Wrap ``llm.propose_thoughts(state)`` in beam search.&quot;&quot;&quot;
+<span class="ln">70</span>    return beam_search(
+<span class="ln">71</span>        start,
+<span class="ln">72</span>        goal,
+<span class="ln">73</span>        propose_fn=lambda state: llm.propose_thoughts(state),
+<span class="ln">74</span>        score_fn=llm.score_thought,
+<span class="ln">75</span>        beam_width=beam_width,
+<span class="ln">76</span>        max_depth=max_depth,
+<span class="ln">77</span>    )</div><div class="annot-expl"><h3>tot_search<span class="annot-kind">function</span></h3><p>Wrap `<code>llm.propose_thoughts(state)</code>` in beam search.</p></div></div></div></section>
+<section class="section"><h2>Files</h2><div class="shift"><code>next_steps/exercises/agentic/03_tree_of_thoughts/</code> — README.md · exercise.py · solution.py · test_exercise.py</div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

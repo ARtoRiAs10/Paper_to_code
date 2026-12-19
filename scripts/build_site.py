@@ -30,6 +30,8 @@ import yaml
 ROOT = Path(__file__).parent.parent
 PAPER_DIR = ROOT / "paper_implementations"
 BENCH_JSON = ROOT / "benchmarks" / "results" / "summary.json"
+NEXT_STEPS_DIR = ROOT / "next_steps"
+EXERCISES_DIR = NEXT_STEPS_DIR / "exercises" / "agentic"
 
 FIELD_TITLES = {
     "01_classic_ml": "Classic ML",
@@ -458,10 +460,42 @@ a:hover{text-decoration:underline}
 .art-grid figure{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px}
 .art-grid img{width:100%;border-radius:8px;display:block}
 .art-grid figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.hero-cta a{padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:13px}
+.hero-cta a:hover{border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ex-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:block;color:var(--text)}
+.ex-card:hover{border-color:var(--accent);text-decoration:none}
+.ex-card h3{font-size:15px;margin:0 0 4px}
+.ex-card .ex-meta{font-size:11px;color:var(--muted);margin-bottom:8px}
+.ex-card p{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.ex-step{display:inline-block;font-size:11px;color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-right:6px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lab-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.lab-card h3{font-size:14px;margin:0 0 4px}
+.lab-card .lab-desc{font-size:12px;color:var(--muted);margin:0 0 10px}
+.lab-btn{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:#0b0e1b;font-weight:700;font-size:12px;padding:6px 12px;border-radius:8px;cursor:pointer;margin-right:6px}
+.lab-btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.lab-out{margin-top:10px;background:var(--codebg);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12px;font-family:JetBrains Mono,SFMono-Regular,Menlo,monospace;min-height:44px;overflow-x:auto}
+.lab-line{margin:3px 0;color:var(--text)}
+.lab-result{margin-top:6px;color:var(--ok);font-weight:600}
+.lab-out code{color:var(--accent)}
+.lab-out input,.lab-out textarea{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:4px 6px;font-size:12px;font-family:inherit}
+.lab-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:5px 0}
+.lab-row label{font-size:11px;color:var(--muted);display:flex;gap:4px;align-items:center}
+.lab-row input{width:70px}
+.tag{display:inline-block;font-size:10px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 5px;margin-right:6px}
+.muted{color:var(--muted)}
+.tot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0;max-width:300px}
+.tot-cell{font-size:9px;text-align:center;padding:6px 0;border-radius:5px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.tot-cell.start{color:var(--accent);border-color:var(--accent)}
+.tot-cell.goal{color:var(--warn);border-color:var(--warn)}
+.tot-cell.path{background:linear-gradient(135deg,rgba(122,162,255,.35),rgba(155,122,255,.25));color:var(--text)}
 @media(max-width:960px){
   .sidebar{display:none}
   .main{padding:18px 16px 60px}
   .annot-row{grid-template-columns:1fr}
+  .lab-grid,.art-grid{grid-template-columns:1fr}
 }
 """
 
@@ -619,6 +653,8 @@ def build_sidebar(papers: List[dict], prefix: str, active_rel: Optional[str] = N
         f'<div class="brand"><img src="{prefix}assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>',
         '<a class="side-link" href="' + prefix + 'index.html">🏠 Home</a>',
         '<a class="side-link" href="' + prefix + 'benchmarks.html">📊 Benchmarks</a>',
+        '<a class="side-link" href="' + prefix + 'roadmap.html">🗺️ Roadmap</a>',
+        '<a class="side-link" href="' + prefix + 'exercises.html">🧪 Agentic Lab</a>',
     ]
     for field in sorted(by_field):
         title = FIELD_TITLES.get(field, field)
@@ -675,6 +711,11 @@ def build_index(papers: List[dict], bench_by_paper: Dict[str, dict]) -> str:
     <div class="stat"><b>{len(by_field)}</b><span>fields</span></div>
     <div class="stat"><b>{n_bench}</b><span>benchmarked</span></div>
     <div class="stat"><b>CPU</b><span>smoke configs</span></div>
+  </div>
+  <div class="hero-cta">
+    <a href="roadmap.html">🗺️ Next Steps Roadmap</a>
+    <a href="exercises.html">🧪 Agentic Lab — 8 exercises</a>
+    <a href="benchmarks.html">📊 Benchmarks &amp; 3D art</a>
   </div>
   <input id="paper-search" class="search-box" placeholder="Search papers, keywords, years…">
 </div>
@@ -867,6 +908,414 @@ def load_benchmarks() -> dict:
     return {}
 
 
+EXERCISES_JS = r"""
+(function(){
+  const $ = id => document.getElementById(id);
+
+  // 1) CoT + Self-Consistency
+  window.cotSample = function(){
+    const out = $('cot-out'); if(!out) return;
+    const votes = {}; let html = '';
+    for (let seed = 0; seed < 5; seed++){
+      const ans = (seed % 4 === 3) ? '8' : '7';
+      votes[ans] = (votes[ans] || 0) + 1;
+      html += '<div class="lab-line"><span class="tag">seed ' + seed + '</span>3 + 4 = ' + ans + ' <span class="muted">→ Answer: ' + ans + '</span></div>';
+    }
+    const winner = Object.entries(votes).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]))[0];
+    html += '<div class="lab-result">Majority vote: <b>' + winner[0] + '</b> · counts: ' + JSON.stringify(votes) + '</div>';
+    out.innerHTML = html;
+  };
+
+  // 2) ReAct
+  const reactSteps = [
+    {thought:'First compute 3 + 4.', action:'calculator[3 + 4]', obs:'7'},
+    {thought:'Now multiply the result by 5.', action:'calculator[7 * 5]', obs:'35'},
+    {thought:'All steps done.', action:null, obs:null, final:'35'}
+  ];
+  let reactI = 0;
+  window.reactStep = function(){
+    const out = $('react-out'); if(!out) return;
+    if (reactI >= reactSteps.length){
+      out.innerHTML += '<div class="lab-result">Complete — Final Answer: 35</div>'; return;
+    }
+    const s = reactSteps[reactI++];
+    let html = '<div class="lab-line"><span class="tag">step ' + reactI + '</span><b>Thought:</b> ' + s.thought + '</div>';
+    if (s.action) {
+      html += '<div class="lab-line"><b>Action:</b> <code>' + s.action + '</code></div>';
+      html += '<div class="lab-line"><b>Observation:</b> ' + s.obs + '</div>';
+    } else {
+      html += '<div class="lab-result">Final Answer: <b>' + s.final + '</b></div>';
+    }
+    out.innerHTML += html;
+  };
+  window.reactReset = function(){
+    reactI = 0;
+    const out = $('react-out');
+    if (out) out.innerHTML = '<div class="muted">Click Run step — question: What is 3 + 4 multiplied by 5?</div>';
+  };
+
+  // 3) Tree-of-Thoughts beam search on a 5x5 grid
+  window.runTot = function(width){
+    const out = $('tot-out'); const grid = $('tot-grid');
+    if (!out || !grid) return;
+    const start = [0,0], goal = [2,2], size = 5;
+    const manhattan = s => Math.abs(s[0]-goal[0]) + Math.abs(s[1]-goal[1]);
+    const neighbors = s => [[s[0]+1,s[1]],[s[0],s[1]+1],[s[0]-1,s[1]],[s[0],s[1]-1]].filter(([x,y]) => x>=0 && x<size && y>=0 && y<size);
+    let beam = [[start]]; let expanded = 0; let found = null; let finalBeam = beam;
+    for (let d = 0; d < 5 && !found; d++){
+      let cands = []; const seen = new Set();
+      for (const path of beam){
+        const last = path[path.length-1];
+        for (const nxt of neighbors(last)){
+          expanded++;
+          const key = nxt.join(',');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const np = path.concat([nxt]);
+          if (nxt[0] === goal[0] && nxt[1] === goal[1]){ found = np; break; }
+          cands.push([manhattan(nxt), np]);
+        }
+        if (found) break;
+      }
+      if (found) break;
+      cands.sort((a,b) => a[0]-b[0] || String(a[1]).localeCompare(String(b[1])));
+      beam = cands.slice(0, width).map(t => t[1]);
+      finalBeam = beam;
+    }
+    const path = found || (finalBeam[0] || [start]);
+    const onPath = new Set(path.map(p => p.join(',')));
+    const cells = [];
+    for (let y = 0; y < size; y++){
+      for (let x = 0; x < size; x++){
+        const key = x + ',' + y;
+        let cls = 'tot-cell';
+        if (key === '0,0') cls += ' start';
+        if (key === '2,2') cls += ' goal';
+        if (onPath.has(key)) cls += ' path';
+        cells.push('<div class="' + cls + '">' + key + '</div>');
+      }
+    }
+    grid.innerHTML = cells.join('');
+    out.innerHTML = '<div class="lab-result">beam width ' + width + ' · success=' + (found ? 'true' : 'false') +
+      ' · nodes expanded=' + expanded + ' · path length=' + (path.length - 1) + '</div>';
+  };
+
+  // 4) Reflexion
+  const reflGuesses = [
+    {guess:1, fb:'too low (guess higher)', refl:'The guess 1 was too low. I should try higher.'},
+    {guess:3, fb:'too low (guess higher)', refl:'The guess 3 was too low. I should try higher.'},
+    {guess:4, fb:'correct', refl:'Guess 4 was correct.'}
+  ];
+  let reflI = 0;
+  window.reflStep = function(){
+    const out = $('refl-out'); if(!out) return;
+    if (reflI >= reflGuesses.length){
+      out.innerHTML += '<div class="lab-result">Complete — success in ' + reflI + ' trials</div>'; return;
+    }
+    const g = reflGuesses[reflI++];
+    out.innerHTML += '<div class="lab-line"><span class="tag">trial ' + reflI + '</span>guess <b>' + g.guess + '</b> → <i>' + g.fb + '</i>' +
+      (g.fb === 'correct' ? '' : '<br><span class="muted">reflection: ' + g.refl + '</span>') + '</div>';
+  };
+  window.reflReset = function(){
+    reflI = 0;
+    const out = $('refl-out');
+    if (out) out.innerHTML = '<div class="muted">Secret is 4 (range 1..5). Click Run trial.</div>';
+  };
+
+  // 5) GRPO advantages
+  window.calcGrpo = function(){
+    const raw = (($('grpo-rewards') && $('grpo-rewards').value) || '').split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+    const out = $('grpo-out'); if(!out) return;
+    if (raw.length < 2){ out.innerHTML = '<div class="lab-result">Enter at least 2 rewards.</div>'; return; }
+    const mean = raw.reduce((a,b) => a+b, 0) / raw.length;
+    const variance = raw.reduce((a,b) => a + (b-mean)*(b-mean), 0) / (raw.length - 1);
+    const std = Math.sqrt(variance) || 1e-8;
+    const adv = raw.map(r => ((r - mean) / std).toFixed(3));
+    out.innerHTML = '<div class="lab-result">mean=' + mean.toFixed(3) + ' · std=' + std.toFixed(3) +
+      '<br>advantages: <b>[' + adv.join(', ') + ']</b></div>';
+  };
+
+  // 6) DPO loss
+  window.calcDpo = function(){
+    const lc = +$('dpo-lc').value, lr = +$('dpo-lr').value, rc = +$('dpo-rc').value, rr = +$('dpo-rr').value, beta = +$('dpo-beta').value;
+    const margin = beta * ((lc - rc) - (lr - rr));
+    const loss = -Math.log(1 / (1 + Math.exp(-margin)));
+    $('dpo-out').innerHTML = '<div class="lab-result">reward margin = <b>' + margin.toFixed(4) +
+      '</b> · DPO loss = <b>' + loss.toFixed(4) + '</b></div>';
+  };
+
+  // 7) RAG retriever
+  const ragDocs = [
+    'The capital of France is Paris.',
+    'The capital of Japan is Tokyo.',
+    'Water boils at 100 degrees Celsius.',
+    'The speed of light is 299792458 m/s.',
+    'The largest planet is Jupiter.'
+  ];
+  function tokenize(s){ return s.toLowerCase().match(/[a-z0-9]+/g) || []; }
+  window.calcRag = function(){
+    const q = tokenize($('rag-q').value);
+    const out = $('rag-out'); if(!out) return;
+    if (!q.length){ out.innerHTML = '<div class="lab-result">Enter a question.</div>'; return; }
+    const N = ragDocs.length;
+    const docs = ragDocs.map(tokenize);
+    const df = {};
+    docs.forEach(toks => new Set(toks).forEach(t => df[t] = (df[t] || 0) + 1));
+    const idf = t => Math.log((1 + N) / (1 + (df[t] || 0))) + 1;
+    function vec(toks){
+      const tf = {}; toks.forEach(t => tf[t] = (tf[t] || 0) + 1);
+      const v = {};
+      for (const [t, c] of Object.entries(tf)) if (t in df) v[t] = c * idf(t);
+      const norm = Math.sqrt(Object.values(v).reduce((a,b) => a + b*b, 0)) || 1;
+      for (const t in v) v[t] /= norm;
+      return v;
+    }
+    const qv = vec(q);
+    const qset = new Set(q);
+    const scores = docs.map((toks, i) => {
+      const dv = vec(toks);
+      let s = 0; for (const t in qv) s += qv[t] * (dv[t] || 0);
+      return [i, s, [...new Set(toks)].filter(t => qset.has(t)).length];
+    });
+    scores.sort((a,b) => b[1]-a[1] || b[2]-a[2]);
+    const top = scores.slice(0, 2);
+    const best = ragDocs[top[0][0]];
+    const m = best.match(/(?:is|are|was|at)\s+([^.]+)/);
+    const ans = m ? m[1].trim() : best;
+    out.innerHTML = '<div class="lab-result">top docs: ' + top.map(t => '#' + t[0] + ' (' + t[1].toFixed(3) + ')').join(' · ') +
+      '<br>answer from top doc: <b>' + ans + '</b></div>';
+  };
+
+  document.addEventListener('DOMContentLoaded', function(){
+    if ($('cot-out')) cotSample();
+    reactReset(); reflReset();
+    if ($('tot-grid')) runTot(2);
+    if ($('grpo-out')) calcGrpo();
+    if ($('dpo-out')) calcDpo();
+    if ($('rag-out')) { $('rag-q').value = 'What is the capital of France?'; calcRag(); }
+  });
+})();
+"""
+
+
+EXERCISES_META = [
+    {"dir": "01_cot_self_consistency", "title": "Chain-of-Thought + Self-Consistency",
+     "papers": "Wei et al. 2022 · Wang et al. 2022", "arxiv": "2201.11903 / 2203.11171",
+     "skill": "Elicit reasoning, extract answers, majority vote"},
+    {"dir": "02_react", "title": "ReAct",
+     "papers": "Yao et al. 2022", "arxiv": "2210.03629",
+     "skill": "Thought → Action → Observation loop with tools"},
+    {"dir": "03_tree_of_thoughts", "title": "Tree-of-Thoughts",
+     "papers": "Yao et al. 2023", "arxiv": "2305.10601",
+     "skill": "Beam search over thought states with scoring"},
+    {"dir": "04_reflexion", "title": "Reflexion",
+     "papers": "Shinn et al. 2023", "arxiv": "2303.11366",
+     "skill": "Verbal self-reflection across trials"},
+    {"dir": "05_toolformer", "title": "Toolformer",
+     "papers": "Schick et al. 2023", "arxiv": "2302.04761",
+     "skill": "Self-supervised annotation of useful API calls"},
+    {"dir": "06_rag", "title": "RAG",
+     "papers": "Lewis et al. 2020", "arxiv": "2005.11401",
+     "skill": "TF-IDF retrieval + extractive reader"},
+    {"dir": "07_dpo", "title": "DPO",
+     "papers": "Rafailov et al. 2023", "arxiv": "2305.18290",
+     "skill": "Closed-form preference optimisation loss"},
+    {"dir": "08_grpo", "title": "GRPO",
+     "papers": "DeepSeekMath 2024", "arxiv": "2402.03300",
+     "skill": "Group-relative advantages + clipped objective"},
+]
+
+
+def build_roadmap_page(papers: List[dict]) -> str:
+    docs = ["README.md", "01_evaluation_plan.md", "02_agentic_llm_plan.md",
+            "03_vision_multimodal_plan.md", "04_engineering_plan.md",
+            "05_exercises_agentic.md"]
+    toc, sections = [], []
+    for i, name in enumerate(docs):
+        path = NEXT_STEPS_DIR / name
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        lines = text.splitlines()
+        title = next((ln[2:].strip() for ln in lines if ln.startswith("# ")), name)
+        body = "\n".join(ln for ln in lines if not ln.startswith("# ")).strip()
+        anchor = f"doc-{i}"
+        toc.append(f'<a href="#{anchor}">{esc(title)}</a>')
+        sections.append(f'<section class="section" id="{anchor}"><h2>{esc(title)}</h2>'
+                        f'<div class="readme">{md_to_html(body)}</div></section>')
+
+    body = f"""
+<div class="hero">
+  <h1>Next Steps Roadmap</h1>
+  <p>Evaluation harness, agentic LLM track, vision/multimodal expansion and
+     engineering upgrades planned in the <code>next_steps/</code> folder.</p>
+  <img src="assets/art/hero.svg" alt="Paper to Code artwork" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-top:12px">
+</div>
+<section class="section">
+  <h2>On this page</h2>
+  <div class="hero-cta">{''.join(toc)}</div>
+</section>
+{''.join(sections)}
+"""
+    sidebar = build_sidebar(papers, prefix="")
+    return page_shell("Roadmap", body, sidebar, root_prefix="")
+
+
+def build_exercises_page(papers: List[dict]) -> str:
+    cards = []
+    for i, ex in enumerate(EXERCISES_META, 1):
+        card = (
+            f'<a class="ex-card" href="exercises/{ex["dir"]}.html">'
+            f'<div class="ex-meta">Exercise {i:02d} · arXiv:{esc(ex["arxiv"])}</div>'
+            f'<h3>{esc(ex["title"])}</h3>'
+            f'<div class="ex-meta">{esc(ex["papers"])}</div>'
+            f'<p>{esc(ex["skill"])}</p>'
+            f'<span class="ex-step">starter + solution + tests</span>'
+            f'</a>'
+        )
+        cards.append(card)
+
+    body = f"""
+<div class="hero">
+  <h1>Agentic Lab</h1>
+  <p>Practice the algorithms behind agentic and aligned LLMs: 8 runnable
+     exercises (stub → solution → tests) using deterministic mock tools.
+     Source lives in <code>next_steps/exercises/agentic/</code>.</p>
+  <img src="assets/art/agentic_lab.svg" alt="Agentic lab loop" style="width:100%;border-radius:14px;border:1px solid var(--border);margin:12px 0">
+  <div class="hero-cta">
+    <a href="roadmap.html">🗺️ Roadmap</a>
+    <a href="benchmarks.html">📊 Benchmarks</a>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Learning path — 8 exercises</h2>
+  <div class="ex-grid">{''.join(cards)}</div>
+</section>
+
+<section class="section">
+  <h2>How to use an exercise</h2>
+  <div class="readme">
+    <p>Each folder has <code>README.md</code>, <code>exercise.py</code> (your TODO
+       starter), <code>solution.py</code> (reference) and <code>test_exercise.py</code>.</p>
+    <pre class="md-code"><code>cd next_steps/exercises/agentic/02_react
+pytest test_exercise.py -v                           # reference solution
+EXERCISE_IMPL=exercise pytest test_exercise.py -v    # your implementation
+python next_steps/exercises/agentic/run_all.py       # all 8 solutions
+python next_steps/exercises/agentic/run_all.py --check-student</code></pre>
+    <p>Evaluate the reference solutions with
+       <code>python next_steps/evaluation/eval_harness.py</code>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Interactive labs (run in your browser)</h2>
+  <div class="lab-grid">
+    <div class="lab-card">
+      <h3>01 · CoT + Self-Consistency</h3>
+      <p class="lab-desc">Sample 5 reasoning traces with one noisy seed and take the majority vote.</p>
+      <button class="lab-btn" onclick="cotSample()">Sample 5</button>
+      <div class="lab-out" id="cot-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>02 · ReAct loop</h3>
+      <p class="lab-desc">Step through Thought → Action → Observation for
+         <em>What is 3 + 4 multiplied by 5?</em></p>
+      <button class="lab-btn" onclick="reactStep()">Run step</button>
+      <button class="lab-btn ghost" onclick="reactReset()">Reset</button>
+      <div class="lab-out" id="react-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>03 · Tree-of-Thoughts beam search</h3>
+      <p class="lab-desc">5×5 grid from (0,0) to (2,2); compare beam widths.</p>
+      <button class="lab-btn" onclick="runTot(1)">beam 1</button>
+      <button class="lab-btn" onclick="runTot(2)">beam 2</button>
+      <button class="lab-btn" onclick="runTot(4)">beam 4</button>
+      <div class="tot-grid" id="tot-grid"></div>
+      <div class="lab-out" id="tot-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>04 · Reflexion</h3>
+      <p class="lab-desc">Guess the secret number with verbal reflection memory.</p>
+      <button class="lab-btn" onclick="reflStep()">Run trial</button>
+      <button class="lab-btn ghost" onclick="reflReset()">Reset</button>
+      <div class="lab-out" id="refl-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>05 · GRPO group advantages</h3>
+      <p class="lab-desc">Enter rewards of a group (comma separated); see A<sub>i</sub> = (r<sub>i</sub>−μ)/σ.</p>
+      <div class="lab-row"><label>rewards <input id="grpo-rewards" value="1,0,0,1" style="width:140px"></label></div>
+      <button class="lab-btn" onclick="calcGrpo()">Compute</button>
+      <div class="lab-out" id="grpo-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>06 · DPO loss</h3>
+      <p class="lab-desc">Closed-form preference loss and reward margin.</p>
+      <div class="lab-row">
+        <label>logp chosen <input id="dpo-lc" value="-0.5"></label>
+        <label>logp rejected <input id="dpo-lr" value="-1.0"></label>
+      </div>
+      <div class="lab-row">
+        <label>ref chosen <input id="dpo-rc" value="-0.8"></label>
+        <label>ref rejected <input id="dpo-rr" value="-0.6"></label>
+        <label>beta <input id="dpo-beta" value="0.1"></label>
+      </div>
+      <button class="lab-btn" onclick="calcDpo()">Compute</button>
+      <div class="lab-out" id="dpo-out"></div>
+    </div>
+    <div class="lab-card">
+      <h3>07 · RAG mini retriever</h3>
+      <p class="lab-desc">TF-IDF cosine retrieval over 5 documents + extractive answer.</p>
+      <div class="lab-row"><label>question <input id="rag-q" style="width:260px" value="What is the capital of France?"></label></div>
+      <button class="lab-btn" onclick="calcRag()">Retrieve</button>
+      <div class="lab-out" id="rag-out"></div>
+    </div>
+  </div>
+</section>
+"""
+    sidebar = build_sidebar(papers, prefix="")
+    extra = '<script src="assets/exercises.js"></script>'
+    return page_shell("Agentic Lab", body, sidebar, root_prefix="", extra_scripts=extra)
+
+
+def build_exercise_detail_page(ex: dict, papers: List[dict]) -> str:
+    folder = EXERCISES_DIR / ex["dir"]
+    readme_path = folder / "README.md"
+    solution_path = folder / "solution.py"
+    parts = [f'<div class="topnav"><a href="../exercises.html">Agentic Lab</a> / {esc(ex["dir"])}</div>']
+    parts.append(f'''
+<header class="paper-header">
+  <h1>{esc(ex["title"])}</h1>
+  <div class="paper-meta">{esc(ex["papers"])} · <a href="https://arxiv.org/abs/{esc(ex["arxiv"].split("/")[0].strip())}" target="_blank">arXiv:{esc(ex["arxiv"])}</a></div>
+  <div class="chips"><span class="chip">agentic</span><span class="chip">exercise</span><span class="chip">toy task</span></div>
+</header>
+''')
+    if readme_path.exists():
+        parts.append('<section class="section"><h2>Exercise instructions</h2>'
+                     f'<div class="readme">{md_to_html(readme_path.read_text())}</div></section>')
+    if solution_path.exists():
+        blocks = annotate_source(solution_path)
+        rows = []
+        for b in blocks:
+            code_html = ""
+            if b["code"]:
+                numbered = "\n".join(
+                    f'<span class="ln">{b["start"] + i}</span>{html.escape(ln)}'
+                    for i, ln in enumerate(b["code"].splitlines())
+                )
+                code_html = f'<div class="annot-code">{numbered}</div>'
+            expl = md_to_html(b["doc"]) if b["doc"] else "<p>Implementation block.</p>"
+            rows.append(f'<div class="annot-row">{code_html}<div class="annot-expl">'
+                        f'<h3>{esc(b["name"])}<span class="annot-kind">{esc(b["kind"])}</span></h3>{expl}</div></div>')
+        parts.append(f'<section class="section"><h2>Reference solution</h2>'
+                     f'<div class="annotated">{"".join(rows)}</div></section>')
+    parts.append(f'<section class="section"><h2>Files</h2><div class="shift">'
+                 f'<code>next_steps/exercises/agentic/{esc(ex["dir"])}/</code> — '
+                 f'README.md · exercise.py · solution.py · test_exercise.py</div></section>')
+    sidebar = build_sidebar(papers, prefix="../")
+    return page_shell(ex["title"], "\n".join(parts), sidebar, root_prefix="../")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "site"))
@@ -884,6 +1333,7 @@ def main():
     (out / "assets" / "style.css").write_text(CSS)
     (out / "assets" / "app.js").write_text(APP_JS)
     (out / "assets" / "hero3d.js").write_text(HERO3D_JS)
+    (out / "assets" / "exercises.js").write_text(EXERCISES_JS)
     # copy art assets
     import shutil as _shutil
     art_src = ROOT / "docs" / "art"
@@ -895,6 +1345,12 @@ def main():
                 _shutil.copy2(f, art_dst / f.name)
     (out / "index.html").write_text(build_index(papers, bench_by_paper))
     (out / "benchmarks.html").write_text(build_benchmarks_page(papers, summary))
+    (out / "roadmap.html").write_text(build_roadmap_page(papers))
+    (out / "exercises.html").write_text(build_exercises_page(papers))
+    (out / "exercises").mkdir(parents=True, exist_ok=True)
+    for ex in EXERCISES_META:
+        (out / "exercises" / f'{ex["dir"]}.html').write_text(
+            build_exercise_detail_page(ex, papers))
 
     for p in papers:
         page_dir = out / p["field"]
@@ -902,7 +1358,7 @@ def main():
         page = build_paper_page(p, papers, bench_by_paper.get(p["rel"]))
         (page_dir / f'{p["slug"]}.html').write_text(page)
 
-    print(f"Built site with {len(papers)} paper pages -> {out}")
+    print(f"Built site with {len(papers)} paper pages, roadmap, agentic lab ({len(EXERCISES_META)} exercises) -> {out}")
     print(f"Open: {out / 'index.html'}")
 
 
