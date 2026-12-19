@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19 08:39:39",
+  "generated": "2026-12-19 08:47:43",
   "inventory": [
     {
       "paper": "01_classic_ml/adaboost",
@@ -8,8 +8,8 @@
       "year": 1997,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 1,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -19,8 +19,8 @@
       "year": 1986,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -30,8 +30,8 @@
       "year": 2001,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 2,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -41,8 +41,8 @@
       "year": 2003,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -52,8 +52,8 @@
       "year": 1958,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 2,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -63,8 +63,8 @@
       "year": 2001,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 2,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -74,8 +74,8 @@
       "year": 1995,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 1,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -96,8 +96,8 @@
       "year": 2015,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -107,8 +107,8 @@
       "year": 2014,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -162,8 +162,8 @@
       "year": 2012,
       "status": "complete",
       "framework": "pytorch",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -195,8 +195,8 @@
       "year": 1998,
       "status": "complete",
       "framework": "pytorch",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -492,8 +492,8 @@
       "year": 2014,
       "status": "complete",
       "framework": "pytorch",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -591,8 +591,8 @@
       "year": 2013,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -789,8 +789,8 @@
       "year": 1992,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 4,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -811,8 +811,8 @@
       "year": 2015,
       "status": "complete",
       "framework": "pytorch",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -844,8 +844,8 @@
       "year": 1992,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 3,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -1097,8 +1097,8 @@
       "year": 1992,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 4,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -1115,12 +1115,12 @@
     {
       "paper": "17_theory_analysis/no_free_lunch",
       "field": "17_theory_analysis",
-      "title": "The Lack of A Priori Distinctions Between Learning Algorithms",
+      "title": "The Lack of A Priori Distinctions Between Learning Algorithms (No Free Lunch)",
       "year": 1996,
       "status": "complete",
       "framework": "numpy",
-      "tests": 0,
-      "has_readme": false,
+      "tests": 4,
+      "has_readme": true,
       "benchmark_status": "skipped"
     },
     {
@@ -1203,8 +1203,8 @@
   "summary": {
     "papers": 103,
     "complete": 103,
-    "with_tests": 85,
-    "with_readme": 85,
+    "with_tests": 103,
+    "with_readme": 103,
     "benchmarked": 65
   }
 }

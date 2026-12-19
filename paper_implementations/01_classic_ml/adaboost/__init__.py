@@ -4,7 +4,10 @@ AdaBoost — Freund & Schapire (1997)
 Reference: "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting"
 """
 
-from .ada_boost import AdaBoost
+try:
+    from .ada_boost import AdaBoost
+except ImportError:  # optional scikit-learn dependency
+    AdaBoost = None
 
 __version__ = "0.1.0"
 __all__ = ["AdaBoost"]

@@ -138,7 +138,7 @@ window.MathJax = {
 <a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
 <div class="side-field">Theory &amp; Analysis</div>
 <a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
-<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms (No Free Lunch)</a>
 <a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
 <a class="side-link" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
   <main class="main">
@@ -161,56 +161,80 @@ window.MathJax = {
   <div class="shift">Established the REINFORCE algorithm; foundation for all policy gradient methods</div>
 </section>
 
-<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/10_reinforcement_learning/policy_gradient/reinforce/REINFORCE.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-code"><span class="ln">11</span>class PolicyNetwork(nn.Module):
-<span class="ln">12</span>    def __init__(self):
-<span class="ln">13</span>        super(PolicyNetwork, self).__init__()
-<span class="ln">14</span>        self.fc1 = nn.Linear(4, 128)
-<span class="ln">15</span>        self.fc2 = nn.Linear(128, 2)
-<span class="ln">16</span>        self.dropout = nn.Dropout(p=0.6)
-<span class="ln">17</span>        
-<span class="ln">18</span>    def forward(self, x):
-<span class="ln">19</span>        x = torch.relu(self.fc1(x))
-<span class="ln">20</span>        x = self.dropout(x)
-<span class="ln">21</span>        x = self.fc2(x)
-<span class="ln">22</span>        return torch.softmax(x, dim=1)</div><div class="annot-expl"><h3>PolicyNetwork<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">12</span>    def __init__(self):
-<span class="ln">13</span>        super(PolicyNetwork, self).__init__()
-<span class="ln">14</span>        self.fc1 = nn.Linear(4, 128)
-<span class="ln">15</span>        self.fc2 = nn.Linear(128, 2)
-<span class="ln">16</span>        self.dropout = nn.Dropout(p=0.6)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">18</span>    def forward(self, x):
-<span class="ln">19</span>        x = torch.relu(self.fc1(x))
-<span class="ln">20</span>        x = self.dropout(x)
-<span class="ln">21</span>        x = self.fc2(x)
-<span class="ln">22</span>        return torch.softmax(x, dim=1)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">28</span>def calculate_discounted_rewards(rewards, gamma=0.99):
-<span class="ln">29</span>    &quot;&quot;&quot;Calculate discounted future rewards&quot;&quot;&quot;
-<span class="ln">30</span>    discounted = []
-<span class="ln">31</span>    R = 0
-<span class="ln">32</span>    for r in reversed(rewards):
-<span class="ln">33</span>        R = r + gamma * R
-<span class="ln">34</span>        discounted.insert(0, R)
-<span class="ln">35</span>    return torch.tensor(discounted)</div><div class="annot-expl"><h3>calculate_discounted_rewards<span class="annot-kind">function</span></h3><p>Calculate discounted future rewards</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">37</span>def generate_episode(max_steps=1000):
-<span class="ln">38</span>    &quot;&quot;&quot;Generate one episode using current policy&quot;&quot;&quot;
-<span class="ln">39</span>    states = []
-<span class="ln">40</span>    log_probs = []
-<span class="ln">41</span>    rewards = []
-<span class="ln">42</span>    
-<span class="ln">43</span>    state = env.reset()
-<span class="ln">44</span>    for _ in range(max_steps):
-<span class="ln">45</span>        state_tensor = torch.FloatTensor(state).unsqueeze(0)
-<span class="ln">46</span>        probs = policy(state_tensor)
-<span class="ln">47</span>        distribution = Categorical(probs)
-<span class="ln">48</span>        action = distribution.sample()
-<span class="ln">49</span>        
-<span class="ln">50</span>        next_state, reward, done, _ = env.step(action.item())
-<span class="ln">51</span>        
-<span class="ln">52</span>        states.append(state)
-<span class="ln">53</span>        log_probs.append(distribution.log_prob(action))
-<span class="ln">54</span>        rewards.append(reward)
-<span class="ln">55</span>        
-<span class="ln">56</span>        state = next_state
-<span class="ln">57</span>        if done:
-<span class="ln">58</span>            break
-<span class="ln">59</span>            
-<span class="ln">60</span>    return states, log_probs, rewards</div><div class="annot-expl"><h3>generate_episode<span class="annot-kind">function</span></h3><p>Generate one episode using current policy</p></div></div></div></section>
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/10_reinforcement_learning/policy_gradient/reinforce/REINFORCE.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>REINFORCE policy-gradient on CartPole (Williams 1992).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">8</span>class PolicyNetwork(nn.Module):
+<span class="ln">9</span>    def __init__(self):
+<span class="ln">10</span>        super().__init__()
+<span class="ln">11</span>        self.fc1 = nn.Linear(4, 128)
+<span class="ln">12</span>        self.fc2 = nn.Linear(128, 2)
+<span class="ln">13</span>        self.dropout = nn.Dropout(p=0.6)
+<span class="ln">14</span>
+<span class="ln">15</span>    def forward(self, x):
+<span class="ln">16</span>        x = torch.relu(self.fc1(x))
+<span class="ln">17</span>        x = self.dropout(x)
+<span class="ln">18</span>        x = self.fc2(x)
+<span class="ln">19</span>        return torch.softmax(x, dim=1)</div><div class="annot-expl"><h3>PolicyNetwork<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">9</span>    def __init__(self):
+<span class="ln">10</span>        super().__init__()
+<span class="ln">11</span>        self.fc1 = nn.Linear(4, 128)
+<span class="ln">12</span>        self.fc2 = nn.Linear(128, 2)
+<span class="ln">13</span>        self.dropout = nn.Dropout(p=0.6)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">15</span>    def forward(self, x):
+<span class="ln">16</span>        x = torch.relu(self.fc1(x))
+<span class="ln">17</span>        x = self.dropout(x)
+<span class="ln">18</span>        x = self.fc2(x)
+<span class="ln">19</span>        return torch.softmax(x, dim=1)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">22</span>def calculate_discounted_rewards(rewards, gamma=0.99):
+<span class="ln">23</span>    &quot;&quot;&quot;Discounted returns G_t = sum_{k&gt;=0} gamma^k r_{t+k}.&quot;&quot;&quot;
+<span class="ln">24</span>    discounted = []
+<span class="ln">25</span>    R = 0
+<span class="ln">26</span>    for r in reversed(rewards):
+<span class="ln">27</span>        R = r + gamma * R
+<span class="ln">28</span>        discounted.insert(0, R)
+<span class="ln">29</span>    return torch.tensor(discounted)</div><div class="annot-expl"><h3>calculate_discounted_rewards<span class="annot-kind">function</span></h3><p>Discounted returns G_t = sum_{k&gt;=0} gamma^k r_{t+k}.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">32</span>def generate_episode(policy, env, max_steps=1000):
+<span class="ln">33</span>    &quot;&quot;&quot;Roll out one episode with the current policy.&quot;&quot;&quot;
+<span class="ln">34</span>    states, log_probs, rewards = [], [], []
+<span class="ln">35</span>    reset_out = env.reset()
+<span class="ln">36</span>    state = reset_out[0] if isinstance(reset_out, tuple) else reset_out
+<span class="ln">37</span>    for _ in range(max_steps):
+<span class="ln">38</span>        state_tensor = torch.FloatTensor(state).unsqueeze(0)
+<span class="ln">39</span>        probs = policy(state_tensor)
+<span class="ln">40</span>        distribution = Categorical(probs)
+<span class="ln">41</span>        action = distribution.sample()
+<span class="ln">42</span>        step_out = env.step(action.item())
+<span class="ln">43</span>        if len(step_out) == 5:
+<span class="ln">44</span>            next_state, reward, terminated, truncated, _ = step_out
+<span class="ln">45</span>            done = terminated or truncated
+<span class="ln">46</span>        else:
+<span class="ln">47</span>            next_state, reward, done, _ = step_out
+<span class="ln">48</span>        states.append(state)
+<span class="ln">49</span>        log_probs.append(distribution.log_prob(action))
+<span class="ln">50</span>        rewards.append(reward)
+<span class="ln">51</span>        state = next_state
+<span class="ln">52</span>        if done:
+<span class="ln">53</span>            break
+<span class="ln">54</span>    return states, log_probs, rewards</div><div class="annot-expl"><h3>generate_episode<span class="annot-kind">function</span></h3><p>Roll out one episode with the current policy.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">57</span>def train(episodes=1000, lr=1e-2, gamma=0.99):
+<span class="ln">58</span>    try:
+<span class="ln">59</span>        import gymnasium as gym
+<span class="ln">60</span>    except ImportError:
+<span class="ln">61</span>        import gym
+<span class="ln">62</span>    env = gym.make(&quot;CartPole-v1&quot;)
+<span class="ln">63</span>    policy = PolicyNetwork()
+<span class="ln">64</span>    optimizer = optim.Adam(policy.parameters(), lr=lr)
+<span class="ln">65</span>    for episode in range(episodes):
+<span class="ln">66</span>        states, log_probs, rewards = generate_episode(policy, env)
+<span class="ln">67</span>        discounted_rewards = calculate_discounted_rewards(rewards, gamma)
+<span class="ln">68</span>        discounted_rewards = (discounted_rewards - discounted_rewards.mean()) / (discounted_rewards.std() + 1e-9)
+<span class="ln">69</span>        policy_loss = [-log_prob * reward for log_prob, reward in zip(log_probs, discounted_rewards)]
+<span class="ln">70</span>        optimizer.zero_grad()
+<span class="ln">71</span>        loss = torch.stack(policy_loss).sum()
+<span class="ln">72</span>        loss.backward()
+<span class="ln">73</span>        optimizer.step()
+<span class="ln">74</span>    return policy</div><div class="annot-expl"><h3>train<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+<section class="section"><h2>README</h2><div class="readme"><h2>REINFORCE</h2>
+
+<p>Williams 1992: simple statistical gradient-following algorithms for connectionist RL.</p>
+
+<ul><li><code>REINFORCE.py</code>: <code>PolicyNetwork</code>, <code>calculate_discounted_rewards</code>,</li>
+</ul><p>  <code>generate_episode</code>, <code>train()</code> (gym/gymnasium imported lazily)</p>
+<ul><li><code>test_model.py</code>: policy probabilities, discounted return formula, gradients</li>
+<li>Run: <code>cd paper_implementations/10_reinforcement_learning/policy_gradient/reinforce &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
 <section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>10_reinforcement_learning/policy_gradient/reinforce</code></div></section>
     <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
   </main>

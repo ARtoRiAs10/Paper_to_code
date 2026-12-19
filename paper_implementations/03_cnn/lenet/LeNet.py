@@ -38,8 +38,9 @@ class LeNet5:
 
         return x
 
-# Example usage
-model = LeNet5()
-input_image = np.random.randn(1, 32, 32)  # Simulate a 32x32 grayscale image
-output = model.forward(input_image)
-print("Output probabilities:", output)
+if __name__ == "__main__":
+    # Example usage
+    model = LeNet5()
+    input_image = np.random.randn(1, 32, 32)  # Simulate a 32x32 grayscale image
+    output = model.forward(input_image)
+    print("Output probabilities:", output)

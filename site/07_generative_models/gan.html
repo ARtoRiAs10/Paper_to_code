@@ -138,7 +138,7 @@ window.MathJax = {
 <a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
 <div class="side-field">Theory &amp; Analysis</div>
 <a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
-<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms (No Free Lunch)</a>
 <a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
 <a class="side-link" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
   <main class="main">
@@ -195,7 +195,7 @@ window.MathJax = {
 <span class="ln">61</span>            nn.ConvTranspose2d(latent_dim, ngf * 4, 3, 1, 0, bias=False),  # 3x3
 <span class="ln">62</span>            nn.BatchNorm2d(ngf * 4),
 <span class="ln">63</span>            nn.ReLU(True),
-<span class="ln">64</span>            nn.ConvTranspose2d(ngf * 4, ngf * 2, 4, 2, 1, bias=False),    # 7x7
+<span class="ln">64</span>            nn.ConvTranspose2d(ngf * 4, ngf * 2, 5, 2, 1, bias=False),    # 7x7
 <span class="ln">65</span>            nn.BatchNorm2d(ngf * 2),
 <span class="ln">66</span>            nn.ReLU(True),
 <span class="ln">67</span>            nn.ConvTranspose2d(ngf * 2, ngf, 4, 2, 1, bias=False),         # 14x14
@@ -232,7 +232,7 @@ window.MathJax = {
 <span class="ln">61</span>            nn.ConvTranspose2d(latent_dim, ngf * 4, 3, 1, 0, bias=False),  # 3x3
 <span class="ln">62</span>            nn.BatchNorm2d(ngf * 4),
 <span class="ln">63</span>            nn.ReLU(True),
-<span class="ln">64</span>            nn.ConvTranspose2d(ngf * 4, ngf * 2, 4, 2, 1, bias=False),    # 7x7
+<span class="ln">64</span>            nn.ConvTranspose2d(ngf * 4, ngf * 2, 5, 2, 1, bias=False),    # 7x7
 <span class="ln">65</span>            nn.BatchNorm2d(ngf * 2),
 <span class="ln">66</span>            nn.ReLU(True),
 <span class="ln">67</span>            nn.ConvTranspose2d(ngf * 2, ngf, 4, 2, 1, bias=False),         # 14x14
@@ -255,7 +255,7 @@ window.MathJax = {
 <span class="ln">89</span>            nn.BatchNorm2d(ndf * 2),
 <span class="ln">90</span>            nn.LeakyReLU(0.2, inplace=True),
 <span class="ln">91</span>            # State: (ndf*2) x 7 x 7
-<span class="ln">92</span>            nn.Conv2d(ndf * 2, ndf * 4, 3, 1, 0, bias=False),
+<span class="ln">92</span>            nn.Conv2d(ndf * 2, ndf * 4, 5, 1, 0, bias=False),
 <span class="ln">93</span>            nn.BatchNorm2d(ndf * 4),
 <span class="ln">94</span>            nn.LeakyReLU(0.2, inplace=True),
 <span class="ln">95</span>            # State: (ndf*4) x 3 x 3
@@ -276,7 +276,7 @@ window.MathJax = {
 <span class="ln">89</span>            nn.BatchNorm2d(ndf * 2),
 <span class="ln">90</span>            nn.LeakyReLU(0.2, inplace=True),
 <span class="ln">91</span>            # State: (ndf*2) x 7 x 7
-<span class="ln">92</span>            nn.Conv2d(ndf * 2, ndf * 4, 3, 1, 0, bias=False),
+<span class="ln">92</span>            nn.Conv2d(ndf * 2, ndf * 4, 5, 1, 0, bias=False),
 <span class="ln">93</span>            nn.BatchNorm2d(ndf * 4),
 <span class="ln">94</span>            nn.LeakyReLU(0.2, inplace=True),
 <span class="ln">95</span>            # State: (ndf*4) x 3 x 3
@@ -385,6 +385,14 @@ window.MathJax = {
 <span class="ln">230</span>        samples = (samples + 1) / 2
 <span class="ln">231</span>        save_image(samples, &#x27;./results/generated_samples.png&#x27;, nrow=4)
 <span class="ln">232</span>        print(f&quot;Generated {num_samples} samples saved to ./results/generated_samples.png&quot;)</div><div class="annot-expl"><h3>generate_samples<span class="annot-kind">function</span></h3><p>Generate samples from trained generator.</p><ul class="comment-list"><li>Denormalize from [-1, 1] to [0, 1]</li></ul></div></div></div></section>
+<section class="section"><h2>README</h2><div class="readme"><h2>GAN / DCGAN on MNIST</h2>
+
+<p>Goodfellow et al. 2014 (arXiv:1406.2661) + Radford et al. 2015 (arXiv:1511.06434).</p>
+
+<ul><li><code>on_mnist_dataset/GAN_tf.py</code>: PyTorch <code>Generator</code>, <code>Discriminator</code></li>
+</ul><p>  (<code>weights_init</code>, guarded <code>train()</code> / <code>generate_samples()</code>)</p>
+<ul><li><code>test_model.py</code>: generator/discriminator shapes, gradients, weight init</li>
+<li>Run: <code>cd paper_implementations/07_generative_models/gan &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
 <section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>07_generative_models/gan</code></div></section>
     <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
   </main>

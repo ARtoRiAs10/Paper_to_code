@@ -4,10 +4,12 @@ Gradient Boosting Machine — Friedman (2001)
 Reference: "Greedy Function Approximation: A Gradient Boosting Machine"
 """
 
-from .GBM import GradientBoostingMachine
+from .GBM import GradientBoostingRegressor
+
+GradientBoostingMachine = GradientBoostingRegressor
 
 __version__ = "0.1.0"
-__all__ = ["GradientBoostingMachine"]
+__all__ = ["GradientBoostingRegressor", "GradientBoostingMachine"]
 
 PAPER_METADATA = {
     "title": "Greedy Function Approximation: A Gradient Boosting Machine",

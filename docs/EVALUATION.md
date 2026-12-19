@@ -1,13 +1,13 @@
 # Evaluation Report
 
-Generated: 2026-12-19 08:39:39
+Generated: 2026-12-19 08:47:43
 
 ## Repository inventory
 
 - Papers with `paper.yaml`: **103**
 - Status complete: **103/103**
-- With per-paper tests: **85/103** (685 test functions)
-- With README: **85/103**
+- With per-paper tests: **103/103** (735 test functions)
+- With README: **103/103**
 - Benchmarked (built torch models): **65/103**
 
 ## Agentic & reasoning task metrics
@@ -28,24 +28,24 @@ Generated: 2026-12-19 08:39:39
 
 | Paper | Status | Tests | README | Benchmark |
 |-------|--------|-------|--------|-----------|
-| 01_classic_ml/adaboost | complete | 0 | no | skipped |
-| 01_classic_ml/backpropagation | complete | 0 | no | skipped |
-| 01_classic_ml/gradient_boosting | complete | 0 | no | skipped |
-| 01_classic_ml/lda | complete | 0 | no | skipped |
-| 01_classic_ml/perceptron | complete | 0 | no | skipped |
-| 01_classic_ml/random_forest | complete | 0 | no | skipped |
-| 01_classic_ml/svm | complete | 0 | no | skipped |
+| 01_classic_ml/adaboost | complete | 1 | yes | skipped |
+| 01_classic_ml/backpropagation | complete | 3 | yes | skipped |
+| 01_classic_ml/gradient_boosting | complete | 2 | yes | skipped |
+| 01_classic_ml/lda | complete | 3 | yes | skipped |
+| 01_classic_ml/perceptron | complete | 2 | yes | skipped |
+| 01_classic_ml/random_forest | complete | 2 | yes | skipped |
+| 01_classic_ml/svm | complete | 1 | yes | skipped |
 | 02_deep_learning_foundations/adamw | complete | 6 | yes | ok |
-| 02_deep_learning_foundations/batchnorm | complete | 0 | no | skipped |
-| 02_deep_learning_foundations/dropout | complete | 0 | no | skipped |
+| 02_deep_learning_foundations/batchnorm | complete | 3 | yes | skipped |
+| 02_deep_learning_foundations/dropout | complete | 3 | yes | skipped |
 | 02_deep_learning_foundations/gru | complete | 12 | yes | ok |
 | 02_deep_learning_foundations/init_schemes | complete | 7 | yes | ok |
 | 02_deep_learning_foundations/layernorm_rmsnorm | complete | 7 | yes | ok |
 | 02_deep_learning_foundations/lstm | complete | 12 | yes | ok |
-| 03_cnn/alexnet | complete | 0 | no | skipped |
+| 03_cnn/alexnet | complete | 3 | yes | skipped |
 | 03_cnn/densenet | complete | 12 | yes | ok |
 | 03_cnn/inception | complete | 13 | yes | ok |
-| 03_cnn/lenet | complete | 0 | no | skipped |
+| 03_cnn/lenet | complete | 3 | yes | skipped |
 | 03_cnn/mobilenetv2 | complete | 12 | yes | ok |
 | 03_cnn/resnet | complete | 17 | yes | ok |
 | 03_cnn/unet | complete | 12 | yes | ok |
@@ -72,7 +72,7 @@ Generated: 2026-12-19 08:39:39
 | 07_generative_models/ddpm | complete | 6 | yes | ok |
 | 07_generative_models/dit | complete | 5 | yes | ok |
 | 07_generative_models/flow_matching | complete | 5 | yes | ok |
-| 07_generative_models/gan | complete | 0 | no | skipped |
+| 07_generative_models/gan | complete | 3 | yes | skipped |
 | 07_generative_models/vae | complete | 6 | yes | ok |
 | 07_generative_models/vq_vae | complete | 6 | yes | ok |
 | 07_generative_models/wgan_gp | complete | 4 | yes | ok |
@@ -81,7 +81,7 @@ Generated: 2026-12-19 08:39:39
 | 08_self_supervised/dino | complete | 7 | yes | ok |
 | 08_self_supervised/mae | complete | 5 | yes | ok |
 | 08_self_supervised/simclr | complete | 6 | yes | ok |
-| 08_self_supervised/word2vec | complete | 0 | no | skipped |
+| 08_self_supervised/word2vec | complete | 3 | yes | skipped |
 | 09_graph_neural_networks/deepwalk | complete | 6 | yes | skipped |
 | 09_graph_neural_networks/egnn | complete | 5 | yes | ok |
 | 09_graph_neural_networks/gat | complete | 4 | yes | ok |
@@ -99,12 +99,12 @@ Generated: 2026-12-19 08:39:39
 | 10_reinforcement_learning/agentic_llm/tree_of_thoughts | complete | 5 | yes | skipped |
 | 10_reinforcement_learning/offline_rl/decision_transformer | complete | 5 | yes | skipped |
 | 10_reinforcement_learning/policy_gradient/ppo | complete | 5 | yes | skipped |
-| 10_reinforcement_learning/policy_gradient/reinforce | complete | 0 | no | skipped |
+| 10_reinforcement_learning/policy_gradient/reinforce | complete | 4 | yes | skipped |
 | 10_reinforcement_learning/value_based/double_dqn | complete | 6 | yes | ok |
-| 10_reinforcement_learning/value_based/dqn | complete | 0 | no | skipped |
+| 10_reinforcement_learning/value_based/dqn | complete | 3 | yes | skipped |
 | 10_reinforcement_learning/value_based/dueling_dqn | complete | 5 | yes | ok |
 | 10_reinforcement_learning/value_based/prioritized_replay | complete | 5 | yes | skipped |
-| 10_reinforcement_learning/value_based/q_learning | complete | 0 | no | skipped |
+| 10_reinforcement_learning/value_based/q_learning | complete | 3 | yes | skipped |
 | 11_adversarial_robustness/cw | complete | 5 | yes | skipped |
 | 11_adversarial_robustness/fgsm | complete | 5 | yes | ok |
 | 11_adversarial_robustness/pgd | complete | 5 | yes | ok |
@@ -127,7 +127,7 @@ Generated: 2026-12-19 08:39:39
 | 15_time_series/informer | complete | 4 | yes | ok |
 | 15_time_series/nbeats | complete | 5 | yes | ok |
 | 15_time_series/patchtst | complete | 5 | yes | ok |
-| 17_theory_analysis/bias_variance | complete | 0 | no | skipped |
+| 17_theory_analysis/bias_variance | complete | 4 | yes | skipped |
 | 17_theory_analysis/double_descent | complete | 6 | yes | skipped |
-| 17_theory_analysis/no_free_lunch | complete | 0 | no | skipped |
+| 17_theory_analysis/no_free_lunch | complete | 4 | yes | skipped |
 | 17_theory_analysis/scaling_laws | complete | 5 | yes | skipped |

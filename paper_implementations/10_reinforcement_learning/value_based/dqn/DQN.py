@@ -1,4 +1,3 @@
-import gym
 import numpy as np
 import torch
 import torch.nn as nn
@@ -6,7 +5,10 @@ import torch.optim as optim
 import torch.nn.functional as F
 from collections import deque
 import random
-from wrappers import make_atari, wrap_deepmind
+try:
+    import gym
+except ImportError:  # gym is optional; classes below do not require it
+    gym = None
 
 # Define the Deep Q-Network
 class DQN(nn.Module):
@@ -110,6 +112,7 @@ class DQNAgent:
 
 # Training loop
 def main():
+    from wrappers import make_atari, wrap_deepmind
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     env = make_atari('PongNoFrameskip-v4')
     env = wrap_deepmind(env, frame_stack=True)

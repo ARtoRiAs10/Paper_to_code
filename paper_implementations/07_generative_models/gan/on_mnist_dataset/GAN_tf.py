@@ -61,7 +61,7 @@ class Generator(nn.Module):
             nn.ConvTranspose2d(latent_dim, ngf * 4, 3, 1, 0, bias=False),  # 3x3
             nn.BatchNorm2d(ngf * 4),
             nn.ReLU(True),
-            nn.ConvTranspose2d(ngf * 4, ngf * 2, 4, 2, 1, bias=False),    # 7x7
+            nn.ConvTranspose2d(ngf * 4, ngf * 2, 5, 2, 1, bias=False),    # 7x7
             nn.BatchNorm2d(ngf * 2),
             nn.ReLU(True),
             nn.ConvTranspose2d(ngf * 2, ngf, 4, 2, 1, bias=False),         # 14x14
@@ -89,7 +89,7 @@ class Discriminator(nn.Module):
             nn.BatchNorm2d(ndf * 2),
             nn.LeakyReLU(0.2, inplace=True),
             # State: (ndf*2) x 7 x 7
-            nn.Conv2d(ndf * 2, ndf * 4, 3, 1, 0, bias=False),
+            nn.Conv2d(ndf * 2, ndf * 4, 5, 1, 0, bias=False),
             nn.BatchNorm2d(ndf * 4),
             nn.LeakyReLU(0.2, inplace=True),
             # State: (ndf*4) x 3 x 3

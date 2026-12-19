@@ -22,7 +22,7 @@ class Perceptron:
         """Initialize weights and bias"""
         rgen = np.random.RandomState(self.random_state)
         self.weights = rgen.normal(loc=0.0, scale=0.01, size=n_features)
-        self.bias = np.zeros(1)
+        self.bias = 0.0
         
     def activation(self, x):
         """Step activation function"""

@@ -7,12 +7,10 @@ paper:
   doi: "10.1006/jcss.1997.1504"
   pivotal_shift: "Introduced AdaBoost, the first practical boosting algorithm with theoretical guarantees"
   keywords: [boosting, ensemble, adaboost, decision-theoretic]
-
 implementation:
   framework: "numpy"
   status: "complete"
   verified: true
   smoke_minutes: 1
   paper_reproduction: false
-
 license: "MIT"

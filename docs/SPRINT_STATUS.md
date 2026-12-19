@@ -108,3 +108,19 @@ Added another **36 paper folders** across Sprints 4–8 plus the evaluation pipe
 - **103 papers** with `paper.yaml` (all `status: complete` for implemented folders)
 - **~60 per-paper test suites**, all passing (LDA skipped: optional `nltk` absent)
 - **64 built torch models benchmarked**; 3D benchmark art + annotated website rebuilt (103 paper pages + Roadmap + Agentic Lab + Evaluation)
+
+---
+
+## Final completeness pass
+
+- Added `test_model.py` + `README.md` to the remaining **18 legacy-migrated folders**
+  (classic ML, batchnorm/dropout, AlexNet, LeNet, GAN/DCGAN, word2vec, REINFORCE,
+  DQN, Q-learning, bias–variance, no-free-lunch) -> **103/103 papers have tests and README**
+- Fixed legacy import-time side effects (training loops / dataset downloads guarded
+  under `__main__`, optional `sklearn`/`gym` imports made lazy, GAN 28×28 shapes,
+  Perceptron scalar bias, L2 regularization numpy import, No-Free-Lunch datasets
+  made pure-NumPy)
+- Final inventory: **103/103 status complete, 103 with tests, 103 with README,
+  65 torch models benchmarked**, `docs/EVALUATION.md` + `site/evaluation.html` regenerated
+- All per-paper test suites pass; 3 tests skip gracefully where optional
+  `sklearn`/`nltk` are not installed

@@ -39,14 +39,15 @@ class AdaBoost:
         weighted_predictions = np.dot(self.estimator_weights, classifier_predictions)
         return np.sign(weighted_predictions)
 
-# Example usage
-X, y = make_classification(n_samples=1000, n_features=20, random_state=42)
-y = np.where(y == 0, -1, 1)  # Convert labels to -1 and 1
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+if __name__ == "__main__":
+    # Example usage
+    X, y = make_classification(n_samples=1000, n_features=20, random_state=42)
+    y = np.where(y == 0, -1, 1)  # Convert labels to -1 and 1
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-adaboost = AdaBoost(n_estimators=50)
-adaboost.fit(X_train, y_train)
-y_pred = adaboost.predict(X_test)
+    adaboost = AdaBoost(n_estimators=50)
+    adaboost.fit(X_train, y_train)
+    y_pred = adaboost.predict(X_test)
 
-accuracy = accuracy_score(y_test, y_pred)
-print(f"Accuracy: {accuracy:.4f}")
+    accuracy = accuracy_score(y_test, y_pred)
+    print(f"Accuracy: {accuracy:.4f}")

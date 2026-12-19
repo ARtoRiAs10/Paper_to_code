@@ -1,25 +1,28 @@
-# data/generate_data.py
+"""Toy datasets for the No-Free-Lunch demonstration (pure NumPy)."""
 import numpy as np
-import pandas as pd
+
 
 def generate_dataset1():
-    # Linearly separable data
-    np.random.seed(42)
-    X = np.random.randn(100, 2)
+    """Linearly separable data."""
+    rng = np.random.default_rng(42)
+    X = rng.standard_normal((100, 2))
     y = (X[:, 0] + X[:, 1] > 0).astype(int)
-    return pd.DataFrame(X, columns=["feature1", "feature2"]), pd.Series(y)
+    return X, y
+
 
 def generate_dataset2():
-    # Non-linearly separable data (XOR pattern)
-    np.random.seed(42)
-    X = np.random.randn(100, 2)
-    y = (X[:, 0] * X[:, 1] > 0).astype(int)
-    return pd.DataFrame(X, columns=["feature1", "feature2"]), pd.Series(y)
+    """Non-linearly separable data (XOR pattern)."""
+    rng = np.random.default_rng(42)
+    X = rng.standard_normal((100, 2))
+    y = ((X[:, 0] * X[:, 1]) > 0).astype(int)
+    return X, y
 
-# Save datasets
-X1, y1 = generate_dataset1()
-X2, y2 = generate_dataset2()
-X1.to_csv("data/dataset1.csv", index=False)
-y1.to_csv("data/dataset1_labels.csv", index=False)
-X2.to_csv("data/dataset2.csv", index=False)
-y2.to_csv("data/dataset2_labels.csv", index=False)
+
+if __name__ == "__main__":
+    import pandas as pd
+    X1, y1 = generate_dataset1()
+    X2, y2 = generate_dataset2()
+    pd.DataFrame(X1, columns=["feature1", "feature2"]).to_csv("data/dataset1.csv", index=False)
+    pd.Series(y1).to_csv("data/dataset1_labels.csv", index=False)
+    pd.DataFrame(X2, columns=["feature1", "feature2"]).to_csv("data/dataset2.csv", index=False)
+    pd.Series(y2).to_csv("data/dataset2_labels.csv", index=False)

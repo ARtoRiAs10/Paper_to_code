@@ -42,32 +42,33 @@ class AlexNet(nn.Module):
         x = self.classifier(x)
         return x
 
-# Load CIFAR-10 dataset (for demonstration)
-transform = transforms.Compose([
-    transforms.Resize((227, 227)),  # AlexNet input size
-    transforms.ToTensor(),
-    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
-])
+if __name__ == "__main__":
+    # Load CIFAR-10 dataset (for demonstration)
+    transform = transforms.Compose([
+        transforms.Resize((227, 227)),  # AlexNet input size
+        transforms.ToTensor(),
+        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
+    ])
 
-train_dataset = datasets.CIFAR10(root='./data', train=True, download=True, transform=transform)
-train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=64, shuffle=True)
+    train_dataset = datasets.CIFAR10(root='./data', train=True, download=True, transform=transform)
+    train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=64, shuffle=True)
 
-# Initialize model, loss, and optimizer
-model = AlexNet(num_classes=10)  # CIFAR-10 has 10 classes
-criterion = nn.CrossEntropyLoss()
-optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+    # Initialize model, loss, and optimizer
+    model = AlexNet(num_classes=10)  # CIFAR-10 has 10 classes
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 
-# Training loop
-for epoch in range(5):  # Train for 5 epochs
-    model.train()
-    running_loss = 0.0
-    for inputs, labels in train_loader:
-        optimizer.zero_grad()
-        outputs = model(inputs)
-        loss = criterion(outputs, labels)
-        loss.backward()
-        optimizer.step()
-        running_loss += loss.item()
-    print(f"Epoch {epoch+1}, Loss: {running_loss/len(train_loader)}")
+    # Training loop
+    for epoch in range(5):  # Train for 5 epochs
+        model.train()
+        running_loss = 0.0
+        for inputs, labels in train_loader:
+            optimizer.zero_grad()
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+            running_loss += loss.item()
+        print(f"Epoch {epoch+1}, Loss: {running_loss/len(train_loader)}")
 
-print("Training complete!")
+    print("Training complete!")
