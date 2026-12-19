@@ -1,0 +1,16 @@
+paper:
+  title: "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning (BYOL)"
+  authors: ["Jean-Bastien Grill", "Florian Strub", "Florent Altché", "Corentin Tallec", "Pierre H. Richemond", "Elena Buchatskaya", "Carl Doersch", "Bernardo Avila Pires", "Zhaohan Daniel Guo", "Mohammad Gheshlaghi Azar", "Bilal Piot", "Koray Kavukcuoglu", "Rémi Munos", "Michal Valko"]
+  year: 2020
+  venue: "NeurIPS 2020"
+  arxiv: "2006.07733"
+  doi: ""
+  pivotal_shift: "Self-distillation with online predictor + EMA target network learns representations without negative pairs"
+  keywords: [byol, self-supervised, bootstrap, ema, contrastive-free]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

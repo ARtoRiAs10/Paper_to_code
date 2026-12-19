@@ -1,0 +1,16 @@
+paper:
+  title: "A ConvNet for the 2020s (ConvNeXt)"
+  authors: ["Zhuang Liu", "Hanzi Mao", "Chao-Yuan Wu", "Christoph Feichtenhofer", "Trevor Darrell", "Saining Xie"]
+  year: 2022
+  venue: "CVPR 2022"
+  arxiv: "2201.03545"
+  doi: ""
+  pivotal_shift: "Modernised pure ConvNet (large depthwise kernels, LN, inverted bottleneck, GELU, LayerScale) matching Swin transformers"
+  keywords: [convnext, convnet, depthwise-conv, layernorm, modern-cnn]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "Scalable Diffusion Models with Transformers (DiT)"
+  authors: ["William Peebles", "Saining Xie"]
+  year: 2022
+  venue: "ICCV 2023"
+  arxiv: "2212.09748"
+  doi: ""
+  pivotal_shift: "Replaces the U-Net denoiser with a transformer operating on latent patches with adaLN-Zero conditioning — the backbone of SD3/Sora-style diffusion"
+  keywords: [dit, diffusion-transformer, adaln, latent-diffusion, generative]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

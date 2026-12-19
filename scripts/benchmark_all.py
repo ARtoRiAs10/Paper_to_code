@@ -364,6 +364,12 @@ def _factory_template(paper_dir: Path, field_name: str):
         x = torch.randn(cfg.batch_size, 3, 32, 32)
         return model, lambda m: m(x), f"x{tuple(x.shape)}"
 
+    if paper_dir.name == "egnn":
+        h = torch.randn(2, 5, 4)
+        coords = torch.randn(2, 5, 3)
+        adj = torch.ones(2, 5, 5)
+        return model, lambda m: m(h, coords, adj)[0], "h,coords,adj"
+
     if field_name == "09_graph_neural_networks":
         n_nodes = 8
         in_dim = cfg.model_kwargs.get("in_dim", 4) if hasattr(cfg, "model_kwargs") else 4
@@ -379,13 +385,82 @@ def _factory_template(paper_dir: Path, field_name: str):
         x = torch.randn(cfg.batch_size, obs_dim)
         return model, lambda m: m(x), f"obs{tuple(x.shape)}"
 
+    if field_name == "07_generative_models":
+        name = paper_dir.name
+        kw = cfg.model_kwargs if hasattr(cfg, "model_kwargs") else {}
+        if name in ("dcgan", "wgan_gp"):
+            x = torch.randn(cfg.batch_size, kw.get("latent_dim", 32))
+            return model, lambda m: m(x), f"z{tuple(x.shape)}"
+        if name == "vq_vae":
+            x = torch.rand(cfg.batch_size, 1, 8, 8)
+            return model, lambda m: m(x)[0], f"x{tuple(x.shape)}"
+        if name in ("ddim", "ddpm"):
+            x = torch.rand(cfg.batch_size, 1, kw.get("image_size", 8), kw.get("image_size", 8))
+            return model, lambda m: m(x), f"x{tuple(x.shape)}"
+        if name == "dit":
+            x = torch.randn(cfg.batch_size, 1, 8, 8)
+            t = torch.randint(0, 20, (cfg.batch_size,))
+            return model, lambda m: m(x, t), f"x{tuple(x.shape)},t"
+        if name == "flow_matching":
+            x = torch.randn(cfg.batch_size, kw.get("dim", 32))
+            return model, lambda m: m(x), f"x{tuple(x.shape)}"
+        if name == "consistency_models":
+            x = torch.randn(cfg.batch_size, kw.get("dim", 32))
+            t = torch.full((cfg.batch_size,), 1.0)
+            return model, lambda m: m(x, t), f"x{tuple(x.shape)},t"
+        x = torch.randn(cfg.batch_size, 3, 32, 32)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+    if field_name == "08_self_supervised":
+        name = paper_dir.name
+        if name in ("simclr", "byol", "dino"):
+            x1 = torch.randn(cfg.batch_size, cfg.model_kwargs.get("input_dim", 64))
+            x2 = torch.randn(cfg.batch_size, cfg.model_kwargs.get("input_dim", 64))
+            def _fwd(m, x1=x1, x2=x2):
+                out = m(x1, x2)
+                return out[0] if isinstance(out, tuple) else out
+            return model, _fwd, f"x1,x2({cfg.batch_size},64)"
+        if name == "mae":
+            x = torch.randn(cfg.batch_size, 3, 32, 32)
+            return model, lambda m: m(x)[0], f"x{tuple(x.shape)}"
+        x = torch.randn(cfg.batch_size, 64)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
     if field_name == "11_adversarial_robustness":
         x = torch.randn(cfg.batch_size, 3, 16, 16)
         return model, lambda m: m(x), f"x{tuple(x.shape)}"
 
+    if field_name == "12_efficient_compression":
+        in_dim = cfg.model_kwargs.get("input_dim", 8) if hasattr(cfg, "model_kwargs") else 8
+        x = torch.randn(cfg.batch_size, in_dim)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+    if field_name == "13_multimodal":
+        name = paper_dir.name
+        if name == "sam":
+            imgs = torch.randn(cfg.batch_size, 3, 16, 16)
+            pts = torch.rand(cfg.batch_size, 3, 2) * 16
+            labs = torch.zeros(cfg.batch_size, 3, dtype=torch.long)
+            return model, lambda m: m(imgs, pts, labs), "images,points,labels"
+        if name == "llava":
+            imgs = torch.randn(cfg.batch_size, 3, 32, 32)
+            ids = torch.randint(0, cfg.model_kwargs.get("vocab_size", 32), (cfg.batch_size, 5))
+            return model, lambda m: m(imgs, ids), "images,ids"
+        x = torch.randn(cfg.batch_size, 3, 32, 32)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
+    if field_name == "14_speech_audio":
+        x = torch.randn(cfg.batch_size, 1, 32)
+        return model, lambda m: m(x), f"x{tuple(x.shape)}"
+
     if field_name == "15_time_series":
-        seq_len = cfg.model_kwargs.get("seq_len", 32) if hasattr(cfg, "model_kwargs") else 32
-        x = torch.randn(cfg.batch_size, seq_len, 1)
+        if paper_dir.name == "nbeats":
+            x = torch.randn(cfg.batch_size, 24)
+            return model, lambda m: m(x), f"x{tuple(x.shape)}"
+        if paper_dir.name == "informer":
+            x = torch.randn(cfg.batch_size, 32)
+            return model, lambda m: m(x), f"x{tuple(x.shape)}"
+        x = torch.randn(cfg.batch_size, 32, 1)
         return model, lambda m: m(x), f"x{tuple(x.shape)}"
 
     if paper_dir.name == "transformer":

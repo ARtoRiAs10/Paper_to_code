@@ -1,0 +1,16 @@
+paper:
+  title: "Toolformer: Language Models Can Teach Themselves to Use Tools"
+  authors: ["Timo Schick", "Jane Dwivedi-Yu", "Roberto Dessì", "Roberta Raileanu", "Maria Lomeli", "Eric Hambro", "Luke Zettlemoyer", "Nicola Cancedda", "Thomas Scialom"]
+  year: 2023
+  venue: "NeurIPS 2023"
+  arxiv: "2302.04761"
+  doi: ""
+  pivotal_shift: "Self-supervised tool-call annotation: keep API calls that reduce language-modelling loss"
+  keywords: [toolformer, tool-use, self-supervised, api-calls, agents]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

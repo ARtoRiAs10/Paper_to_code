@@ -1,0 +1,16 @@
+paper:
+  title: "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting"
+  authors: ["Haoyi Zhou", "Shanghang Zhang", "Jieqi Peng", "Shuai Zhang", "Jianxin Li", "Hui Xiong", "Wancai Zhang"]
+  year: 2020
+  venue: "AAAI 2021"
+  arxiv: "2012.07436"
+  doi: ""
+  pivotal_shift: "ProbSparse attention + distilling reduces time-series transformer complexity to O(L log L) for long-horizon forecasting"
+  keywords: [informer, probsparse-attention, long-sequence, time-series, forecasting]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

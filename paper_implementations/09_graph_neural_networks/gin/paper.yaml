@@ -1,0 +1,16 @@
+paper:
+  title: "How Powerful are Graph Neural Networks? (GIN)"
+  authors: ["Keyulu Xu", "Weihua Hu", "Jure Leskovec", "Stefanie Jegelka"]
+  year: 2018
+  venue: "ICLR 2019"
+  arxiv: "1810.00826"
+  doi: ""
+  pivotal_shift: "Graph Isomorphism Network with sum aggregation + MLP is as powerful as the 1-WL test — the expressiveness benchmark for GNNs"
+  keywords: [gin, graph-isomorphism-network, wl-test, sum-aggregation, expressiveness]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

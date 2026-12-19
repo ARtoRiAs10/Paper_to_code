@@ -77,3 +77,34 @@ python scripts/make_art.py
 python scripts/build_site.py
 python next_steps/evaluation/eval_harness.py
 ```
+
+---
+
+## Second sprint-completion pass (continuation)
+
+Added another **36 paper folders** across Sprints 4–8 plus the evaluation pipeline:
+
+| Sprint | Added in second pass |
+|--------|----------------------|
+| 4 — Generative / SSL | **DCGAN**, **WGAN-GP**, **VQ-VAE**, **DDIM**, **DiT**, **Flow Matching**, **Consistency Models**, **SimCLR**, **BYOL**, **DINO**, **MAE** |
+| 5 — Vision Transformers / Efficient | **DeiT**, **Swin**, **ConvNeXt**, **Knowledge Distillation**, **Pruning / Lottery Ticket**, **QAT**, **Speculative Decoding** |
+| 6 — GNN | **DeepWalk**, **node2vec**, **GIN**, **EGNN** |
+| 7 — RL / Adversarial | **Prioritized Experience Replay**, **SAC**, **TD3**, **Decision Transformer**, **C&W L2**, **TRADES**, **Randomized Smoothing** |
+| 8 — Multimodal / Speech / TS / Agentic | **SAM**, **LLaVA**, **WaveNet**, **N-BEATS**, **Informer**, **Toolformer**, **LATS** |
+| 9 — Evaluation & Release | **`scripts/evaluate_all.py`** → `docs/EVALUATION.md`, `benchmarks/results/eval_summary.json`; **Evaluation page** on the website (`site/evaluation.html`); benchmark harness extended to all new fields (103 papers discovered, 65 built torch models benchmarked); 3D art + site regenerated |
+
+### Updated status
+
+| Sprint | Status after second pass |
+|--------|--------------------------|
+| 4 | ✅ core + most P0/P1 done (still open: StyleGAN-min, Latent Diffusion, DINOv2, MoCo, BYOL variants) |
+| 5 | ✅ core + KD/pruning/QAT/speculative done (still open: DINOv2, EfficientNet-style scaling, small extra variants) |
+| 6 | ✅ core done (still open: MPNN, Graphormer, HGT, TGN, DiGress, temporal/heterogeneous GNNs) |
+| 7 | ✅ core done (still open: Rainbow/A3C/AlphaZero/MuZero/TD3 variants, AutoAttack) |
+| 8 | ✅ core done (still open: BLIP-2, Whisper, wav2vec2, N-BEATS variants, TFT, multi-agent) |
+| 9 | 🟡 evaluation pipeline + eval page + benchmarks done; remaining: coverage ≥90 %, nightly CI workflow, v1.0 tag |
+
+### Current totals
+- **103 papers** with `paper.yaml` (all `status: complete` for implemented folders)
+- **~60 per-paper test suites**, all passing (LDA skipped: optional `nltk` absent)
+- **64 built torch models benchmarked**; 3D benchmark art + annotated website rebuilt (103 paper pages + Roadmap + Agentic Lab + Evaluation)

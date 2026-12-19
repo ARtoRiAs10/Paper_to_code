@@ -1,0 +1,16 @@
+paper:
+  title: "WaveNet: A Generative Model for Raw Audio"
+  authors: ["Aäron van den Oord", "Sander Dieleman", "Heiga Zen", "Karen Simonyan", "Oriol Vinyals", "Alex Graves", "Nal Kalchbrenner", "Andrew Senior", "Koray Kavukcuoglu"]
+  year: 2016
+  venue: "arXiv / SSW 2016"
+  arxiv: "1609.03499"
+  doi: ""
+  pivotal_shift: "Dilated causal convolutions model raw waveform distributions sample-by-sample — first deep generative audio model"
+  keywords: [wavenet, dilated-convolution, causal-conv, audio-generation, autoregressive]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

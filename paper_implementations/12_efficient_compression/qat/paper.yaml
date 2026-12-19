@@ -1,0 +1,16 @@
+paper:
+  title: "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference (QAT)"
+  authors: ["Benoit Jacob", "Skirmantas Kligys", "Bo Chen", "Menglong Zhu", "Matthew Tang", "Andrew Howard", "Hartwig Adam", "Dmitry Kalenichenko"]
+  year: 2017
+  venue: "CVPR 2018"
+  arxiv: "1712.05877"
+  doi: ""
+  pivotal_shift: "Fake-quantization in the forward pass with straight-through gradients enables low-bit integer inference"
+  keywords: [qat, quantization-aware-training, fake-quant, straight-through, compression]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

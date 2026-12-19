@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistency Models · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<a class="side-link" href="../evaluation.html">📋 Evaluation</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/init_schemes.html">Understanding the Difficulty of Training Deep Feedforward Neural Networks (Xavier) / Delving Deep into Rectifiers (He)</a>
+<a class="side-link" href="../02_deep_learning_foundations/adamw.html">Adam: A Method for Stochastic Optimization (and AdamW: Decoupled Weight Decay Regularization)</a>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/layernorm_rmsnorm.html">Layer Normalization / Root Mean Square Layer Normalization</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">RNN / Sequence Models</div>
+<a class="side-link" href="../04_rnn_sequence/seq2seq_bahdanau.html">Sequence to Sequence Learning with Neural Networks / Neural Machine Translation by Jointly Learning to Align and Translate</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/gpt_mini.html">Improving Language Understanding by Generative Pre-Training / Language Models are Unsupervised Multitask Learners</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/rag.html">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>
+<a class="side-link" href="../05_transformers_llm/dpo.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Vision Transformers</div>
+<a class="side-link" href="../06_vision_transformers/deit.html">Training data-efficient image transformers &amp; distillation through attention (DeiT)</a>
+<a class="side-link" href="../06_vision_transformers/vit.html">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)</a>
+<a class="side-link" href="../06_vision_transformers/swin.html">Swin Transformer: Hierarchical Vision Transformer using Shifted Windows</a>
+<a class="side-link" href="../06_vision_transformers/convnext.html">A ConvNet for the 2020s (ConvNeXt)</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/vae.html">Auto-Encoding Variational Bayes</a>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<a class="side-link" href="../07_generative_models/dcgan.html">Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks (DCGAN)</a>
+<a class="side-link" href="../07_generative_models/vq_vae.html">Neural Discrete Representation Learning (VQ-VAE)</a>
+<a class="side-link" href="../07_generative_models/wgan_gp.html">Improved Training of Wasserstein GANs (WGAN-GP)</a>
+<a class="side-link" href="../07_generative_models/ddim.html">Denoising Diffusion Implicit Models (DDIM)</a>
+<a class="side-link" href="../07_generative_models/ddpm.html">Denoising Diffusion Probabilistic Models</a>
+<a class="side-link" href="../07_generative_models/dit.html">Scalable Diffusion Models with Transformers (DiT)</a>
+<a class="side-link" href="../07_generative_models/flow_matching.html">Flow Matching for Generative Modeling</a>
+<a class="side-link active" href="../07_generative_models/consistency_models.html">Consistency Models</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<a class="side-link" href="../08_self_supervised/byol.html">Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning (BYOL)</a>
+<a class="side-link" href="../08_self_supervised/simclr.html">A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)</a>
+<a class="side-link" href="../08_self_supervised/clip.html">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
+<a class="side-link" href="../08_self_supervised/dino.html">Emerging Properties in Self-Supervised Vision Transformers (DINO)</a>
+<a class="side-link" href="../08_self_supervised/mae.html">Masked Autoencoders Are Scalable Vision Learners (MAE)</a>
+<div class="side-field">Graph Neural Networks</div>
+<a class="side-link" href="../09_graph_neural_networks/deepwalk.html">DeepWalk: Online Learning of Social Representations</a>
+<a class="side-link" href="../09_graph_neural_networks/node2vec.html">node2vec: Scalable Feature Learning for Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gat.html">Graph Attention Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gcn.html">Semi-Supervised Classification with Graph Convolutional Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/graphsage.html">Inductive Representation Learning on Large Graphs (GraphSAGE)</a>
+<a class="side-link" href="../09_graph_neural_networks/gin.html">How Powerful are Graph Neural Networks? (GIN)</a>
+<a class="side-link" href="../09_graph_neural_networks/egnn.html">E(n) Equivariant Graph Neural Networks (EGNN)</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/double_dqn.html">Deep Reinforcement Learning with Double Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dueling_dqn.html">Dueling Network Architectures for Deep Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/prioritized_replay.html">Prioritized Experience Replay</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<a class="side-link" href="../10_reinforcement_learning/sac.html">Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor</a>
+<a class="side-link" href="../10_reinforcement_learning/td3.html">Addressing Function Approximation Error in Actor-Critic Methods (TD3)</a>
+<a class="side-link" href="../10_reinforcement_learning/decision_transformer.html">Decision Transformer: Reinforcement Learning via Sequence Modeling</a>
+<a class="side-link" href="../10_reinforcement_learning/cot_self_consistency.html">Chain-of-Thought Prompting / Self-Consistency Improves Chain of Thought Reasoning</a>
+<a class="side-link" href="../10_reinforcement_learning/react.html">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+<a class="side-link" href="../10_reinforcement_learning/lats.html">Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (LATS)</a>
+<a class="side-link" href="../10_reinforcement_learning/reflexion.html">Reflexion: Language Agents with Verbal Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/toolformer.html">Toolformer: Language Models Can Teach Themselves to Use Tools</a>
+<a class="side-link" href="../10_reinforcement_learning/tree_of_thoughts.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a>
+<div class="side-field">Adversarial Robustness</div>
+<a class="side-link" href="../11_adversarial_robustness/fgsm.html">Explaining and Harnessing Adversarial Examples (FGSM)</a>
+<a class="side-link" href="../11_adversarial_robustness/cw.html">Towards Evaluating the Robustness of Neural Networks (Carlini &amp; Wagner L2 attack)</a>
+<a class="side-link" href="../11_adversarial_robustness/pgd.html">Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)</a>
+<a class="side-link" href="../11_adversarial_robustness/randomized_smoothing.html">Certified Adversarial Robustness via Randomized Smoothing</a>
+<a class="side-link" href="../11_adversarial_robustness/trades.html">Theoretically Principled Trade-off between Robustness and Accuracy (TRADES)</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/knowledge_distillation.html">Distilling the Knowledge in a Neural Network</a>
+<a class="side-link" href="../12_efficient_compression/qat.html">Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference (QAT)</a>
+<a class="side-link" href="../12_efficient_compression/pruning.html">The Lottery Ticket Hypothesis / Pruning neural networks</a>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/speculative_decoding.html">Fast Inference from Transformers via Speculative Decoding</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Multimodal</div>
+<a class="side-link" href="../13_multimodal/llava.html">Visual Instruction Tuning (LLaVA)</a>
+<a class="side-link" href="../13_multimodal/sam.html">Segment Anything (SAM)</a>
+<div class="side-field">Speech &amp; Audio</div>
+<a class="side-link" href="../14_speech_audio/wavenet.html">WaveNet: A Generative Model for Raw Audio</a>
+<div class="side-field">Time Series</div>
+<a class="side-link" href="../15_time_series/nbeats.html">N-BEATS: Neural basis expansion analysis for interpretable time series forecasting</a>
+<a class="side-link" href="../15_time_series/informer.html">Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting</a>
+<a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
+<a class="side-link" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Generative Models / consistency_models</div>
+<header class="paper-header">
+  <h1>Consistency Models</h1>
+  <div class="authors">Yang Song, Prafulla Dhariwal, Mark Chen, Ilya Sutskever</div>
+  <div class="paper-meta">
+    <b>2023</b> · ICML 2023 · <a href="https://arxiv.org/abs/2303.01469" target="_blank">arXiv:2303.01469</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">consistency-models</span><span class="chip">one-step-generation</span><span class="chip">diffusion</span><span class="chip">teacher-student</span><span class="chip">distillation</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Maps any noise level directly to the data manifold — enables one-step and few-step high-quality generation</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/07_generative_models/consistency_models/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>Consistency Models (Song et al. 2023) — simplified continuous-time formulation.</p>
+
+<p>A consistency model f_theta(x, t) maps noisy x at noise level t to the data.</p>
+<p>We use the simple variance-preserving path x_t = x + t * eps with t in [t_min, T].</p>
+<p>Boundary: f_theta(x, t_min) = x (skip connection).</p>
+<p>Consistency training loss: || f_theta(x_{t_{n+1}}, t_{n+1}) - f_theta_target(x_{t_n}, t_n) ||^2</p>
+<p>where x_{t_n} is obtained by adding the same noise direction to x_{t_{n+1}},</p>
+<p>and the target uses stop-gradient.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">21</span>class ConsistencyNet(nn.Module):
+<span class="ln">22</span>    &quot;&quot;&quot;f_theta(x, t) = c_skip(t) * x + c_out(t) * F_theta(x, t).&quot;&quot;&quot;
+<span class="ln">23</span>    def __init__(self, dim: int = 32, hidden: int = 64, t_min: float = 0.01, t_max: float = 1.0):
+<span class="ln">24</span>        super().__init__()
+<span class="ln">25</span>        self.dim = dim
+<span class="ln">26</span>        self.t_min, self.t_max = t_min, t_max
+<span class="ln">27</span>        self.net = nn.Sequential(
+<span class="ln">28</span>            nn.Linear(dim + 1, hidden), nn.SiLU(),
+<span class="ln">29</span>            nn.Linear(hidden, hidden), nn.SiLU(),
+<span class="ln">30</span>            nn.Linear(hidden, dim),
+<span class="ln">31</span>        )
+<span class="ln">32</span>
+<span class="ln">33</span>    def forward(self, x, t):
+<span class="ln">34</span>        if t.dim() == 0:
+<span class="ln">35</span>            t = t.expand(x.size(0))
+<span class="ln">36</span>        c_skip = self.t_min ** 2 / (t ** 2 + self.t_min ** 2)
+<span class="ln">37</span>        c_out = t * self.t_min / torch.sqrt(t ** 2 + self.t_min ** 2)
+<span class="ln">38</span>        f = self.net(torch.cat([x, t.unsqueeze(-1)], dim=-1))
+<span class="ln">39</span>        return c_skip.view(-1, 1) * x + c_out.view(-1, 1) * f</div><div class="annot-expl"><h3>ConsistencyNet<span class="annot-kind">class</span></h3><p>f_theta(x, t) = c_skip(t) * x + c_out(t) * F_theta(x, t).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">23</span>    def __init__(self, dim: int = 32, hidden: int = 64, t_min: float = 0.01, t_max: float = 1.0):
+<span class="ln">24</span>        super().__init__()
+<span class="ln">25</span>        self.dim = dim
+<span class="ln">26</span>        self.t_min, self.t_max = t_min, t_max
+<span class="ln">27</span>        self.net = nn.Sequential(
+<span class="ln">28</span>            nn.Linear(dim + 1, hidden), nn.SiLU(),
+<span class="ln">29</span>            nn.Linear(hidden, hidden), nn.SiLU(),
+<span class="ln">30</span>            nn.Linear(hidden, dim),
+<span class="ln">31</span>        )</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>    def forward(self, x, t):
+<span class="ln">34</span>        if t.dim() == 0:
+<span class="ln">35</span>            t = t.expand(x.size(0))
+<span class="ln">36</span>        c_skip = self.t_min ** 2 / (t ** 2 + self.t_min ** 2)
+<span class="ln">37</span>        c_out = t * self.t_min / torch.sqrt(t ** 2 + self.t_min ** 2)
+<span class="ln">38</span>        f = self.net(torch.cat([x, t.unsqueeze(-1)], dim=-1))
+<span class="ln">39</span>        return c_skip.view(-1, 1) * x + c_out.view(-1, 1) * f</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">42</span>class ConsistencyModel(nn.Module):
+<span class="ln">43</span>    def __init__(self, dim: int = 32, hidden: int = 64, noise_levels: int = 10):
+<span class="ln">44</span>        super().__init__()
+<span class="ln">45</span>        self.dim = dim
+<span class="ln">46</span>        self.noise_levels = noise_levels
+<span class="ln">47</span>        self.model = ConsistencyNet(dim, hidden)
+<span class="ln">48</span>
+<span class="ln">49</span>    def forward(self, x, t):
+<span class="ln">50</span>        return self.model(x, t)
+<span class="ln">51</span>
+<span class="ln">52</span>    def consistency_loss(self, x_data):
+<span class="ln">53</span>        &quot;&quot;&quot;Discretised consistency training loss (N noise levels).&quot;&quot;&quot;
+<span class="ln">54</span>        B = x_data.size(0)
+<span class="ln">55</span>        device = x_data.device
+<span class="ln">56</span>        N = self.noise_levels
+<span class="ln">57</span>        # sample adjacent noise levels t_n &lt; t_{n+1} from [t_min, t_max]
+<span class="ln">58</span>        t_min, t_max = self.model.t_min, self.model.t_max
+<span class="ln">59</span>        n = torch.randint(1, N, (B,), device=device).float() / N
+<span class="ln">60</span>        t_next = t_min + (t_max - t_min) * (n + 1.0 / N)
+<span class="ln">61</span>        t_cur = t_min + (t_max - t_min) * n
+<span class="ln">62</span>        eps = torch.randn_like(x_data)
+<span class="ln">63</span>        x_next = x_data + t_next.view(-1, 1) * eps
+<span class="ln">64</span>        x_cur = x_next + (t_cur - t_next).view(-1, 1) * eps
+<span class="ln">65</span>        pred_next = self.model(x_next, t_next)
+<span class="ln">66</span>        with torch.no_grad():
+<span class="ln">67</span>            target = self.model(x_cur, t_cur)
+<span class="ln">68</span>        return F.mse_loss(pred_next, target)
+<span class="ln">69</span>
+<span class="ln">70</span>    @torch.no_grad()
+<span class="ln">71</span>    def one_step_sample(self, n: int, device=None):
+<span class="ln">72</span>        device = device or next(self.parameters()).device
+<span class="ln">73</span>        x = torch.randn(n, self.dim, device=device) * self.model.t_max
+<span class="ln">74</span>        t = torch.full((n,), self.model.t_max, device=device)
+<span class="ln">75</span>        return self.model(x, t)
+<span class="ln">76</span>
+<span class="ln">77</span>    @torch.no_grad()
+<span class="ln">78</span>    def multistep_sample(self, n: int, steps: int = 4, device=None):
+<span class="ln">79</span>        device = device or next(self.parameters()).device
+<span class="ln">80</span>        t_min, t_max = self.model.t_min, self.model.t_max
+<span class="ln">81</span>        x = torch.randn(n, self.dim, device=device) * t_max
+<span class="ln">82</span>        times = torch.linspace(t_max, t_min, steps + 1, device=device)
+<span class="ln">83</span>        for i in range(steps):
+<span class="ln">84</span>            t = torch.full((n,), times[i], device=device)
+<span class="ln">85</span>            x = self.model(x, t)
+<span class="ln">86</span>            if i &lt; steps - 1:
+<span class="ln">87</span>                # re-noise to next level
+<span class="ln">88</span>                x = x + times[i + 1] * torch.randn_like(x)
+<span class="ln">89</span>        return x</div><div class="annot-expl"><h3>ConsistencyModel<span class="annot-kind">class</span></h3><ul class="comment-list"><li>sample adjacent noise levels t_n &lt; t_{n+1} from [t_min, t_max]</li><li>re-noise to next level</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">43</span>    def __init__(self, dim: int = 32, hidden: int = 64, noise_levels: int = 10):
+<span class="ln">44</span>        super().__init__()
+<span class="ln">45</span>        self.dim = dim
+<span class="ln">46</span>        self.noise_levels = noise_levels
+<span class="ln">47</span>        self.model = ConsistencyNet(dim, hidden)</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">49</span>    def forward(self, x, t):
+<span class="ln">50</span>        return self.model(x, t)</div><div class="annot-expl"><h3>forward<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">52</span>    def consistency_loss(self, x_data):
+<span class="ln">53</span>        &quot;&quot;&quot;Discretised consistency training loss (N noise levels).&quot;&quot;&quot;
+<span class="ln">54</span>        B = x_data.size(0)
+<span class="ln">55</span>        device = x_data.device
+<span class="ln">56</span>        N = self.noise_levels
+<span class="ln">57</span>        # sample adjacent noise levels t_n &lt; t_{n+1} from [t_min, t_max]
+<span class="ln">58</span>        t_min, t_max = self.model.t_min, self.model.t_max
+<span class="ln">59</span>        n = torch.randint(1, N, (B,), device=device).float() / N
+<span class="ln">60</span>        t_next = t_min + (t_max - t_min) * (n + 1.0 / N)
+<span class="ln">61</span>        t_cur = t_min + (t_max - t_min) * n
+<span class="ln">62</span>        eps = torch.randn_like(x_data)
+<span class="ln">63</span>        x_next = x_data + t_next.view(-1, 1) * eps
+<span class="ln">64</span>        x_cur = x_next + (t_cur - t_next).view(-1, 1) * eps
+<span class="ln">65</span>        pred_next = self.model(x_next, t_next)
+<span class="ln">66</span>        with torch.no_grad():
+<span class="ln">67</span>            target = self.model(x_cur, t_cur)
+<span class="ln">68</span>        return F.mse_loss(pred_next, target)</div><div class="annot-expl"><h3>consistency_loss<span class="annot-kind">method</span></h3><p>Discretised consistency training loss (N noise levels).</p><ul class="comment-list"><li>sample adjacent noise levels t_n &lt; t_{n+1} from [t_min, t_max]</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">71</span>    def one_step_sample(self, n: int, device=None):
+<span class="ln">72</span>        device = device or next(self.parameters()).device
+<span class="ln">73</span>        x = torch.randn(n, self.dim, device=device) * self.model.t_max
+<span class="ln">74</span>        t = torch.full((n,), self.model.t_max, device=device)
+<span class="ln">75</span>        return self.model(x, t)</div><div class="annot-expl"><h3>one_step_sample<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">78</span>    def multistep_sample(self, n: int, steps: int = 4, device=None):
+<span class="ln">79</span>        device = device or next(self.parameters()).device
+<span class="ln">80</span>        t_min, t_max = self.model.t_min, self.model.t_max
+<span class="ln">81</span>        x = torch.randn(n, self.dim, device=device) * t_max
+<span class="ln">82</span>        times = torch.linspace(t_max, t_min, steps + 1, device=device)
+<span class="ln">83</span>        for i in range(steps):
+<span class="ln">84</span>            t = torch.full((n,), times[i], device=device)
+<span class="ln">85</span>            x = self.model(x, t)
+<span class="ln">86</span>            if i &lt; steps - 1:
+<span class="ln">87</span>                # re-noise to next level
+<span class="ln">88</span>                x = x + times[i + 1] * torch.randn_like(x)
+<span class="ln">89</span>        return x</div><div class="annot-expl"><h3>multistep_sample<span class="annot-kind">method</span></h3><ul class="comment-list"><li>re-noise to next level</li></ul></div></div><div class="annot-row"><div class="annot-code"><span class="ln">92</span>def build_model(config: Config = None) -&gt; ConsistencyModel:
+<span class="ln">93</span>    if config is None:
+<span class="ln">94</span>        config = get_config(&quot;smoke&quot;)
+<span class="ln">95</span>    return ConsistencyModel(dim=config.model_kwargs.get(&quot;dim&quot;, 32),
+<span class="ln">96</span>                            hidden=config.model_kwargs.get(&quot;hidden&quot;, 64))</div><div class="annot-expl"><h3>build_model<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div></div></section>
+
+<section class="section">
+  <h2>Benchmark (smoke config, cpu)</h2>
+  <div class="bench-wrap"><table class="bench-table">
+    <tr><th>Parameters</th><th>Trainable</th><th>Latency mean</th><th>Latency median</th><th>Throughput</th><th>Input</th></tr>
+    <tr>
+      <td>8,416</td>
+      <td>8,416</td>
+      <td>0.15 ms</td>
+      <td>0.13 ms</td>
+      <td>26736 samples/s</td>
+      <td>x(4, 32),t</td>
+    </tr>
+  </table></div>
+</section>
+
+<section class="section"><h2>README</h2><div class="readme"><h2>Consistency Models</h2>
+
+<p>Song et al. 2023, arXiv:2303.01469.</p>
+
+<ul><li><code>model.py</code>: <code>ConsistencyNet</code> with skip/out boundary coefficients,</li>
+</ul><p>  <code>ConsistencyModel</code> with discretised consistency training loss (stop-gradient</p>
+<p>  target), one-step and multistep sampling</p>
+<ul><li><code>test_model.py</code>: boundary parameterisation, loss decrease, sampling shapes,</li>
+</ul><p>  gradient path, deterministic one-step sampling</p>
+<ul><li>Run: <code>cd paper_implementations/07_generative_models/consistency_models &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>07_generative_models/consistency_models</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

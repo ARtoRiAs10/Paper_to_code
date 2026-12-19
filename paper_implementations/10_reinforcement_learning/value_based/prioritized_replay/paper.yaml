@@ -1,0 +1,16 @@
+paper:
+  title: "Prioritized Experience Replay"
+  authors: ["Tom Schaul", "John Quan", "Ioannis Antonoglou", "David Silver"]
+  year: 2015
+  venue: "ICLR 2016"
+  arxiv: "1511.05952"
+  doi: ""
+  pivotal_shift: "Samples transitions proportional to TD-error priority with importance-sampling correction — more efficient replay"
+  keywords: [prioritized-replay, sum-tree, importance-sampling, dqn, reinforcement-learning]
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

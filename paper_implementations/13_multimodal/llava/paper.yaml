@@ -1,0 +1,16 @@
+paper:
+  title: "Visual Instruction Tuning (LLaVA)"
+  authors: ["Haotian Liu", "Chunyuan Li", "Qingyang Wu", "Yong Jae Lee"]
+  year: 2023
+  venue: "NeurIPS 2023"
+  arxiv: "2304.08485"
+  doi: ""
+  pivotal_shift: "Projects vision tokens into an LLM token space and fine-tunes on visual instruction data — simple strong VLM baseline"
+  keywords: [llava, visual-instruction-tuning, vlm, multimodal, projection]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

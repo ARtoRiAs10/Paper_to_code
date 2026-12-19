@@ -1,0 +1,16 @@
+paper:
+  title: "E(n) Equivariant Graph Neural Networks (EGNN)"
+  authors: ["Víctor Garcia Satorras", "Emiel Hoogeboom", "Max Welling"]
+  year: 2021
+  venue: "ICML 2021"
+  arxiv: "2102.09844"
+  doi: ""
+  pivotal_shift: "Equivariant message passing for 3D coordinates and node features — E(n)-equivariant without expensive higher-order representations"
+  keywords: [egnn, equivariant, geometric-gnn, molecules, 3d]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

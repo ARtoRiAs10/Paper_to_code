@@ -1,0 +1,16 @@
+paper:
+  title: "Towards Evaluating the Robustness of Neural Networks (Carlini & Wagner L2 attack)"
+  authors: ["Nicholas Carlini", "David Wagner"]
+  year: 2016
+  venue: "IEEE S&P 2017"
+  arxiv: "1608.04644"
+  doi: ""
+  pivotal_shift: "Optimisation-based minimum-distance adversarial attack — the strong baseline for robustness evaluation"
+  keywords: [cw-attack, adversarial, l2-attack, optimization, robustness]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

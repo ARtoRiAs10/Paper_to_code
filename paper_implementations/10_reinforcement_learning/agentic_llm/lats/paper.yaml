@@ -1,0 +1,16 @@
+paper:
+  title: "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (LATS)"
+  authors: ["Andy Zhou", "Kai Yan", "Michal Shlapentokh-Rothman", "Haohan Wang", "Yu-Xiong Wang"]
+  year: 2023
+  venue: "ICML 2024"
+  arxiv: "2310.04406"
+  doi: ""
+  pivotal_shift: "Combines LLM reasoning with Monte-Carlo tree search (UCT selection, expansion, value backpropagation) for agents"
+  keywords: [lats, mcts, tree-search, agent, planning, uct]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

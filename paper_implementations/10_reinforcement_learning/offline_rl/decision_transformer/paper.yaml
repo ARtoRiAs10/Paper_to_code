@@ -1,0 +1,16 @@
+paper:
+  title: "Decision Transformer: Reinforcement Learning via Sequence Modeling"
+  authors: ["Lili Chen", "Kevin Lu", "Aravind Rajeswaran", "Kimin Lee", "Aditya Grover", "Michael Laskin", "Pieter Abbeel", "Aravind Srinivas", "Igor Mordatch"]
+  year: 2021
+  venue: "NeurIPS 2021"
+  arxiv: "2106.01345"
+  doi: ""
+  pivotal_shift: "Reformulates offline RL as return-conditioned sequence modelling with a causal transformer"
+  keywords: [decision-transformer, offline-rl, sequence-modeling, return-to-go, transformer]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

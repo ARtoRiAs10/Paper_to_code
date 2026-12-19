@@ -1,0 +1,16 @@
+paper:
+  title: "Neural Discrete Representation Learning (VQ-VAE)"
+  authors: ["Aaron van den Oord", "Oriol Vinyals", "Koray Kavukcuoglu"]
+  year: 2017
+  venue: "NeurIPS 2017"
+  arxiv: "1711.00937"
+  doi: ""
+  pivotal_shift: "Vector-quantised latent codes with straight-through gradients — discrete latent generative models and codebook learning"
+  keywords: [vq-vae, vector-quantization, discrete-latents, codebook, autoencoder]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

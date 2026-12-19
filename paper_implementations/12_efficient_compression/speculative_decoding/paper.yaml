@@ -1,0 +1,16 @@
+paper:
+  title: "Fast Inference from Transformers via Speculative Decoding"
+  authors: ["Yaniv Leviathan", "Matan Kalman", "Yossi Matias"]
+  year: 2022
+  venue: "ICML 2023"
+  arxiv: "2211.17192"
+  doi: ""
+  pivotal_shift: "A small draft model proposes several tokens that a large target model verifies in one pass — exact same output, faster generation"
+  keywords: [speculative-decoding, fast-inference, draft-model, compression-free-speedup]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

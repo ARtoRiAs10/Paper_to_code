@@ -1,0 +1,16 @@
+paper:
+  title: "Improved Training of Wasserstein GANs (WGAN-GP)"
+  authors: ["Ishaan Gulrajani", "Faruk Ahmed", "Martin Arjovsky", "Vincent Dumoulin", "Aaron Courville"]
+  year: 2017
+  venue: "NeurIPS 2017"
+  arxiv: "1704.00028"
+  doi: ""
+  pivotal_shift: "Gradient penalty replaces weight clipping for Lipschitz-constrained Wasserstein critics — stable GAN training"
+  keywords: [wgan, wgan-gp, wasserstein, gradient-penalty, gan]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)"
+  authors: ["Ting Chen", "Simon Kornblith", "Mohammad Norouzi", "Geoffrey Hinton"]
+  year: 2020
+  venue: "ICML 2020"
+  arxiv: "2002.05709"
+  doi: ""
+  pivotal_shift: "Simple contrastive framework with strong augmentations, projection head and NT-Xent loss — sparked modern self-supervised vision"
+  keywords: [simclr, contrastive-learning, nt-xent, self-supervised, representation-learning]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

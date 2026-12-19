@@ -1,0 +1,16 @@
+paper:
+  title: "Flow Matching for Generative Modeling"
+  authors: ["Yaron Lipman", "Ricky T. Q. Chen", "Heli Ben-Hamu", "Maximilian Nickel", "Matt Le"]
+  year: 2022
+  venue: "ICLR 2023"
+  arxiv: "2210.02747"
+  doi: ""
+  pivotal_shift: "Simulation-free training of continuous normalizing flows by regressing on a conditional probability path — simpler and faster than diffusion"
+  keywords: [flow-matching, continuous-normalizing-flow, velocity-field, generative]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

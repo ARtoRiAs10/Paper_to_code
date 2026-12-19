@@ -1,0 +1,16 @@
+paper:
+  title: "Certified Adversarial Robustness via Randomized Smoothing"
+  authors: ["Jeremy M. Cohen", "Elan Rosenfeld", "J. Zico Kolter"]
+  year: 2019
+  venue: "ICML 2019"
+  arxiv: "1902.02918"
+  doi: ""
+  pivotal_shift: "Probabilistic certification of ℓ2 robustness by smoothing a classifier with Gaussian noise"
+  keywords: [randomized-smoothing, certified-robustness, l2-certificate, adversarial]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

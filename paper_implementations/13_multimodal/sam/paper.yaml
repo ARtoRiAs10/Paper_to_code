@@ -1,0 +1,16 @@
+paper:
+  title: "Segment Anything (SAM)"
+  authors: ["Alexander Kirillov", "Eric Mintun", "Nikhila Ravi", "Hanzi Mao", "Chloe Rolland", "Laura Gustafson", "Tete Xiao", "Spencer Whitehead", "Alexander C. Berg", "Wan-Yen Lo", "Piotr Dollár", "Ross Girshick"]
+  year: 2023
+  venue: "ICCV 2023"
+  arxiv: "2304.02643"
+  doi: ""
+  pivotal_shift: "Promptable segmentation foundation model with image/prompt encoders and a lightweight mask decoder — segment anything with points, boxes or masks"
+  keywords: [sam, segment-anything, promptable-segmentation, foundation-model, vision]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

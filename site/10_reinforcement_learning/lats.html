@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (LATS) · Paper to Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><img src="../assets/art/logo.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px"/>Paper to Code<small>Annotated paper implementations</small></div>
+<a class="side-link" href="../index.html">🏠 Home</a>
+<a class="side-link" href="../benchmarks.html">📊 Benchmarks</a>
+<a class="side-link" href="../roadmap.html">🗺️ Roadmap</a>
+<a class="side-link" href="../exercises.html">🧪 Agentic Lab</a>
+<a class="side-link" href="../evaluation.html">📋 Evaluation</a>
+<div class="side-field">Classic ML</div>
+<a class="side-link" href="../01_classic_ml/perceptron.html">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>
+<a class="side-link" href="../01_classic_ml/backpropagation.html">Learning representations by back-propagating errors</a>
+<a class="side-link" href="../01_classic_ml/svm.html">Support-Vector Networks</a>
+<a class="side-link" href="../01_classic_ml/adaboost.html">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a>
+<a class="side-link" href="../01_classic_ml/gradient_boosting.html">Greedy Function Approximation: A Gradient Boosting Machine</a>
+<a class="side-link" href="../01_classic_ml/random_forest.html">Random Forests</a>
+<a class="side-link" href="../01_classic_ml/lda.html">Latent Dirichlet Allocation</a>
+<div class="side-field">Deep Learning Foundations</div>
+<a class="side-link" href="../02_deep_learning_foundations/init_schemes.html">Understanding the Difficulty of Training Deep Feedforward Neural Networks (Xavier) / Delving Deep into Rectifiers (He)</a>
+<a class="side-link" href="../02_deep_learning_foundations/adamw.html">Adam: A Method for Stochastic Optimization (and AdamW: Decoupled Weight Decay Regularization)</a>
+<a class="side-link" href="../02_deep_learning_foundations/dropout.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>
+<a class="side-link" href="../02_deep_learning_foundations/batchnorm.html">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
+<a class="side-link" href="../02_deep_learning_foundations/layernorm_rmsnorm.html">Layer Normalization / Root Mean Square Layer Normalization</a>
+<a class="side-link" href="../02_deep_learning_foundations/gru.html">Paper Title</a>
+<a class="side-link" href="../02_deep_learning_foundations/lstm.html">Paper Title</a>
+<div class="side-field">CNN Architectures</div>
+<a class="side-link" href="../03_cnn/lenet.html">Gradient-Based Learning Applied to Document Recognition</a>
+<a class="side-link" href="../03_cnn/alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks</a>
+<a class="side-link" href="../03_cnn/densenet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/inception.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/mobilenetv2.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/resnet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/unet.html">Paper Title</a>
+<a class="side-link" href="../03_cnn/vgg.html">Paper Title</a>
+<div class="side-field">RNN / Sequence Models</div>
+<a class="side-link" href="../04_rnn_sequence/seq2seq_bahdanau.html">Sequence to Sequence Learning with Neural Networks / Neural Machine Translation by Jointly Learning to Align and Translate</a>
+<div class="side-field">Transformers &amp; LLMs</div>
+<a class="side-link" href="../05_transformers_llm/transformer.html">Attention Is All You Need</a>
+<a class="side-link" href="../05_transformers_llm/gpt_mini.html">Improving Language Understanding by Generative Pre-Training / Language Models are Unsupervised Multitask Learners</a>
+<a class="side-link" href="../05_transformers_llm/bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
+<a class="side-link" href="../05_transformers_llm/rag.html">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>
+<a class="side-link" href="../05_transformers_llm/dpo.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>
+<a class="side-link" href="../05_transformers_llm/llama.html">LLaMA: Open and Efficient Foundation Language Models</a>
+<a class="side-link" href="../05_transformers_llm/llama2.html">LLaMA 2: Open Foundation and Fine-Tuned Chat Models</a>
+<a class="side-link" href="../05_transformers_llm/mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
+<a class="side-link" href="../05_transformers_llm/mistral.html">Mistral 7B</a>
+<a class="side-link" href="../05_transformers_llm/deepseekmath.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
+<a class="side-link" href="../05_transformers_llm/mixtral.html">Mixtral of Experts</a>
+<div class="side-field">Vision Transformers</div>
+<a class="side-link" href="../06_vision_transformers/deit.html">Training data-efficient image transformers &amp; distillation through attention (DeiT)</a>
+<a class="side-link" href="../06_vision_transformers/vit.html">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)</a>
+<a class="side-link" href="../06_vision_transformers/swin.html">Swin Transformer: Hierarchical Vision Transformer using Shifted Windows</a>
+<a class="side-link" href="../06_vision_transformers/convnext.html">A ConvNet for the 2020s (ConvNeXt)</a>
+<div class="side-field">Generative Models</div>
+<a class="side-link" href="../07_generative_models/vae.html">Auto-Encoding Variational Bayes</a>
+<a class="side-link" href="../07_generative_models/gan.html">Generative Adversarial Nets</a>
+<a class="side-link" href="../07_generative_models/dcgan.html">Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks (DCGAN)</a>
+<a class="side-link" href="../07_generative_models/vq_vae.html">Neural Discrete Representation Learning (VQ-VAE)</a>
+<a class="side-link" href="../07_generative_models/wgan_gp.html">Improved Training of Wasserstein GANs (WGAN-GP)</a>
+<a class="side-link" href="../07_generative_models/ddim.html">Denoising Diffusion Implicit Models (DDIM)</a>
+<a class="side-link" href="../07_generative_models/ddpm.html">Denoising Diffusion Probabilistic Models</a>
+<a class="side-link" href="../07_generative_models/dit.html">Scalable Diffusion Models with Transformers (DiT)</a>
+<a class="side-link" href="../07_generative_models/flow_matching.html">Flow Matching for Generative Modeling</a>
+<a class="side-link" href="../07_generative_models/consistency_models.html">Consistency Models</a>
+<div class="side-field">Self-Supervised Learning</div>
+<a class="side-link" href="../08_self_supervised/word2vec.html">Efficient Estimation of Word Representations in Vector Space</a>
+<a class="side-link" href="../08_self_supervised/byol.html">Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning (BYOL)</a>
+<a class="side-link" href="../08_self_supervised/simclr.html">A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)</a>
+<a class="side-link" href="../08_self_supervised/clip.html">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
+<a class="side-link" href="../08_self_supervised/dino.html">Emerging Properties in Self-Supervised Vision Transformers (DINO)</a>
+<a class="side-link" href="../08_self_supervised/mae.html">Masked Autoencoders Are Scalable Vision Learners (MAE)</a>
+<div class="side-field">Graph Neural Networks</div>
+<a class="side-link" href="../09_graph_neural_networks/deepwalk.html">DeepWalk: Online Learning of Social Representations</a>
+<a class="side-link" href="../09_graph_neural_networks/node2vec.html">node2vec: Scalable Feature Learning for Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gat.html">Graph Attention Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/gcn.html">Semi-Supervised Classification with Graph Convolutional Networks</a>
+<a class="side-link" href="../09_graph_neural_networks/graphsage.html">Inductive Representation Learning on Large Graphs (GraphSAGE)</a>
+<a class="side-link" href="../09_graph_neural_networks/gin.html">How Powerful are Graph Neural Networks? (GIN)</a>
+<a class="side-link" href="../09_graph_neural_networks/egnn.html">E(n) Equivariant Graph Neural Networks (EGNN)</a>
+<div class="side-field">Reinforcement Learning</div>
+<a class="side-link" href="../10_reinforcement_learning/q_learning.html">Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/reinforce.html">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/double_dqn.html">Deep Reinforcement Learning with Double Q-Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dqn.html">Human-level control through deep reinforcement learning</a>
+<a class="side-link" href="../10_reinforcement_learning/dueling_dqn.html">Dueling Network Architectures for Deep Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/prioritized_replay.html">Prioritized Experience Replay</a>
+<a class="side-link" href="../10_reinforcement_learning/ppo.html">Proximal Policy Optimization Algorithms</a>
+<a class="side-link" href="../10_reinforcement_learning/sac.html">Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor</a>
+<a class="side-link" href="../10_reinforcement_learning/td3.html">Addressing Function Approximation Error in Actor-Critic Methods (TD3)</a>
+<a class="side-link" href="../10_reinforcement_learning/decision_transformer.html">Decision Transformer: Reinforcement Learning via Sequence Modeling</a>
+<a class="side-link" href="../10_reinforcement_learning/cot_self_consistency.html">Chain-of-Thought Prompting / Self-Consistency Improves Chain of Thought Reasoning</a>
+<a class="side-link" href="../10_reinforcement_learning/react.html">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+<a class="side-link active" href="../10_reinforcement_learning/lats.html">Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (LATS)</a>
+<a class="side-link" href="../10_reinforcement_learning/reflexion.html">Reflexion: Language Agents with Verbal Reinforcement Learning</a>
+<a class="side-link" href="../10_reinforcement_learning/toolformer.html">Toolformer: Language Models Can Teach Themselves to Use Tools</a>
+<a class="side-link" href="../10_reinforcement_learning/tree_of_thoughts.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a>
+<div class="side-field">Adversarial Robustness</div>
+<a class="side-link" href="../11_adversarial_robustness/fgsm.html">Explaining and Harnessing Adversarial Examples (FGSM)</a>
+<a class="side-link" href="../11_adversarial_robustness/cw.html">Towards Evaluating the Robustness of Neural Networks (Carlini &amp; Wagner L2 attack)</a>
+<a class="side-link" href="../11_adversarial_robustness/pgd.html">Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)</a>
+<a class="side-link" href="../11_adversarial_robustness/randomized_smoothing.html">Certified Adversarial Robustness via Randomized Smoothing</a>
+<a class="side-link" href="../11_adversarial_robustness/trades.html">Theoretically Principled Trade-off between Robustness and Accuracy (TRADES)</a>
+<div class="side-field">Efficient AI / Compression</div>
+<a class="side-link" href="../12_efficient_compression/knowledge_distillation.html">Distilling the Knowledge in a Neural Network</a>
+<a class="side-link" href="../12_efficient_compression/qat.html">Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference (QAT)</a>
+<a class="side-link" href="../12_efficient_compression/pruning.html">The Lottery Ticket Hypothesis / Pruning neural networks</a>
+<a class="side-link" href="../12_efficient_compression/lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/speculative_decoding.html">Fast Inference from Transformers via Speculative Decoding</a>
+<a class="side-link" href="../12_efficient_compression/bitnet.html">BitNet: Scaling 1-bit Transformers for Large Language Models</a>
+<a class="side-link" href="../12_efficient_compression/flash_attention_2.html">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a>
+<a class="side-link" href="../12_efficient_compression/qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+<a class="side-link" href="../12_efficient_compression/ring_attention.html">Ring Attention with Blockwise Transformers for Near-Infinite Context</a>
+<a class="side-link" href="../12_efficient_compression/dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a>
+<a class="side-link" href="../12_efficient_compression/mixture_of_depths.html">Mixture-of-Depths: Dynamically Allocating Compute in Transformer-Based Language Models</a>
+<div class="side-field">Multimodal</div>
+<a class="side-link" href="../13_multimodal/llava.html">Visual Instruction Tuning (LLaVA)</a>
+<a class="side-link" href="../13_multimodal/sam.html">Segment Anything (SAM)</a>
+<div class="side-field">Speech &amp; Audio</div>
+<a class="side-link" href="../14_speech_audio/wavenet.html">WaveNet: A Generative Model for Raw Audio</a>
+<div class="side-field">Time Series</div>
+<a class="side-link" href="../15_time_series/nbeats.html">N-BEATS: Neural basis expansion analysis for interpretable time series forecasting</a>
+<a class="side-link" href="../15_time_series/informer.html">Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting</a>
+<a class="side-link" href="../15_time_series/patchtst.html">A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)</a>
+<div class="side-field">Theory &amp; Analysis</div>
+<a class="side-link" href="../17_theory_analysis/bias_variance.html">Neural Networks and the Bias/Variance Dilemma</a>
+<a class="side-link" href="../17_theory_analysis/no_free_lunch.html">The Lack of A Priori Distinctions Between Learning Algorithms</a>
+<a class="side-link" href="../17_theory_analysis/double_descent.html">Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off (Double Descent)</a>
+<a class="side-link" href="../17_theory_analysis/scaling_laws.html">Scaling Laws for Neural Language Models</a></aside>
+  <main class="main">
+    
+<div class="topnav"><a href="../index.html">Home</a> / Reinforcement Learning / lats</div>
+<header class="paper-header">
+  <h1>Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (LATS)</h1>
+  <div class="authors">Andy Zhou, Kai Yan, Michal Shlapentokh-Rothman, Haohan Wang, Yu-Xiong Wang</div>
+  <div class="paper-meta">
+    <b>2023</b> · ICML 2024 · <a href="https://arxiv.org/abs/2310.04406" target="_blank">arXiv:2310.04406</a>
+    · <span class="badge ok">complete</span>
+    · framework: pytorch
+  </div>
+  <div class="chips"><span class="chip">lats</span><span class="chip">mcts</span><span class="chip">tree-search</span><span class="chip">agent</span><span class="chip">planning</span><span class="chip">uct</span></div>
+</header>
+
+
+<section class="section">
+  <h2>Why it matters</h2>
+  <div class="shift">Combines LLM reasoning with Monte-Carlo tree search (UCT selection, expansion, value backpropagation) for agents</div>
+</section>
+
+<section class="section"><h2>Annotated implementation</h2><p style="color:var(--muted);font-size:13px">Source: <code>paper_implementations/10_reinforcement_learning/agentic_llm/lats/model.py</code> — each block is shown with its numbered source and explanation.</p><div class="annotated"><div class="annot-row"><div class="annot-expl"><h3>Module overview<span class="annot-kind">intro</span></h3><p>LATS: LLM agent + Monte-Carlo tree search (Zhou et al. 2023).</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">9</span>class LATSNode:
+<span class="ln">10</span>    state: int
+<span class="ln">11</span>    parent: Optional[&quot;LATSNode&quot;] = None
+<span class="ln">12</span>    action: Optional[int] = None
+<span class="ln">13</span>    children: List[&quot;LATSNode&quot;] = field(default_factory=list)
+<span class="ln">14</span>    visits: int = 0
+<span class="ln">15</span>    value: float = 0.0
+<span class="ln">16</span>    untried_actions: List[int] = field(default_factory=list)</div><div class="annot-expl"><h3>LATSNode<span class="annot-kind">class</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">19</span>def uct_score(parent_visits: int, child_value: float, child_visits: int,
+<span class="ln">20</span>              c: float = 1.4) -&gt; float:
+<span class="ln">21</span>    if child_visits == 0:
+<span class="ln">22</span>        return float(&quot;inf&quot;)
+<span class="ln">23</span>    exploitation = child_value / child_visits
+<span class="ln">24</span>    exploration = c * math.sqrt(math.log(max(parent_visits, 1)) / child_visits)
+<span class="ln">25</span>    return exploitation + exploration</div><div class="annot-expl"><h3>uct_score<span class="annot-kind">function</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">28</span>class MockLATSLlm:
+<span class="ln">29</span>    &quot;&quot;&quot;Toy line-world: states 0..max_state; goal is target.&quot;&quot;&quot;
+<span class="ln">30</span>    def __init__(self, max_state: int = 6):
+<span class="ln">31</span>        self.max_state = max_state
+<span class="ln">32</span>
+<span class="ln">33</span>    def propose_actions(self, state: int) -&gt; List[int]:
+<span class="ln">34</span>        actions = []
+<span class="ln">35</span>        if state + 1 &lt;= self.max_state:
+<span class="ln">36</span>            actions.append(1)
+<span class="ln">37</span>        if state - 1 &gt;= 0:
+<span class="ln">38</span>            actions.append(-1)
+<span class="ln">39</span>        return actions
+<span class="ln">40</span>
+<span class="ln">41</span>    def step(self, state: int, action: int) -&gt; int:
+<span class="ln">42</span>        return max(0, min(self.max_state, state + action))
+<span class="ln">43</span>
+<span class="ln">44</span>    def evaluate(self, state: int, goal: int) -&gt; float:
+<span class="ln">45</span>        if state == goal:
+<span class="ln">46</span>            return 1.0
+<span class="ln">47</span>        return 0.5 * max(0.0, 1.0 - abs(state - goal) / max(self.max_state, 1))</div><div class="annot-expl"><h3>MockLATSLlm<span class="annot-kind">class</span></h3><p>Toy line-world: states 0..max_state; goal is target.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">30</span>    def __init__(self, max_state: int = 6):
+<span class="ln">31</span>        self.max_state = max_state</div><div class="annot-expl"><h3>__init__<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">33</span>    def propose_actions(self, state: int) -&gt; List[int]:
+<span class="ln">34</span>        actions = []
+<span class="ln">35</span>        if state + 1 &lt;= self.max_state:
+<span class="ln">36</span>            actions.append(1)
+<span class="ln">37</span>        if state - 1 &gt;= 0:
+<span class="ln">38</span>            actions.append(-1)
+<span class="ln">39</span>        return actions</div><div class="annot-expl"><h3>propose_actions<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">41</span>    def step(self, state: int, action: int) -&gt; int:
+<span class="ln">42</span>        return max(0, min(self.max_state, state + action))</div><div class="annot-expl"><h3>step<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">44</span>    def evaluate(self, state: int, goal: int) -&gt; float:
+<span class="ln">45</span>        if state == goal:
+<span class="ln">46</span>            return 1.0
+<span class="ln">47</span>        return 0.5 * max(0.0, 1.0 - abs(state - goal) / max(self.max_state, 1))</div><div class="annot-expl"><h3>evaluate<span class="annot-kind">method</span></h3><p>Implementation block.</p></div></div><div class="annot-row"><div class="annot-code"><span class="ln">50</span>def lats_search(llm, start: int, goal: int, num_iterations: int = 40,
+<span class="ln">51</span>                c: float = 1.4) -&gt; dict:
+<span class="ln">52</span>    root = LATSNode(state=start, untried_actions=llm.propose_actions(start))
+<span class="ln">53</span>    nodes_expanded = 0
+<span class="ln">54</span>    goal_node: Optional[LATSNode] = None
+<span class="ln">55</span>    for _ in range(num_iterations):
+<span class="ln">56</span>        # 1. selection: descend by UCT while node is fully expanded (stop at goal)
+<span class="ln">57</span>        node = root
+<span class="ln">58</span>        while not node.untried_actions and node.children and node.state != goal:
+<span class="ln">59</span>            node = max(node.children,
+<span class="ln">60</span>                       key=lambda ch: uct_score(node.visits, ch.value, ch.visits, c))
+<span class="ln">61</span>        # 2. expansion (terminal goal states are not expanded)
+<span class="ln">62</span>        if node.state != goal and node.untried_actions:
+<span class="ln">63</span>            action = node.untried_actions.pop(0)
+<span class="ln">64</span>            child_state = llm.step(node.state, action)
+<span class="ln">65</span>            child = LATSNode(state=child_state, parent=node, action=action,
+<span class="ln">66</span>                             untried_actions=llm.propose_actions(child_state))
+<span class="ln">67</span>            node.children.append(child)
+<span class="ln">68</span>            node = child
+<span class="ln">69</span>            nodes_expanded += 1
+<span class="ln">70</span>        # 3. evaluation
+<span class="ln">71</span>        value = llm.evaluate(node.state, goal)
+<span class="ln">72</span>        # 4. backpropagation
+<span class="ln">73</span>        cur = node
+<span class="ln">74</span>        while cur is not None:
+<span class="ln">75</span>            cur.visits += 1
+<span class="ln">76</span>            cur.value += value
+<span class="ln">77</span>            if cur.state == goal:
+<span class="ln">78</span>                goal_node = cur
+<span class="ln">79</span>            cur = cur.parent
+<span class="ln">80</span>    # extract best path: path to goal if found, otherwise most-visited path
+<span class="ln">81</span>    if goal_node is not None:
+<span class="ln">82</span>        node = goal_node
+<span class="ln">83</span>    else:
+<span class="ln">84</span>        node = root
+<span class="ln">85</span>        while node.children:
+<span class="ln">86</span>            node = max(node.children, key=lambda ch: (ch.visits, ch.value))
+<span class="ln">87</span>    final_state = node.state
+<span class="ln">88</span>    actions: List[int] = []
+<span class="ln">89</span>    states: List[int] = [node.state]
+<span class="ln">90</span>    while node.parent is not None:
+<span class="ln">91</span>        actions.append(node.action)
+<span class="ln">92</span>        node = node.parent
+<span class="ln">93</span>        states.append(node.state)
+<span class="ln">94</span>    actions.reverse()
+<span class="ln">95</span>    states.reverse()
+<span class="ln">96</span>    return {
+<span class="ln">97</span>        &quot;success&quot;: final_state == goal,
+<span class="ln">98</span>        &quot;final_state&quot;: final_state,
+<span class="ln">99</span>        &quot;actions&quot;: actions,
+<span class="ln">100</span>        &quot;states&quot;: states,
+<span class="ln">101</span>        &quot;nodes_expanded&quot;: nodes_expanded,
+<span class="ln">102</span>        &quot;root_visits&quot;: root.visits,
+<span class="ln">103</span>    }</div><div class="annot-expl"><h3>lats_search<span class="annot-kind">function</span></h3><ul class="comment-list"><li>1. selection: descend by UCT while node is fully expanded (stop at goal)</li><li>2. expansion (terminal goal states are not expanded)</li><li>3. evaluation</li><li>4. backpropagation</li><li>extract best path: path to goal if found, otherwise most-visited path</li></ul></div></div></div></section>
+<section class="section"><h2>README</h2><div class="readme"><h2>LATS — Language Agent Tree Search</h2>
+
+<p>Zhou et al. 2023, arXiv:2310.04406.</p>
+
+<ul><li><code>model.py</code>: <code>LATSNode</code>, <code>uct_score</code> (MCTS UCT selection), <code>MockLATSLlm</code></li>
+</ul><p>  (toy line-world actions/step/evaluate), <code>lats_search</code> (select → expand →</p>
+<p>  evaluate → backpropagate)</p>
+<ul><li><code>test_model.py</code>: UCT formula/unvisited, goal found, nodes expanded + visit</li>
+</ul><p>  counts, determinism, action bounds</p>
+<ul><li>Run: <code>cd paper_implementations/10_reinforcement_learning/agentic_llm/lats &amp;&amp; pytest test_model.py -v</code></li></ul></div></section>
+<section class="section"><h2>Resources</h2><div class="shift">Source folder: <code>10_reinforcement_learning/agentic_llm/lats</code></div></section>
+    <div class="footer">Paper to Code · static annotated documentation · generated by scripts/build_site.py</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+paper:
+  title: "Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks (DCGAN)"
+  authors: ["Alec Radford", "Luke Metz", "Soumith Chintala"]
+  year: 2015
+  venue: "ICLR 2016"
+  arxiv: "1511.06434"
+  doi: ""
+  pivotal_shift: "Architectural guidelines (strided conv, BatchNorm, no pooling) that made GAN training stable"
+  keywords: [dcgan, gan, convolutional, generative]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

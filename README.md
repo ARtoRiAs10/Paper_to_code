@@ -71,6 +71,12 @@ python next_steps/exercises/agentic/run_all.py --check-student
 # starter evaluation metrics
 python next_steps/evaluation/eval_harness.py
 ```
+### 📋 Evaluation
+
+`python scripts/evaluate_all.py` produces `docs/EVALUATION.md` and
+`benchmarks/results/eval_summary.json` (agentic task metrics + repository
+paper inventory), rendered on the site at `site/evaluation.html`.
+
 
 The website has **`site/roadmap.html`** (rendered roadmap) and
 **`site/exercises.html`** (learning path, per-exercise annotated solution pages

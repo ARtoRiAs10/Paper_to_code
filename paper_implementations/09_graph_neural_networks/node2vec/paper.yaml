@@ -1,0 +1,16 @@
+paper:
+  title: "node2vec: Scalable Feature Learning for Networks"
+  authors: ["Aditya Grover", "Jure Leskovec"]
+  year: 2016
+  venue: "KDD 2016"
+  arxiv: "1607.00653"
+  doi: ""
+  pivotal_shift: "Biased random walks with return/in-out parameters p and q interpolate between DFS and BFS exploration"
+  keywords: [node2vec, biased-random-walk, graph-embedding, dfs, bfs]
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

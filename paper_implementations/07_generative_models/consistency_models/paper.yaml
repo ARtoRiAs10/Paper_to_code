@@ -1,0 +1,16 @@
+paper:
+  title: "Consistency Models"
+  authors: ["Yang Song", "Prafulla Dhariwal", "Mark Chen", "Ilya Sutskever"]
+  year: 2023
+  venue: "ICML 2023"
+  arxiv: "2303.01469"
+  doi: ""
+  pivotal_shift: "Maps any noise level directly to the data manifold — enables one-step and few-step high-quality generation"
+  keywords: [consistency-models, one-step-generation, diffusion, teacher-student, distillation]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

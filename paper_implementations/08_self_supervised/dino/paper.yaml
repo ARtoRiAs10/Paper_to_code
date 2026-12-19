@@ -1,0 +1,16 @@
+paper:
+  title: "Emerging Properties in Self-Supervised Vision Transformers (DINO)"
+  authors: ["Mathilde Caron", "Hugo Touvron", "Ishan Misra", "Hervé Jégou", "Julien Mairal", "Piotr Bojanowski", "Armand Joulin"]
+  year: 2021
+  venue: "ICCV 2021"
+  arxiv: "2104.14294"
+  doi: ""
+  pivotal_shift: "Self-distillation with a momentum teacher and centering/sharpening — no labels, no negatives, emergent segmentation"
+  keywords: [dino, self-distillation, self-supervised, momentum-teacher, vit]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

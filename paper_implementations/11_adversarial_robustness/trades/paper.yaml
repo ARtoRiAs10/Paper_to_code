@@ -1,0 +1,16 @@
+paper:
+  title: "Theoretically Principled Trade-off between Robustness and Accuracy (TRADES)"
+  authors: ["Hongyang Zhang", "Yaodong Yu", "Jiantao Jiao", "Eric P. Xing", "Laurent El Ghaoui", "Michael I. Jordan"]
+  year: 2019
+  venue: "ICML 2019"
+  arxiv: "1901.08573"
+  doi: ""
+  pivotal_shift: "Robustness-accuracy trade-off loss: CE on clean data + KL between clean and adversarial predictions"
+  keywords: [trades, adversarial-training, robustness-accuracy, kl-divergence]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

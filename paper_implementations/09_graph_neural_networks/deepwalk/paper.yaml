@@ -1,0 +1,16 @@
+paper:
+  title: "DeepWalk: Online Learning of Social Representations"
+  authors: ["Bryan Perozzi", "Rami Al-Rfou", "Steven Skiena"]
+  year: 2014
+  venue: "KDD 2014"
+  arxiv: "1403.6652"
+  doi: ""
+  pivotal_shift: "Random-walk node co-occurrence + skip-gram embeddings — first neural-style graph representation learning"
+  keywords: [deepwalk, random-walk, node-embedding, skip-gram, graph-representation]
+implementation:
+  framework: "numpy"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

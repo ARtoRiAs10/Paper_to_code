@@ -1,0 +1,16 @@
+paper:
+  title: "Addressing Function Approximation Error in Actor-Critic Methods (TD3)"
+  authors: ["Scott Fujimoto", "Herke van Hoof", "David Meger"]
+  year: 2018
+  venue: "ICML 2018"
+  arxiv: "1802.09477"
+  doi: ""
+  pivotal_shift: "Twin critics + target policy smoothing + delayed updates reduce Q overestimation in actor-critic RL"
+  keywords: [td3, actor-critic, twin-critic, target-policy-smoothing, continuous-control]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

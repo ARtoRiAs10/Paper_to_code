@@ -1,0 +1,16 @@
+paper:
+  title: "N-BEATS: Neural basis expansion analysis for interpretable time series forecasting"
+  authors: ["Boris N. Oreshkin", "Dmitri Carpov", "Nicolas Chapados", "Yoshua Bengio"]
+  year: 2019
+  venue: "ICLR 2020"
+  arxiv: "1905.10437"
+  doi: ""
+  pivotal_shift: "Deep stacked residual blocks with basis expansion (trend/seasonality) — interpretable, strong univariate forecasting"
+  keywords: [nbeats, time-series, forecasting, basis-expansion, residual-stacking]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

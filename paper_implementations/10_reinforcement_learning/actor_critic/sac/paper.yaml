@@ -1,0 +1,16 @@
+paper:
+  title: "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor"
+  authors: ["Tuomas Haarnoja", "Aurick Zhou", "Pieter Abbeel", "Sergey Levine"]
+  year: 2018
+  venue: "ICML 2018"
+  arxiv: "1801.01290"
+  doi: ""
+  pivotal_shift: "Maximum-entropy actor-critic with twin Q critics and reparameterised Gaussian policy — sample-efficient continuous control"
+  keywords: [sac, soft-actor-critic, maximum-entropy, actor-critic, continuous-control]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

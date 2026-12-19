@@ -1,0 +1,16 @@
+paper:
+  title: "Denoising Diffusion Implicit Models (DDIM)"
+  authors: ["Jiaming Song", "Chenlin Meng", "Stefano Ermon"]
+  year: 2020
+  venue: "ICLR 2021"
+  arxiv: "2010.02502"
+  doi: ""
+  pivotal_shift: "Non-Markovian deterministic diffusion sampling — 10-50x faster generation without retraining DDPM"
+  keywords: [ddim, diffusion, deterministic-sampling, non-markovian, generative]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

@@ -1,0 +1,16 @@
+paper:
+  title: "The Lottery Ticket Hypothesis / Pruning neural networks"
+  authors: ["Jonathan Frankle", "Michael Carbin"]
+  year: 2018
+  venue: "ICLR 2019"
+  arxiv: "1803.03635"
+  doi: ""
+  pivotal_shift: "Magnitude pruning and sparse subnetworks — shows over-parameterised networks contain trainable sparse subnetworks"
+  keywords: [pruning, lottery-ticket, sparsity, compression]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

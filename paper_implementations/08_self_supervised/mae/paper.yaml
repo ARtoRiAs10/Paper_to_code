@@ -1,0 +1,16 @@
+paper:
+  title: "Masked Autoencoders Are Scalable Vision Learners (MAE)"
+  authors: ["Kaiming He", "Xinlei Chen", "Saining Xie", "Yanghao Li", "Piotr Dollár", "Ross Girshick"]
+  year: 2021
+  venue: "CVPR 2022"
+  arxiv: "2111.06377"
+  doi: ""
+  pivotal_shift: "Mask 75% of image patches and reconstruct pixels with an asymmetric encoder-decoder — simple, scalable self-supervised vision"
+  keywords: [mae, masked-autoencoder, self-supervised, vision, reconstruction]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"

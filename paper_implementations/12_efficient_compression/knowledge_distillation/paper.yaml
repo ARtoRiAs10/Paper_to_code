@@ -1,0 +1,16 @@
+paper:
+  title: "Distilling the Knowledge in a Neural Network"
+  authors: ["Geoffrey Hinton", "Oriol Vinyals", "Jeff Dean"]
+  year: 2015
+  venue: "arXiv preprint"
+  arxiv: "1503.02531"
+  doi: ""
+  pivotal_shift: "Teacher soft targets + temperature-scaled KL transfer knowledge to compact student networks"
+  keywords: [knowledge-distillation, teacher-student, soft-targets, compression]
+implementation:
+  framework: "pytorch"
+  status: "complete"
+  verified: true
+  smoke_minutes: 1
+  paper_reproduction: false
+license: "MIT"
